@@ -1292,7 +1292,7 @@
 							sineset(doc, "uc")
 							sineset(doc, "dort")
 						} else {
-							document.getElementById("sinebucontent").innerHTML =
+							document.getElementById("sinebucontent").textContent =
 								"Yok"
 						}
 					})
@@ -1300,8 +1300,8 @@
 				function sineset(doc, x) {
 					document.getElementById(
 						"sinesaat" + x
-					).innerHTML = Object.keys(doc.data()["" + x])[0]
-					document.getElementById("sine" + x).innerHTML = doc.data()[
+					).textContent = Object.keys(doc.data()["" + x])[0]
+					document.getElementById("sine" + x).textContent = doc.data()[
 						"" + x
 					][Object.keys(doc.data()["" + x])[0]]
 				}
@@ -1679,12 +1679,12 @@
 					)
 				}
 
-				document.getElementById("iyi").innerHTML = doc.data().up1
+				document.getElementById("iyi").textContent = doc.data().up1
 				//    document.getElementById("sayi").innerHTML=doc.data().sonuc;
-				document.getElementById("kotu").innerHTML = doc.data().down1
-				document.getElementById("aksiyi").innerHTML = doc.data().up2
+				document.getElementById("kotu").textContent = doc.data().down1
+				document.getElementById("aksiyi").textContent = doc.data().up2
 				//    document.getElementById("akssayi").innerHTML=doc.data().sonuc2;
-				document.getElementById("akskotu").innerHTML = doc.data().down2
+				document.getElementById("akskotu").textContent = doc.data().down2
 			})
 		</script>
 
