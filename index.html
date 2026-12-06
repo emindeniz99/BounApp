@@ -234,8 +234,6 @@
                                       
                                     </div> -->
 
-			<h6><a href="#cati"> Çatı </a></h6>
-
 			<h4>
 				<a style="font-family: 'Keania One', cursive;" href=".">
 					Boun.App</a
@@ -890,42 +888,11 @@
 		</section>
 
 		<style>
-			#cati {
-				margin-top: -50px;
-				padding-top: 70px;
-			}
-
 			#sinebutable {
 				margin-top: -70px;
 				padding-top: 70px;
 			}
 		</style>
-
-		<section id="cati" class="card-body text-center">
-			<h5>New Hall Çatı Günlük Liste (β) 12:00-20:00</h5>
-			<div id="newhallcaticontent">
-				<b>
-					<h5>Yemekler - Resimler</h5>
-				</b>
-				<ul
-					style="font-size: auto;"
-					class="list-group  text-center"
-					id="catiyemek"
-				></ul>
-
-				<ul
-					style="font-size: auto; "
-					class=" text-center  list-group"
-					id="catizeytin"
-				></ul>
-
-				<p style="clear: both;"></p>
-				<a>Çatı Yemek Listesi, Twitter'dan alınmaktadır.</a>
-				<a href="https://twitter.com/hallcati">Twitter</a>
-			</div>
-
-			<div id="newhallcatiduyuru" style="display:none"></div>
-		</section>
 
 		<br />
 
@@ -1197,89 +1164,6 @@
 				}
 			</script>
 			<script>
-				async function postData(url = "", data = {}) {
-					// Default options are marked with *
-					const response = await fetch(url, {
-						method: "POST", // *GET, POST, PUT, DELETE, etc.
-						headers: {
-							//       'Content-Type': 'application/json'
-							"Content-Type": "application/x-www-form-urlencoded"
-						},
-						//     redirect: 'follow', // manual, *follow, error
-						//     referrer: 'no-referrer', // no-referrer, *client
-						body: JSON.stringify(data) // body data type must match "Content-Type" header
-					})
-					return await response.json() // parses JSON response into native JavaScript objects
-				}
-
-				try {
-					postData("https://www.tweetjs.com/API.aspx", {
-						Action: "ListTweetsOnUserTimeline",
-						ScreenName: "hallcati"
-					}).then(data => {
-						const ts = data
-						var texts = []
-						var images = []
-						var a = new Date()
-
-						var gun = a.getDate()
-						for (i = 0; i < ts.length; i++) {
-							if (ts[i].created_at.split(" ")[2] == gun) {
-								if (ts[i].extended_entities) {
-									ts[i].extended_entities.media.forEach(
-										element => {
-											images.push(element.media_url_https)
-										}
-									)
-								}
-								texts.push(ts[i].text)
-							}
-							// else{
-							//     break;
-							// }
-						}
-						// console.log(data, texts, images)
-						texts.reverse()
-						for (i in texts)
-							for (j in texts[i].split("\n")) {
-								// console.log(i)
-
-								var node = document.createElement("LI")
-								node.className = "list-group-item"
-								var textnode = document.createTextNode(
-									texts[i].split("\n")[j]
-								)
-								node.appendChild(textnode)
-								document
-									.getElementById("catiyemek")
-									.appendChild(node)
-							}
-
-						for (i in images) {
-							var anode = document.createElement("a")
-							var node = document.createElement("img")
-							node.className = "list-group-item "
-							// var textnode = document.createTextNode();
-							node.src = images[i]
-							anode.href = images[i]
-							// node.style.width="auto";
-							node.style.maxWidth = "100%"
-							node.style.maxHeight = "100%"
-
-							anode.appendChild(node)
-							document
-								.getElementById("catizeytin")
-								.appendChild(anode)
-						}
-
-						// console.log(JSON.stringify(data))
-					})
-
-					// JSON-string from `response.json()` call
-				} catch (error) {
-					console.error(error)
-				}
-
 				db.collection("cati")
 					.doc("liste")
 					.collection(date)
@@ -1329,22 +1213,6 @@
 							gosterX("sinebuduyuru")
 							document.getElementById(
 								"sinebuduyuru"
-							).innerText = doc.data()["metin"]
-						}
-					})
-				db.collection("duyurular")
-					.doc("genel")
-					.collection(date)
-					.doc("newhallcati")
-					.get()
-					.then(function(doc) {
-						if (doc.exists) {
-							if (doc.data()["hide"]) {
-								gizleX("newhallcaticontent")
-							}
-							gosterX("newhallcatiduyuru")
-							document.getElementById(
-								"newhallcatiduyuru"
 							).innerText = doc.data()["metin"]
 						}
 					})
