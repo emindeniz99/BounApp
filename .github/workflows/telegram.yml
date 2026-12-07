@@ -1,0 +1,55 @@
+# Posts today's menu to t.me/BounApp (job/telegram.py). The bot token lives
+# in the "telegram" environment, which only master may use.
+#
+# A manual run checks the bot and prints the message without sending,
+# unless "post" is ticked. The schedule (11:15 lunch and dinner, 16:45
+# dinner, Istanbul time, as the channel has posted since 2019) is added
+# once the old poster is confirmed stopped, so nothing posts twice.
+name: telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      meals:
+        description: Meals to post
+        type: choice
+        options: ["lunch,dinner", "dinner"]
+        default: "lunch,dinner"
+      post:
+        description: Send to the channel (off checks the bot and prints only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: telegram
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Fetch the data branch
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add --detach "$RUNNER_TEMP/data" FETCH_HEAD
+      - name: Post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MEALS: ${{ inputs.meals }}
+          POST: ${{ inputs.post }}
+        run: |
+          set -euo pipefail
+          send=()
+          if [ "$POST" = true ]; then send=(--post); fi
+          python -m job.telegram --data "$RUNNER_TEMP/data" --meals "$MEALS" "${send[@]}"
