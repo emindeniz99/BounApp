@@ -22,6 +22,7 @@ import { DishSheet } from "../ui/DishSheet"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
+import { PhotoCredits } from "../ui/PhotoCredits"
 import { tapTarget } from "../ui/target"
 
 const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
@@ -74,6 +75,8 @@ export function More() {
           ]}
         />
       </section>
+
+      <PhotoCredits />
 
       <section className={section}>
         <h2 className={h2}>{t.aboutTitle}</h2>

@@ -224,6 +224,11 @@ const tr = {
   thanksTitle: "Teşekkürler",
   thanksFeedback: "Tüm geri bildirimleri için Hüseyin Şengün, Furkan Kırsaçlı, Gökberk Çalışkan, Buğra Elmas ve adını yazmayı unuttuğum dostlarıma teşekkür ederim.",
   thanksSupport: "Tüm destekleri için Hüseyin Şengün'e teşekkür ederim.",
+  examplePhoto: "Temsili görsel",
+  photoCredit: (author: string, license: string) => `Fotoğraf: ${author}, ${license} · Wikimedia Commons`,
+  photosTitle: "Fotoğraflar",
+  photosText: "Yemek sayfalarındaki fotoğraflar temsili: yemeğin genel görünüşünü gösterir, yemekhanenin tabağını değil. Hepsi Wikimedia Commons'tan, özgür lisanslı; uygulama için kırpılıp küçültüldü.",
+  photosList: (n: number) => `Fotoğraflar ve lisansları (${n})`,
 }
 
 type Strings = typeof tr
@@ -442,6 +447,11 @@ const en: Strings = {
   thanksTitle: "Thanks",
   thanksFeedback: "For all their feedback, thanks to Hüseyin Şengün, Furkan Kırsaçlı, Gökberk Çalışkan, Buğra Elmas and the friends whose names I forgot to write down.",
   thanksSupport: "For all his support, thanks to Hüseyin Şengün.",
+  examplePhoto: "Example photo",
+  photoCredit: (author, license) => `Photo: ${author}, ${license} · Wikimedia Commons`,
+  photosTitle: "Photos",
+  photosText: "The photos on dish pages are examples: they show what the dish usually looks like, not the cafeteria's plate. All come from Wikimedia Commons under free licences, cropped and resized for the app.",
+  photosList: (n) => `Photos and licences (${n})`,
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }

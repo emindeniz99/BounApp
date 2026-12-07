@@ -73,8 +73,9 @@ const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.
 // The service worker (src/sw.js) precaches the app: every file the build
 // makes or copies from public/ (the lazy-loaded tabs' chunks included, so
 // each tab opens offline), except the tab copies of index.html (the worker
-// serves index.html for every page), /beta/, the worker itself and og.png,
-// which only link previews read.
+// serves index.html for every page), /beta/, the worker itself, og.png,
+// which only link previews read, and the dish photos, which the worker
+// keeps one by one as they are seen.
 // Its version is a hash of those files, so any change installs a new worker.
 function serviceWorker(): Plugin {
   let root = ""
@@ -95,6 +96,7 @@ function serviceWorker(): Plugin {
       }
       for (const name of readdirSync(publicDir, { recursive: true, encoding: "utf8" })) {
         const path = join(publicDir, name)
+        if (name.startsWith("photos/") && name.endsWith(".webp")) continue // cached one by one as seen (sw.js)
         if (statSync(path).isFile() && name !== "og.png") files.set(name, readFileSync(path))
       }
       const names = [...files.keys()].sort()

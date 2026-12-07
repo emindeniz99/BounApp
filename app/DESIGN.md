@@ -321,6 +321,14 @@ Pills (chips, the campus button, the active tab) are fully round.
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
   ingredient chips, and three actions.
+- Dish photo: at the top of the sheet when the dish has one, a 3:2 frame
+  (fixed, so nothing moves when the photo arrives) with tile radius 16px on
+  `surface-2`, the photo cropped to fill it. A "Temsili görsel" overline
+  sits on the photo in a small `surface` box (radius 8px), so it reads on any
+  photo; under it, the credit in `caption` `muted`: "Fotoğraf: author,
+  licence · Wikimedia Commons", linking to the photo's page. A dish without
+  a photo gets no frame and no gap. Daha's "Fotoğraflar" lists every photo
+  with its author and licence.
 - Filters: a "Filtre" button beside a meal's heading opens a card of chips
   (Etsiz, 600 kcal altı, allergens). A dish that fails a filter stays in the
   list, dimmed: its icon tile turns `surface-2`, its name `muted`, and the
@@ -354,6 +362,9 @@ Pills (chips, the campus button, the active tab) are fully round.
   not meatless.
 - Don't use colour alone for state: the selected chip also changes weight,
   and the open dot sits next to the word "Şimdi".
+- Do label every dish photo as an example: the university publishes no
+  photos, so a photo shows the dish in general, never the cafeteria's plate.
+  An empty slot beats a photo of the wrong dish.
 - Don't animate when the phone asks for reduced motion.
 - Don't put a hex value in a component: add a token here and in the module.
 

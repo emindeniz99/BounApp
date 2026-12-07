@@ -1,0 +1,51 @@
+// Representative dish photos: the university publishes none, so the app
+// carries free-licensed photos from Wikimedia Commons in public/photos/,
+// listed in photos.json by the dish's name key (lib/favorites.ts), so a dish
+// keeps its photo across the cafeteria's renumbering. A photo shows what the
+// dish looks like, never the cafeteria's own plate.
+import { nameKey } from "./favorites"
+
+export type Photo = {
+  /** The file beside photos.json. */
+  file: string
+  width: number
+  height: number
+  /** The dish's name as the menu writes it, and in English where known. */
+  name: string
+  name_en?: string
+  /** The photo's own page, which carries its full licence and history. */
+  source: string
+  author: string
+  license: string
+  license_url: string
+  site: "commons"
+}
+export type Photos = { photos: Record<string, Photo> }
+
+/** public/photos/, under whatever base the app is served from. */
+export const PHOTO_DIR = `${import.meta.env.BASE_URL}photos/`
+
+let cache: Promise<Photos> | undefined
+
+/** photos.json, read once per visit. Without it the app shows no photos rather than failing. */
+export function photos(): Promise<Photos> {
+  if (!cache) {
+    const p: Promise<Photos> = fetch(`${PHOTO_DIR}photos.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Photos>) : { photos: {} }))
+      .catch(() => {
+        cache = undefined // a failed read may work on the next try
+        return { photos: {} }
+      })
+    // Marked the way React's use() reads a settled promise, so a sheet opened
+    // after the list arrived renders its photo at once instead of suspending.
+    void p.then((value) => Object.assign(p, { status: "fulfilled", value }))
+    cache = p
+  }
+  return cache
+}
+
+/** The photo for a dish name, whatever its spelling or case. */
+export const photoOf = (p: Photos, name: string): Photo | undefined => p.photos[nameKey(name)]
+
+/** The photo's URL, from the file name the list gives. */
+export const photoUrl = (photo: Photo) => PHOTO_DIR + photo.file
