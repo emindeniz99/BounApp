@@ -47,6 +47,46 @@ def test_two_dishes_never_share_a_turkish_name():
     assert len(shown) == len(set(shown))
 
 
+def shared_english(doc):
+    """{English name: [Turkish names]} for every English name (case folded)
+    that groups share without a "same_en" entry naming exactly them and why."""
+    marked = {frozenset(s["groups"]) for s in doc.get("same_en", []) if s.get("why", "").strip()}
+    by_en = {}
+    for g in doc["groups"]:
+        by_en.setdefault(g["en"].casefold(), []).append(g["tr"])
+    return {en: trs for en, trs in by_en.items() if len(trs) > 1 and frozenset(trs) not in marked}
+
+
+def test_two_dishes_share_an_english_name_only_where_the_file_says_why():
+    # The same as for Turkish names, in the English app: "Rice Pilaf with
+    # Vermicelli" for Melek Pilavı and Şehriyeli Pirinç Pilavı read as one
+    # dish with two histories. Groups that are probably one dish, not yet
+    # joined, may share one on purpose ("same_en").
+    assert shared_english(DOC) == {}
+
+
+def test_the_english_check_needs_a_reason_naming_exactly_the_groups_that_share():
+    groups = [{"tr": "Melek Pilavı", "en": "Rice Pilaf"}, {"tr": "Şehriyeli Pilav", "en": "rice pilaf"},
+              {"tr": "Pilav", "en": "Rice Pilaf"}]
+    pair = ["Melek Pilavı", "Şehriyeli Pilav"]
+    assert shared_english({"groups": groups[:2]}) == {"rice pilaf": pair}
+    assert shared_english({"groups": groups[:2], "same_en": [{"groups": pair, "why": ""}]}) == {"rice pilaf": pair}
+    assert shared_english({"groups": groups[:2], "same_en": [{"groups": pair, "why": "One dish."}]}) == {}
+    # A third group with the name is not covered by the pair's reason.
+    assert shared_english({"groups": groups, "same_en": [{"groups": pair, "why": "One dish."}]}) != {}
+
+
+@pytest.mark.parametrize("entry", DOC["same_en"], ids=lambda s: " / ".join(s["groups"]))
+def test_every_same_english_name_entry_still_names_groups_that_share_one(entry):
+    # A stale entry (a group renamed, or given its own English name) would
+    # excuse a clash nobody judged.
+    en = {g["tr"]: g["en"] for g in DOC["groups"]}
+    assert len(entry["groups"]) == len(set(entry["groups"])) >= 2
+    assert all(t in en for t in entry["groups"]), entry
+    assert len({en[t] for t in entry["groups"]}) == 1, entry
+    assert entry["why"].strip()
+
+
 def test_every_merge_the_name_rules_would_not_make_says_why():
     # A name job/dish_match.py would pair with another of its group by the
     # name alone (a possessive, a typo, "Yemeği") is a plain merge; any other
