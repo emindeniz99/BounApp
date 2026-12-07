@@ -7,7 +7,8 @@ neither kcal nor ingredients, like most drinks and fruit. Mekik: the index
 and all 13 route pages in Turkish and English, trimmed to <main>, as served
 on 2026-12-07.
 Announcements: the sitemap of 2026-12-07 cut to the three announcements
-saved as pages.
+saved as pages. Events: the four event lists as served on 2026-12-07 for the
+job's window (2025-12-07 to 2027-06-05).
 """
 
 import datetime
@@ -16,7 +17,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, announcements, cinema, menu, shuttle
+from job import academic, announcements, cinema, events, menu, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -36,6 +37,7 @@ FEEDS = {
 }
 PAGES = {i: fixture(f"dish_{i}.html") for i in ("384", "401", "420", "72")}
 ANNOUNCEMENTS = {i: fixture(f"announcement_{i}.html") for i in ("8981", "6973", "6742")}
+EVENTS = json.loads(fixture("takvim_2026-12-07.json"))
 
 
 def announcement_sitemap(ids=tuple(ANNOUNCEMENTS)):
@@ -84,6 +86,10 @@ class Site:
         if url.startswith(shuttle.INDEX + "route.php?"):
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
             return fixture(f"mekik/route_{q['id']}_{q['lang']}.html")
+        if url.startswith(events.SITE + "/") and "/json?" in url:
+            lang = url.split("/")[3]
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+            return json.dumps(EVENTS[f"{lang}-{q['type']}"]).encode()
         if url == announcements.SITEMAP:
             return announcement_sitemap()
         if url.startswith(announcements.SITE + "/tr/announcements/"):

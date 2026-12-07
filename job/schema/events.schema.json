@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/events.schema.json",
+  "title": "Upcoming university events",
+  "description": "File events.json, replaced on each run, from takvim.bogazici.edu.tr: events that end on the day of the run or later, by start time. Titles and places are the university's own wording; an event has an English title and page only where the calendar has an English entry for it. Times are Istanbul time. The list may be empty.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "events"
+  ],
+  "$defs": {
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+03:00$"
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "tr": {
+          "type": "string",
+          "format": "uri"
+        },
+        "en": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "properties": {
+    "source": {
+      "description": "The official event calendar in each language.",
+      "$ref": "#/$defs/link"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "start",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "start": {
+            "$ref": "#/$defs/time"
+          },
+          "end": {
+            "description": "Missing when the calendar gives an end before the start.",
+            "$ref": "#/$defs/time"
+          },
+          "place": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "description": "The event's page on the official calendar.",
+            "$ref": "#/$defs/link"
+          }
+        }
+      }
+    }
+  }
+}
