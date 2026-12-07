@@ -4,6 +4,7 @@
 // ever answered from a cache (/2019/, /api/ and the old root files keep
 // their own behaviour). The worker also stands in for the classic page's
 // workers and carries OneSignal's push code.
+import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import type { Plugin } from "vite"
@@ -19,7 +20,7 @@ const FILES = ["index.html", "assets/index-abc.js", "manifest.json"]
 const PAGES = ["", "menu", "campus", "more"]
 const ONESIGNAL = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"
 
-type Build = { version: string; files: string[] }
+type Build = { version: string; files: string[]; hashes?: Record<string, string> }
 type Stores = Map<string, Map<string, Response>>
 // Two builds share one browser's caches, as an old worker and its update do.
 type Options = { script?: string; importScripts?: (url: string) => void; build?: Build; stores?: Stores }
@@ -81,7 +82,7 @@ function worker({
   }
   const source = readFileSync(new URL("./sw.js", import.meta.url), "utf8").replace(
     "const BUILD = __BUILD__",
-    `const BUILD = ${JSON.stringify({ ...build, pages: PAGES })}`,
+    `const BUILD = ${JSON.stringify({ hashes: {}, ...build, pages: PAGES })}`,
   )
   new Function("self", "caches", "fetch", "importScripts", source)(self, caches, fetch, importScripts)
 
@@ -269,43 +270,102 @@ describe("service worker", () => {
 // Every deploy installs a new worker on every phone that opens the app. If
 // it downloaded the whole precache again, each update would cost about 1 MB
 // of mobile data for a one-line change; under a content-hashed name the
-// bytes cannot have changed, so those files come from the old precache.
+// bytes cannot have changed, so those files come from the old precache. The
+// unhashed files (the icons alone are about 130 kB) keep their names when
+// they change, so for them the worker compares hashes of the bytes.
 describe("service worker update", () => {
   const V1 = ["index.html", "manifest.json", "assets/index-AbC12345.js", "assets/Menu-Xy_9-8zZ.js", "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"]
   const V2 = ["index.html", "manifest.json", "assets/index-NeW_6789.js", "assets/Menu-Xy_9-8zZ.js", "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"]
+  // what the server holds for each build's unhashed files: a new page, the same manifest
+  const V1_SERVED = { "index.html": "v1 page", "manifest.json": "manifest" }
+  const V2_SERVED = { "index.html": "v2 page", "manifest.json": "manifest" }
+  // as vite.config.ts makes BUILD.hashes
+  const hashes = (served: Record<string, string>) =>
+    Object.fromEntries(Object.entries(served).map(([f, text]) => [f, createHash("sha256").update(text).digest("hex").slice(0, 16)]))
 
-  async function update(dropFromOld: string[] = []) {
+  /** v1 installs and takes over (or `old` stands for an older worker's
+   * precache), then v2 installs over it. */
+  async function update({ dropFromOld = [], old }: { dropFromOld?: string[]; old?: Record<string, string> } = {}) {
     const stores: Stores = new Map()
-    const v1 = worker({ build: { version: "v1", files: V1 }, stores })
-    v1.net.served.set(`${SCOPE}index.html`, "v1 page")
-    await v1.lifecycle("install")
-    await v1.lifecycle("activate")
-    for (const f of dropFromOld) stores.get("boun-app-shell-v1")!.delete(SCOPE + f)
-    const v2 = worker({ build: { version: "v2", files: V2 }, stores })
-    v2.net.served.set(`${SCOPE}index.html`, "v2 page")
+    if (old) {
+      stores.set("boun-app-shell-v0", new Map(Object.entries(old).map(([f, text]) => [SCOPE + f, new Response(text)])))
+    } else {
+      const v1 = worker({ build: { version: "v1", files: V1, hashes: hashes(V1_SERVED) }, stores })
+      for (const [f, text] of Object.entries(V1_SERVED)) v1.net.served.set(SCOPE + f, text)
+      await v1.lifecycle("install")
+      await v1.lifecycle("activate")
+      for (const f of dropFromOld) stores.get("boun-app-shell-v1")!.delete(SCOPE + f)
+    }
+    const v2 = worker({ build: { version: "v2", files: V2, hashes: hashes(V2_SERVED) }, stores })
+    for (const [f, text] of Object.entries(V2_SERVED)) v2.net.served.set(SCOPE + f, text)
     await v2.lifecycle("install")
-    return { stores, v2 }
+    const shell = stores.get("boun-app-shell-v2")!
+    const text = (f: string) => shell.get(SCOPE + f)!.clone().text()
+    return { stores, v2, shell, text }
   }
 
-  it("downloads only the changed files and the unhashed ones, and copies the rest", async () => {
-    const { stores, v2 } = await update()
-    // index.html and manifest.json keep their names when they change, so
-    // they are fetched every time; the old index chunk is not wanted at all
-    expect(v2.precached.sort()).toEqual([`${SCOPE}assets/index-NeW_6789.js`, `${SCOPE}index.html`, `${SCOPE}manifest.json`])
-    const shell = stores.get("boun-app-shell-v2")!
+  it("downloads only the changed files and copies the rest", async () => {
+    const { v2, shell, text } = await update()
+    // the old index chunk is not wanted at all
+    expect(v2.precached.sort()).toEqual([`${SCOPE}assets/index-NeW_6789.js`, `${SCOPE}index.html`])
     expect([...shell.keys()].sort()).toEqual(V2.map((f) => SCOPE + f).sort())
-    expect(await shell.get(`${SCOPE}assets/Menu-Xy_9-8zZ.js`)!.clone().text()).toBe(`file ${SCOPE}assets/Menu-Xy_9-8zZ.js`)
-    expect(await shell.get(`${SCOPE}index.html`)!.clone().text()).toBe("v2 page")
+    expect(await text("assets/Menu-Xy_9-8zZ.js")).toBe(`file ${SCOPE}assets/Menu-Xy_9-8zZ.js`)
+  })
+
+  // manifest.json and the icons rarely change, yet keep their names: without
+  // the hash every deploy would download them again.
+  it("copies an unchanged unhashed file instead of downloading it", async () => {
+    const { v2, text } = await update()
+    expect(v2.precached).not.toContain(`${SCOPE}manifest.json`)
+    expect(await text("manifest.json")).toBe("manifest")
+  })
+
+  // A changed index.html under the same name must be downloaded, or the new
+  // worker serves the old page, which loads the old build's chunks.
+  it("downloads a changed unhashed file", async () => {
+    const { v2, text } = await update()
+    expect(v2.precached).toContain(`${SCOPE}index.html`)
+    expect(await text("index.html")).toBe("v2 page")
+  })
+
+  // The worker hashes the copy it holds, not what the old build meant to
+  // hold: a copy from a worker that kept no hashes, or one a stale cache gave
+  // it, is taken only if its bytes are right. Nothing is copied on trust.
+  it("downloads an unhashed file whose old copy has other bytes, whatever worker kept it", async () => {
+    const stale = await update({ old: { "index.html": "v1 page", "manifest.json": "an older manifest" } })
+    expect(stale.v2.precached).toContain(`${SCOPE}manifest.json`)
+    expect(await stale.text("manifest.json")).toBe("manifest")
+    const same = await update({ old: { "index.html": "v1 page", "manifest.json": "manifest" } })
+    expect(same.v2.precached).not.toContain(`${SCOPE}manifest.json`)
   })
 
   // An old precache can be incomplete (an install cut short, the browser
   // clearing an entry): a gap there must not become a gap in the new one,
   // or that file is missing offline.
-  it("downloads a hashed file the old precache does not have", async () => {
-    const { stores, v2 } = await update(["assets/Menu-Xy_9-8zZ.js"])
+  it("downloads a file the old precache does not have", async () => {
+    const { v2, shell } = await update({ dropFromOld: ["assets/Menu-Xy_9-8zZ.js", "manifest.json"] })
     expect(v2.precached).toContain(`${SCOPE}assets/Menu-Xy_9-8zZ.js`)
+    expect(v2.precached).toContain(`${SCOPE}manifest.json`)
     expect(v2.precached).not.toContain(`${SCOPE}assets/inter-latin-wght-normal-Dx4kXJAl.woff2`)
-    expect([...stores.get("boun-app-shell-v2")!.keys()].sort()).toEqual(V2.map((f) => SCOPE + f).sort())
+    expect([...shell.keys()].sort()).toEqual(V2.map((f) => SCOPE + f).sort())
+  })
+
+  // The hashes must be of the bytes the server sends, or an unchanged file
+  // never matches and is downloaded on every update; the hashed assets/
+  // need none (vite.config.ts's plugin, on a bundle and public/).
+  it("gets a hash of each unhashed file's bytes from the build", async () => {
+    // the plugin insists on both precached Inter subsets
+    const { files, hashes } = await builtWorker({
+      "index.html": { type: "asset", source: "<html>" },
+      "assets/inter-latin-wght-normal-Dx4kXJAl.woff2": { type: "asset", source: "font" },
+      "assets/inter-latin-ext-wght-normal-Dx4kXJAl.woff2": { type: "asset", source: "font" },
+    })
+    const sha = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex").slice(0, 16)
+    expect(Object.keys(hashes).sort()).toEqual(files.filter((f) => !f.startsWith("assets/")).sort())
+    expect(hashes["index.html"]).toBe(sha("<html>"))
+    const app = new URL("../public/", import.meta.url)
+    expect(hashes["manifest.json"]).toBe(sha(readFileSync(new URL("manifest.json", app))))
+    expect(hashes["icons/icon-512.png"]).toBe(sha(readFileSync(new URL("icons/icon-512.png", app))))
   })
 
   // The copied files must survive the old precache being dropped, and the
@@ -318,8 +378,22 @@ describe("service worker update", () => {
     for (const page of ["/", "/menu/", "/campus/", "/more/"]) expect(await v2.request(page, { mode: "navigate" })).toBe("v2 page")
     expect(await v2.request("/assets/Menu-Xy_9-8zZ.js")).toBe(`file ${SCOPE}assets/Menu-Xy_9-8zZ.js`)
     expect(await v2.request("/assets/index-NeW_6789.js")).toBe(`file ${SCOPE}assets/index-NeW_6789.js`)
+    expect(await v2.request("/manifest.json")).toBe("manifest")
   })
 })
+
+/** The BUILD that vite.config.ts's plugin writes into the worker for a
+ * bundle (public/'s files are added to it, as in a real build). */
+async function builtWorker(bundle: Record<string, object>): Promise<{ files: string[]; hashes: Record<string, string> }> {
+  const { default: config } = await import("../vite.config")
+  const plugin = (config.plugins ?? []).flat().find((p) => (p as Plugin | null)?.name === "boun-app-service-worker") as Plugin
+  const app = new URL("..", import.meta.url).pathname
+  ;(plugin.configResolved as (c: object) => void)({ root: app, publicDir: `${app}public` })
+  const emitted: { fileName: string; source: string }[] = []
+  ;(plugin.generateBundle as (...a: unknown[]) => void).call({ emitFile: (f: { fileName: string; source: string }) => emitted.push(f) }, {}, bundle)
+  const worker = emitted.find((f) => f.fileName === "OneSignalSDKWorker.js")!.source
+  return JSON.parse(/const BUILD = (\{.*\})\n/.exec(worker)![1]!)
+}
 
 // Inter ships one file per subset and the CSS lists all seven. Precaching
 // all of them downloads about 85 kB that no Turkish or English page loads;
@@ -335,16 +409,9 @@ describe("precached fonts", () => {
 
   // vite.config.ts's plugin, run on a bundle with the seven font files
   it("leaves every subset but latin and latin-ext out of BUILD.files", async () => {
-    const { default: config } = await import("../vite.config")
-    const plugin = (config.plugins ?? []).flat().find((p) => (p as Plugin | null)?.name === "boun-app-service-worker") as Plugin
-    const app = new URL("..", import.meta.url).pathname
-    ;(plugin.configResolved as (c: object) => void)({ root: app, publicDir: `${app}public` })
     const bundle: Record<string, object> = { "index.html": { type: "asset", source: "<html>" } }
     for (const f of faces) bundle[f.built] = { type: "asset", source: f.built }
-    const emitted: { fileName: string; source: string }[] = []
-    ;(plugin.generateBundle as (...a: unknown[]) => void).call({ emitFile: (f: { fileName: string; source: string }) => emitted.push(f) }, {}, bundle)
-    const worker = emitted.find((f) => f.fileName === "OneSignalSDKWorker.js")!.source
-    const files: string[] = JSON.parse(/const BUILD = (\{.*\})\n/.exec(worker)![1]!).files
+    const { files } = await builtWorker(bundle)
     expect(faces).toHaveLength(7)
     expect(files.filter((f) => f.includes("inter-"))).toEqual([
       "assets/inter-latin-ext-wght-normal-Ab_c-123.woff2",
