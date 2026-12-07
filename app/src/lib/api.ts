@@ -19,7 +19,8 @@ export type CatalogDish = Dish & { display_name?: string; name_en?: string; alle
 // which "aliases" maps to it (the new site renumbered every dish in 2026-10).
 // "keys" groups the spellings of one dish (lib/favorites.ts dishKey).
 export type Catalog = { dishes: Record<string, CatalogDish>; aliases?: Record<string, string>; keys?: Record<string, string> }
-export type AcademicEvent = { title: string; start: string; end: string; category?: string; url?: string }
+/** gone_since: the day the university's calendar stopped listing the date before its end. */
+export type AcademicEvent = { title: string; start: string; end: string; category?: string; url?: string; gone_since?: string }
 export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
 export type Cinema = { month: string; screenings: Screening[] }

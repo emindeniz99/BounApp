@@ -3,14 +3,14 @@
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
-import { ChevronRight, History } from "lucide-react"
+import { CalendarX, ChevronRight, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
 import { type AcademicEvent, academic, announcements, cinema } from "../lib/api"
-import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
+import { type ScreeningDay, byAcademicYear, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
@@ -31,7 +31,7 @@ const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m
 // The archive reads all.json (150 KB compressed), so it loads only when opened.
 const SinebuArchive = lazy(() => import("../ui/SinebuArchive").then((m) => ({ default: m.SinebuArchive })))
 
-/** Upcoming dates, and past dates once unfolded, shown before "show all". */
+/** Upcoming dates shown before "show all". */
 const FIRST = 6
 
 const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
@@ -136,7 +136,6 @@ function Academic({ today }: { today: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const [expanded, setExpanded] = useState(false)
-  const [allPast, setAllPast] = useState(false)
   const { ongoing, upcoming, past } = splitCalendar(use(academic())?.events ?? [], today)
   const shown = expanded ? upcoming : upcoming.slice(0, FIRST)
 
@@ -154,38 +153,35 @@ function Academic({ today }: { today: string }) {
           ))}
         </ol>
       )}
-      {upcoming.length > FIRST && <ShowAll expanded={expanded} onToggle={() => setExpanded(!expanded)} count={upcoming.length} />}
+      {upcoming.length > FIRST && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
+        >
+          {expanded ? t.showFewer : t.showAll(upcoming.length)}
+        </button>
+      )}
       {past.length > 0 && (
-        // academic.json keeps every past date, so the list grows by the year:
-        // the latest few, then all of them, each with its year.
+        // academic.json keeps every past date, back to 2014: one fold per
+        // academic year, the latest open, each date with its year.
         <Fold label={t.pastDates(past.length)}>
           <div className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-            <ol className={card}>
-              {(allPast ? past : past.slice(0, FIRST)).map((e) => (
-                <EventRow key={academicUid(e)} event={e} detail={dateRange(e.start, e.end, lang, true)} />
-              ))}
-            </ol>
-            {past.length > FIRST && <ShowAll expanded={allPast} onToggle={() => setAllPast(!allPast)} count={past.length} />}
+            {byAcademicYear(past).map(({ year, events }, i) => (
+              <Fold key={year} label={t.academicYear(year, events.length)} defaultOpen={i === 0}>
+                <ol className={card}>
+                  {events.map((e) => (
+                    <EventRow key={academicUid(e)} event={e} detail={dateRange(e.start, e.end, lang, true)} />
+                  ))}
+                </ol>
+              </Fold>
+            ))}
           </div>
         </Fold>
       )}
       <p className={caption}>{t.calendarNote}</p>
     </>
-  )
-}
-
-/** "Show all (n)", n being every date of the list, the ones already shown included. */
-function ShowAll({ expanded, onToggle, count }: { expanded: boolean; onToggle: () => void; count: number }) {
-  const t = useStrings()
-  return (
-    <button
-      type="button"
-      aria-expanded={expanded}
-      onClick={onToggle}
-      className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
-    >
-      {expanded ? t.showFewer : t.showAll(count)}
-    </button>
   )
 }
 
@@ -200,15 +196,23 @@ function Countdown({ days }: { days: number }) {
   )
 }
 
-/** add: a date still to come, which can be added to a calendar (as a SineBU screening until it starts). */
+/**
+ * add: a date still to come, which can be added to a calendar (as a SineBU screening until it starts).
+ * A date the university removed (gone_since) is struck through, says so, and offers no countdown or add.
+ */
 function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; lead?: React.ReactNode; detail: string; add?: boolean }) {
   const t = useStrings()
+  const gone = event.gone_since !== undefined
   const body = (
     <>
-      {lead && <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>{lead}</span>}
+      {lead && (
+        <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>
+          {gone ? <CalendarX size={22} aria-hidden className={css({ color: "muted" })} /> : lead}
+        </span>
+      )}
       <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
-        <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35" })}>{event.title}</span>
-        <span className={css({ textStyle: "label-sm", color: "muted" })}>{detail}</span>
+        <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35", ...(gone && { textDecoration: "line-through", color: "muted" }) })}>{event.title}</span>
+        <span className={css({ textStyle: "label-sm", color: "muted" })}>{gone ? `${t.removedDate} · ${detail}` : detail}</span>
       </span>
     </>
   )
@@ -222,7 +226,7 @@ function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; 
       ) : (
         <div className={layout}>{body}</div>
       )}
-      {add && <AddEventMenu event={academicEvent(event)} label={`${event.title}: ${t.addToCalendar}`} heading={t.calThisDate} />}
+      {add && !gone && <AddEventMenu event={academicEvent(event)} label={`${event.title}: ${t.addToCalendar}`} heading={t.calThisDate} />}
     </li>
   )
 }

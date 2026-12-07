@@ -123,7 +123,7 @@ function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
 
 function Countdowns({ today }: { today: string }) {
   const t = useStrings()
-  const events = (use(academic())?.events ?? []).filter((e) => e.start >= today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 2)
+  const events = (use(academic())?.events ?? []).filter((e) => e.start >= today && !e.gone_since).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 2)
   if (events.length === 0) return null
   return (
     <section className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>

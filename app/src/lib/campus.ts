@@ -20,6 +20,20 @@ export function splitCalendar(events: readonly AcademicEvent[], today: string): 
   }
 }
 
+/** The academic year a date belongs to, by its start: 2025 from 2025-09-01 to 2026-08-31 (job/academic_backfill.py's academic_year). */
+export const academicYear = (e: AcademicEvent): number => Number(e.start.slice(0, 4)) - (e.start.slice(5, 7) < "09" ? 1 : 0)
+
+/** Dates grouped by academic year in the order they come (past dates: the latest year first). */
+export function byAcademicYear(events: readonly AcademicEvent[]): { year: number; events: AcademicEvent[] }[] {
+  const years = new Map<number, AcademicEvent[]>()
+  for (const e of events) {
+    const list = years.get(academicYear(e))
+    if (list) list.push(e)
+    else years.set(academicYear(e), [e])
+  }
+  return [...years].map(([year, events]) => ({ year, events }))
+}
+
 export type ScreeningDay = { date: string; screenings: Screening[] }
 
 /** Screenings by day, days and times in order. A screening without a time comes first on its day. */

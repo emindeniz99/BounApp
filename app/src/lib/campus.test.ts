@@ -3,7 +3,7 @@
 // hides a deadline still to come, or counts down to one already over.
 import { describe, expect, test } from "vitest"
 import type { AcademicEvent, CampusEvent } from "./api"
-import { inLang, nextMonth, screeningDays, splitCalendar, upcomingEvents } from "./campus"
+import { byAcademicYear, inLang, nextMonth, screeningDays, splitCalendar, upcomingEvents } from "./campus"
 
 const TODAY = "2026-12-07"
 const ev = (title: string, start: string, end = start): AcademicEvent => ({ title, start, end })
@@ -38,6 +38,15 @@ describe("splitCalendar", () => {
     const term = ev("fall term", "2026-09-21", "2026-12-04")
     const { past } = splitCalendar([ev("add-drop", "2026-09-28", "2026-10-02"), term, ev("midterms", "2026-11-09", "2026-11-13")], TODAY)
     expect(past.map((e) => e.title)).toEqual(["fall term", "midterms", "add-drop"])
+  })
+
+  test("past dates fold by academic year, which starts in September, the latest year first", () => {
+    // academic.json goes back to 2014: a dozen folds of about 150 dates, not one list of 2000.
+    const past = [ev("fall registration", "2026-09-15"), ev("summer finals", "2026-08-13"), ev("spring start", "2026-02-16"), ev("fall 2025", "2025-09-22")]
+    expect(byAcademicYear(past).map(({ year, events }) => [year, events.map((e) => e.title)])).toEqual([
+      [2026, ["fall registration"]],
+      [2025, ["summer finals", "spring start", "fall 2025"]],
+    ])
   })
 
   test("every date lands in exactly one group", () => {
