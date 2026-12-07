@@ -182,6 +182,29 @@ def test_announcements_are_a_source_of_their_own(tmp_path):
     assert files(tmp_path)["announcements.json"] == before
 
 
+def test_prices_are_a_source_of_their_own_and_a_bad_page_fails_only_them(tmp_path):
+    status = go(tmp_path)
+    assert status["sources"]["prices"] == {"ok": True, "url": announcements.SITEMAP, "items": 2}
+    assert [(u["id"], u["from"]) for u in read(tmp_path, "prices.json")["updates"]] == [
+        ("6973", "2026-10-15"),
+        ("6742", "2026-07-01"),
+    ]
+    # A newest update the parser cannot read is a failure of this source
+    # alone, so the data-health issue names it; the other files are written.
+    (tmp_path / "prices.json").unlink()
+    site = Site()
+
+    def changed_page(url, form=None, headers=None):
+        page = site(url, form, headers)
+        return page.replace("Akşam Yemeği".encode(), "Gece Yemeği".encode()) if url.endswith("/6742") else page
+
+    status = go(tmp_path, changed_page)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"prices"}
+    assert status["sources"]["prices"]["error"].startswith("ValueError: price announcement 6742 (student) gives no prices")
+    student = read(tmp_path, "prices.json")["updates"][1]
+    assert student["id"] == "6742" and "prices" not in student
+
+
 def test_events_are_a_source_of_their_own_and_an_empty_calendar_is_not_a_failure(tmp_path):
     # On 2026-12-07 the calendar has nothing ahead: the file says so and the run is fine.
     status = go(tmp_path)

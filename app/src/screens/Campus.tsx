@@ -1,21 +1,21 @@
 // Kampüs: the academic calendar with countdowns, the SineBU program by day,
 // the next university events,
-// the cafeteria hours of the student's campus with the price announcements,
+// the cafeteria hours of the student's campus with the meal prices,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites. ?view=sinebu shows SineBU's archive instead,
 // ?view=sinebu-history its history in numbers and posters.
-import { CalendarX, ChartColumn, ChevronRight, History } from "lucide-react"
+import { CalendarX, ChartColumn, ChevronRight, ExternalLink, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { priceLinks } from "../lib/announcements"
-import { type AcademicEvent, academicYear, academicYears, announcements, cinema } from "../lib/api"
+import { type AcademicEvent, academicYear, academicYears, announcements, cinema, prices } from "../lib/api"
 import { type ScreeningDay, academicYearOf, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
-import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { dateRange, dayMonthYear, daysBetween, longDate, monthYear, shortMonthYear } from "../lib/dates"
 import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
+import { type CurrentPrices, type PricePoint, currentPrices, lira, studentHistory } from "../lib/prices"
 import { useNow } from "../lib/useNow"
 import { AddEventMenu, SubscribeMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
@@ -387,25 +387,119 @@ function Hours() {
   )
 }
 
-/** The prices are written in announcement text (a sentence, or a table by
- * salary band), so this links the newest price announcements rather than
- * copying numbers out of them. */
-function Prices() {
+/** The newest price announcement of each audience as numbers, where the data
+ * job could read them (lib/prices.ts), else as its link; then how the
+ * student lunch price changed. */
+export function Prices() {
   const t = useStrings()
   const { lang } = usePrefs()
-  const links = priceLinks(use(announcements()))
-  if (links.length === 0) return null
+  const files = [announcements(), prices()] as const
+  const listed = use(files[0])
+  const read = use(files[1])
+  const current = currentPrices(read, listed)
+  if (current.length === 0) return null
+  const student = current.find((c) => c.audience === "student" && c.update)
+  const staff = current.find((c) => c.audience === "staff" && c.update)
+  const links = current.filter((c) => !c.update)
+  const lunch = studentHistory(read, "lunch")
   return (
     <section className={section}>
       <h2 className={h2}>{t.pricesTitle}</h2>
-      <Links
-        items={links.map(({ audience, announcement: a }) => ({
-          href: a.url,
-          title: t.priceAudiences[audience],
-          detail: t.priceAnnouncement(dayMonthYear(a.date, lang)),
-        }))}
-      />
+      {student?.update && (
+        <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "3", p: "4" })}`}>
+          <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceAudiences.student}</h3>
+          <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2" })}>
+            {student.update.prices.map((p) => (
+              <div key={p.meal} className={css({ display: "flex", flexDirection: "column", gap: "0.5", bg: "surface-2", rounded: "lg", px: "3", py: "2" })}>
+                <dt className={css({ textStyle: "caption", color: "muted" })}>{p.meal ? t.meals[p.meal] : p.group}</dt>
+                <dd className={css({ textStyle: "stat-sm" })}>{lira(p.amount, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+          <PriceSource current={student} />
+        </div>
+      )}
+      {lunch.length > 1 && <PriceHistory points={lunch} />}
+      {staff?.update && (
+        <Fold label={t.priceAudiences.staff}>
+          <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "2", px: "4", pt: "1", pb: "3" })}`}>
+            <ul>
+              {staff.update.prices.map((p) => (
+                <li key={p.group} className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+                  <span className={css({ textStyle: "body-md" })}>{p.group}</span>
+                  <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={caption}>{t.pricesStaffNote}</p>
+            <PriceSource current={staff} />
+          </div>
+        </Fold>
+      )}
+      {links.length > 0 && (
+        <Links
+          items={links.map(({ audience, announcement: a }) => ({
+            href: a.url,
+            title: t.priceAudiences[audience],
+            detail: t.priceAnnouncement(dayMonthYear(a.date, lang)),
+          }))}
+        />
+      )}
       <p className={caption}>{t.pricesNote}</p>
     </section>
+  )
+}
+
+/** "1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli duyuru", linking the announcement. */
+function PriceSource({ current }: { current: CurrentPrices }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const { announcement: a, update } = current
+  return (
+    <a
+      href={a.url}
+      target="_blank"
+      rel="noreferrer"
+      className={`${css({ display: "inline-flex", alignItems: "center", gap: "1.5", alignSelf: "flex-start", textStyle: "label-sm", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px", "& > svg": { flexShrink: "0" } })} ${tapTarget}`}
+    >
+      {update?.from && `${t.pricesFrom(dayMonthYear(update.from, lang))} · `}
+      {t.priceAnnouncement(dayMonthYear(a.date, lang))}
+      <ExternalLink size={14} aria-hidden />
+    </a>
+  )
+}
+
+/** One bar per price, oldest first, every value printed at its bar's end, so
+ * no value hides behind a hover; each row opens the announcement it came from. */
+function PriceHistory({ points }: { points: PricePoint[] }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const max = Math.max(...points.map((p) => p.amount))
+  return (
+    <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1", px: "4", py: "3" })}`}>
+      <figcaption className={css({ display: "flex", flexDirection: "column", gap: "0.5", pb: "1" })}>
+        <span className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</span>
+        <span className={caption}>{t.priceHistoryNote(monthYear(points[0]?.from ?? "", lang))}</span>
+      </figcaption>
+      <ol>
+        {points.map((p) => (
+          <li key={p.from}>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${monthYear(p.from, lang)}: ${lira(p.amount, lang)}`}
+              className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
+            >
+              <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums" })}>{shortMonthYear(p.from, lang)}</span>
+              <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
+                <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `calc((100% - 56px) * ${p.amount / max})` }} />
+                <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </figure>
   )
 }

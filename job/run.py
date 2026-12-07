@@ -11,6 +11,7 @@ the 2019-2026 archive. The job writes there:
 - iett.json                   İETT 59RK and 59HS planned departures (iett.py)
 - events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
+- prices.json                 meal prices from the price announcements (prices.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source; a failing source also
                               counts its failed runs in a row (job/health.py
@@ -33,7 +34,7 @@ import os
 import sys
 import time
 
-from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, shuttle
+from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, prices, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -174,6 +175,16 @@ def run_announcements(store, get, today, sleep):
     return outcome(announcements.SITEMAP, len(doc["announcements"]), [failure(e) for e in errors])
 
 
+def run_prices(store, get, sleep):
+    """The updates with prices; a page that fails, or a newest update without prices, is reported."""
+    listed = store.read("announcements.json")
+    if listed is None:
+        raise RuntimeError("announcements.json could not be read")
+    doc, errors = prices.document(get, listed, store.read("prices.json"), sleep)
+    store.write("prices.json", doc, "prices.schema.json")
+    return outcome(announcements.SITEMAP, sum("prices" in u for u in doc["updates"]), [failure(e) for e in errors])
+
+
 def run(data, get=None, now=None, sleep=time.sleep):
     """Write every file into data; returns the status document."""
     get = get or net.get
@@ -210,6 +221,10 @@ def run(data, get=None, now=None, sleep=time.sleep):
         sources["announcements"] = run_announcements(store, get, today, sleep)
     except Exception as e:
         sources["announcements"] = outcome(announcements.SITEMAP, errors=[failure(e)])
+    try:
+        sources["prices"] = run_prices(store, get, sleep)
+    except Exception as e:
+        sources["prices"] = outcome(announcements.SITEMAP, errors=[failure(e)])
     try:
         if days is None:
             raise RuntimeError("the day files could not be read")
