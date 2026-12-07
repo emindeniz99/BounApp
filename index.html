@@ -958,32 +958,56 @@
 				var d = new Date()
 				document.getElementById("tarih").innerHTML =
 					"Bugün: " + d.toLocaleString()
-				var dd = d.getDate()
-				var mm = d.getMonth() + 1
-				var yyyy = d.getFullYear()
-				var smm, sdd
-				if (dd < 10) {
-					sdd = "0" + dd
-				} else {
-					sdd = dd
-				}
-				if (mm < 10) {
-					smm = "0" + mm
-				} else {
-					smm = mm
+				// A menu's key: "YYYY-MM-DD" in the phone's own time
+				function gunAnahtari(gun) {
+					var mm = gun.getMonth() + 1
+					var dd = gun.getDate()
+					return (
+						gun.getFullYear() +
+						"-" +
+						(mm < 10 ? "0" : "") +
+						mm +
+						"-" +
+						(dd < 10 ? "0" : "") +
+						dd
+					)
 				}
 
-				var date = yyyy + "-" + smm + "-" + sdd
-				var originaldate = yyyy + "-" + smm + "-" + sdd
-				var originaldd = dd
+				var date = gunAnahtari(d)
+				var originaldate = date
+				// The day the menu cards show; the arrows move it
+				var gosterilen = new Date(d.getFullYear(), d.getMonth(), d.getDate())
 
-				console.log(date)
+				var yemekAlanlari = [
+					"oglecorba",
+					"ogleyemek",
+					"oglealt",
+					"oglepilav",
+					"oglesalata",
+					"akscorba",
+					"aksyemek",
+					"aksalt",
+					"akspilav",
+					"akssalata"
+				]
 
 				function isle(date) {
 					db.collection("YemekOcak")
 						.doc(date)
 						.get()
 						.then(function(doc) {
+							// Tapping fast: only the last chosen day may fill the cards
+							if (date != gunAnahtari(gosterilen)) return
+							yemekAlanlari.forEach(function(alan) {
+								document.getElementById(alan).textContent = ""
+							})
+							if (!doc.exists) {
+								document.getElementById("oglecorba").textContent =
+									"Menü yok"
+								document.getElementById("akscorba").textContent =
+									"Menü yok"
+								return
+							}
 							for (i in doc.data()) {
 								// if(i=="akssalata" || i=="oglesalata"){
 								document.getElementById(i).innerHTML = ""
@@ -1061,66 +1085,32 @@
 					document.getElementById("dikkat").style.display = "none"
 				}
 
-				function bugun() {
-					isle(originaldate)
-					dd = originaldd
-					date = originaldate
-					document.getElementById("listetarihi").innerHTML =
-						"<br>Menü Tarihi: " + date
+				function gunGit(fark) {
+					gosterilen.setDate(gosterilen.getDate() + fark)
+					var gun = gunAnahtari(gosterilen)
+					isle(gun)
 					tumu()
-					oygoster()
+					document.getElementById("listetarihi").innerHTML =
+						"<br>Menü Tarihi: " + gun
+					// Votes count for today only
+					if (gun == originaldate) {
+						oygoster()
+					} else {
+						oygizle()
+					}
+				}
+
+				function bugun() {
+					gosterilen = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+					gunGit(0)
 				}
 
 				function yarin() {
-					if (dd > 33) {
-					} else {
-						dd++
-						if (dd < 10) {
-							sdd = "0" + dd
-						} else {
-							sdd = dd
-						}
-						if (mm < 10) {
-							smm = "0" + mm
-						} else {
-							smm = mm
-						}
-
-						var date = yyyy + "-" + smm + "-" + sdd
-						console.log(date)
-						isle(date)
-						tumu()
-						document.getElementById("listetarihi").innerHTML =
-							"<br>Menü Tarihi: " + date
-
-						oygizle()
-					}
+					gunGit(1)
 				}
 
 				function dun() {
-					if (dd < 0) {
-					} else {
-						dd--
-						if (dd < 10) {
-							sdd = "0" + dd
-						} else {
-							sdd = dd
-						}
-						if (mm < 10) {
-							smm = "0" + mm
-						} else {
-							smm = mm
-						}
-
-						var date = yyyy + "-" + smm + "-" + sdd
-						console.log(date)
-						isle(date)
-						tumu()
-						document.getElementById("listetarihi").innerHTML =
-							"<br>Menü Tarihi: " + date
-
-						oygizle()
-					}
+					gunGit(-1)
 				}
 
 				function oygizle() {
