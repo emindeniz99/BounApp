@@ -1,6 +1,8 @@
 # The job's dependencies plus what its tests need, for CI.
 # certifi and cryptography: test_net.py verifies the bundled intermediate.
+# openapi-spec-validator: test_openapi.py checks the published openapi.json.
 -r requirements.in
 pytest==9.1.1
 certifi==2026.11.20
 cryptography==51.0.1
+openapi-spec-validator==0.9.0

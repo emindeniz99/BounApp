@@ -1,0 +1,88 @@
+"""openapi.json: what a GPT Action or any OpenAPI client imports to read
+boun.app's data. It is made from job/schema at deploy time, so a schema change
+reaches it without anyone editing it; these tests make sure that change still
+gives a valid description, and that its schemas accept what the job publishes.
+"""
+
+import copy
+import json
+import re
+
+import jsonschema
+import pytest
+from openapi_spec_validator import validate
+
+from job import openapi
+from job.files import validators
+from job.tests.test_feeds import ANNOUNCEMENTS, EVENTS, menu_day
+
+DOC = openapi.build(openapi.load())
+
+
+def test_is_a_valid_openapi_3_1_document():
+    validate(copy.deepcopy(DOC))  # raises with the first problem it finds
+
+
+def test_every_reference_is_a_component_simple_clients_can_follow():
+    # GPT Actions and many code generators resolve only #/components/schemas/<name>.
+    refs = re.findall(r'"\$ref": "([^"]+)"', json.dumps(DOC))
+    assert refs
+    for ref in refs:
+        name = ref.removeprefix("#/components/schemas/")
+        assert "/" not in name and name in DOC["components"]["schemas"], ref
+
+
+def test_every_published_json_schema_is_a_response():
+    files = {p for p in DOC["paths"] if p.endswith(".json") and not p.startswith("/schema/")}
+    described = {f.removesuffix(".schema.json") for f in openapi.load()}
+    # all.json, days/, cinema/ and the files named after their schema
+    assert {"all", "day", "cinema", "dishes", "films", "academic", "events", "announcements",
+            "shuttle", "iett", "status"} == described
+    assert len(files) == len(described)
+    ops = [op["get"]["operationId"] for op in DOC["paths"].values()]
+    assert len(set(ops)) == len(ops)
+
+
+def openapi_validator(name):
+    return jsonschema.Draft202012Validator(
+        {"components": DOC["components"], "$ref": f"#/components/schemas/{name}"},
+        format_checker=jsonschema.FormatChecker(),
+    )
+
+
+SAMPLES = [
+    ("Day", "day.schema.json", menu_day("2026-12-08")),
+    ("Events", "events.schema.json", EVENTS),
+    ("Announcements", "announcements.schema.json", ANNOUNCEMENTS),
+    ("All", "all.schema.json", {
+        "dishes": {"1": {"name": "Mercimek Çorba", "category": "soup", "first_served": "2019-01-02",
+                          "last_served": "2026-12-08", "times_served": 3}},
+        "days": {"2026-12-08": {"lunch": {"standard": ["1"]}}},
+        "screenings": [{"date": "2026-12-04", "time": "19:00", "title": "AKIRA"}],
+    }),
+]
+
+
+@pytest.mark.parametrize(("component", "schema", "doc"), SAMPLES, ids=[s[0] for s in SAMPLES])
+def test_components_accept_what_the_job_accepts(component, schema, doc):
+    validators()[schema].validate(doc)
+    openapi_validator(component).validate(doc)
+
+
+def test_components_reject_what_the_job_rejects():
+    # A broken file must not pass the copy the clients see, or it checks nothing.
+    day = menu_day("2026-12-08")
+    day["dishes"]["1"]["category"] = "dessert"
+    with pytest.raises(jsonschema.ValidationError):
+        validators()["day.schema.json"].validate(day)
+    with pytest.raises(jsonschema.ValidationError):
+        openapi_validator("Day").validate(day)
+    everything = copy.deepcopy(SAMPLES[3][2])
+    everything["dishes"]["1"]["category"] = "dessert"  # a part all.schema.json copies from dishes
+    with pytest.raises(jsonschema.ValidationError):
+        openapi_validator("All").validate(everything)
+
+
+def test_main_writes_openapi_json(tmp_path):
+    assert openapi.main(tmp_path) == 0
+    assert json.loads((tmp_path / "openapi.json").read_text(encoding="utf-8")) == DOC

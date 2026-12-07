@@ -15,6 +15,27 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="boun.app" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- For agents and feed readers: the data behind the app (llms.txt v2.1,
+         RFC 9727, RFC 8631) and the RSS feeds. -->
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" href="/api/v2/openapi.json" />
+    <link rel="service-doc" href="/api/" />
+    <link rel="alternate" type="application/rss+xml" title="boun.app yemek menüsü" href="/api/v2/menu.rss" />
+    <link rel="alternate" type="application/rss+xml" title="boun.app SineBU programı" href="/api/v2/films.rss" />
+    <link rel="alternate" type="application/rss+xml" title="boun.app etkinlikler" href="/api/v2/events.rss" />
+    <link rel="alternate" type="application/rss+xml" title="boun.app yemekhane duyuruları" href="/api/v2/announcements.rss" />
+    <style>
+      /* The text in #root is for readers that run no JavaScript (a chat
+         assistant's browsing tool reads it as the page). The app replaces it
+         when it starts; until then it stays invisible for 2 s, so a normal
+         load never flashes it. Without JavaScript it shows at once. */
+      #root > .about { max-width: 640px; margin: 0 auto; padding: 24px 16px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; opacity: 0; animation: about-show 0s 2s forwards; }
+      #root > .about p { margin: 0 0 12px; }
+      #root > .about a { color: var(--colors-accent, #1346b0); }
+      @keyframes about-show { to { opacity: 1; } }
+    </style>
+    <noscript><style>#root > .about { opacity: 1; animation: none; }</style></noscript>
     <script>
       // Set the theme before the first paint so a dark phone never flashes white.
       try {
@@ -28,8 +49,12 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>boun.app needs JavaScript. The menus are also open data: <a href="/api/">boun.app/api</a></noscript>
+    <div id="root"><div class="about">
+      <p><strong>boun.app</strong>: Boğaziçi Üniversitesi yemekhane menüsü, SineBU programı, etkinlikler, ring ve İETT saatleri. Uygulama JavaScript ile çalışır; veriler herkese açık dosyalardır.</p>
+      <p>Bir günün menüsü: <a href="/api/v2/days/2026/2026-12-08.json">https://boun.app/api/v2/days/YYYY/YYYY-MM-DD.json</a> (İstanbul tarihi). 404: o gün menü yok ya da o ay henüz yayımlanmadı. Bütün geçmiş: <a href="/api/v2/all.json">all.json</a>. Verinin güncelliği: <a href="/api/v2/status.json">status.json</a>.</p>
+      <p lang="en">The Boğaziçi University cafeteria menu, SineBU films, events, shuttle and İETT times. Menu for a date: https://boun.app/api/v2/days/YYYY/YYYY-MM-DD.json, with the date in Europe/Istanbul; a 404 means no menu that day or that month is not published yet. Whole history: https://boun.app/api/v2/all.json. Freshness: https://boun.app/api/v2/status.json.</p>
+      <p><a href="/llms.txt">llms.txt</a> · <a href="/api/v2/openapi.json">openapi.json</a> · <a href="/api/">API</a> · <a href="/api/v2/menu.rss">RSS</a></p>
+    </div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

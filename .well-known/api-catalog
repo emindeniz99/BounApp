@@ -1,0 +1,31 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://boun.app/api/v2/",
+   "service-desc": [
+    {
+     "href": "https://boun.app/api/v2/openapi.json",
+     "type": "application/json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://boun.app/api/",
+     "type": "text/html"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://boun.app/llms.txt",
+     "type": "text/plain"
+    }
+   ],
+   "status": [
+    {
+     "href": "https://boun.app/api/v2/status.json",
+     "type": "application/json"
+    }
+   ]
+  }
+ ]
+}

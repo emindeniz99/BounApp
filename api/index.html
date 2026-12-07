@@ -7,6 +7,12 @@
 <title>boun.app API v2: open data of the Boğaziçi cafeteria</title>
 <meta name="description" content="Static JSON, RSS, CSV and text files with every Boğaziçi University cafeteria menu since 2019, SineBU screenings and academic dates.">
 <link rel="alternate" type="application/rss+xml" title="boun.app yemek menüsü" href="/api/v2/menu.rss">
+<link rel="alternate" type="application/rss+xml" title="boun.app SineBU programı" href="/api/v2/films.rss">
+<link rel="alternate" type="application/rss+xml" title="boun.app etkinlikler" href="/api/v2/events.rss">
+<link rel="alternate" type="application/rss+xml" title="boun.app yemekhane duyuruları" href="/api/v2/announcements.rss">
+<link rel="describedby" href="/llms.txt">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<link rel="service-desc" href="/api/v2/openapi.json">
 <link rel="icon" href="/favicon.ico">
 <style>
   /* Colours from app/DESIGN.md: light, and dark when the device asks for it. */
@@ -78,8 +84,8 @@
 <tr><td><code>academic.ics</code></td><td>The same dates as a calendar feed: subscribe to <code>webcal://boun.app/api/v2/academic.ics</code> on a phone.</td><td data-label="Schema">iCalendar</td></tr>
 <tr><td><code>iett.json</code></td><td>Planned departures of İETT buses 59RK and 59HS, from both ends, for weekdays, Saturday and Sunday, as İETT's route pages give them, with each line's notices of the day the data job saw them. Planned times only: check <a href="https://iett.istanbul/RouteDetail?hkod=59RK">iett.istanbul</a> for cancellations.</td><td data-label="Schema"><a href="/api/v2/schema/iett.schema.json">iett</a></td></tr>
 <tr><td><code>status.json</code></td><td>The last data run: when it ran and, for each source, whether it worked and how many items it read.</td><td data-label="Schema"><a href="/api/v2/schema/status.schema.json">status</a></td></tr>
-<tr><td><code>menu.rss</code></td><td>RSS feed of lunch and dinner, <a href="#feeds">below</a>.</td><td data-label="Schema">RSS 2.0</td></tr>
-<tr><td><code>today.txt</code></td><td>Today's lunch and dinner as short Turkish text, <a href="#today">below</a>.</td><td data-label="Schema">text</td></tr>
+<tr><td><code>menu.rss</code>, <code>films.rss</code>, <code>events.rss</code>, <code>announcements.rss</code></td><td>RSS feeds of lunch and dinner, SineBU films, university events and cafeteria announcements, <a href="#feeds">below</a>.</td><td data-label="Schema">RSS 2.0</td></tr>
+<tr><td><code>openapi.json</code></td><td>An <a href="https://spec.openapis.org/oas/v3.1.0">OpenAPI 3.1</a> description of every file here, with the schemas below as response schemas, <a href="#agents">below</a>.</td><td data-label="Schema">OpenAPI</td></tr>
 <tr><td><code>csv/YYYY.csv</code></td><td>A year of menus, one row per dish, <a href="#csv">below</a>.</td><td data-label="Schema">CSV</td></tr>
 </tbody>
 </table>
@@ -125,14 +131,14 @@ else {
 
 <h2 id="feeds">Feeds</h2>
 <h3>RSS: <a href="/api/v2/menu.rss"><code>menu.rss</code></a></h3>
-<p>One item per day for the last 14 days and the next 7, newest first, with lunch and dinner in Turkish. Each item links to that day in the app, for example <code>https://boun.app/menu/?date=2026-12-08</code>. Add <code>https://boun.app/api/v2/menu.rss</code> to any feed reader, or to a Slack or Discord RSS bot.</p>
-
-<h3 id="today">Today as text: <a href="/api/v2/today.txt"><code>today.txt</code></a></h3>
-<p>Today's lunch and dinner in a few short Turkish sentences, made for an iOS Shortcut to read aloud ("Bugün öğlen ne var?"):</p>
-<pre><code>Bugün 7 Aralık Pazartesi.
-Öğle: Süzme Mercimek Çorba, Et Haşlama (Alternatif: Ispanak Graten), Nohutlu Pirinç Pilavı, ...
-Akşam: Tavuk Suyu Çorba, Izgara Köfte (Alternatif: Pırasa Yemeği), ...</code></pre>
-<p>The Shortcut: <em>Get Contents of URL</em> <code>https://boun.app/api/v2/today.txt</code>, then <em>Speak Text</em>. Each site deploy writes the file with the Istanbul date of that moment. The data job deploys twice a day, at 05:31 and 10:31 Istanbul, so the file is as fresh as the last deploy: it shows the new day once the 05:31 run has finished (scheduled runs can start a few minutes late). "Alternatif" is the vegan menu's main course.</p>
+<p>One item per day of the latest two months in the data, newest first, with lunch and dinner in Turkish ("Alternatif" is the vegan menu's main course). The cafeteria publishes a month ahead, so the feed holds days still to come, each under its own date. Each item links to that day in the app, for example <code>https://boun.app/menu/?date=2026-12-08</code>. Add <code>https://boun.app/api/v2/menu.rss</code> to any feed reader, or to a Slack or Discord RSS bot.</p>
+<p>The other feeds work the same way, in Turkish:</p>
+<ul>
+<li><a href="/api/v2/films.rss"><code>films.rss</code></a>: one item per film of the latest two months' SineBU programs, with its screening days and times, director, year and TMDB's overview. Per film rather than per screening, since a month has about 70 screenings of 5 or 6 films. The item's date is the film's first screening that month.</li>
+<li><a href="/api/v2/events.rss"><code>events.rss</code></a>: one item per event in <code>events.json</code>, linked to its page on the university's calendar. The item's date is the event's start.</li>
+<li><a href="/api/v2/announcements.rss"><code>announcements.rss</code></a>: one item per announcement in <code>announcements.json</code>, dated as the cafeteria's site dates it.</li>
+</ul>
+<p>Nothing in the files depends on the day they were published: each holds what the data holds, each item carries its own date, and the files stay right however long ago the last deploy was. The rest of the history is in the JSON files.</p>
 
 <h3 id="csv">Spreadsheets: <code>csv/YYYY.csv</code></h3>
 <p>One file per year from 2019, for example <a href="/api/v2/csv/2026.csv"><code>csv/2026.csv</code></a> or <a href="/api/v2/csv/2019.csv"><code>csv/2019.csv</code></a>. One row per date, meal, menu type and dish, in menu order:</p>
@@ -152,6 +158,13 @@ Akşam: Tavuk Suyu Çorba, Izgara Köfte (Alternatif: Pırasa Yemeği), ...</cod
 </table>
 </div>
 <p>The files are UTF-8 with a byte order mark, comma-separated, so Excel shows Turkish letters. If Excel puts every row in one column (a Turkish-language Excel expects semicolons), open the file through <em>Data &gt; From Text/CSV</em> and choose the comma.</p>
+
+<h2 id="agents">For agents and API clients</h2>
+<ul>
+<li><a href="/llms.txt"><code>/llms.txt</code></a>: a short guide for language models to these files, in the <a href="https://llmstxt.org/">llms.txt</a> format.</li>
+<li><a href="/api/v2/openapi.json"><code>/api/v2/openapi.json</code></a>: OpenAPI 3.1, ready to import as a ChatGPT GPT Action or into any OpenAPI client. Made from the JSON Schemas at each deploy.</li>
+<li><a href="/.well-known/api-catalog"><code>/.well-known/api-catalog</code></a>: an <a href="https://www.rfc-editor.org/rfc/rfc9727">RFC 9727</a> API catalog. GitHub Pages serves it as <code>application/octet-stream</code>, not <code>application/linkset+json</code>; the content is the linkset JSON.</li>
+</ul>
 
 <h2 id="use">Using it</h2>
 <ul>

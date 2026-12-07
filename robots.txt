@@ -1,0 +1,14 @@
+# boun.app: Boğaziçi University cafeteria menus and campus data. Agents:
+# start at https://boun.app/llms.txt; the data is open at /api/v2/.
+#
+# Search engines and assistants answering a live question are welcome
+# (search, ai-input / ai-use). Training is not (ai-train / train-ai):
+# films.json carries TMDB text under TMDB's terms, and the dish photos are
+# under their own Creative Commons licences.
+# Content-Signal: https://contentsignals.org/
+# Content-Usage: IETF AIPREF, draft-ietf-aipref-attach-05 and -vocab-08
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Usage: train-ai=n, ai-use=y, search=y
+Allow: /

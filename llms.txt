@@ -1,0 +1,46 @@
+# boun.app
+
+> boun.app shows what the Boğaziçi University (Istanbul) cafeteria (yemekhane) serves: breakfast, lunch and dinner with standard, vegan and take-away (paket) menus, every menu since 2019. It also has the SineBU film program, university events, cafeteria announcements, the academic calendar, the inter-campus shuttle (mekik) and İETT's planned bus times for lines 59RK and 59HS. The web app at https://boun.app/ needs JavaScript; the same data is public as static JSON, RSS and CSV files under https://boun.app/api/v2/, with no key. boun.app is a student project, not a university service.
+
+Answering questions:
+
+- Menu for a date: fetch `https://boun.app/api/v2/days/YYYY/YYYY-MM-DD.json` (the year twice, for example https://boun.app/api/v2/days/2026/2026-12-08.json). Dates are Istanbul dates (Europe/Istanbul); work out "today" or "tomorrow" in that zone first. A 404 means the cafeteria has no menu that day (for example a holiday) or that the month is not published yet; `status.json` says when the data was last read.
+- Dish names are Turkish as the university writes them. `dishes.json` gives each dish's English name (`name_en`), calories, ingredients and history; a day file may use an older dish id, which `dishes.json` maps through `aliases`.
+- "vegan" is the university's own label: its ingredients can include milk or yoghurt. Allergen hints are guessed from ingredient names, not given by the kitchen.
+- The whole menu history (every day and dish) is in one file, `all.json` (about 1.1 MB). Prefer it, or a yearly CSV, to fetching many day files.
+- Freshness: the data job reads the university's pages at 05:31 and 10:31 Istanbul time and republishes the site; files may be cached for up to 10 minutes. The cafeteria publishes a month's menu ahead, so the files usually reach to the end of the current month.
+- There is one menu for all campuses; the app shows each campus's serving hours.
+
+## Menus
+
+- [A day's menu](https://boun.app/api/v2/days/2026/2026-12-08.json): one date's meals, menu types and dishes with category, kcal and ingredients; replace the date as above
+- [Dish catalog](https://boun.app/api/v2/dishes.json): every dish since 2019 with English name, kcal, ingredients, allergen hints, first and last date served and times served (about 470 KB)
+- [Everything in one file](https://boun.app/api/v2/all.json): every day's meals with current dish ids, the dishes' search fields and every SineBU screening
+- [A year as CSV](https://boun.app/api/v2/csv/2026.csv): one row per date, meal, menu type and dish; `csv/2019.csv` to `csv/2026.csv`
+- [Menu RSS](https://boun.app/api/v2/menu.rss): lunch and dinner, one item per day of the latest two months in the data
+
+## Campus
+
+- [SineBU screenings of a month](https://boun.app/api/v2/cinema/2026-12.json): date, time and title of each film screening; `cinema/YYYY-MM.json`, 404 for a month without a program
+- [SineBU films](https://boun.app/api/v2/films.json): year, director, runtime, overview, genres and IMDb/TMDB/Letterboxd ids of each film, keyed by the title in the cinema files
+- [SineBU RSS](https://boun.app/api/v2/films.rss): one item per film of the latest two months' programs, with its screenings
+- [University events](https://boun.app/api/v2/events.json): events from takvim.bogazici.edu.tr that end on the day of the last data run or later; may be empty
+- [Events RSS](https://boun.app/api/v2/events.rss): the same events, one item each
+- [Cafeteria announcements](https://boun.app/api/v2/announcements.json): the newest 50 announcements (closures, prices, services), in Turkish, and which of them has the newest prices for students and for staff
+- [Announcements RSS](https://boun.app/api/v2/announcements.rss): the same announcements, one item each
+- [Academic calendar](https://boun.app/api/v2/academic.json): upcoming academic dates; also as [iCalendar](https://boun.app/api/v2/academic.ics)
+- [Shuttle (mekik)](https://boun.app/api/v2/shuttle.json): routes and departure times of the inter-campus ring shuttles
+- [İETT 59RK and 59HS](https://boun.app/api/v2/iett.json): planned departures from both ends for weekdays, Saturday and Sunday, and the day's notices; planned times only, no cancellations
+
+## API
+
+- [OpenAPI 3.1 description](https://boun.app/api/v2/openapi.json): every file above with its response schema
+- [API documentation](https://boun.app/api/): the files, examples, CORS, freshness and attribution
+- [Data run status](https://boun.app/api/v2/status.json): when the data was last read and whether each source worked
+- [JSON Schema of a day](https://boun.app/api/v2/schema/day.schema.json): every JSON file has one under `/api/v2/schema/`
+- [API catalog](https://boun.app/.well-known/api-catalog): RFC 9727 linkset pointing at the above
+
+## Optional
+
+- [Source code](https://github.com/emindeniz99/BounApp): the job that reads the university's pages (`job/`) and the schemas (`job/schema/`)
+- [Telegram channel](https://t.me/BounApp): the day's menu as a message
