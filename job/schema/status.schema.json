@@ -39,7 +39,25 @@
           "url": {
             "type": "string",
             "format": "uri"
+          },
+          "failed_runs": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only on a failing source: how many runs in a row it has failed, this one included."
+          },
+          "failing_since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only on a failing source: run_at of the first run of those failures."
           }
+        },
+        "dependentRequired": {
+          "failed_runs": [
+            "failing_since"
+          ],
+          "failing_since": [
+            "failed_runs"
+          ]
         }
       }
     }

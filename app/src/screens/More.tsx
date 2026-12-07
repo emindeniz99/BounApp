@@ -74,6 +74,7 @@ export function More() {
 
       <section className={section}>
         <h2 className={h2}>{t.aboutTitle}</h2>
+        <p className={css({ textStyle: "body-md" })}>{t.unofficial}</p>
         <p className={css({ textStyle: "body-md" })}>{t.aboutText}</p>
         <Links
           items={[
