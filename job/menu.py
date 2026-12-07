@@ -33,6 +33,11 @@ SITE = "https://yemekhane.bogazici.edu.tr"
 CALENDAR_URL = f"{SITE}/tr/json_calendar"
 DISH_PAGES = f"{SITE}/tr/calendar"
 FIRST_DAY = datetime.date(2026, 10, 26)  # the feed's first day; earlier days come from the archive
+# A dish page lists "İçindeki Malzemeler ( Çiğ )" (raw ingredients) as if it were one, and a
+# few breakfast items list only their portion ("20 g"); neither is an ingredient. The history
+# migration drops the same two (migrate_history.py).
+INGREDIENT_HEADER = re.compile(r"İçindeki\s+Malzemeleri?\s*:?\s*\(\s*Çiğ\s*\)\s*")
+UNIT_WORDS = {"g", "gr", "adet", "demet"}  # an entry of only these words and numbers names no ingredient
 REGULAR, BREAKFAST, PACKAGE = "", "1", "2"
 # (feed type, the item's "ogun") -> (meal, variant) in the day file
 SLOTS = {
@@ -238,10 +243,22 @@ def dish_details(page, dish_id):
     kcal = re.search(r'>\s*Kalori\s*<.*?<div class="title">\s*(\d+)\s*kcal', page, re.S)
     text = re.search(r'<div class="inner-page__content-description">(.*?)</div>', page, re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text[1])) if text else ""
-    found = {"ingredients": [" ".join(x.split()) for x in text.split(";") if x.strip()]}
+    found = {"ingredients": ingredient_list(text)}
     if kcal:
         found["kcal"] = int(kcal[1])
     return found
+
+
+def ingredient_list(text):
+    """The ingredients of a page's description, split on ";", without the heading and portions."""
+    out = []
+    for item in text.split(";"):
+        item = " ".join(item.split())
+        if m := INGREDIENT_HEADER.match(item):
+            item = item[m.end() :].strip()  # keep an ingredient written after the heading
+        if not all(w in UNIT_WORDS for w in re.findall(r"[^\W\d_]+", item.lower())):
+            out.append(item)
+    return out
 
 
 def fetch_pages(get, todo, sleep=time.sleep, clock=time.monotonic):

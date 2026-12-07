@@ -171,6 +171,17 @@ def test_page_without_data_is_recorded_as_an_empty_list_so_it_is_not_fetched_aga
     assert menu.dish_details(PAGES["72"].decode(), "72") == {"ingredients": []}
 
 
+def test_heading_and_portion_only_entries_are_not_ingredients():
+    # Zy.Bamya's page starts its list with the "raw ingredients" heading, and
+    # breakfast items such as Labne list only "20 g". Published as ingredients,
+    # the heading would show as a food and "20 g" as the whole recipe.
+    assert menu.ingredient_list("İçindeki Malzemeler ( Çiğ ); Bamya 120 gr; Tuz 2 gr") == ["Bamya 120 gr", "Tuz 2 gr"]
+    assert menu.ingredient_list("İçindeki Malzemeleri: (Çiğ) Pirinç; Su") == ["Pirinç", "Su"]
+    assert menu.ingredient_list("20 g") == []
+    assert menu.ingredient_list("25 g;  ; 2 adet") == []
+    assert menu.ingredient_list("Gravyer 25 g") == ["Gravyer 25 g"]
+
+
 def test_unknown_id_is_not_mistaken_for_a_dish_without_data():
     # The site answers 200 with its calendar; recording that would hide a page it adds later.
     assert menu.dish_details(fixture("dish_unknown_id.html").decode(), "9999999") is None
