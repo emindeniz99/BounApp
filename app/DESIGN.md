@@ -327,7 +327,13 @@ Pills (chips, the campus button, the active tab) are fully round.
   the university repeats the shared dishes in the vegan list) carries a 15px
   `accent` leaf after its name, labelled "Vegan menüde de var" for screen
   readers; when the vegan list holds only the replacement, nothing else is
-  marked. A vegan dish with nothing to replace goes last, as a sub row.
+  marked. A dish is the same on both menus by its name, not its number (the
+  university gives one dish two). A vegan dish replaces a standard one only
+  when both fill the same slot: same category, and the same name once
+  "Etli", "Zy." and the like are set aside, or the one main course each
+  menu has to itself. A vegan dish that replaces nothing is a row of its
+  own after its category, with the 15px leaf and "Vegan menüde" before its
+  category and kcal.
 - Ingredient warning: on a dish the university labels vegan, when its own
   list names an animal product, a `label-sm` line in `fg` with a warning
   triangle: "İçindekilerde süt ürünü, yumurta var" (for a vegetarian label,

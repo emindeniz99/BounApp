@@ -27,12 +27,13 @@ export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t
     const view = mealView(d, meal)
     if (!view.rows.length) continue
     const lines = linesOf(view, vegan)
+    // a dish only the second menu has leads only on that menu's image, and is in the note otherwise
     const rows = lines.flatMap(({ main }) => {
-      if (!main || main.missing) return []
+      if (main.missing || (main.alone && !vegan)) return []
       const kcal = d.dishes[main.id]!.kcal
       return [{ name: name(main.id), detail: kcal ? `${kcal} ${t.kcal}` : "" }]
     })
-    const under = lines.flatMap(({ sub }) => (sub ? [sub] : []))
+    const under = lines.flatMap(({ main, sub }) => (sub ? [sub] : main.alone && !vegan ? [main] : []))
     const label = view.kind && t.kinds[vegan ? "standard" : view.kind]
     meals.push({ heading: t.meals[meal], rows, ...(label && under.length ? { note: `${label}: ${under.map((e) => name(e.id)).join(", ")}` } : {}) })
   }
