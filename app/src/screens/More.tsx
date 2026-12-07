@@ -1,0 +1,241 @@
+// Daha: favorite dishes and when each comes back, the settings in full,
+// whether the data is fresh, and boun.app's other pages.
+import { Radio } from "@base-ui/react/radio"
+import { RadioGroup } from "@base-ui/react/radio-group"
+import { ChevronRight, CircleAlert, CircleCheck, Heart, HeartOff, X } from "lucide-react"
+import { use, useId, useState } from "react"
+import { css } from "../../styled-system/css"
+import { useStrings } from "../i18n"
+import { all, catalog, entryOf, status } from "../lib/api"
+import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
+import { favoriteDishes } from "../lib/favorites"
+import { CAMPUSES, hhmm } from "../lib/hours"
+import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
+import { useNow } from "../lib/useNow"
+import { DishSheet } from "../ui/DishSheet"
+import { Links } from "../ui/Links"
+import { Load, Skeleton, hint } from "../ui/Load"
+import { card } from "../ui/Meal"
+
+const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
+const section = css({ display: "flex", flexDirection: "column", gap: "3" })
+const h2 = css({ textStyle: "title-md" })
+const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
+const caption = css({ textStyle: "caption", color: "muted" })
+
+export function More() {
+  const t = useStrings()
+  const { favorites } = usePrefs()
+  return (
+    <div className={stack}>
+      <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.more}</h1>
+
+      <section className={section}>
+        <h2 className={h2}>{t.favoritesTitle}</h2>
+        {favorites.length === 0 ? (
+          <p className={hint}>
+            <Heart size={16} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
+            {t.noFavorites}
+          </p>
+        ) : (
+          <Load skeleton={<Skeleton height={`${favorites.length * 62}px`} />}>
+            <Favorites keys={favorites} />
+          </Load>
+        )}
+      </section>
+
+      <Settings />
+
+      <section className={section}>
+        <h2 className={h2}>{t.statusTitle}</h2>
+        <Load skeleton={<Skeleton height="240px" />}>
+          <DataStatus />
+        </Load>
+      </section>
+
+      <section className={section}>
+        <h2 className={h2}>{t.linksTitle}</h2>
+        <Links
+          items={[
+            { href: "/", title: t.links.classic, detail: "boun.app" },
+            { href: "/2019/", title: t.links.page2019, detail: "boun.app/2019" },
+            { href: "https://github.com/emindeniz99/BounApp/tree/master/job/schema", title: t.links.api, detail: `boun.app/api/v2 · ${t.links.apiDetail}` },
+            { href: "https://t.me/BounApp", title: t.links.telegram, detail: "t.me/BounApp" },
+            { href: "https://github.com/emindeniz99/BounApp", title: t.links.github, detail: `github.com/emindeniz99/BounApp · ${t.links.githubDetail}` },
+          ]}
+        />
+      </section>
+    </div>
+  )
+}
+
+function Favorites({ keys }: { keys: string[] }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const { date: today } = useNow()
+  const data = use(all())
+  const [openId, setOpenId] = useState<string | null>(null)
+  if (!data) return <p className={hint}>{t.offline}</p>
+
+  return (
+    <>
+      <ul className={card}>
+        {favoriteDishes(data, keys, today).map((f) => {
+          if (!f.id) {
+            return (
+              <li key={f.key} className={row}>
+                <div className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "2" })}>
+                  <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "surface-2", color: "muted" })}>
+                    <HeartOff size={18} aria-hidden />
+                  </span>
+                  <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
+                    <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{f.key}</span>
+                    <span className={css({ textStyle: "label-sm", color: "muted" })}>{t.notFound}</span>
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={t.removeFavorite(f.key)}
+                    onClick={() => setPrefs({ favorites: keys.filter((k) => k !== f.key) })}
+                    className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", flexShrink: "0", rounded: "full", color: "muted", _hover: { bg: "surface-2" } })}
+                  >
+                    <X size={18} aria-hidden />
+                  </button>
+                </div>
+              </li>
+            )
+          }
+          const detail = f.today ? t.servedToday : f.next ? t.nextOn(longDate(f.next, lang), daysBetween(today, f.next)) : f.last ? t.lastOn(dayMonthYear(f.last, lang)) : t.never
+          return (
+            <li key={f.key} className={row}>
+              <button type="button" onClick={() => setOpenId(f.id!)} className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })}>
+                <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent" })}>
+                  <Heart size={18} aria-hidden fill="currentColor" />
+                </span>
+                <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
+                  <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{data.dishes[f.id]?.name}</span>
+                  <span className={css({ textStyle: "label-sm", color: f.today ? "accent" : "muted" })}>{detail}</span>
+                </span>
+                <ChevronRight size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <p className={caption}>{t.favoritesNote}</p>
+      <Load skeleton={null}>
+        <Sheet id={openId} onClose={() => setOpenId(null)} />
+      </Load>
+    </>
+  )
+}
+
+function Sheet({ id, onClose }: { id: string | null; onClose: () => void }) {
+  const cat = use(catalog()) ?? { dishes: {} }
+  const entry = id ? entryOf(cat, id) : undefined
+  return <DishSheet dish={entry ?? null} history={entry} id={id ?? undefined} onClose={onClose} />
+}
+
+function Settings() {
+  const t = useStrings()
+  const prefs = usePrefs()
+  return (
+    <section className={section}>
+      <h2 className={h2}>{t.settingsTitle}</h2>
+      <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "5" })}`}>
+        <Choice label={t.campusLabel} value={prefs.campus} options={CAMPUSES.map((c) => ({ value: c.id, label: c.name[prefs.lang] }))} onChange={(campus) => setPrefs({ campus })} />
+        <Choice
+          label={t.language}
+          value={prefs.lang}
+          options={[
+            { value: "tr", label: "Türkçe" },
+            { value: "en", label: "English" },
+          ]}
+          onChange={(lang) => setPrefs({ lang: lang as Prefs["lang"] })}
+        />
+        <Choice
+          label={t.theme}
+          value={prefs.theme ?? "system"}
+          options={(["system", "light", "dark"] as const).map((v) => ({ value: v, label: t.themes[v] }))}
+          onChange={(v) => setPrefs({ theme: v === "system" ? null : (v as "light" | "dark") })}
+        />
+      </div>
+    </section>
+  )
+}
+
+function Choice({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void }) {
+  const id = useId()
+  return (
+    <div className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+      <span id={id} className={css({ textStyle: "label-md", fontWeight: "700" })}>
+        {label}
+      </span>
+      <RadioGroup aria-labelledby={id} value={value} onValueChange={(v) => onChange(v as string)} className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
+        {options.map((o) => (
+          <label
+            key={o.value}
+            className={css({
+              display: "flex",
+              alignItems: "center",
+              gap: "2",
+              minHeight: "40px",
+              pl: "3",
+              pr: "4",
+              rounded: "full",
+              bg: "surface-2",
+              color: "fg",
+              textStyle: "label-md",
+              fontWeight: "500",
+              cursor: "pointer",
+              "&:has([data-checked])": { bg: "accent", color: "on-accent", fontWeight: "700" },
+            })}
+          >
+            <Radio.Root
+              value={o.value}
+              className={css({ display: "grid", placeItems: "center", width: "18px", height: "18px", rounded: "full", border: "2px solid currentColor", flexShrink: "0" })}
+            >
+              <Radio.Indicator className={css({ width: "8px", height: "8px", rounded: "full", bg: "currentColor" })} />
+            </Radio.Root>
+            {o.label}
+          </label>
+        ))}
+      </RadioGroup>
+    </div>
+  )
+}
+
+function DataStatus() {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const now = useNow()
+  const s = use(status())
+  if (!s) return <p className={hint}>{t.statusMissing}</p>
+  const run = istanbul(new Date(s.run_at))
+  // A phone whose clock runs behind the server's would otherwise read "-3 min ago".
+  const ago = t.ago(Math.max(0, minutesBetween(run, now)))
+
+  return (
+    <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "3" })}`}>
+      <p className={css({ textStyle: "body-md", fontWeight: "600" })}>{t.lastUpdate(`${longDate(run.date, lang)}, ${hhmm(run.minute)}`, ago)}</p>
+      <ul className={css({ display: "flex", flexDirection: "column" })}>
+        {Object.entries(s.sources).map(([key, src]) => {
+          const Icon = src.ok ? CircleCheck : CircleAlert
+          return (
+            <li key={key} className={css({ display: "flex", alignItems: "flex-start", gap: "2", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+              <Icon size={18} aria-hidden className={css({ flexShrink: "0", mt: "0.5", color: src.ok ? "accent" : "fg" })} />
+              <span className={css({ display: "flex", flexDirection: "column" })}>
+                <span className={css({ textStyle: "label-md", fontWeight: "600" })}>{t.sources[key] ?? key}</span>
+                <span className={css({ textStyle: "label-sm", color: "muted", overflowWrap: "anywhere" })}>{src.ok ? t.sourceOk(src.items) : t.sourceError(src.error)}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      {s.run_url && (
+        <a href={s.run_url} target="_blank" rel="noreferrer" className={css({ textStyle: "label-md", fontWeight: "600", color: "accent", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center" })}>
+          {t.runLog}
+        </a>
+      )}
+    </div>
+  )
+}

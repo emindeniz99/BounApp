@@ -64,3 +64,8 @@ export function dateRange(start: string, end: string, lang: "tr" | "en"): string
   const format = new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" })
   return format.formatRange(new Date(`${start}T12:00:00Z`), new Date(`${end}T12:00:00Z`))
 }
+
+/** Minutes from one Istanbul clock reading to a later one. */
+export function minutesBetween(from: Clock, to: Clock): number {
+  return daysBetween(from.date, to.date) * 1440 + to.minute - from.minute
+}

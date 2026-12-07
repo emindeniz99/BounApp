@@ -7,12 +7,10 @@ import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import type { CatalogDish, Dish } from "../lib/api"
 import { monthYear } from "../lib/dates"
+import { nameKey } from "../lib/favorites"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { Load, Skeleton } from "./Load"
 import { ServedHistory } from "./ServedHistory"
-
-/** Favorites are kept by name, which survives the cafeteria renumbering its dishes. */
-const nameKey = (name: string) => name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim()
 
 const tile = css({ flex: "1", bg: "surface-2", rounded: "lg", p: "3", display: "flex", flexDirection: "column", gap: "0.5" })
 const chip = css({ display: "inline-flex", alignItems: "center", height: "30px", px: "3", rounded: "full", bg: "surface-2", textStyle: "label-sm" })
