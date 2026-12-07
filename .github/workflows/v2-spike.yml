@@ -1,0 +1,45 @@
+# One-off check for boun.app v2: can GitHub's runners reach the university
+# sources? Results go to the v2-spike branch, because this repo's Actions
+# results are not readable from the session that builds v2.
+name: v2 spike
+
+on:
+  push:
+    branches: [claude/intelligent-clarke-pcclj7]
+    paths: [.github/workflows/v2-spike.yml, .github/spike/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push results to the v2-spike branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch every source once
+        run: python3 -I .github/spike/probe.py "$RUNNER_TEMP"
+      - name: Save results to the v2-spike branch
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/results.json" || echo '{"ok": false, "error": "probe wrote nothing"}' > "$RUNNER_TEMP/results.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin v2-spike; then
+            git switch -c v2-spike FETCH_HEAD
+          else
+            git switch --orphan v2-spike
+          fi
+          mkdir -p runs
+          cp "$RUNNER_TEMP/results.json" "runs/$GITHUB_RUN_ID.json"
+          cp "$RUNNER_TEMP/results.json" latest.json
+          echo "$RUN_URL" > latest-run.txt
+          git add runs latest.json latest-run.txt
+          git commit -m "chore(spike): results of run $GITHUB_RUN_ID"
+          git push origin v2-spike
