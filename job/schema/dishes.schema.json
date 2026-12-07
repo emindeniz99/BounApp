@@ -32,7 +32,8 @@
           },
           "name_en": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "English name, from job/names_en.json by the current name. Absent for a dish not yet translated: show 'name'."
           },
           "category": {
             "enum": [
