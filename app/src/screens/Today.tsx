@@ -40,7 +40,7 @@ export function Today() {
         <News today={now.date} />
       </Load>
       {shown.meal && (
-        <Load skeleton={<Skeleton height="360px" />}>
+        <Load skeleton={<Skeleton height="480px" />}>
           <MealList
             date={shown.date}
             meal={shown.meal}

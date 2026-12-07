@@ -5,6 +5,7 @@ import { WifiOff } from "lucide-react"
 import { Component, type ReactNode, Suspense, useEffect, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
+import { tapTarget } from "./target"
 
 export const hint = css({ display: "flex", gap: "2", alignItems: "flex-start", bg: "surface-2", color: "muted", rounded: "md", p: "3", textStyle: "label-sm" })
 
@@ -32,7 +33,7 @@ function Failed({ retry }: { retry: () => void }) {
     <div className={hint} role="status">
       <WifiOff size={16} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
       <span className={css({ flex: "1" })}>{t.offline}</span>
-      <button type="button" onClick={retry} className={css({ color: "accent", fontWeight: "700" })}>
+      <button type="button" onClick={retry} className={`${css({ color: "accent", fontWeight: "700" })} ${tapTarget}`}>
         {t.retry}
       </button>
     </div>
@@ -43,13 +44,15 @@ export function Skeleton({ height }: { height: string }) {
   return <div aria-hidden className={css({ bg: "surface-2", rounded: "xl", animation: "pulse 1.4s ease-in-out infinite" })} style={{ height }} />
 }
 
-/** Suspense and an error boundary around a part of a screen that reads a file. */
+/** Suspense and an error boundary around a part of a screen that reads a file.
+ * A part with no skeleton (one that often turns out empty) takes no room while
+ * it loads, so the screen does not move when it shows nothing. */
 export function Load({ children, skeleton }: { children: ReactNode; skeleton: ReactNode }) {
   const t = useStrings()
   const [attempt, setAttempt] = useState(0)
   return (
     <Catch key={attempt} onRetry={() => setAttempt((n) => n + 1)} fallback={(retry) => <Failed retry={retry} />}>
-      <Suspense fallback={<div aria-busy="true" aria-label={t.loading}>{skeleton}</div>}>{children}</Suspense>
+      <Suspense fallback={skeleton === null ? null : <div aria-busy="true" aria-label={t.loading}>{skeleton}</div>}>{children}</Suspense>
     </Catch>
   )
 }

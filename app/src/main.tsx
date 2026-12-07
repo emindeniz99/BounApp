@@ -8,14 +8,22 @@ import { API } from "./lib/api"
 import "./lib/install" // listens for the browser's install prompt from the first moment
 import { loadOneSignal, pushEnabled } from "./lib/onesignal"
 import { loadTrackers } from "./lib/trackers"
+import { tabOf } from "./meta"
+import { preload } from "./tabs"
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+// The first render waits for the opening tab's code (tabs.tsx), if it is not
+// Bugün's. If that fails, the app renders anyway and the tab loads lazily.
+void preload(tabOf(location.pathname))
+  .catch(() => undefined)
+  .then(() =>
+    createRoot(document.getElementById("root")!).render(
+      <StrictMode>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <App />
+        </BrowserRouter>
+      </StrictMode>,
+    ),
+  )
 
 // Offline support and installing (src/sw.js). Only a build has the worker,
 // so `pnpm dev` never serves from a cache.

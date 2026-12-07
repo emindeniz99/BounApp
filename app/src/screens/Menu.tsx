@@ -13,16 +13,17 @@ import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
-import { type Story, shareImage, storyOf, storyPng } from "../lib/story"
+import type { Story } from "../lib/story"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { MealList, card } from "../ui/Meal"
+import { tapTarget } from "../ui/target"
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
 
-const chip = css({
+const chip = `${css({
   height: "34px",
   px: "4",
   rounded: "full",
@@ -33,8 +34,9 @@ const chip = css({
   whiteSpace: "nowrap",
   flexShrink: "0",
   _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
-})
-const chipRow = css({ display: "flex", gap: "2", overflowX: "auto", scrollbarWidth: "none" })
+})} ${tapTarget}`
+// the padding keeps the chips' tap targets (ui/target.ts) inside the scrolling row
+const chipRow = css({ display: "flex", gap: "2", overflowX: "auto", scrollbarWidth: "none", py: "5px", my: "-5px" })
 const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
 
 export function Menu() {
@@ -56,7 +58,7 @@ export function Menu() {
           <Toggle
             key={v}
             value={v}
-            className={css({ height: "36px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })}
+            className={`${css({ height: "36px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
           >
             {v === "day" ? t.byDay : t.dishesView}
           </Toggle>
@@ -147,18 +149,22 @@ function DayView() {
 
 /** Shares the day's lunch and dinner as a story-sized image. It shows once the
  * day's file has arrived with a lunch or dinner, and draws the image ahead of the
- * tap, because a phone allows the share sheet only right after the tap. */
+ * tap, because a phone allows the share sheet only right after the tap. The
+ * drawing code (lib/story.ts) loads with the day's file, not with the tab. */
 function ShareDay({ date, title }: { date: string; title: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
-  const [story, setStory] = useState<Story | null>(null)
+  const [story, setStory] = useState<{ story: Story; lib: typeof import("../lib/story") } | null>(null)
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
 
   useEffect(() => {
     let live = true
-    Promise.all([day(date), catalog().catch(() => null)])
-      .then(([d, cat]) => live && setStory(d && storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)))
+    Promise.all([day(date), catalog().catch(() => null), import("../lib/story")])
+      .then(([d, cat, lib]) => {
+        const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)
+        if (live) setStory(story && { story, lib })
+      })
       .catch(() => undefined) // offline: the day view says so; no button
     return () => {
       live = false
@@ -166,11 +172,11 @@ function ShareDay({ date, title }: { date: string; title: string }) {
   }, [date, lang, t, title])
 
   if (!story) return null
-  const prepare = () => (png.current ??= storyPng(story))
+  const prepare = () => (png.current ??= story.lib.storyPng(story.story))
   const share = async () => {
     setBusy(true)
     try {
-      await shareImage(await prepare(), `boun-app-${date}.png`, `boun.app · ${title}`)
+      await story.lib.shareImage(await prepare(), `boun-app-${date}.png`, `boun.app · ${title}`)
     } catch {
       png.current = null // try drawing again on the next tap
     } finally {
@@ -224,7 +230,7 @@ function DishesView() {
 
   return (
     <>
-      <label className={css({ display: "flex", alignItems: "center", gap: "2", height: "48px", px: "4", rounded: "full", bg: "surface", boxShadow: "card", color: "muted" })}>
+      <label className={css({ display: "flex", alignItems: "center", gap: "2", height: "48px", px: "4", rounded: "full", bg: "surface", boxShadow: "card", color: "muted", _focusWithin: { outline: "2px solid token(colors.accent)", outlineOffset: "2px" } })}>
         <Search size={18} aria-hidden />
         <input
           type="search"
@@ -356,9 +362,9 @@ function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
         {years.map((y) => (
           <li key={y.date} className={css({ display: "flex", gap: "3", py: "2.5", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
             <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "40px", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
-            <span className={css({ display: "flex", flexWrap: "wrap", gap: "1.5" })}>
+            <span className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
               {y.ids.map((id) => (
-                <button key={id} type="button" onClick={() => onOpen(id)} className={css({ textStyle: "label-md", px: "2.5", minHeight: "32px", rounded: "full", bg: "surface-2", textAlign: "start" })}>
+                <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "2.5", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>
                   {data.dishes[id] && dishName(data.dishes[id], lang)}
                 </button>
               ))}
