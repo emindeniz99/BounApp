@@ -134,7 +134,7 @@ const tr = {
   statusTitle: "Veri durumu",
   lastUpdate: (when: string, ago: string) => `Son güncelleme ${when} (${ago})`,
   ago: (m: number) => (m < 1 ? "az önce" : m < 60 ? `${m} dk önce` : m < 1440 ? `${Math.floor(m / 60)} sa önce` : `${Math.floor(m / 1440)} gün önce`),
-  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri" } as Record<string, string>,
+  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri", announcements: "Yemekhane duyuruları" } as Record<string, string>,
   sourceOk: (items?: number) => (items === undefined ? "Çalışıyor" : `Çalışıyor · ${items} kayıt`),
   sourceError: (error?: string) => (error ? `Hata: ${error}` : "Hata"),
   runLog: "Çalışma kaydı",
@@ -142,6 +142,12 @@ const tr = {
   share: "Paylaş",
   shareDay: (date: string) => `${date} menüsünü resim olarak paylaş`,
   storyTagline: "Boğaziçi yemekhane menüsü",
+  announcementTitle: "Yemekhane duyurusu",
+  announcedOn: (date: string) => date,
+  pricesTitle: "Yemek ücretleri",
+  priceAudiences: { student: "Öğrenci", staff: "Personel ve misafir" },
+  priceAnnouncement: (date: string) => `${date} tarihli duyuru`,
+  pricesNote: "Ücretler yemekhanenin son ücret duyurularında.",
 }
 
 type Strings = typeof tr
@@ -271,7 +277,7 @@ const en: Strings = {
   statusTitle: "Data status",
   lastUpdate: (when, ago) => `Last update ${when} (${ago})`,
   ago: (m) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`),
-  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times" },
+  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times", announcements: "Cafeteria announcements" },
   sourceOk: (items) => (items === undefined ? "Working" : `Working · ${items} items`),
   sourceError: (error) => (error ? `Error: ${error}` : "Error"),
   runLog: "Run log",
@@ -279,6 +285,12 @@ const en: Strings = {
   share: "Share",
   shareDay: (date) => `Share the menu of ${date} as an image`,
   storyTagline: "Boğaziçi cafeteria menu",
+  announcementTitle: "Cafeteria announcement",
+  announcedOn: (date) => `${date} · in Turkish`,
+  pricesTitle: "Meal prices",
+  priceAudiences: { student: "Students", staff: "Staff and guests" },
+  priceAnnouncement: (date) => `Announcement of ${date}`,
+  pricesNote: "The prices are in the cafeteria's latest price announcements, in Turkish.",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }

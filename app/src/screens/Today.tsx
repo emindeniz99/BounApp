@@ -1,12 +1,14 @@
-// Bugün: what is served now on the student's campus, then what comes next,
-// the next shuttle on the student's route, the next two dates on the
-// academic calendar and tonight's SineBU films.
-import { Clapperboard } from "lucide-react"
+// Bugün: what is served now on the student's campus, a new cafeteria
+// announcement, then what comes next, the next shuttle on the student's
+// route, the next two dates on the academic calendar and tonight's SineBU
+// films.
+import { Clapperboard, ExternalLink, Megaphone } from "lucide-react"
 import { use } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { academic, catalog, cinema, day, dishIds, dishName, entryOf } from "../lib/api"
-import { addDays, daysBetween, longDate, weekdayOf } from "../lib/dates"
+import { newAnnouncements } from "../lib/announcements"
+import { academic, announcements, catalog, cinema, day, dishIds, dishName, entryOf } from "../lib/api"
+import { addDays, dayMonthYear, daysBetween, longDate, weekdayOf } from "../lib/dates"
 import { MEALS, type Meal, type Serving, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
@@ -33,6 +35,9 @@ export function Today() {
   return (
     <div className={stack}>
       <Hero state={state} hasService={Object.keys(today).length > 0} />
+      <Load skeleton={null}>
+        <News today={now.date} />
+      </Load>
       {shown.meal && (
         <Load skeleton={<Skeleton height="360px" />}>
           <MealList
@@ -153,6 +158,35 @@ function Countdowns({ today }: { today: string }) {
           <span className={css({ textStyle: "label-sm", color: "muted", lineClamp: "3" })}>{e.title}</span>
         </a>
       ))}
+    </section>
+  )
+}
+
+/** Announcements first seen in the last week; a closure matters before the menu does. */
+function News({ today }: { today: string }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const items = newAnnouncements(use(announcements()), today)
+  if (items.length === 0) return null
+  return (
+    <section className={css({ bg: "surface", rounded: "xl", boxShadow: "card", px: "4", pt: "4", pb: "1", display: "flex", flexDirection: "column" })}>
+      <h2 className={css({ display: "flex", alignItems: "center", gap: "2", textStyle: "label-md", fontWeight: "700" })}>
+        <Megaphone size={17} aria-hidden className={css({ color: "accent" })} />
+        {t.announcementTitle}
+      </h2>
+      <ul>
+        {items.map((a) => (
+          <li key={a.id} className={css({ borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+            <a href={a.url} target="_blank" rel="noreferrer" className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "2" })}>
+              <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+                <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35" })}>{a.title}</span>
+                <span className={css({ textStyle: "label-sm", color: "muted" })}>{t.announcedOn(dayMonthYear(a.date, lang))}</span>
+              </span>
+              <ExternalLink size={17} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
