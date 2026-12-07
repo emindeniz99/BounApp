@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { learnDishKeys } from "./api"
 import { nameKey, spellingKey } from "./favorites"
-import { type Photos, photoOf } from "./photos"
+import { PHOTO_DIR, type Photos, THUMB, photoOf, tileSources } from "./photos"
 
 const DIR = new URL("../../public/photos/", import.meta.url)
 const list: Photos = JSON.parse(readFileSync(new URL("photos.json", DIR), "utf8"))
@@ -42,6 +42,58 @@ describe("photos.json", () => {
     const shipped = readdirSync(DIR).filter((f) => f.endsWith(".webp")).sort()
     const named = [...new Set(entries.map(([, p]) => p.file))].sort()
     expect(named).toEqual(shipped)
+  })
+})
+
+// The photo view shows a tile per dish, two to a row; the 480 px copies keep
+// a day's tiles at under half the bytes of the full photos (scripts/thumbs.py).
+describe("photo view thumbnails", () => {
+  const THUMBS = new URL("thumb/", DIR)
+  /** A WebP's size from its header: the lossy (VP8), lossless (VP8L) or extended (VP8X) form. */
+  const size = (file: URL) => {
+    const b = readFileSync(file)
+    const chunk = b.toString("latin1", 12, 16)
+    if (chunk === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]
+    if (chunk === "VP8L") {
+      const bits = b.readUInt32LE(21)
+      return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1]
+    }
+    if (chunk === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]
+    throw new Error(`${file}: not a WebP`)
+  }
+
+  test("every photo has its small copy, and no copy outlives its photo (run scripts/thumbs.py after adding photos)", () => {
+    const shipped = readdirSync(DIR).filter((f) => f.endsWith(".webp")).sort()
+    const thumbs = readdirSync(THUMBS).filter((f) => f.endsWith(".webp")).sort()
+    expect(thumbs).toEqual(shipped)
+  })
+
+  test("the copies are the size the tiles are drawn at, so the frame and the photo agree", () => {
+    for (const f of readdirSync(THUMBS).filter((f) => f.endsWith(".webp"))) expect(size(new URL(f, THUMBS)), f).toEqual([THUMB.width, THUMB.height])
+  })
+
+  test("are smaller than the photos they stand for: the point of them is the data a phone saves", () => {
+    const bytes = (dir: URL) => readdirSync(dir).filter((f) => f.endsWith(".webp")).reduce((n, f) => n + readFileSync(new URL(f, dir)).length, 0)
+    expect(bytes(THUMBS)).toBeLessThan(bytes(DIR) / 2)
+  })
+})
+
+describe("tileSources", () => {
+  const photos: Photos = {
+    photos: { "ezogelin çorba": { file: "ezogelin-corba.webp", width: 800, height: 533, name: "Ezogelin Çorba", source: "", author: "A", license: "CC0", license_url: "", site: "commons" } },
+  }
+
+  test("tries the small copy first, then the full photo, so a photo added without its copy still shows", () => {
+    expect(tileSources(photos, "Ezogelin Çorba")).toEqual([`${PHOTO_DIR}thumb/ezogelin-corba.webp`, `${PHOTO_DIR}ezogelin-corba.webp`])
+  })
+
+  test("finds the photo whatever the menu's spelling, as the sheet does", () => {
+    expect(tileSources(photos, "EZOGELİN  ÇORBA")[0]).toBe(`${PHOTO_DIR}thumb/ezogelin-corba.webp`)
+  })
+
+  test("gives a dish without a photo nothing, so its tile shows the placeholder, never another dish's photo", () => {
+    expect(tileSources(photos, "Mercimek Çorba")).toEqual([])
+    expect(tileSources({ photos: {} }, "Ezogelin Çorba")).toEqual([])
   })
 })
 

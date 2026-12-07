@@ -63,3 +63,18 @@ export function photoOf(p: Photos, name: string): Photo | undefined {
 
 /** The photo's URL, from the file name the list gives. */
 export const photoUrl = (photo: Photo) => PHOTO_DIR + photo.file
+
+/** The 480 px copy (scripts/thumbs.py), for the menu's photo view: sharp at
+ * half a phone's width, at about 40% of the full photo's bytes. */
+export const THUMB = { width: 480, height: 320 }
+
+/**
+ * What a dish's tile in the photo view shows: the small copy of its photo,
+ * then the full photo if that copy is missing (a photo added without
+ * running scripts/thumbs.py), then the placeholder. Never another dish's
+ * photo: a dish without one gets the placeholder.
+ */
+export function tileSources(p: Photos, name: string): string[] {
+  const photo = photoOf(p, name)
+  return photo ? [`${PHOTO_DIR}thumb/${photo.file}`, photoUrl(photo)] : []
+}

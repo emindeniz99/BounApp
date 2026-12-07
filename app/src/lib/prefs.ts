@@ -11,10 +11,11 @@ export type Prefs = {
   filters: Filters // on every meal list, Bugün and Menü alike
   autoCampus: boolean // pick the campus from the phone's location (lib/locate.ts); a manual pick turns it off
   vegan: boolean // the vegan (or, on old days, vegetarian) dish leads each meal's list (lib/meal.ts)
+  mealView: "list" | "photos" // how an open meal shows its dishes, Bugün and Menü alike (ui/Meal.tsx)
 }
 
 const KEY = "boun.app:prefs"
-const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS, autoCampus: false, vegan: false }
+const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS, autoCampus: false, vegan: false, mealView: "list" }
 
 function read(): Prefs {
   try {
