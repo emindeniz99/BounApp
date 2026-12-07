@@ -10,7 +10,7 @@ import json
 
 import pytest
 
-from job import announcements, events, menu, net, run
+from job import announcements, events, films, menu, net, run
 from job.files import dump
 from job.tests.fakes import NOW, Site
 
@@ -18,6 +18,11 @@ from job.tests.fakes import NOW, Site
 @pytest.fixture(autouse=True)
 def all_pages_in_one_run(monkeypatch):
     monkeypatch.setattr(menu, "MAX_PAGES", 1000)
+
+
+@pytest.fixture(autouse=True)
+def no_tmdb_token(monkeypatch):
+    monkeypatch.delenv("TMDB_TOKEN", raising=False)  # a developer's token must not reach the fake site
 
 
 def go(data, site=None):
@@ -185,6 +190,18 @@ def test_status_shows_one_short_line_per_error_without_the_runner_path(tmp_path,
     error = go(tmp_path)["sources"]["academic"]["error"]
     assert error == "OSError: cannot read <data>/academic.json"
     assert "detail detail" in capsys.readouterr().err
+
+
+def test_films_cover_the_months_the_app_shows_and_a_broken_lookup_costs_only_films(tmp_path):
+    status = go(tmp_path)
+    # December's six films; five are on Wikidata, the Turkish one is not.
+    assert status["sources"]["films"] == {"ok": True, "url": films.SPARQL, "items": 5}
+    shown = read(tmp_path, "films.json")["films"]
+    assert len(shown) == 6 and "KEHANET / SACRIFICE" not in shown  # November's only
+    before = files(tmp_path)["films.json"]
+    status = go(tmp_path, Site(broken=[films.EDITOR_PAGE]))
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"films"}
+    assert files(tmp_path)["films.json"] == before
 
 
 def test_menu_failure_still_writes_cinema_and_academic_and_reports_it(tmp_path):

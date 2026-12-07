@@ -2,8 +2,8 @@
 // announcement, then what comes next, the next shuttle on the student's
 // route, the campus weather, the next two dates on the academic calendar
 // and tonight's SineBU films.
-import { Clapperboard, ExternalLink, Megaphone } from "lucide-react"
-import { use } from "react"
+import { ChevronRight, Clapperboard, ExternalLink, Megaphone } from "lucide-react"
+import { Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
@@ -16,6 +16,8 @@ import { Load, Skeleton } from "../ui/Load"
 import { MealList } from "../ui/Meal"
 import { NextShuttle } from "../ui/Shuttle"
 import { Weather } from "../ui/Weather"
+
+const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
 
 const overline = css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })
 const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
@@ -195,7 +197,9 @@ function News({ today }: { today: string }) {
 
 function Tonight({ today }: { today: string }) {
   const t = useStrings()
-  const films = (use(cinema(today.slice(0, 7)))?.screenings ?? []).filter((s) => s.date === today)
+  const month = use(cinema(today.slice(0, 7)))?.screenings ?? []
+  const films = month.filter((s) => s.date === today)
+  const [open, setOpen] = useState<string | null>(null)
   if (films.length === 0) return null
   return (
     <section className={css({ bg: "surface", rounded: "xl", boxShadow: "card", p: "4", display: "flex", flexDirection: "column", gap: "2" })}>
@@ -203,14 +207,25 @@ function Tonight({ today }: { today: string }) {
         <Clapperboard size={17} aria-hidden className={css({ color: "accent" })} />
         {t.tonight}
       </h2>
-      <ul className={css({ display: "flex", flexDirection: "column", gap: "1.5" })}>
+      <ul className={css({ display: "flex", flexDirection: "column" })}>
         {films.map((f) => (
-          <li key={f.date + f.time + f.title} className={css({ display: "flex", gap: "3", textStyle: "body-md" })}>
-            <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{f.time}</span>
-            <span>{f.title}</span>
+          <li key={f.date + f.time + f.title}>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setOpen(f.title)}
+              className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })}
+            >
+              <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{f.time}</span>
+              <span className={css({ flex: "1", minWidth: "0" })}>{f.title}</span>
+              <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+            </button>
           </li>
         ))}
       </ul>
+      <Suspense fallback={null}>
+        <FilmSheet title={open} screenings={month} today={today} onClose={() => setOpen(null)} />
+      </Suspense>
     </section>
   )
 }

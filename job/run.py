@@ -5,6 +5,7 @@ the 2019-2026 archive. The job writes there:
 
 - days/YYYY/YYYY-MM-DD.json   menus from the cafeteria feed (menu.py)
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
+- films.json                  facts and links per SineBU film (films.py)
 - academic.json, academic.ics upcoming academic dates (academic.py)
 - shuttle.json                mekik routes and departures (shuttle.py)
 - iett.json                   İETT 59RK and 59HS planned departures (iett.py)
@@ -32,7 +33,7 @@ import os
 import sys
 import time
 
-from job import academic, announcements, cinema, dishes, events, iett, menu, net, shuttle
+from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -117,6 +118,19 @@ def run_cinema(store, get, today):
     return sum(f != "-" for _, shows in program.values() for f in shows.values())
 
 
+def run_films(store, get, today):
+    """The films of this and next month's cinema files, as the app shows them."""
+    shown = []
+    for month in (today.replace(day=1), (today.replace(day=1) + datetime.timedelta(days=31)).replace(day=1)):
+        for s in (store.read(f"cinema/{month:%Y-%m}.json") or {}).get("screenings", []):
+            if s["title"] not in shown:
+                shown.append(s["title"])
+    doc, errors = films.update(get, store.read("films.json"), shown, films.fetch_credits(get), today, films.token())
+    store.write("films.json", doc, "films.schema.json")
+    matched = sum("wikidata" in doc["films"][t] for t in shown)
+    return outcome(films.SPARQL, matched, errors)
+
+
 def run_academic(store, get, today):
     doc = academic.document(academic.fetch(get, today), today)
     store.write("academic.json", doc, "academic.schema.json")  # validated before the feed is written
@@ -181,6 +195,10 @@ def run(data, get=None, now=None, sleep=time.sleep):
         sources["iett"] = run_iett(store, get, today)
     except Exception as e:
         sources["iett"] = outcome(iett.TIMES, errors=[failure(e)])
+    try:
+        sources["films"] = run_films(store, get, today)
+    except Exception as e:
+        sources["films"] = outcome(films.SPARQL, errors=[failure(e)])
     try:
         sources["announcements"] = run_announcements(store, get, today, sleep)
     except Exception as e:

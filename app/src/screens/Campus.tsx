@@ -3,8 +3,8 @@
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites.
-import { CalendarPlus } from "lucide-react"
-import { use, useState } from "react"
+import { CalendarPlus, ChevronRight } from "lucide-react"
+import { Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
@@ -23,6 +23,9 @@ import { card } from "../ui/Meal"
 import { ShuttleSection } from "../ui/Shuttle"
 import { tapTarget } from "../ui/target"
 
+// The sheet (and Base UI's drawer) is not needed for the first paint.
+const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
+
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
 
@@ -32,6 +35,7 @@ const h2 = css({ textStyle: "title-md" })
 const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
+const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
 
 export function Campus() {
   const t = useStrings()
@@ -196,23 +200,28 @@ function Cinema({ today }: { today: string }) {
   const files = [cinema(month), cinema(nextMonth(month))] as const
   const thisMonth = use(files[0])
   const following = use(files[1])
-  const days = screeningDays([...(thisMonth?.screenings ?? []), ...(following?.screenings ?? [])])
+  const all = [...(thisMonth?.screenings ?? []), ...(following?.screenings ?? [])]
+  const days = screeningDays(all)
   const coming = days.filter((d) => d.date >= today)
   const earlier = days.filter((d) => d.date < today)
+  const [open, setOpen] = useState<string | null>(null)
 
   return (
     <>
-      {coming.length === 0 ? <p className={hint}>{t.noScreenings}</p> : <Program days={coming} today={today} />}
+      {coming.length === 0 ? <p className={hint}>{t.noScreenings}</p> : <Program days={coming} today={today} onOpen={setOpen} />}
       {earlier.length > 0 && (
         <Fold label={t.earlierThisMonth(earlier.length)}>
-          <Program days={earlier} today={today} />
+          <Program days={earlier} today={today} onOpen={setOpen} />
         </Fold>
       )}
+      <Suspense fallback={null}>
+        <FilmSheet title={open} screenings={all} today={today} onClose={() => setOpen(null)} />
+      </Suspense>
     </>
   )
 }
 
-function Program({ days, today }: { days: ScreeningDay[]; today: string }) {
+function Program({ days, today, onOpen }: { days: ScreeningDay[]; today: string; onOpen: (title: string) => void }) {
   const t = useStrings()
   const { lang } = usePrefs()
   return (
@@ -225,14 +234,18 @@ function Program({ days, today }: { days: ScreeningDay[]; today: string }) {
               {longDate(d.date, lang)}
               {isToday && <span className={badge}>{t.today}</span>}
             </h3>
-            <ul className={css({ display: "flex", flexDirection: "column", gap: "1", pb: "3" })}>
+            <ul className={css({ display: "flex", flexDirection: "column", pb: "2" })}>
               {d.screenings.map((s) => (
-                <li key={(s.time ?? "") + s.title} className={css({ display: "flex", gap: "3", textStyle: "body-md" })}>
-                  <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{s.time ?? ""}</span>
-                  <span className={css({ flex: "1", minWidth: "0" })}>
-                    {s.title}
-                    {s.minutes ? <span className={css({ color: "muted" })}> · {t.minutes(s.minutes)}</span> : null}
-                  </span>
+                <li key={(s.time ?? "") + s.title}>
+                  {/* Opens the film sheet; a 44px row, as every tap target. */}
+                  <button type="button" aria-haspopup="dialog" onClick={() => onOpen(s.title)} className={filmRow}>
+                    <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{s.time ?? ""}</span>
+                    <span className={css({ flex: "1", minWidth: "0" })}>
+                      {s.title}
+                      {s.minutes ? <span className={css({ color: "muted" })}> · {t.minutes(s.minutes)}</span> : null}
+                    </span>
+                    <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+                  </button>
                 </li>
               ))}
             </ul>
