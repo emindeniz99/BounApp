@@ -4,7 +4,7 @@ import { Clapperboard } from "lucide-react"
 import { use } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { academic, cinema, day, dishIds } from "../lib/api"
+import { academic, catalog, cinema, day, dishIds, dishName, entryOf } from "../lib/api"
 import { addDays, daysBetween, longDate, weekdayOf } from "../lib/dates"
 import { MEALS, type Meal, type Serving, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
@@ -111,8 +111,14 @@ function Later({ after, date, campus, weekday }: { after: Meal; date: string; ca
 }
 
 function LaterCard({ date, meal, label, window }: { date: string; meal: Meal; label: string; window: string }) {
+  const { lang } = usePrefs()
   const d = use(day(date))
-  const names = d ? dishIds(d, meal, "standard").map((id) => d.dishes[id]).filter((x) => x && (x.category === "soup" || x.category === "main")).map((x) => x!.name) : []
+  const cat = use(catalog()) ?? { dishes: {} }
+  const names = d
+    ? dishIds(d, meal, "standard")
+        .filter((id) => d.dishes[id]?.category === "soup" || d.dishes[id]?.category === "main")
+        .map((id) => dishName({ name: d.dishes[id]!.name, name_en: entryOf(cat, id)?.name_en }, lang))
+    : []
   return (
     <section className={css({ bg: "surface", rounded: "xl", boxShadow: "card", p: "4", display: "flex", flexDirection: "column", gap: "1" })}>
       <div className={css({ display: "flex", justifyContent: "space-between" })}>

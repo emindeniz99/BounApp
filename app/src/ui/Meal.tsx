@@ -7,8 +7,9 @@ import { use, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, type Day, type Variant, catalog, day, dishIds, entryOf } from "../lib/api"
+import { type Category, type Day, type Variant, catalog, day, dishIds, dishName, entryOf } from "../lib/api"
 import type { Meal } from "../lib/hours"
+import { usePrefs } from "../lib/prefs"
 import { DishSheet } from "./DishSheet"
 import { hint } from "./Load"
 
@@ -81,7 +82,14 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
               {t.veganNote}
             </p>
           )}
-          <DishList day={d} ids={dishIds(d, meal, variant)} breakfast={breakfast} isNew={(id) => !breakfast && entryOf(cat, id)?.first_served === date} onOpen={setOpenId} />
+          <DishList
+            day={d}
+            ids={dishIds(d, meal, variant)}
+            breakfast={breakfast}
+            isNew={(id) => !breakfast && entryOf(cat, id)?.first_served === date}
+            englishName={(id) => entryOf(cat, id)?.name_en}
+            onOpen={setOpenId}
+          />
         </>
       )}
       <DishSheet
@@ -94,8 +102,9 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
   )
 }
 
-function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: string[]; breakfast: boolean; isNew: (id: string) => boolean; onOpen: (id: string) => void }) {
+function DishList({ day, ids, breakfast, isNew, englishName, onOpen }: { day: Day; ids: string[]; breakfast: boolean; isNew: (id: string) => boolean; englishName: (id: string) => string | undefined; onOpen: (id: string) => void }) {
   const t = useStrings()
+  const { lang } = usePrefs()
   return (
     <ul className={card}>
       {ids.map((id, i) => {
@@ -114,7 +123,7 @@ function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: strin
               </span>
               <span className={css({ flex: "1", minWidth: "0" })}>
                 <span className={css({ display: "flex", alignItems: "center", gap: "1.5", textStyle: "body-md", fontWeight: "600" })}>
-                  {dish.name}
+                  {dishName({ name: dish.name, name_en: englishName(id) }, lang)}
                   {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
                 </span>
                 <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>

@@ -4,10 +4,10 @@ import { around, breakfastOn, fold, onThisDay, perYear, search, servedOn, top } 
 
 const all: All = {
   dishes: {
-    "1": { name: "Saray Çorba", category: "soup", first_served: "2019-01-05", last_served: "2026-12-09", times_served: 3 },
-    "36": { name: "Süzme Mercimek Çorba", category: "soup", first_served: "2019-04-01", last_served: "2026-12-07", times_served: 131 },
-    "1318": { name: "Et Haşlama", category: "main", first_served: "2025-09-19", last_served: "2026-12-07", times_served: 2 },
-    "60": { name: "İmam Bayıldı", category: "main", first_served: "2025-01-01", last_served: "2025-01-01", times_served: 1 },
+    "1": { name: "Saray Çorba", name_en: "Saray Soup (chicken and yogurt)", category: "soup", first_served: "2019-01-05", last_served: "2026-12-09", times_served: 3 },
+    "36": { name: "Süzme Mercimek Çorba", name_en: "Strained Lentil Soup", category: "soup", first_served: "2019-04-01", last_served: "2026-12-07", times_served: 131 },
+    "1318": { name: "Et Haşlama", name_en: "Boiled Meat", category: "main", first_served: "2025-09-19", last_served: "2026-12-07", times_served: 2 },
+    "60": { name: "İmam Bayıldı", name_en: "İmam Bayıldı (aubergine in olive oil)", category: "main", first_served: "2025-01-01", last_served: "2025-01-01", times_served: 1 },
     "50": { name: "İskender", category: "main", first_served: "2024-12-07", last_served: "2024-12-07", times_served: 1 },
     "870": { name: "Siyah Zeytin", category: "extra", first_served: "2026-10-27", last_served: "2026-12-08", times_served: 40 },
   },
@@ -32,6 +32,26 @@ describe("search", () => {
   test("puts a match at a word's start before a more served one inside a word", () => {
     // "im" starts "İmam Bayıldı" (served once) and sits inside "Mercimek" (served 131 times).
     expect(search(all, "im")).toEqual(["60", "36"])
+  })
+
+  test("finds a dish by its English name, and by its Turkish one whatever the interface language", () => {
+    // An exchange student types English; the board in the cafeteria shows Turkish.
+    expect(search(all, "lentil")).toEqual(["36"])
+    expect(search(all, "soup")).toEqual(["36", "1"])
+    expect(search(all, "mercimek")).toEqual(["36"])
+  })
+
+  test("a word that opens an English gloss counts as a word's start", () => {
+    // "red" opens "(red lentil)" and sits inside "Shredded", which was served more.
+    const glossed: All = {
+      dishes: {
+        "7": { name: "Antep Çorba", name_en: "Antep Soup (red lentil)", category: "soup", times_served: 2 },
+        "8": { name: "Tavuk Tirit", name_en: "Shredded Chicken", category: "main", times_served: 50 },
+      },
+      days: {},
+      screenings: [],
+    }
+    expect(search(glossed, "red")).toEqual(["7", "8"])
   })
 
   test("an empty query finds nothing rather than everything", () => {

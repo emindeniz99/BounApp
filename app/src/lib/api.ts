@@ -1,6 +1,7 @@
 // Reading /api/v2 (the data branch, published with the site). Each file is
 // fetched once per visit; React's use() reads the cached promise, so a
 // screen suspends until its file arrives and the skeleton shows meanwhile.
+import type { Prefs } from "./prefs"
 
 export type Category = "soup" | "main" | "side" | "extra"
 export type Variant = "standard" | "vegan" | "package" | "vegetarian"
@@ -12,7 +13,7 @@ export type Day = {
   meals: Partial<Record<"breakfast" | "lunch" | "dinner", Partial<Record<Variant, string[]>>>>
   dishes: Record<string, Dish>
 }
-export type CatalogDish = Dish & { allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
+export type CatalogDish = Dish & { name_en?: string; allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
 // One entry per dish under its current id; a day file may use an older id,
 // which "aliases" maps to it (the new site renumbered every dish in 2026-10).
 export type Catalog = { dishes: Record<string, CatalogDish>; aliases?: Record<string, string> }
@@ -51,6 +52,11 @@ export const all = () => load<All>("all.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]
+
+/** The name to show: the English one in English when the catalog has it, else the university's own.
+ * Day files carry no English names; pass name_en from the dish's catalog entry (entryOf). */
+export const dishName = (dish: { name: string; name_en?: string }, lang: Prefs["lang"]): string =>
+  (lang === "en" && dish.name_en) || dish.name
 
 /** A meal's dish ids for a variant. Breakfast has only the standard list. */
 export function dishIds(d: Day, meal: keyof Day["meals"], variant: Variant): string[] {
