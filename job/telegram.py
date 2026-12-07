@@ -48,8 +48,9 @@ ISTANBUL = zoneinfo.ZoneInfo("Europe/Istanbul")
 HEADINGS = {"lunch": "ÖĞLE", "dinner": "AKŞAM"}
 
 
-def meal_text(day, meal):
-    """The lines for one meal, or None when the day has no standard menu for it."""
+def meal_groups(day, meal):
+    """[(category, names)] for one meal, soup to extra, non-empty groups only;
+    None when the day has no standard menu for it. job/push.py shares it."""
     variants = day["meals"].get(meal) or {}
     standard = variants.get("standard") or []
     if not standard:
@@ -63,11 +64,17 @@ def meal_text(day, meal):
     alternatives = [n for n in names(variants.get("vegan") or [], "main") if n not in mains]
     if mains and alternatives:
         mains[-1] += f" (Alternatif: {', '.join(alternatives)})"
-    lines = [HEADINGS[meal]]
-    for group in (names(standard, "soup"), mains, names(standard, "side"), names(standard, "extra")):
-        if group:
-            lines.append(", ".join(group))
-    return "\n".join(lines)
+    groups = [("soup", names(standard, "soup")), ("main", mains), ("side", names(standard, "side"))]
+    groups.append(("extra", names(standard, "extra")))
+    return [(category, group) for category, group in groups if group]
+
+
+def meal_text(day, meal):
+    """The lines for one meal, or None when the day has no standard menu for it."""
+    groups = meal_groups(day, meal)
+    if groups is None:
+        return None
+    return "\n".join([HEADINGS[meal], *(", ".join(group) for _, group in groups)])
 
 
 def message(day, meals):

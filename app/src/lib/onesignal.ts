@@ -21,7 +21,7 @@
 //
 // Loaded on boun.app only (OneSignal's app accepts no other origin), after
 // the page has loaded, like lib/trackers.ts.
-import { useSyncExternalStore } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 
 const APP_ID = "16a94c8d-5853-4ef9-b16e-a46f7d509fc2"
 const SDK = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
@@ -34,6 +34,9 @@ type OneSignalApi = {
     addEventListener(event: "permissionChange", listener: () => void): void
   }
   User: {
+    addTags(tags: Record<string, string>): void
+    removeTags(keys: string[]): void
+    getTags(): Record<string, string>
     PushSubscription: {
       optedIn?: boolean
       optIn(): Promise<void>
@@ -112,4 +115,55 @@ export function usePushState(): PushState | null {
     },
     () => state,
   )
+}
+
+// Favorite-dish alerts, prepared but off. When on, a subscribed student's
+// favorites become OneSignal tags, and job/push.py --favorites sends one push
+// per dish served today to the subscribers with that dish's tag (a filter on
+// the tag, OneSignal's create-message "filters"). Turning it on sends the
+// favorites to OneSignal, so the line in lib/prefs.ts saying they never leave
+// the phone must change with it; the hash in the tag key hides nothing, as
+// anyone can hash every dish name.
+//
+// Tags: User.addTags, removeTags and getTags of the v16 SDK
+// (https://documentation.onesignal.com/docs/en/web-sdk-reference#tags). The
+// free plan allows 6 tags per user (https://onesignal.com/pricing), and an
+// addTags over the limit fails silently and whole: a user at the limit gets
+// no new tag until one is removed in an earlier request
+// (https://documentation.onesignal.com/docs/en/add-user-data-tags#faq). So one
+// tag per favorite, the 6 added last, and removals before additions.
+export const favoriteAlerts = false
+export const FAVORITE_TAG_LIMIT = 6
+const TAG_PREFIX = "fav_"
+
+/**
+ * The tag key for a favorite's name key (lib/favorites.ts nameKey): "fav_"
+ * and the FNV-1a 32-bit hash of its UTF-8 bytes in hex, as job/push.py
+ * favorite_tag computes it. Short and ASCII, because OneSignal documents no
+ * limit on a tag key's length or characters. The value is "1"; the job asks
+ * only whether the tag exists.
+ */
+export function favoriteTag(key: string): string {
+  let h = 0x811c9dc5
+  for (const byte of new TextEncoder().encode(key)) h = Math.imul(h ^ byte, 0x01000193) >>> 0
+  return TAG_PREFIX + h.toString(16).padStart(8, "0")
+}
+
+/** The tags to remove and add so the user's favorite tags match the favorites; other tags are left alone. */
+export function favoriteTagChanges(favorites: readonly string[], tags: Record<string, string>): { remove: string[]; add: Record<string, string> } {
+  const wanted = new Set(favorites.slice(-FAVORITE_TAG_LIMIT).map(favoriteTag))
+  const remove = Object.keys(tags).filter((k) => k.startsWith(TAG_PREFIX) && !wanted.has(k))
+  const add = Object.fromEntries([...wanted].filter((k) => !(k in tags)).map((k) => [k, "1"]))
+  return { remove, add }
+}
+
+/** Keeps the favorite tags in step while push is on; does nothing while favoriteAlerts is off. */
+export function useFavoriteTags(favorites: readonly string[]) {
+  const push = usePushState()
+  useEffect(() => {
+    if (!favoriteAlerts || push !== "on" || !api) return
+    const { remove, add } = favoriteTagChanges(favorites, api.User.getTags())
+    if (remove.length) api.User.removeTags(remove)
+    if (Object.keys(add).length) api.User.addTags(add)
+  }, [favorites, push])
 }

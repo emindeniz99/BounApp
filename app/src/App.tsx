@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Route, Routes } from "react-router"
+import { useFavoriteTags } from "./lib/onesignal"
 import { usePrefs } from "./lib/prefs"
 import { useTheme } from "./lib/theme"
 import { Campus } from "./screens/Campus"
@@ -10,7 +11,8 @@ import { Shell } from "./ui/Shell"
 
 export function App() {
   useTheme()
-  const { lang } = usePrefs()
+  const { lang, favorites } = usePrefs()
+  useFavoriteTags(favorites)
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])

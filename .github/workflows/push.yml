@@ -1,0 +1,65 @@
+# Sends today's menu as a OneSignal web push (job/push.py), replacing the
+# old AWS Lambda. The App API key lives in the "push" environment, which
+# only master may use.
+#
+# A manual run prints the notification and checks the key and segment
+# without sending, unless "post" is ticked. The schedule (11:15 lunch and
+# dinner, 16:45 dinner, Istanbul time, as the old page promised its
+# subscribers) is added once the old Lambda is confirmed stopped, so nothing
+# sends twice; then add push.yml to the keepalive job in data.yml. Istanbul
+# is UTC+3 all year:
+#
+#   schedule:
+#     - cron: "15 8 * * *"   # 11:15 Istanbul: lunch and dinner
+#     - cron: "45 13 * * *"  # 16:45 Istanbul: dinner
+#
+# with MEALS: ${{ inputs.meals || (github.event.schedule == '45 13 * * *' && 'dinner') || 'lunch,dinner' }}
+# and POST: ${{ inputs.post || github.event_name == 'schedule' }}.
+name: push
+
+on:
+  workflow_dispatch:
+    inputs:
+      meals:
+        description: Meals to send
+        type: choice
+        options: ["lunch,dinner", "dinner"]
+        default: "lunch,dinner"
+      post:
+        description: Send to subscribers (off checks the key and prints only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: push
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Fetch the data branch
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add --detach "$RUNNER_TEMP/data" FETCH_HEAD
+      - name: Send
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+          MEALS: ${{ inputs.meals }}
+          POST: ${{ inputs.post }}
+        run: |
+          set -euo pipefail
+          send=()
+          if [ "$POST" = true ]; then send=(--post); fi
+          python -m job.push --data "$RUNNER_TEMP/data" --meals "$MEALS" "${send[@]}"
