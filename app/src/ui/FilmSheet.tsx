@@ -2,16 +2,19 @@
 // The program gives the title and the screenings; films.json (lib/films.ts)
 // adds what is known: year, director, runtime, genres, overview, a poster
 // beside the title, and links out. The sheet opens at once with what the
-// program says and fills in when films.json arrives.
+// program says and fills in when films.json arrives. The archive (Kampüs,
+// ?view=sinebu) opens it for a film of any year, with every spelling of its
+// title.
 import { Drawer } from "@base-ui/react/drawer"
 import { ExternalLink, Search, X } from "lucide-react"
 import { Suspense, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import type { Screening } from "../lib/api"
-import { longDate } from "../lib/dates"
+import { dayMonthYear, longDate } from "../lib/dates"
 import { type FilmFacts, type LinkKey, film, films, screeningsOf } from "../lib/films"
 import { usePrefs } from "../lib/prefs"
+import { stripMarker } from "../lib/sinebu"
 import { Sheet } from "./Sheet"
 
 const action = css({
@@ -27,7 +30,8 @@ const action = css({
 })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
 
-type Props = { title: string; screenings: readonly Screening[]; today: string }
+/** titles: every program spelling of the film (the archive groups them); just the title when left out. */
+type Props = { title: string; titles?: readonly string[]; screenings: readonly Screening[]; today: string }
 
 /** screenings: every screening the screen has read; the sheet picks the film's own. */
 export function FilmSheet({ title, onClose, ...rest }: Omit<Props, "title"> & { title: string | null; onClose: () => void }) {
@@ -45,14 +49,15 @@ export function FilmSheet({ title, onClose, ...rest }: Omit<Props, "title"> & { 
 
 function WithFacts(props: Props) {
   const all = use(films())
-  return <Body {...props} facts={all?.films[props.title]} />
+  const facts = [props.title, ...(props.titles ?? [])].map((t) => all?.films[t]).find(Boolean)
+  return <Body {...props} facts={facts} />
 }
 
-function Body({ title, screenings, today, facts }: Props & { facts: FilmFacts | undefined }) {
+function Body({ title, titles, screenings, today, facts }: Props & { facts: FilmFacts | undefined }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const f = film(title, facts, lang)
-  const days = screeningsOf(title, screenings)
+  const days = screeningsOf(titles ?? title, screenings)
   const line = [f.year, f.directors.length > 0 && t.directedBy(f.directors), f.minutes && t.minutes(f.minutes)].filter(Boolean).join(" · ")
   const label: Record<LinkKey, string> = { google: t.google, imdb: "IMDb", letterboxd: "Letterboxd", tmdb: "TMDB" }
 
@@ -100,11 +105,23 @@ function Body({ title, screenings, today, facts }: Props & { facts: FilmFacts | 
                   "&[data-past]": { color: "muted", fontWeight: "500" },
                 })}
               >
-                <span className={css({ flex: "1", display: "flex", alignItems: "center", gap: "2" })}>
-                  {longDate(d.date, lang)}
-                  {d.date === today && <span className={badge}>{t.today}</span>}
+                <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
+                  <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+                    {d.date.slice(0, 4) === today.slice(0, 4) ? longDate(d.date, lang) : dayMonthYear(d.date, lang)}
+                    {d.date === today && <span className={badge}>{t.today}</span>}
+                  </span>
+                  {/* The program's own words for a special screening: a series, a talk. */}
+                  {[...new Set(d.shows.flatMap((s) => stripMarker(s.title).note ?? []))].map((note) => (
+                    <span key={note} className={css({ textStyle: "label-sm", fontWeight: "500", color: "muted" })}>
+                      {note}
+                    </span>
+                  ))}
                 </span>
-                <span className={css({ fontVariantNumeric: "tabular-nums" })}>{d.times.join(" · ")}</span>
+                <span className={css({ fontVariantNumeric: "tabular-nums" })}>
+                  {d.shows
+                    .flatMap((s) => s.time ?? [])
+                    .join(" · ")}
+                </span>
               </li>
             ))}
           </ul>

@@ -2,9 +2,10 @@
 // the next university events,
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
-// buses, and the university's sites.
-import { CalendarPlus, ChevronRight } from "lucide-react"
+// buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
+import { CalendarPlus, ChevronRight, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
+import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
@@ -25,6 +26,8 @@ import { tapTarget } from "../ui/target"
 
 // The sheet (and Base UI's drawer) is not needed for the first paint.
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
+// The archive reads all.json (150 KB compressed), so it loads only when opened.
+const SinebuArchive = lazy(() => import("../ui/SinebuArchive").then((m) => ({ default: m.SinebuArchive })))
 
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
@@ -40,6 +43,14 @@ const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "1
 export function Campus() {
   const t = useStrings()
   const { date: today } = useNow()
+  const [params] = useSearchParams()
+  if (params.get("view") === "sinebu") {
+    return (
+      <Suspense fallback={<Skeleton height="640px" />}>
+        <SinebuArchive />
+      </Suspense>
+    )
+  }
   return (
     <div className={stack}>
       <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.campus}</h1>
@@ -67,6 +78,15 @@ export function Campus() {
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
+        <Link
+          to="?view=sinebu"
+          state={{ fromCampus: true }}
+          className={css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })}
+        >
+          <History size={17} aria-hidden />
+          <span className={css({ flex: "1" })}>{t.sinebuArchive}</span>
+          <ChevronRight size={18} aria-hidden />
+        </Link>
       </section>
 
       <Load skeleton={null}>

@@ -60,8 +60,21 @@ test("a film's screenings are grouped by day in order, other films left out", ()
     { date: "2026-12-05", time: "16:15", title: "AKIRA" },
     { date: "2026-12-05", time: "13:30", title: "EN SEVDİĞİM / THE BELOVED" },
   ]
-  expect(screeningsOf("AKIRA", screenings)).toEqual([
-    { date: "2026-12-04", times: ["19:00"] },
-    { date: "2026-12-05", times: ["16:15", "21:30"] },
+  expect(screeningsOf("AKIRA", screenings).map((d) => [d.date, d.shows.map((s) => s.time)])).toEqual([
+    ["2026-12-04", ["19:00"]],
+    ["2026-12-05", ["16:15", "21:30"]],
+  ])
+})
+
+test("an archive film's screenings take in every spelling the programs used", () => {
+  const screenings = [
+    { date: "2019-12-27", title: "EMA" },
+    { date: "2019-12-18", time: "19:00", title: "BAŞKA ÇARŞAMBA - EMA" },
+    { date: "2019-12-27", title: "EMA" },
+    { date: "2019-12-28", title: "LITTLE JOE" },
+  ]
+  expect(screeningsOf(["BAŞKA ÇARŞAMBA - EMA", "EMA"], screenings).map((d) => [d.date, d.shows.length])).toEqual([
+    ["2019-12-18", 1],
+    ["2019-12-27", 2],
   ])
 })
