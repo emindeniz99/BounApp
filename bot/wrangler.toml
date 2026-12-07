@@ -1,0 +1,24 @@
+# The boun.app Telegram bot (README.md). No account id here: wrangler takes
+# the account from `wrangler login`. The two secrets are set with
+# `wrangler secret put` and are never in this file:
+#   TELEGRAM_BOT_TOKEN       the bot's token from @BotFather
+#   TELEGRAM_WEBHOOK_SECRET  the secret_token given to setWebhook
+name = "boun-app-bot"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Served at bot.boun.app: the Cache API works on a custom domain, and
+# boun.app's zone is already on Cloudflare. No workers.dev URL.
+workers_dev = false
+routes = [{ pattern = "bot.boun.app", custom_domain = true }]
+
+# Workers Logs keeps the bot's own lines (command and chat type). Traces
+# stay off: a trace records each subrequest's URL, and sendMessage's URL
+# holds the bot token. Invocation logs stay off too; the bot's lines say
+# what happened.
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[observability.traces]
+enabled = false

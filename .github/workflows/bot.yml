@@ -1,0 +1,44 @@
+# Checks the Telegram bot (bot/, a Cloudflare Worker): typecheck, tests and
+# a wrangler dry run that bundles it. The owner deploys by hand
+# (bot/README.md); nothing here deploys or holds a Cloudflare token.
+name: bot
+
+on:
+  push:
+    branches-ignore: [data]
+    paths: [bot/**, job/telegram.py, .github/workflows/bot.yml]
+  pull_request:
+    paths: [bot/**, job/telegram.py, .github/workflows/bot.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bot
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: bot/.tool-versions
+          package-manager-cache: false
+      # The tests compare the bot's menu text with job/telegram.py's.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # pnpm's exact version is package.json's packageManager, as in beta.yml.
+      - name: Install pnpm and the dependencies
+        run: | # zizmor: ignore[adhoc-packages]
+          npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
+          pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm run build
