@@ -130,11 +130,11 @@ def paths(schema_files):
         "/academic.json": json_file(
             "getAcademic", "Academic dates, past ones kept",
             "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr), past dates "
-            "included: a date the calendar no longer lists stays, with the days it was first and last seen there. " + FRESH,
+            "included: a date the calendar removes before it ends stays, with gone_since. " + FRESH,
             "Academic"),
         "/academic.ics": text_file(
             "getAcademicCalendar", "Academic dates as iCalendar",
-            "The same dates as academic.json as a calendar feed to subscribe to: all-day events, "
+            "The same dates as academic.json as a calendar feed to subscribe to: all-day events, a removed date cancelled, "
             "Europe/Istanbul as the calendar's zone. " + FRESH,
             "text/calendar"),
         "/sinebu.ics": text_file(

@@ -15,6 +15,7 @@ import re
 import pytest
 
 from job import academic
+from job.files import dump
 from job.tests.fakes import TODAY, fixture
 
 
@@ -52,19 +53,26 @@ def listing(items, day):
     return [x for x in items if x["end_date"][:10] >= day.isoformat()]
 
 
-def test_a_period_that_ended_stays_with_the_last_day_the_source_listed_it(items):
+def test_a_period_that_ended_stays_as_it_was(items):
     # The evaluation period ran 2026-11-30 to 12-11. From 12-12 on the source
-    # no longer lists it; the file keeps it, as a calendar subscriber needs.
+    # no longer lists it; the file keeps it, as a calendar subscriber needs,
+    # and an entry that simply ended gains nothing.
     doc = None
     for day in (TODAY, datetime.date(2026, 12, 11), datetime.date(2026, 12, 12), datetime.date(2026, 12, 20)):
         doc = academic.document(listing(items, day), doc, day)
     period = next(e for e in doc["events"] if e["url"].endswith("/13095"))
-    assert (period["start"], period["end"]) == ("2026-11-30", "2026-12-11")
-    assert (period["first_seen"], period["last_seen"]) == ("2026-12-07", "2026-12-11")
-    # Nothing is dropped: every entry of the first day is still there, and one still listed was seen today.
-    assert len(doc["events"]) == len(academic.document(items, None, TODAY)["events"])
-    spring = next(e for e in doc["events"] if e["title"] == period["title"] and e["start"] == "2027-04-12")
-    assert (spring["first_seen"], spring["last_seen"]) == ("2026-12-07", "2026-12-20")
+    first = academic.document(items, None, TODAY)
+    assert period == next(e for e in first["events"] if e["url"].endswith("/13095"))
+    assert period["first_seen"] == "2026-12-07" and "gone_since" not in period
+    # Nothing is dropped, nothing is marked gone.
+    assert doc == first
+
+
+def test_a_run_that_finds_the_same_dates_writes_the_same_bytes(items):
+    # A daily rewrite would put a data commit on every day for nothing.
+    first = academic.document(items, None, TODAY)
+    again = academic.document(items, json.loads(dump(first)), datetime.date(2026, 12, 8))
+    assert dump(again) == dump(first)
 
 
 def entry(id, title, start, end=None):
@@ -83,35 +91,51 @@ def test_an_edited_entry_takes_the_sources_latest_wording_and_dates():
     first = academic.document([entry("13101", "Derslerin son günü", "2026-12-11")], None, TODAY)
     later = datetime.date(2026, 12, 9)
     moved = academic.document([entry("13101", "Derslerin son günü (değişti)", "2026-12-12")], first, later)
-    assert [(e["title"], e["start"], e["first_seen"], e["last_seen"]) for e in moved["events"]] == [
-        ("Derslerin son günü (değişti)", "2026-12-12", "2026-12-07", "2026-12-09"),
+    assert [(e["title"], e["start"], e["first_seen"]) for e in moved["events"]] == [
+        ("Derslerin son günü (değişti)", "2026-12-12", "2026-12-07"),
     ]
+
+
+def test_a_date_removed_before_its_end_is_kept_and_marked_gone_once():
+    keep, removed = entry("13100", "Final sınavları", "2026-12-14", "2026-12-23"), entry("13101", "Derslerin son günü", "2026-12-11")
+    doc = academic.document([keep, removed], None, TODAY)
+    for day in (datetime.date(2026, 12, 9), datetime.date(2026, 12, 10)):
+        doc = academic.document([keep], doc, day)
+    gone = next(e for e in doc["events"] if academic.uid(e) == "akademik-13101@boun.app")
+    assert gone["gone_since"] == "2026-12-09"  # the first run that missed it, not moved by the next
+    assert "gone_since" not in next(e for e in doc["events"] if e is not gone)
 
 
 def test_a_new_id_for_the_same_date_keeps_both_entries():
     # The calendar has no edit history to tell a re-created entry from a new
-    # one, so the job keeps both; the old one's last_seen, before its end,
-    # says the source stopped listing it.
+    # one, so the job keeps both; the old one is marked gone.
     first = academic.document([entry("13101", "Derslerin son günü", "2026-12-11")], None, TODAY)
     later = datetime.date(2026, 12, 9)
     doc = academic.document([entry("14000", "Derslerin son günü", "2026-12-11")], first, later)
-    assert [(academic.uid(e), e["first_seen"], e["last_seen"]) for e in doc["events"]] == [
-        ("akademik-13101@boun.app", "2026-12-07", "2026-12-07"),
-        ("akademik-14000@boun.app", "2026-12-09", "2026-12-09"),
+    assert [(academic.uid(e), e["first_seen"], e.get("gone_since")) for e in doc["events"]] == [
+        ("akademik-13101@boun.app", "2026-12-07", "2026-12-09"),
+        ("akademik-14000@boun.app", "2026-12-09", None),
+    ]
+
+
+def test_a_date_listed_again_is_no_longer_gone():
+    e, finals = entry("13101", "Derslerin son günü", "2026-12-11"), entry("13100", "Final sınavları", "2026-12-14")
+    doc = academic.document([finals], academic.document([e], None, TODAY), datetime.date(2026, 12, 8))
+    assert doc["events"][0]["gone_since"] == "2026-12-08"
+    back = academic.document([e, finals], doc, datetime.date(2026, 12, 9))
+    assert [(x["title"], x["first_seen"], x.get("gone_since")) for x in back["events"]] == [
+        ("Derslerin son günü", "2026-12-07", None),
+        ("Final sınavları", "2026-12-08", None),
     ]
 
 
 def test_a_file_from_before_first_seen_dates_its_entries_by_the_run_that_wrote_it():
     old = {"source": academic.CALENDAR, "events": [{"title": "Kayıt", "start": "2026-12-01", "end": "2026-12-05"}]}
     doc = academic.document([entry("13101", "Derslerin son günü", "2026-12-11")], old, TODAY, datetime.date(2026, 12, 5))
-    assert [(e["title"], e["first_seen"], e["last_seen"]) for e in doc["events"]] == [
-        ("Kayıt", "2026-12-05", "2026-12-05"),
-        ("Derslerin son günü", "2026-12-07", "2026-12-07"),
+    assert doc["events"] == [
+        {"title": "Kayıt", "start": "2026-12-01", "end": "2026-12-05", "first_seen": "2026-12-05"},
+        {**academic.event(entry("13101", "Derslerin son günü", "2026-12-11")), "first_seen": "2026-12-07"},
     ]
-
-
-def test_merging_the_same_file_again_changes_nothing(doc):
-    assert academic.merge(doc["events"], doc["events"]) == doc["events"]
 
 
 def test_office_work_and_applicants_are_left_out(doc):
@@ -180,10 +204,20 @@ def test_ics_keeps_past_dates_and_follows_the_dates_alone(items):
     feed = academic.ics(doc["events"])
     assert "UID:akademik-13095@boun.app" in unfold(feed)
     assert feed.count("BEGIN:VEVENT") == len(doc["events"])
-    # first_seen and last_seen are not in the feed, so a run that only sees
-    # the same dates again leaves its bytes as they were.
-    again = [{**e, "last_seen": "2026-12-21"} for e in doc["events"]]
-    assert academic.ics(again) == feed
+    # first_seen and origin are not in the feed: a date imported or found by a run reads the same.
+    assert academic.ics([{**e, "first_seen": "2026-12-21", "origin": "import"} for e in doc["events"]]) == feed
+
+
+def test_ics_marks_a_removed_date_cancelled_under_the_same_uid():
+    # Same UID, so a subscriber's calendar shows the date it holds as cancelled.
+    import icalendar
+
+    e = {"title": "Derslerin son günü", "start": "2026-12-11", "end": "2026-12-11", "url": "https://x/a/13101", "first_seen": "2026-12-07"}
+    cal = icalendar.Calendar.from_ical(academic.ics([e, {**e, "url": "https://x/a/13102", "gone_since": "2026-12-09"}]).encode())
+    assert [(str(v["UID"]), str(v.get("STATUS"))) for v in cal.walk("VEVENT")] == [
+        ("akademik-13101@boun.app", "None"),
+        ("akademik-13102@boun.app", "CANCELLED"),
+    ]
 
 
 def test_ics_escapes_text_and_keeps_uids_stable_when_a_title_changes():

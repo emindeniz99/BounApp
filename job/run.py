@@ -135,8 +135,8 @@ def run_films(store, get, today):
 
 
 def run_academic(store, get, today):
-    # A file from before first_seen and last_seen were recorded: its entries
-    # were last in the source at status.json's run, which left the file as it is.
+    # A file from before first_seen was recorded: its entries were in the
+    # source at status.json's run, which left the file as it is.
     status = store.read("status.json")
     confirmed = datetime.datetime.fromisoformat(status["run_at"]).astimezone(TURKEY).date() if status else None
     doc = academic.document(academic.fetch(get, today), store.read("academic.json"), today, confirmed)

@@ -17,12 +17,14 @@ by start date, so the app and calendar subscribers keep them and the data
 branch holds the calendar's history. Each run merges what the source lists
 now into the file by the entry's id (uid()) and drops nothing: a listed entry
 takes the source's latest wording and dates, an entry the source no longer
-lists stays as it was. first_seen and last_seen are the days of the first
-and the latest run that found an entry in the source. The job asks for
-entries that end today or later, so a date's last_seen normally stops at its
-end; a last_seen before the end means the calendar removed the entry, or
-gave it a new id (then the old and the new entry both stay). academic.ics
-carries every entry of academic.json.
+lists stays as it was. first_seen is the day of the first run that found an
+entry. The job asks for entries that end today or later, so an entry that
+ended is simply no longer listed; one missing before its end was removed
+from the calendar (or given a new id: then the old and the new entry both
+stay), and gets gone_since, the day of the first run that missed it. A run
+that finds the same dates leaves the file as it was. academic.ics carries
+every entry, a removed one as cancelled. Entries brought in by
+job/academic_backfill.py from the source's past ranges carry origin "import".
 """
 
 import datetime
@@ -70,8 +72,9 @@ def lower(text):
     return text.replace("İ", "i").replace("I", "ı").lower()
 
 
-def fetch(get, today):
-    query = urllib.parse.urlencode({"type": CALENDAR_TYPE, "date": today, "last_date": today + WINDOW})
+def fetch(get, today, last=None):
+    """The source's items that overlap today to last (WINDOW from today unless given)."""
+    query = urllib.parse.urlencode({"type": CALENDAR_TYPE, "date": today, "last_date": last or today + WINDOW})
     items = json.loads(get(f"{JSON_URL}?{query}"))
     if not isinstance(items, list):
         raise ValueError(f"{JSON_URL} returned {type(items).__name__}, expected a list")
@@ -91,36 +94,52 @@ def event(item):
     return e
 
 
-def seen(events, day):
-    """The events, with first_seen and last_seen set to day where they have none."""
-    return [{"first_seen": day.isoformat(), "last_seen": day.isoformat(), **e} for e in events]
+def for_students(items):
+    """The source's items as entries, office work left out."""
+    return [event(x) for x in items if not NOT_FOR_STUDENTS.search(lower(x["adi"]))]
 
 
-def merge(older, newer):
-    """Two lists of entries as one, by uid(): the newer wording and dates, the
-    earlier first_seen and the later last_seen. Nothing is dropped."""
-    merged = {uid(e): e for e in older}
-    for e in newer:
-        if (o := merged.get(uid(e))) is not None:
-            e = {**e, "first_seen": min(o["first_seen"], e["first_seen"]), "last_seen": max(o["last_seen"], e["last_seen"])}
+def merge(kept, listed, day, origin=None):
+    """kept with listed merged in by uid(); nothing is dropped.
+
+    A listed entry takes the source's wording and dates and keeps its
+    first_seen and origin; a new one gets first_seen day (and origin, if
+    given). A listed entry is in the calendar, so it loses any gone_since.
+    """
+    merged = {uid(e): e for e in kept}
+    for e in listed:
+        if old := merged.get(uid(e)):
+            e = {**e, **{k: old[k] for k in ("first_seen", "origin") if k in old}}
+        else:
+            e = {**e, "first_seen": day.isoformat(), **({"origin": origin} if origin else {})}
         merged[uid(e)] = e
     return sorted(merged.values(), key=lambda e: (e["start"], e["end"], e["title"], e.get("url", "")))
+
+
+def mark_gone(events, listed, today):
+    """events, with gone_since today on each entry that has not ended and is not listed."""
+    ids = {uid(e) for e in listed}
+    return [
+        {**e, "gone_since": today.isoformat()} if e["end"] >= today.isoformat() and uid(e) not in ids and "gone_since" not in e else e
+        for e in events
+    ]
 
 
 def document(items, old, today, confirmed=None):
     """academic.json: the entries of old (the file as the last run left it, or
     None) with the entries the source lists today merged in.
 
-    confirmed is the day of the run that last wrote old: an entry of a file
-    from before first_seen and last_seen were recorded was in the source then.
+    confirmed is the day of the run that last wrote old: the first_seen of an
+    entry in a file from before first_seen was recorded.
     """
-    listed = [event(x) for x in items if not NOT_FOR_STUDENTS.search(lower(x["adi"]))]
+    listed = for_students(items)
     if not listed:
         # The calendar always has something within WINDOW; an empty answer
         # means the endpoint changed, and the files would go quiet.
         raise RuntimeError(f"no academic calendar entries from {today} in {JSON_URL}")
-    kept = seen(old["events"] if old else [], confirmed or today)
-    return {"source": CALENDAR, "events": merge(kept, seen(listed, today))}
+    day = (confirmed or today).isoformat()
+    kept = [{"first_seen": day, **e} for e in old["events"]] if old else []
+    return {"source": CALENDAR, "events": mark_gone(merge(kept, listed, today), listed, today)}
 
 
 def text(value):
@@ -183,6 +202,8 @@ def ics(events):
             f"SUMMARY:{text(e['title'])}",
             "TRANSP:TRANSPARENT",
         ]
+        if "gone_since" in e:
+            lines.append("STATUS:CANCELLED")  # removed from the calendar: a subscriber's copy is marked, not left as it was
         if details := [e[k] for k in ("category", "url") if k in e]:
             lines.append(f"DESCRIPTION:{text(chr(10).join(details))}")
         if "category" in e:

@@ -23,8 +23,7 @@
           "title",
           "start",
           "end",
-          "first_seen",
-          "last_seen"
+          "first_seen"
         ],
         "properties": {
           "title": {
@@ -47,14 +46,20 @@
             "format": "uri"
           },
           "first_seen": {
-            "description": "Istanbul day of the first data job run that found the entry in the calendar.",
+            "description": "Istanbul day of the first data job run (or import) that found the entry in the calendar.",
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
-          "last_seen": {
-            "description": "Istanbul day of the latest run that found the entry in the calendar. The job asks for entries that end that day or later, so it normally stops at the end; earlier means the calendar removed the entry or gave it a new id.",
+          "gone_since": {
+            "description": "Istanbul day of the first run that no longer found the entry in the calendar before its end: the university removed it, or gave it a new id. academic.ics marks it cancelled. Absent on an entry that is listed or simply ended.",
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "origin": {
+            "description": "import: brought in once from the calendar's past ranges by job/academic_backfill.py --from-source, not found by a daily run. Absent otherwise.",
+            "enum": [
+              "import"
+            ]
           }
         }
       }
