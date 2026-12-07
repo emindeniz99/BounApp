@@ -5,16 +5,15 @@
 # unless "post" is ticked.
 #
 # Scheduled, Istanbul time: the menu at 11:15 (lunch and dinner) and 16:45
-# (dinner), as the channel has posted since 2019, and at 16:50 the
-# cafeteria announcements first seen today (the data job reads them at
-# 05:31 and 10:31). Which cron fired picks what to post.
+# (dinner), as the channel has posted since 2019. Which cron fired picks the
+# meals. The channel gets only the menu: cafeteria announcements are posted
+# only by a manual run with "announcements" picked.
 name: telegram
 
 on:
   schedule:
     - cron: "15 8 * * *" # 11:15 Istanbul: lunch and dinner
     - cron: "45 13 * * *" # 16:45 Istanbul: dinner
-    - cron: "50 13 * * *" # 16:50 Istanbul: new cafeteria announcements
   workflow_dispatch:
     inputs:
       what:
@@ -58,7 +57,7 @@ jobs:
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          WHAT: ${{ github.event_name == 'schedule' && (github.event.schedule == '50 13 * * *' && 'announcements' || 'menu') || inputs.what }}
+          WHAT: ${{ github.event_name == 'schedule' && 'menu' || inputs.what }}
           MEALS: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && 'dinner' || 'lunch,dinner') || inputs.meals }}
           POST: ${{ github.event_name == 'schedule' || inputs.post }}
         run: |
