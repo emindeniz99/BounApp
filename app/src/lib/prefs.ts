@@ -1,5 +1,6 @@
 // What a student chooses stays on the phone (localStorage), never on a server.
 import { useSyncExternalStore } from "react"
+import { type Filters, NO_FILTERS } from "./filters"
 
 export type Prefs = {
   lang: "tr" | "en"
@@ -7,10 +8,11 @@ export type Prefs = {
   campus: string
   favorites: string[]
   shuttleRoute: number | null // a mekik route id; null: the first route from the student's campus
+  filters: Filters // on every meal list, Bugün and Menü alike
 }
 
 const KEY = "boun.app:prefs"
-const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null }
+const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS }
 
 function read(): Prefs {
   try {
