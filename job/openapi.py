@@ -176,6 +176,15 @@ def paths(schema_files):
             "The newest announcements of yemekhane.bogazici.edu.tr (closures, prices, services), newest "
             "first, in Turkish. " + FRESH,
             "Announcements"),
+        "/prices.json": json_file(
+            "getPrices", "Cafeteria meal prices and their history",
+            "The prices in each price announcement of the cafeteria, in Turkish lira, newest announcement first: "
+            "students by meal (breakfast, lunch, dinner), staff and guests by salary band or group as the "
+            "announcement labels them, each with the date the prices apply from and the announcement's link. "
+            "Every update read since 2024-08 is kept, so the list is the price history. An announcement whose "
+            "text is not of a known shape has no prices, only its link and the reason. The newest update of an "
+            "audience is the current one when announcements.json's prices names the same id. " + FRESH,
+            "Prices"),
         "/shuttle.json": json_file(
             "getShuttle", "Mekik (inter-campus shuttle) routes and departures",
             "Routes and departure times of the university's ring shuttles from mekik.bogazici.edu.tr, "
@@ -231,7 +240,7 @@ def build(schemas):
             "description": (
                 "Read-only static files on GitHub Pages: no key, no sign-up, CORS open to every origin. "
                 "Every menu of the Boğaziçi University cafeteria since 2019, the SineBU film program, the "
-                "academic calendar, university events, cafeteria announcements, the inter-campus shuttle and "
+                "academic calendar, university events, cafeteria announcements and meal prices, the inter-campus shuttle and "
                 "İETT's planned times for lines 59RK and 59HS. Keys are English; names and texts stay Turkish "
                 "as the university writes them. Dates and times are Istanbul time. boun.app is a student "
                 "project, not a university service."

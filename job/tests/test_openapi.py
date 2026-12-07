@@ -37,7 +37,7 @@ def test_every_published_json_schema_is_a_response():
     described = {f.removesuffix(".schema.json") for f in openapi.load()}
     # all.json, days/, cinema/ and the files named after their schema
     assert {"all", "day", "cinema", "dishes", "films", "academic", "academic-index", "events", "announcements",
-            "shuttle", "iett", "status"} == described
+            "prices", "shuttle", "iett", "status"} == described
     assert len(files) == len(described) + 1  # academic.json and academic/{year}.json share a schema
     ops = [op["get"]["operationId"] for op in DOC["paths"].values()]
     assert len(set(ops)) == len(ops)
@@ -60,6 +60,16 @@ SAMPLES = [
         "days": {"2026-12-08": {"lunch": {"standard": ["1"]}}},
         "screenings": [{"date": "2026-12-04", "time": "19:00", "title": "AKIRA"}],
     }),
+    ("Prices", "prices.schema.json", {"source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements", "updates": [
+        {"id": "6973", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6973", "title": "Personel",
+         "date": "2026-10-16", "audience": "staff", "from": "2026-10-15",
+         "prices": [{"group": "≤ 79,800 ₺", "amount": 90}, {"group": "Misafir", "amount": 350.5}]},
+        {"id": "6742", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6742", "title": "Öğrenci",
+         "date": "2026-06-30", "audience": "student", "from": "2026-07-01",
+         "prices": [{"meal": "breakfast", "amount": 65}, {"meal": "lunch", "amount": 75}, {"meal": "dinner", "amount": 75}]},
+        {"id": "6703", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6703", "title": "Personel",
+         "date": "2024-08-02", "audience": "staff", "problem": "0 tables, not one"},
+    ]}),
 ]
 
 

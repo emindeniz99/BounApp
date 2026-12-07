@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/prices.schema.json",
+  "title": "Cafeteria meal prices",
+  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "updates"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "title",
+          "date",
+          "audience"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "from",
+              "prices"
+            ]
+          },
+          {
+            "required": [
+              "problem"
+            ]
+          }
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The announcement's number, as in announcements.json.",
+            "pattern": "^\\d+$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "description": "The date the site gives the announcement.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "audience": {
+            "enum": [
+              "student",
+              "staff"
+            ],
+            "description": "student: students. staff: staff and guests."
+          },
+          "from": {
+            "type": "string",
+            "description": "The date the text says the prices apply from (\"itibariyle\", \"itibaren\"), else the announcement's date. May be after the announcement's date, or before it.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "prices": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Students: one price per meal, breakfast, lunch, dinner. Staff and guests: one price per row of the announcement's table, a salary band or a group, with its label as written.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "amount"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "meal"
+                  ]
+                },
+                {
+                  "required": [
+                    "group"
+                  ]
+                }
+              ],
+              "properties": {
+                "meal": {
+                  "enum": [
+                    "breakfast",
+                    "lunch",
+                    "dinner"
+                  ]
+                },
+                "group": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The row's label in Turkish, as the announcement writes it (\"≤ 79,800 ₺\" is a monthly salary band; \"Misafir Kahvaltı\" is a guest's breakfast)."
+                },
+                "amount": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Turkish lira (TRY) per meal."
+                }
+              }
+            }
+          },
+          "problem": {
+            "type": "string",
+            "description": "Why no prices were read from the text; the announcement's link has them."
+          }
+        }
+      }
+    }
+  }
+}

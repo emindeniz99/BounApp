@@ -491,6 +491,21 @@ Pills (chips, the campus button, the active tab) are fully round.
   marked time shows its letter in `muted` and İETT's own note for it below.
   It stays off Bugün: the mekik shows there only once a student picks a
   route, and İETT has no such choice to earn the room.
+- Meal prices: on Kampüs under the cafeteria hours, "Yemek ücretleri". The
+  students' `card` holds three `surface-2` tiles (Kahvaltı, Öğle, Akşam): the
+  meal in `caption` `muted`, the price in `stat-sm` ("75 ₺"). Under them a
+  `label-sm` `muted` underlined link says since when and opens the
+  announcement ("1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli
+  duyuru"). Then the student lunch price over time: a `card` with one 44px
+  row per change, oldest first, each opening its announcement: the month in
+  `label-sm` `muted`, a 12px `bar` from a shared zero, the price at its end
+  in `label-md`. Every price is printed, so nothing hides behind a hover.
+  Staff and guests sit behind a fold, one row per line of the announcement's
+  table with its Turkish label as written and the price in tabular figures.
+  A number shows only for the announcement the cafeteria last published for
+  that audience, and only when the data job read it (`src/lib/prices.ts`);
+  otherwise that audience gets the announcement's link in a `Links` card,
+  never an older price.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.

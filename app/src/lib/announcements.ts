@@ -1,4 +1,4 @@
-// Which cafeteria announcements are news, and which ones carry the prices.
+// Which cafeteria announcements are news (lib/prices.ts reads the price ones).
 // The rule is the job's (job/announcements.py is_new), so the home screen
 // and the Telegram channel agree on what is new.
 import type { Announcement, Announcements } from "./api"
@@ -17,15 +17,4 @@ export function isNew(a: Announcement, today: string): boolean {
 /** The new announcements, newest first as the file lists them. */
 export function newAnnouncements(doc: Announcements | null, today: string): Announcement[] {
   return (doc?.announcements ?? []).filter((a) => isNew(a, today))
-}
-
-export type PriceLink = { audience: keyof NonNullable<Announcements["prices"]>; announcement: Announcement }
-
-/** The newest price announcement for students, then for staff and guests, where the file has them. */
-export function priceLinks(doc: Announcements | null): PriceLink[] {
-  const byId = new Map((doc?.announcements ?? []).map((a) => [a.id, a]))
-  return (["student", "staff"] as const).flatMap((audience) => {
-    const a = byId.get(doc?.prices?.[audience] ?? "")
-    return a ? [{ audience, announcement: a }] : []
-  })
 }

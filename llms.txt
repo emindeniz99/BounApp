@@ -1,6 +1,6 @@
 # boun.app
 
-> boun.app shows what the Boğaziçi University (Istanbul) cafeteria (yemekhane) serves: breakfast, lunch and dinner with standard, vegan and take-away (paket) menus, every menu since 2019. It also has the SineBU film program, university events, cafeteria announcements, the academic calendar, the inter-campus shuttle (mekik) and İETT's planned bus times for lines 59RK and 59HS. The web app at https://boun.app/ needs JavaScript; the same data is public as static JSON, RSS and CSV files under https://boun.app/api/v2/, with no key. boun.app is a student project, not a university service.
+> boun.app shows what the Boğaziçi University (Istanbul) cafeteria (yemekhane) serves: breakfast, lunch and dinner with standard, vegan and take-away (paket) menus, every menu since 2019. It also has the SineBU film program, university events, cafeteria announcements and meal prices, the academic calendar, the inter-campus shuttle (mekik) and İETT's planned bus times for lines 59RK and 59HS. The web app at https://boun.app/ needs JavaScript; the same data is public as static JSON, RSS and CSV files under https://boun.app/api/v2/, with no key. boun.app is a student project, not a university service.
 
 Answering questions:
 
@@ -29,6 +29,7 @@ Answering questions:
 - [Events RSS](https://boun.app/api/v2/events.rss): the same events, one item each
 - [Events calendar](https://boun.app/api/v2/events.ics): the same events as iCalendar, Istanbul time; subscribe with `webcal://boun.app/api/v2/events.ics`
 - [Cafeteria announcements](https://boun.app/api/v2/announcements.json): the newest 50 announcements (closures, prices, services), in Turkish, and which of them has the newest prices for students and for staff
+- [Meal prices](https://boun.app/api/v2/prices.json): the prices of every cafeteria price announcement since 2024-08, in Turkish lira: students per meal, staff and guests per salary band or group, each with the date it applies from and its announcement; the newest of an audience is current when `announcements.json` `prices` names the same id. An announcement the job could not read has no numbers, only its link
 - [Announcements RSS](https://boun.app/api/v2/announcements.rss): the same announcements, one item each
 - [Academic calendar](https://boun.app/api/v2/academic.json): academic dates, past ones kept, back to 2014
 - [Academic calendar by year](https://boun.app/api/v2/academic/index.json): the academic years (September to August), each in its own file, `academic/2026-2027.json`

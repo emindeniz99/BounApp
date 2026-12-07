@@ -54,6 +54,20 @@ export type Iett = { source: string; read_on: string; lines: IettLine[] }
 export type Announcement = { id: string; url: string; title: string; date: string; body: string; first_seen: string }
 /** announcements.json: newest first; prices names the newest price announcement per audience. */
 export type Announcements = { announcements: Announcement[]; prices?: { student?: string; staff?: string } }
+/** prices.json: every price announcement the data job read, newest first. Students' prices are per meal,
+ * staff and guests' per row of the announcement's table (its Turkish label as written); amounts in TRY.
+ * An update the job could not read has a problem and no prices. */
+export type PriceUpdate = {
+  id: string
+  url: string
+  title: string
+  date: string
+  audience: "student" | "staff"
+  from?: string
+  prices?: { meal?: "breakfast" | "lunch" | "dinner"; group?: string; amount: number }[]
+  problem?: string
+}
+export type Prices = { source: string; updates: PriceUpdate[] }
 /** events.json: university events that end today or later, by start. Times are Istanbul
  * time with their offset ("2026-12-02T19:30:00+03:00"); a language is present only where
  * the calendar has the event in it, and end only where the calendar's end is not before the start. */
@@ -118,6 +132,7 @@ export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")
 export const iett = () => load<Iett>("iett.json")
 export const announcements = () => load<Announcements>("announcements.json")
+export const prices = () => load<Prices>("prices.json")
 export const events = () => load<Events>("events.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */

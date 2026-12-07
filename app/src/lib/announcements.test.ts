@@ -1,8 +1,7 @@
 // Bugün shows a cafeteria announcement as news for a week; a closure
-// shown late, or years of old notices shown as new, would mislead. Kampüs
-// links the price announcements instead of copying numbers out of prose.
+// shown late, or years of old notices shown as new, would mislead.
 import { describe, expect, test } from "vitest"
-import { isNew, newAnnouncements, priceLinks } from "./announcements"
+import { isNew, newAnnouncements } from "./announcements"
 import type { Announcement, Announcements } from "./api"
 
 const a = (id: string, date: string, first_seen: string, title = `Duyuru ${id}`): Announcement => ({
@@ -36,20 +35,4 @@ test("newAnnouncements keeps the file's order and survives a missing file", () =
   }
   expect(newAnnouncements(doc, "2026-12-07").map((x) => x.id)).toEqual(["9002", "9001"])
   expect(newAnnouncements(null, "2026-12-07")).toEqual([])
-})
-
-test("priceLinks puts students first and skips an id the list no longer has", () => {
-  const doc: Announcements = {
-    announcements: [
-      a("6973", "2026-10-16", "2026-12-07", "Personel ve Misafir Yemek Ücretlerinin Güncellenmesi"),
-      a("6742", "2026-06-30", "2026-12-07", "Öğrenci Yemek Ücretlerinin Güncellenmesi"),
-    ],
-    prices: { student: "6742", staff: "6973" },
-  }
-  expect(priceLinks(doc).map((p) => [p.audience, p.announcement.id])).toEqual([
-    ["student", "6742"],
-    ["staff", "6973"],
-  ])
-  expect(priceLinks({ ...doc, prices: { student: "1" } })).toEqual([])
-  expect(priceLinks(null)).toEqual([])
 })

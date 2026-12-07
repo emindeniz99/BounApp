@@ -63,7 +63,7 @@
     },
     "prices": {
       "type": "object",
-      "description": "The id of the newest price update for each audience, where the list has one. The prices themselves are in that announcement's text.",
+      "description": "The id of the newest price update for each audience, where the list has one. prices.json has its prices as numbers when the job could read them.",
       "additionalProperties": false,
       "properties": {
         "student": {
