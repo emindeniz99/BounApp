@@ -12,7 +12,7 @@
 // - A staple, on STAPLE or more of the breakfasts in the BREAKFAST_DAYS days
 //   before the date, is never named. With fewer than MIN_BREAKFASTS
 //   breakfasts before it nothing is a staple: there is no "usual" yet.
-// - The rest is ranked by CLASSES, a table reviewed by hand over every
+// - The rest is ranked by NAMES, a table reviewed by hand over every
 //   breakfast item name in the history: hot dishes, pastries and sweets
 //   first, soup next, an item the table does not know after them;
 //   cheeses, olives, greens, spreads, eggs and cereal are never named.
@@ -50,12 +50,15 @@ export const MAX = 3
 
 export type Class = "hot" | "pastry" | "sweet" | "soup" | "plain"
 
-// Every breakfast item name of 2026-10-26 to 2026-12-31 (52 names, 45
-// dishes), read 2026-12-07; scripts/highlights.ts lists the names the table
-// does not know. A spelling dishKey does not join yet has its own line.
+// Every breakfast item of 2026-10-26 to 2026-12-31 (52 names, 47 dishes),
+// read 2026-12-07, one line per dish: dishKey looks a name up by its dish
+// group (job/dish_groups.json), so "Dere Otlu Poğaça" finds "Dereotlu
+// Poğaça" and a spelling the groups join needs no line of its own. Each line
+// is a name of its group. scripts/highlights.ts lists the names the table
+// does not know.
 const NAMES: Record<Class, readonly string[]> = {
-  hot: ["Menemen", "Patates Kızartması", "Karışık Kızartma", "Biber Kızartması", "Biber Kızartma"],
-  pastry: ["Pişi", "Poğaça", "Dereotlu Poğaça", "Dere Otlu Poğaça", "Peynirli Paçanga Böreği", "Rulo Börek", "Puf Börek", "Kat Kat", "Simit", "Açma"],
+  hot: ["Menemen", "Patates Kızartması", "Karışık Kızartma", "Biber Kızartması"],
+  pastry: ["Pişi", "Poğaça", "Dereotlu Poğaça", "Peynirli Paçanga Böreği", "Rulo Börek", "Puf Börek", "Kat Kat", "Simit", "Açma"],
   sweet: ["Kek", "Tahin Helva"],
   soup: ["Çorba"],
   plain: [
@@ -65,11 +68,9 @@ const NAMES: Record<Class, readonly string[]> = {
     // cheese
     "Beyaz Peynir",
     "Kaşar Peynir",
-    "Kaşar Peyniri",
     "Misket Peynir",
     "Çeçil Peynir",
     "Labne",
-    "Labne Peynir",
     "Üçgen Peynir",
     "Otlu Lor Peynir",
     // olives
@@ -83,7 +84,6 @@ const NAMES: Record<Class, readonly string[]> = {
     "Tereyağı",
     "Reçel",
     "Tahin Pekmez",
-    "Tahin-Pekmez",
     "Fındık Kreması",
     "Fındık Ezme",
     // vegetables, greens and fruit
@@ -101,10 +101,12 @@ const NAMES: Record<Class, readonly string[]> = {
   ],
 }
 
-const CLASSES = new Map(Object.entries(NAMES).flatMap(([c, names]) => names.map((n) => [dishKey(n), c as Class])))
+// Keyed when asked, not when the module loads: the groups arrive with
+// all.json or dishes.json (lib/api.ts learnDishKeys), after this file runs.
+const classes = () => new Map(Object.entries(NAMES).flatMap(([c, names]) => names.map((n) => [dishKey(n), c as Class])))
 
 /** A breakfast item's class, or undefined when the table does not know the name. */
-export const classOf = (name: string): Class | undefined => CLASSES.get(dishKey(name))
+export const classOf = (name: string): Class | undefined => classes().get(dishKey(name))
 
 // hot dishes, pastries and sweets; then soup; then an unknown item. Plain: never.
 const RANK: Record<Class, number | null> = { hot: 0, pastry: 0, sweet: 0, soup: 1, plain: null }
@@ -196,13 +198,14 @@ export type Item = { id: string; name: string }
 export function breakfastHighlight(items: readonly Item[], h: History, date: string): string[] {
   const { count, share } = shares(h, date, ["breakfast"], BREAKFAST_DAYS)
   const staples = count >= MIN_BREAKFASTS
+  const known = classes()
   const seen = new Set<string>()
   const ranked: { id: string; rank: number; share: number; at: number }[] = []
   items.forEach((item, at) => {
     const key = dishKey(item.name)
     if (seen.has(key)) return
     seen.add(key)
-    const c = CLASSES.get(key)
+    const c = known.get(key)
     const rank = c ? RANK[c] : UNKNOWN
     const s = share(key)
     if (rank === null || (staples && s >= STAPLE)) return
