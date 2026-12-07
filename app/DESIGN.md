@@ -348,6 +348,23 @@ Pills (chips, the campus button, the active tab) are fully round.
 - Take-away: always shown under the meal's card, an overline heading
   ("Paket menü") over a second card with the same rows. Not folded: people
   pick from it, so it must be seen.
+- Closed meal: a `card` button, at least 54px tall: the meal's name in
+  `body-lg`, its hours on the right in `label-sm` `muted` with tabular
+  figures (on Bugün, where hours are shown), a `chevron` pointing down, and
+  under the name what sets the meal apart in `label-md` `muted` at weight
+  500, the dishes joined by " · " ("Puf Börek · Açma · Menemen"). A second
+  line, not parentheses after the name: in parentheses the names wrapped
+  under the meal's name and pushed the hours down (screenshots, 2026-12-07).
+  English names drop their explanation ("Pişi (fried dough)" is "Pişi").
+  The line comes from a rule over the published menus
+  (`src/lib/highlights.ts`): breakfast names its rare hot dishes, pastries
+  and sweets, never a staple, cheese or olive; lunch and dinner name the
+  main course, a rare dessert or other extra, then the soup if there is
+  room. With nothing to name, or offline, the line is left out. A tap opens
+  the meal's list, whose heading then carries the chevron pointing up and
+  closes it again. Bugün lists every meal of the day in order with the one
+  served now or next open; Menü's day view closes breakfast, which is
+  mostly the same every day. Nothing is remembered between visits.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
