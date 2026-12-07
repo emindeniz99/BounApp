@@ -15,6 +15,7 @@ import { setPrefs, usePrefs } from "../lib/prefs"
 import { DishPhoto } from "./DishPhoto"
 import { Load, Skeleton } from "./Load"
 import { ServedHistory } from "./ServedHistory"
+import { Sheet } from "./Sheet"
 
 const tile = css({ flex: "1", bg: "surface-2", rounded: "lg", p: "3", display: "flex", flexDirection: "column", gap: "0.5" })
 const chip = css({ display: "inline-flex", alignItems: "center", height: "30px", px: "3", rounded: "full", bg: "surface-2", textStyle: "label-sm" })
@@ -34,46 +35,9 @@ const action = css({
 export function DishSheet({ dish, history, id, onClose }: { dish: (Dish & Partial<CatalogDish>) | null; history: CatalogDish | undefined; id?: string; onClose: () => void }) {
   void photos() // read the photo list before a dish is tapped, so the sheet opens with its photo in place
   return (
-    <Drawer.Root open={dish !== null} onOpenChange={(open) => !open && onClose()}>
-      <Drawer.Portal>
-        <Drawer.Backdrop
-          className={css({
-            position: "fixed",
-            inset: "0",
-            zIndex: "30",
-            bg: "scrim",
-            opacity: "calc(1 - var(--drawer-swipe-progress, 0))",
-            transition: "opacity 450ms cubic-bezier(0.32, 0.72, 0, 1)",
-            "&[data-starting-style], &[data-ending-style]": { opacity: "0" },
-          })}
-        />
-        <Drawer.Viewport className={css({ position: "fixed", inset: "0", zIndex: "40", display: "flex", alignItems: "flex-end", justifyContent: "center", pointerEvents: "none" })}>
-          <Drawer.Popup
-            className={css({
-              "--bleed": "3rem",
-              pointerEvents: "auto",
-              width: "100%",
-              maxWidth: "480px",
-              maxHeight: "calc(85dvh + var(--bleed))",
-              mb: "calc(-1 * var(--bleed))",
-              pb: "calc(24px + env(safe-area-inset-bottom) + var(--bleed))",
-              bg: "surface",
-              color: "fg",
-              roundedTop: "sheet",
-              overflowY: "auto",
-              overscrollBehavior: "contain",
-              outline: "none",
-              transform: "translateY(var(--drawer-swipe-movement-y, 0))",
-              transition: "transform 450ms cubic-bezier(0.32, 0.72, 0, 1)",
-              "&[data-swiping]": { transitionDuration: "0ms" },
-              "&[data-starting-style], &[data-ending-style]": { transform: "translateY(calc(100% - var(--bleed) + 2px))" },
-            })}
-          >
-            {dish && <Body dish={dish} history={history} id={id} />}
-          </Drawer.Popup>
-        </Drawer.Viewport>
-      </Drawer.Portal>
-    </Drawer.Root>
+    <Sheet open={dish !== null} onClose={onClose}>
+      {dish && <Body dish={dish} history={history} id={id} />}
+    </Sheet>
   )
 }
 
