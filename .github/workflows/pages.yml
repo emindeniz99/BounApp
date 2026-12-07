@@ -1,5 +1,5 @@
-# Publishes boun.app: the site files of master plus the v2 data branch,
-# served at /api/v2. Needs the repository's Pages source set to
+# Publishes boun.app: the site files of master, the v2 data branch served
+# at /api/v2, and the new app (app/) built into /beta. Needs the repository's Pages source set to
 # "GitHub Actions" (Settings > Pages); until then the deploy job fails.
 name: Deploy site
 
@@ -32,7 +32,7 @@ jobs:
           mkdir -p "$site"
           # tracked files only, without the code and tests that build the site
           git archive HEAD | tar -x -C "$site"
-          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/.gitignore"
+          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/app" "$site/.gitignore"
           mkdir -p "$site/api/v2/schema"
           cp job/schema/*.json "$site/api/v2/schema/"
           if git fetch --depth=1 origin data; then
@@ -41,6 +41,28 @@ jobs:
             echo "::warning::no data branch yet; /api/v2 has only the schemas"
           fi
           echo "files: $(find "$site" -type f | wc -l), api/v2 days: $(find "$site/api/v2" -path '*/days/*' -type f | wc -l)"
+      # The beta must never hold back the data: if it fails to build, the
+      # site goes out without /beta and the run shows a warning.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        id: node
+        continue-on-error: true
+        with:
+          node-version-file: app/.tool-versions
+          package-manager-cache: false # no cache in a publishing job
+      - name: Build the beta app
+        id: beta
+        if: ${{ steps.node.outcome == 'success' }}
+        continue-on-error: true
+        working-directory: app
+        run: |
+          set -euo pipefail
+          npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
+          pnpm install --frozen-lockfile
+          pnpm run build
+          cp -R dist "$RUNNER_TEMP/site/beta"
+      - name: Note a missing beta
+        if: ${{ steps.beta.outcome != 'success' }}
+        run: echo "::warning::the beta app did not build; the site is published without /beta"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site
