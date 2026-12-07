@@ -5,7 +5,10 @@
 // their own behaviour). The worker also stands in for the classic page's
 // workers and carries OneSignal's push code.
 import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import type { Plugin } from "vite"
 import { describe, expect, it } from "vitest"
+import { leftOutFont } from "./fonts"
 
 type Req = { url: string; method?: string; mode?: string }
 type Handler = (event: unknown) => void
@@ -252,6 +255,48 @@ describe("service worker", () => {
     w.stores.set("boun-app-photos", new Map())
     await w.lifecycle("activate")
     expect([...w.stores.keys()].sort()).toEqual(["boun-app-api", "boun-app-photos"])
+  })
+})
+
+// Inter ships one file per subset and the CSS lists all seven. Precaching
+// all of them downloads about 85 kB that no Turkish or English page loads;
+// precaching too few loses letters offline (ğ, ş and İ are in latin-ext).
+describe("precached fonts", () => {
+  const css = readFileSync(createRequire(import.meta.url).resolve("@fontsource-variable/inter"), "utf8")
+  const faces = [...css.matchAll(/url\(\.\/files\/([^)]+)\.woff2\)[^;]*;\s*unicode-range:([^;]+);/g)].map(([, file, ranges]) => ({
+    // the name Vite gives the file in the build
+    built: `assets/${file}-Ab_c-123.woff2`,
+    ranges: [...ranges!.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/gi)].map(([, a, b]) => [parseInt(a!, 16), parseInt(b ?? a!, 16)]),
+  }))
+  const covers = (face: (typeof faces)[number], ch: string) => face.ranges.some(([a, b]) => ch.codePointAt(0)! >= a! && ch.codePointAt(0)! <= b!)
+
+  // vite.config.ts's plugin, run on a bundle with the seven font files
+  it("leaves every subset but latin and latin-ext out of BUILD.files", async () => {
+    const { default: config } = await import("../vite.config")
+    const plugin = (config.plugins ?? []).flat().find((p) => (p as Plugin | null)?.name === "boun-app-service-worker") as Plugin
+    const app = new URL("..", import.meta.url).pathname
+    ;(plugin.configResolved as (c: object) => void)({ root: app, publicDir: `${app}public` })
+    const bundle: Record<string, object> = { "index.html": { type: "asset", source: "<html>" } }
+    for (const f of faces) bundle[f.built] = { type: "asset", source: f.built }
+    const emitted: { fileName: string; source: string }[] = []
+    ;(plugin.generateBundle as (...a: unknown[]) => void).call({ emitFile: (f: { fileName: string; source: string }) => emitted.push(f) }, {}, bundle)
+    const worker = emitted.find((f) => f.fileName === "OneSignalSDKWorker.js")!.source
+    const files: string[] = JSON.parse(/const BUILD = (\{.*\})\n/.exec(worker)![1]!).files
+    expect(faces).toHaveLength(7)
+    expect(files.filter((f) => f.includes("inter-"))).toEqual([
+      "assets/inter-latin-ext-wght-normal-Ab_c-123.woff2",
+      "assets/inter-latin-wght-normal-Ab_c-123.woff2",
+    ])
+  })
+
+  it("keeps every Inter letter Turkish, English and the app's own text use", () => {
+    const text =
+      "abcçdefgğhıijklmnoöprsştuüvyzABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZqwxQWX0123456789₺€.,:;!?'\"()-–—…" +
+      readFileSync(new URL("./i18n.ts", import.meta.url), "utf8") +
+      readFileSync(new URL("./meta.ts", import.meta.url), "utf8")
+    const kept = faces.filter((f) => !leftOutFont(f.built))
+    const lost = [...new Set(text)].filter((ch) => faces.some((f) => covers(f, ch)) && !kept.some((f) => covers(f, ch)))
+    expect(lost).toEqual([])
   })
 })
 
