@@ -4,15 +4,16 @@
 # A manual run checks the bot and prints the message without sending,
 # unless "post" is ticked.
 #
-# Scheduled: at 16:50 Istanbul, the cafeteria announcements first seen
-# today (the data job reads them at 05:31 and 10:31). The old poster never
-# posted announcements, so this cannot post twice. The menu schedule
-# (11:15 lunch and dinner, 16:45 dinner, as the channel has posted since
-# 2019) is added once the old poster is confirmed stopped.
+# Scheduled, Istanbul time: the menu at 11:15 (lunch and dinner) and 16:45
+# (dinner), as the channel has posted since 2019, and at 16:50 the
+# cafeteria announcements first seen today (the data job reads them at
+# 05:31 and 10:31). Which cron fired picks what to post.
 name: telegram
 
 on:
   schedule:
+    - cron: "15 8 * * *" # 11:15 Istanbul: lunch and dinner
+    - cron: "45 13 * * *" # 16:45 Istanbul: dinner
     - cron: "50 13 * * *" # 16:50 Istanbul: new cafeteria announcements
   workflow_dispatch:
     inputs:
@@ -57,8 +58,8 @@ jobs:
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          WHAT: ${{ github.event_name == 'schedule' && 'announcements' || inputs.what }}
-          MEALS: ${{ inputs.meals || 'lunch,dinner' }}
+          WHAT: ${{ github.event_name == 'schedule' && (github.event.schedule == '50 13 * * *' && 'announcements' || 'menu') || inputs.what }}
+          MEALS: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && 'dinner' || 'lunch,dinner') || inputs.meals }}
           POST: ${{ github.event_name == 'schedule' || inputs.post }}
         run: |
           set -euo pipefail
