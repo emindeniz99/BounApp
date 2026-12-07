@@ -89,3 +89,53 @@ def test_category_tie_goes_to_the_most_recent():
         "2026-11-02": day("2026-11-02", "7", category="main"),
     }
     assert dishes.build(days, None)["dishes"]["7"]["category"] == "main"
+
+
+def served(date, *dishes):
+    """A day serving (id, name, extra fields) tuples."""
+    return {"date": date, "origin": "yemekhane", "meals": {},
+            "dishes": {i: {"name": name, "category": "soup", **extra} for i, name, extra in dishes}}
+
+
+def test_a_renumbered_dish_keeps_its_history_under_the_new_number():
+    # Saray Çorba was served from 2019 under its archive key; the new site
+    # (2026-10) calls it 1. Counting by id alone would call it new in 2026.
+    days = {
+        "2019-01-14": served("2019-01-14", ("legacy:corbalar/saray-corba", "Saray Çorba", {"kcal": 300})),
+        "2026-09-02": served("2026-09-02", ("legacy:corbalar/saray-corba", "Saray Çorba", {})),
+        "2026-12-09": served("2026-12-09", ("1", "SARAY  ÇORBA", {"url": "https://yemekhane.bogazici.edu.tr/x/1"})),
+    }
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {"legacy:corbalar/saray-corba": "1"}
+    assert set(doc["dishes"]) == {"1"}
+    entry = doc["dishes"]["1"]
+    assert (entry["first_served"], entry["last_served"], entry["times_served"]) == ("2019-01-14", "2026-12-09", 3)
+    # The old kcal stays with the old key: the job must still read dish 1's own page.
+    assert "kcal" not in entry
+    assert entry["url"] == "https://yemekhane.bogazici.edu.tr/x/1"
+
+
+def test_two_numbers_for_one_dish_on_one_day_count_as_one_serving():
+    days = {
+        "2026-11-03": served("2026-11-03", ("1019", "Kremalı Makarna", {}), ("1759", "Kremalı Makarna", {})),
+        "2026-11-20": served("2026-11-20", ("1759", "Kremalı Makarna", {})),
+    }
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {"1019": "1759"}  # listed under the number served last
+    assert doc["dishes"]["1759"]["times_served"] == 2
+
+
+def test_dishes_with_different_names_stay_apart():
+    days = {"2026-11-03": served("2026-11-03", ("36", "Mercimek Çorba", {}), ("37", "Ezogelin Çorba", {}))}
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {}
+    assert set(doc["dishes"]) == {"36", "37"}
+
+
+def test_a_translation_kept_under_an_old_key_moves_to_the_current_one():
+    days = {
+        "2026-09-02": served("2026-09-02", ("legacy:corbalar/saray-corba", "Saray Çorba", {})),
+        "2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {})),
+    }
+    old = {"dishes": {"legacy:corbalar/saray-corba": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
+    assert dishes.build(days, old)["dishes"]["1"]["name_en"] == "Palace soup"

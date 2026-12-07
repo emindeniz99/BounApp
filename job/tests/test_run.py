@@ -120,8 +120,10 @@ def test_archive_files_are_never_touched(tmp_path):
     after = files(tmp_path)
     assert after["days/2026/2026-10-26.json"] == before["days/2026/2026-10-26.json"]
     assert after["days/2026/2026-10-25.json"] == before["days/2026/2026-10-25.json"]
-    # The archive still counts in the catalog.
-    assert read(tmp_path, "dishes.json")["dishes"]["name:mucver"]["times_served"] == 1
+    # The archive still counts in the catalog, under the dish's current number.
+    catalog = read(tmp_path, "dishes.json")
+    assert catalog["aliases"]["name:mucver"] == "420"
+    assert catalog["dishes"]["420"]["first_served"] == "2026-10-26"
 
 
 def test_zero_menu_days_fails_the_run(tmp_path, monkeypatch, capsys):
