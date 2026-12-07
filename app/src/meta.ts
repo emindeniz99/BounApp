@@ -62,9 +62,11 @@ export function tabOf(pathname: string): TabKey {
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
 
-/** index.html with the tab's Turkish title and description, its canonical URL
- * and Open Graph tags. */
-export function headFor(html: string, path: string): string {
+/** index.html with the tab's Turkish title and description, its canonical URL,
+ * Open Graph tags, a modulepreload for each of the tab's own files (modules)
+ * and a preload for the data its first screen shows (data, as the app fetches
+ * it: same-origin, no credentials beyond the default). */
+export function headFor(html: string, path: string, { modules = [], data = [] }: { modules?: readonly string[]; data?: readonly string[] } = {}): string {
   const tab = TABS.find((t) => t.path === path)
   if (!tab) throw new Error(`no tab at "${path}"`)
   const { title, description } = META[tab.key].tr
@@ -88,6 +90,9 @@ export function headFor(html: string, path: string): string {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="boun.app" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    // the page may already load a file (Vite links the main bundle's own imports)
+    ...modules.filter((file) => !html.includes(`"/${file}"`)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ...data.map((url) => `<link rel="preload" as="fetch" crossorigin href="${url}" />`),
   ]
   return html
     .replace(titleTag, () => `<title>${escape(title)}</title>`)

@@ -4,7 +4,7 @@
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { Ban, Check, Coffee, Info, Plus, Salad, SlidersHorizontal, Soup, UtensilsCrossed, Wheat } from "lucide-react"
-import { use, useId, useState } from "react"
+import { Suspense, lazy, use, useId, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -13,10 +13,13 @@ import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
-import { DishSheet } from "./DishSheet"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
 import { hint } from "./Load"
 import { TrayBar } from "./Tray"
+
+// The sheet (and Base UI's drawer) is not needed for the first paint; it
+// loads right after, while the list is read.
+const DishSheet = lazy(() => import("./DishSheet").then((m) => ({ default: m.DishSheet })))
 
 const VARIANTS: readonly Variant[] = ["standard", "vegan", "vegetarian", "package"]
 const ICONS: Record<Category, typeof Soup> = { soup: Soup, main: UtensilsCrossed, side: Wheat, extra: Salad }
@@ -153,12 +156,14 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
           <TrayBar date={date} meal={meal} total={trayTotal} />
         </>
       )}
-      <DishSheet
-        dish={open}
-        history={breakfast ? undefined : entry}
-        id={breakfast || !openId ? undefined : (cat.aliases?.[openId] ?? openId)}
-        onClose={() => setOpenId(null)}
-      />
+      <Suspense fallback={null}>
+        <DishSheet
+          dish={open}
+          history={breakfast ? undefined : entry}
+          id={breakfast || !openId ? undefined : (cat.aliases?.[openId] ?? openId)}
+          onClose={() => setOpenId(null)}
+        />
+      </Suspense>
     </section>
   )
 }

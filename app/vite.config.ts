@@ -3,14 +3,40 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 import pandacss from "@pandacss/vite"
 import react from "@vitejs/plugin-react"
-import type { Plugin } from "vite"
+import type { Plugin, Rolldown } from "vite"
 import { defineConfig } from "vitest/config"
+import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
 import { TAB_PATHS } from "./src/routes.ts"
 
+// The screen each tab loads on first use (src/tabs.tsx).
+const SCREENS: Record<string, string> = { menu: "Menu", kampus: "Campus", daha: "More" }
+// The file a tab's largest text comes from, fetched while the code loads.
+const DATA: Record<string, string[]> = { kampus: ["academic.json"] }
+
+/** The files a tab's screen needs beyond the main bundle, so its page can
+ * preload them instead of waiting for the main bundle to ask. */
+function screenFiles(bundle: Rolldown.OutputBundle, path: string): string[] {
+  const screen = SCREENS[path]
+  if (!screen) return []
+  const chunks = Object.values(bundle).flatMap((out) => (out.type === "chunk" ? [out] : []))
+  const start = chunks.find((c) => c.facadeModuleId?.endsWith(`/src/screens/${screen}.tsx`))
+  if (!start) throw new Error(`no chunk for src/screens/${screen}.tsx`)
+  const files = new Set<string>()
+  const visit = (name: string) => {
+    const chunk = bundle[name]
+    if (chunk?.type !== "chunk" || chunk.isEntry || files.has(name)) return
+    files.add(name)
+    chunk.imports.forEach(visit)
+  }
+  visit(start.fileName)
+  return [...files]
+}
+
 // GitHub Pages has no rewrite rules: a shared link to /menu/ must find a
 // file. Each tab gets its own copy of index.html, with its own title,
-// description and canonical URL (src/meta.ts); a day goes in the query.
+// description, canonical URL and preloads (src/meta.ts); a day goes in the
+// query.
 function tabPages(): Plugin {
   return {
     name: "boun-app-tab-pages",
@@ -21,7 +47,8 @@ function tabPages(): Plugin {
       if (html?.type !== "asset") throw new Error("index.html is missing from the bundle")
       const source = String(html.source)
       for (const path of TAB_PATHS.filter(Boolean)) {
-        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path) })
+        const data = (DATA[path] ?? []).map((file) => API + file)
+        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path, { modules: screenFiles(bundle, path), data }) })
       }
       html.source = headFor(source, "")
     },
@@ -40,9 +67,10 @@ const WORKER = "OneSignalSDKWorker.js"
 const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.js"]
 
 // The service worker (src/sw.js) precaches the app: every file the build
-// makes or copies from public/, except the tab copies of index.html (the
-// worker serves index.html for every page), /beta/, the worker itself and
-// og.png, which only link previews read.
+// makes or copies from public/ (the lazy-loaded tabs' chunks included, so
+// each tab opens offline), except the tab copies of index.html (the worker
+// serves index.html for every page), /beta/, the worker itself and og.png,
+// which only link previews read.
 // Its version is a hash of those files, so any change installs a new worker.
 function serviceWorker(): Plugin {
   let root = ""

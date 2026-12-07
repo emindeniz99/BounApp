@@ -13,7 +13,7 @@ import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
-import { type Story, shareImage, storyOf, storyPng } from "../lib/story"
+import type { Story } from "../lib/story"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
@@ -147,18 +147,22 @@ function DayView() {
 
 /** Shares the day's lunch and dinner as a story-sized image. It shows once the
  * day's file has arrived with a lunch or dinner, and draws the image ahead of the
- * tap, because a phone allows the share sheet only right after the tap. */
+ * tap, because a phone allows the share sheet only right after the tap. The
+ * drawing code (lib/story.ts) loads with the day's file, not with the tab. */
 function ShareDay({ date, title }: { date: string; title: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
-  const [story, setStory] = useState<Story | null>(null)
+  const [story, setStory] = useState<{ story: Story; lib: typeof import("../lib/story") } | null>(null)
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
 
   useEffect(() => {
     let live = true
-    Promise.all([day(date), catalog().catch(() => null)])
-      .then(([d, cat]) => live && setStory(d && storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)))
+    Promise.all([day(date), catalog().catch(() => null), import("../lib/story")])
+      .then(([d, cat, lib]) => {
+        const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)
+        if (live) setStory(story && { story, lib })
+      })
       .catch(() => undefined) // offline: the day view says so; no button
     return () => {
       live = false
@@ -166,11 +170,11 @@ function ShareDay({ date, title }: { date: string; title: string }) {
   }, [date, lang, t, title])
 
   if (!story) return null
-  const prepare = () => (png.current ??= storyPng(story))
+  const prepare = () => (png.current ??= story.lib.storyPng(story.story))
   const share = async () => {
     setBusy(true)
     try {
-      await shareImage(await prepare(), `boun-app-${date}.png`, `boun.app · ${title}`)
+      await story.lib.shareImage(await prepare(), `boun-app-${date}.png`, `boun.app · ${title}`)
     } catch {
       png.current = null // try drawing again on the next tap
     } finally {

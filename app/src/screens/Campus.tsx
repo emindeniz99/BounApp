@@ -48,7 +48,9 @@ export function Campus() {
             {t.addToCalendar}
           </a>
         </div>
-        <Load skeleton={<Skeleton height="360px" />}>
+        {/* about six dates, the "show all" button and the note; a shorter
+            skeleton made SineBU's heading jump down when the dates came */}
+        <Load skeleton={<Skeleton height="800px" />}>
           <Academic today={today} />
         </Load>
       </section>
