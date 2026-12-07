@@ -12,7 +12,7 @@ import { priceLinks } from "../lib/announcements"
 import { type AcademicEvent, academic, announcements, cinema } from "../lib/api"
 import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
-import { FEEDS, academicEvent } from "../lib/calendar"
+import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
@@ -31,7 +31,7 @@ const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m
 // The archive reads all.json (150 KB compressed), so it loads only when opened.
 const SinebuArchive = lazy(() => import("../ui/SinebuArchive").then((m) => ({ default: m.SinebuArchive })))
 
-/** Upcoming dates shown before "show all". */
+/** Upcoming dates, and past dates once unfolded, shown before "show all". */
 const FIRST = 6
 
 const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
@@ -136,6 +136,7 @@ function Academic({ today }: { today: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const [expanded, setExpanded] = useState(false)
+  const [allPast, setAllPast] = useState(false)
   const { ongoing, upcoming, past } = splitCalendar(use(academic())?.events ?? [], today)
   const shown = expanded ? upcoming : upcoming.slice(0, FIRST)
 
@@ -146,34 +147,45 @@ function Academic({ today }: { today: string }) {
       ) : (
         <ol className={card}>
           {ongoing.map((e) => (
-            <EventRow key={e.title + e.start} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
+            <EventRow key={academicUid(e)} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
           ))}
           {shown.map((e) => (
-            <EventRow key={e.title + e.start} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} add />
+            <EventRow key={academicUid(e)} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} add />
           ))}
         </ol>
       )}
-      {upcoming.length > FIRST && (
-        <button
-          type="button"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-          className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
-        >
-          {expanded ? t.showFewer : t.showAll(upcoming.length)}
-        </button>
-      )}
+      {upcoming.length > FIRST && <ShowAll expanded={expanded} onToggle={() => setExpanded(!expanded)} count={upcoming.length} />}
       {past.length > 0 && (
+        // academic.json keeps every past date, so the list grows by the year:
+        // the latest few, then all of them, each with its year.
         <Fold label={t.pastDates(past.length)}>
-          <ol className={card}>
-            {past.map((e) => (
-              <EventRow key={e.title + e.start} event={e} detail={dateRange(e.start, e.end, lang)} />
-            ))}
-          </ol>
+          <div className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
+            <ol className={card}>
+              {(allPast ? past : past.slice(0, FIRST)).map((e) => (
+                <EventRow key={academicUid(e)} event={e} detail={dateRange(e.start, e.end, lang, true)} />
+              ))}
+            </ol>
+            {past.length > FIRST && <ShowAll expanded={allPast} onToggle={() => setAllPast(!allPast)} count={past.length} />}
+          </div>
         </Fold>
       )}
       <p className={caption}>{t.calendarNote}</p>
     </>
+  )
+}
+
+/** "Show all (n)", n being every date of the list, the ones already shown included. */
+function ShowAll({ expanded, onToggle, count }: { expanded: boolean; onToggle: () => void; count: number }) {
+  const t = useStrings()
+  return (
+    <button
+      type="button"
+      aria-expanded={expanded}
+      onClick={onToggle}
+      className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
+    >
+      {expanded ? t.showFewer : t.showAll(count)}
+    </button>
   )
 }
 

@@ -33,6 +33,13 @@ describe("splitCalendar", () => {
     expect(past.map((e) => e.title)).toEqual(["add-drop", "holiday"])
   })
 
+  test("a long period that ended last sits above a short date that ended before it", () => {
+    // academic.json keeps past dates for years; the term that just closed must not sink under its own deadlines.
+    const term = ev("fall term", "2026-09-21", "2026-12-04")
+    const { past } = splitCalendar([ev("add-drop", "2026-09-28", "2026-10-02"), term, ev("midterms", "2026-11-09", "2026-11-13")], TODAY)
+    expect(past.map((e) => e.title)).toEqual(["fall term", "midterms", "add-drop"])
+  })
+
   test("every date lands in exactly one group", () => {
     expect(upcoming.length + ongoing.length + past.length).toBe(events.length)
   })

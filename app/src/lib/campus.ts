@@ -7,15 +7,16 @@ export type Calendar = { ongoing: AcademicEvent[]; upcoming: AcademicEvent[]; pa
 
 /**
  * Dates still to start (soonest first), dates under way (ending soonest
- * first) and dates over (latest first). A date starting today counts as
- * upcoming, so its countdown says "today", as on the Bugün tab.
+ * first) and dates over (the one that ended last first: academic.json keeps
+ * every past date, so the list grows by the year). A date starting today
+ * counts as upcoming, so its countdown says "today", as on the Bugün tab.
  */
 export function splitCalendar(events: readonly AcademicEvent[], today: string): Calendar {
   const byStart = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end))
   return {
     upcoming: byStart.filter((e) => e.start >= today),
     ongoing: byStart.filter((e) => e.start < today && e.end >= today).sort((a, b) => a.end.localeCompare(b.end)),
-    past: byStart.filter((e) => e.start < today && e.end < today).reverse(),
+    past: byStart.filter((e) => e.start < today && e.end < today).sort((a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start)),
   }
 }
 

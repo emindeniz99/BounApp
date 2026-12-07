@@ -59,9 +59,9 @@ export function monthYear(date: string, lang: "tr" | "en"): string {
   })
 }
 
-/** "13 – 22 Aralık", "30 Kasım – 11 Aralık", or one date when the range is one day. */
-export function dateRange(start: string, end: string, lang: "tr" | "en"): string {
-  const format = new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" })
+/** "13 – 22 Aralık", "30 Kasım – 11 Aralık", or one date when the range is one day; with year, "13 – 22 Aralık 2026". */
+export function dateRange(start: string, end: string, lang: "tr" | "en", year = false): string {
+  const format = new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", ...(year && { year: "numeric" }), timeZone: "UTC" })
   return format.formatRange(new Date(`${start}T12:00:00Z`), new Date(`${end}T12:00:00Z`))
 }
 
