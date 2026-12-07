@@ -1,7 +1,7 @@
 // Bugün: what is served now on the student's campus, a new cafeteria
 // announcement, then what comes next, the next shuttle on the student's
-// route, the next two dates on the academic calendar and tonight's SineBU
-// films.
+// route, the campus weather, the next two dates on the academic calendar
+// and tonight's SineBU films.
 import { Clapperboard, ExternalLink, Megaphone } from "lucide-react"
 import { use } from "react"
 import { css } from "../../styled-system/css"
@@ -15,6 +15,7 @@ import { useNow } from "../lib/useNow"
 import { Load, Skeleton } from "../ui/Load"
 import { MealList } from "../ui/Meal"
 import { NextShuttle } from "../ui/Shuttle"
+import { Weather } from "../ui/Weather"
 
 const overline = css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })
 const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
@@ -52,6 +53,7 @@ export function Today() {
       <Load skeleton={null}>
         <NextShuttle />
       </Load>
+      <Weather />
       <Load skeleton={<Skeleton height="104px" />}>
         <Countdowns today={now.date} />
       </Load>

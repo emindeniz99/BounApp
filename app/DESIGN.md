@@ -310,7 +310,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `hero`: the serving-now card. Overline "Şimdi" or "Sonra" with the open
   dot, the window on the right, the meal name in `headline-lg`, the time
   left in `display`, a 6px progress bar.
-- `card`: a white list card. Rows are buttons that open the dish sheet.
+- `card`: a white list card. Rows are buttons that open the dish sheet. In
+  a meal's list each row ends in a round "+" that puts the dish on the tray
+  (a check, on `accent`, once it is there).
 - `icon-tile`: the 38px category icon at the start of a dish row.
 - `badge`: "Yeni" on a dish first served today.
 - `chip` / `chip-selected`: menu type (Standart, Vegan, Paket).
@@ -319,13 +321,26 @@ Pills (chips, the campus button, the active tab) are fully round.
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
   ingredient chips, and three actions.
+- Filters: a "Filtre" button beside a meal's heading opens a card of chips
+  (Etsiz, 600 kcal altı, allergens). A dish that fails a filter stays in the
+  list, dimmed: its icon tile turns `surface-2`, its name `muted`, and the
+  reason replaces the kcal line. Dimming never uses opacity, so the reason
+  keeps the `muted` contrast.
+- Tray bar: a `card` that sticks above the tab bar while its meal is on
+  screen: dish count, the kcal of the dishes that state it, how many do not,
+  and "Boşalt".
+- Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
+  `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
+  (CC BY 4.0) asks.
 
 ## Do's and Don'ts
 
 - Do write the university's label "Vegan" as theirs: the note under the
   chips says to check the ingredients.
 - Do show allergens as "İçerebilir (listeye göre)": they come from the
-  ingredient list by keyword, not from the kitchen.
+  ingredient list by keyword, not from the kitchen. Meat is the same kind
+  of hint, from the dish's name and list; a dish with neither is unknown,
+  not meatless.
 - Don't use colour alone for state: the selected chip also changes weight,
   and the open dot sits next to the word "Şimdi".
 - Don't animate when the phone asks for reduced motion.

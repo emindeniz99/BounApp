@@ -5,6 +5,7 @@ import type { Category, Variant } from "./lib/api"
 import type { Meal } from "./lib/hours"
 import { atTime, hhmm } from "./lib/hours"
 import { usePrefs } from "./lib/prefs"
+import type { Sky } from "./lib/weather"
 import type { TabKey } from "./routes"
 
 type Lang = "tr" | "en"
@@ -14,7 +15,7 @@ const tr = {
   meals: { breakfast: "Kahvaltı", lunch: "Öğle", dinner: "Akşam" } satisfies Record<Meal, string>,
   variants: { standard: "Standart", vegan: "Vegan", package: "Paket", vegetarian: "Vejetaryen" } satisfies Record<Variant, string>,
   categories: { soup: "Çorba", main: "Ana yemek", side: "Yanında", extra: "Seçmeli" } satisfies Record<Category, string>,
-  allergens: { gluten: "Gluten", milk: "Süt", eggs: "Yumurta", nuts: "Kabuklu yemiş", sesame: "Susam", celery: "Kereviz", fish: "Balık", soy: "Soya", mustard: "Hardal" } as Record<string, string>,
+  allergens: { gluten: "Gluten", milk: "Süt", eggs: "Yumurta", nuts: "Kabuklu yemiş", sesame: "Susam", celery: "Kereviz", fish: "Balık", soy: "Soya", mustard: "Hardal", peanuts: "Yer fıstığı" } as Record<string, string>,
   now: "Şimdi",
   tomorrow: "Yarın",
   next: "Sonra",
@@ -148,6 +149,27 @@ const tr = {
   priceAudiences: { student: "Öğrenci", staff: "Personel ve misafir" },
   priceAnnouncement: (date: string) => `${date} tarihli duyuru`,
   pricesNote: "Ücretler yemekhanenin son ücret duyurularında.",
+  filter: "Filtre",
+  noMeat: "Etsiz",
+  under600: "600 kcal altı",
+  withoutTitle: "İçermesin (listeye göre)",
+  filterNote: "Et ve alerjenler bir ipucu: yemeğin adına ve üniversitenin içindekiler listesine göre. Emin olmak için mutfağa sorun.",
+  clearFilters: "Filtreleri kaldır",
+  matching: (n: number, total: number) => `${total} yemekten ${n} tanesi uyuyor`,
+  reasonMeat: (word: string) => (word ? `Et içerebilir: ${word}` : "Et içerebilir"),
+  reasonKcal: (kcal: number) => `600 kcal üstü (${kcal})`,
+  reasonAllergens: (names: string) => `${names} içerebilir`,
+  reasonNoList: "İçindekiler yazılmamış",
+  trayAdd: (dish: string) => `Tepsiye ekle: ${dish}`,
+  trayTitle: (meal: string) => `${meal} tepsisi`,
+  trayCount: (n: number) => `${n} yemek`,
+  trayUnknown: (n: number) => `${n} yemeğin kcal'si yok, toplama girmedi`,
+  clearTray: "Boşalt",
+  weatherLabel: "Kampüste hava",
+  sky: { clear: "Açık", partly: "Parçalı bulutlu", cloudy: "Kapalı", fog: "Sisli", drizzle: "Çisenti", rain: "Yağmurlu", snow: "Karlı", storm: "Gök gürültülü" } satisfies Record<Sky, string>,
+  highLow: (high: number, low: number) => `En yüksek ${high}° · en düşük ${low}°`,
+  rainChance: (p: number) => `yağış %${p}`,
+  weatherCredit: "Hava verisi: Open-Meteo.com",
 }
 
 type Strings = typeof tr
@@ -157,7 +179,7 @@ const en: Strings = {
   meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" },
   variants: { standard: "Standard", vegan: "Vegan", package: "Take-away", vegetarian: "Vegetarian" },
   categories: { soup: "Soup", main: "Main", side: "Sides", extra: "Extras" },
-  allergens: { gluten: "Gluten", milk: "Milk", eggs: "Eggs", nuts: "Tree nuts", sesame: "Sesame", celery: "Celery", fish: "Fish", soy: "Soy", mustard: "Mustard" },
+  allergens: { gluten: "Gluten", milk: "Milk", eggs: "Eggs", nuts: "Tree nuts", sesame: "Sesame", celery: "Celery", fish: "Fish", soy: "Soy", mustard: "Mustard", peanuts: "Peanuts" },
   now: "Now",
   tomorrow: "Tomorrow",
   next: "Next",
@@ -291,6 +313,27 @@ const en: Strings = {
   priceAudiences: { student: "Students", staff: "Staff and guests" },
   priceAnnouncement: (date) => `Announcement of ${date}`,
   pricesNote: "The prices are in the cafeteria's latest price announcements, in Turkish.",
+  filter: "Filter",
+  noMeat: "No meat",
+  under600: "Under 600 kcal",
+  withoutTitle: "Without (per the list)",
+  filterNote: "Meat and allergens are a hint, from the dish's name and the university's ingredient list. Ask the kitchen to be sure.",
+  clearFilters: "Clear filters",
+  matching: (n, total) => `${n} of ${total} dishes match`,
+  reasonMeat: () => "May contain meat", // the word found is Turkish; the dish sheet lists the ingredients
+  reasonKcal: (kcal) => `Over 600 kcal (${kcal})`,
+  reasonAllergens: (names) => `May contain ${names.toLowerCase()}`,
+  reasonNoList: "No ingredient list",
+  trayAdd: (dish) => `Add to tray: ${dish}`,
+  trayTitle: (meal) => `${meal} tray`,
+  trayCount: (n) => (n === 1 ? "1 dish" : `${n} dishes`),
+  trayUnknown: (n) => `${n} without kcal, not in the total`,
+  clearTray: "Clear",
+  weatherLabel: "Weather on campus",
+  sky: { clear: "Clear", partly: "Partly cloudy", cloudy: "Overcast", fog: "Fog", drizzle: "Drizzle", rain: "Rain", snow: "Snow", storm: "Thunderstorm" },
+  highLow: (high, low) => `High ${high}° · low ${low}°`,
+  rainChance: (p) => `rain ${p}%`,
+  weatherCredit: "Weather data by Open-Meteo.com",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }
