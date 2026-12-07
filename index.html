@@ -1113,6 +1113,17 @@
 					gunGit(-1)
 				}
 
+				// The installed app stays open for days; back on screen after
+				// midnight, it would still show yesterday's menu and votes
+				document.addEventListener("visibilitychange", function() {
+					if (
+						document.visibilityState == "visible" &&
+						gunAnahtari(new Date()) != originaldate
+					) {
+						location.reload()
+					}
+				})
+
 				function oygizle() {
 					document.getElementById("olumlu").style.visibility =
 						"hidden"
