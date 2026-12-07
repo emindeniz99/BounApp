@@ -1,6 +1,7 @@
-"""HTTPS GET for the university sources."""
+"""HTTPS GET for the university sources (and POST of a form, for İETT's timetable)."""
 
 import ssl
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -20,9 +21,11 @@ def tls_context():
     return ctx
 
 
-def get(url):
+def get(url, form=None):
+    """The body at url; with form (a dict), a POST of it url-encoded, as a web page's script sends one."""
     if not url.startswith("https://"):
         raise ValueError(f"refusing non-https URL {url}")
-    req = urllib.request.Request(url, headers={"User-Agent": "boun.app data job"})  # noqa: S310 (https only)
+    data = urllib.parse.urlencode(form).encode() if form is not None else None
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": "boun.app data job"})  # noqa: S310 (https only)
     with urllib.request.urlopen(req, timeout=30, context=tls_context()) as resp:  # noqa: S310
         return resp.read()
