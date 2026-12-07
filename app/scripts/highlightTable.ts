@@ -3,9 +3,10 @@
 // as plain text a person can check line by line. scripts/highlights.ts
 // prints it for the data branch; src/lib/highlights.test.ts keeps it as a
 // snapshot, so a change to the rule or the class table shows up as a diff.
+import { readFileSync } from "node:fs"
 import type { Category, Day, Variant } from "../src/lib/api.ts"
 import { addDays, weekdayOf } from "../src/lib/dates.ts"
-import { dishKey } from "../src/lib/favorites.ts"
+import { dishKey, spellingKey } from "../src/lib/favorites.ts"
 import { BREAKFAST_DAYS, type ExtraClass, type History, MEAL_DAYS, classOf, extraClass, highlightOf, historyOf, shares } from "../src/lib/highlights.ts"
 import type { Meal } from "../src/lib/hours.ts"
 import { mealView } from "../src/lib/meal.ts"
@@ -65,6 +66,22 @@ export const expand = (s: Days): Day[] =>
     )
     return { date, origin: "fixture", meals: lists, dishes }
   })
+
+/**
+ * The dish groups of job/dish_groups.json as dishes.json publishes them
+ * ("keys"): every spelling of a group -> the spelling key of its first name,
+ * where the two differ. Give them to lib/api.ts learnDishKeys before the
+ * table, so it counts and classes dishes by group, as the app does.
+ */
+export function groupKeys(): Record<string, string> {
+  const { groups } = JSON.parse(readFileSync(new URL("../../job/dish_groups.json", import.meta.url), "utf8")) as { groups: { names: string[] }[] }
+  return Object.fromEntries(
+    groups.flatMap(({ names }) => {
+      const key = spellingKey(names[0]!)
+      return names.map((n) => [spellingKey(n), key] as const).filter(([k]) => k !== key)
+    }),
+  )
+}
 
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const pct = (x: number) => `${Math.round(x * 100)}%`

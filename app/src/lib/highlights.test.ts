@@ -5,11 +5,12 @@
 // coming for. The table at the end is every meal of the last 13 weeks of
 // the data branch, read as the app reads it (fixtures/highlight-days.json,
 // written by scripts/highlights.ts); after a rule change, read the diff of
-// fixtures/highlights.txt and accept it with `pnpm test -u`.
+// fixtures/highlights.txt and accept it with `pnpm test -u`. Dishes are
+// grouped by job/dish_groups.json, as the app groups them once all.json is in.
 import { readFileSync } from "node:fs"
-import { describe, expect, test } from "vitest"
-import { type Days, expand, table } from "../../scripts/highlightTable"
-import type { Category, Day } from "./api"
+import { beforeAll, describe, expect, test } from "vitest"
+import { type Days, expand, groupKeys, table } from "../../scripts/highlightTable"
+import { type Category, type Day, learnDishKeys } from "./api"
 import { addDays } from "./dates"
 import { breakfastHighlight, classOf, extraClass, historyOf, mealHighlight } from "./highlights"
 import { mealView } from "./meal"
@@ -19,6 +20,7 @@ const history = (days: Record<string, Partial<Record<"breakfast" | "lunch" | "di
   historyOf(Object.fromEntries(Object.entries(days).map(([date, meals]) => [date, Object.fromEntries(Object.entries(meals).map(([m, ids]) => [m, { standard: ids }]))])), (_, id) => id)
 const items = (names: string[]) => names.map((name) => ({ id: name, name }))
 const DATE = "2026-12-08"
+beforeAll(() => learnDishKeys(groupKeys()))
 /** n breakfasts on the n days before DATE, each with eggs, and each named dish on the first `served[dish]` of them. */
 const breakfasts = (n: number, served: Record<string, number> = {}) =>
   Object.fromEntries(
@@ -67,6 +69,23 @@ describe("breakfast", () => {
   test("spellings dishKey joins are one dish: Çorbası on most days makes Çorba a staple", () => {
     expect(classOf("Çorbası")).toBe("soup")
     expect(breakfastHighlight(items(["Çorba", "Kek"]), history(breakfasts(10, { "Çorbası": 9 })), DATE)).toEqual(["Kek"])
+  })
+
+  test("the class table finds a dish by its group: one line per dish holds every spelling the groups join", () => {
+    // the table lists Dereotlu Poğaça, Biber Kızartması and Labne once each
+    expect(classOf("Dere Otlu Poğaça")).toBe("pastry")
+    expect(classOf("Biber Kızartma")).toBe("hot")
+    expect(classOf("Labne Peynir")).toBe("plain")
+    expect(breakfastHighlight(items(["Labne Peynir", "Biber Kızartma"]), history(breakfasts(10)), DATE)).toEqual(["Biber Kızartma"])
+    // The groups arrive with all.json, after this module loads, and may key a
+    // dish by another of its names: the table must still find it.
+    learnDishKeys({ simit: "susamlı simit" })
+    try {
+      expect(classOf("Simit")).toBe("pastry")
+      expect(classOf("Susamlı Simit")).toBe("pastry")
+    } finally {
+      learnDishKeys(groupKeys())
+    }
   })
 })
 

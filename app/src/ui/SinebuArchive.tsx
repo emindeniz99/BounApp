@@ -1,10 +1,11 @@
 // Kampüs ?view=sinebu: every SineBU program in the data, months newest first,
 // the months without a program said as unknown, and search over every
 // title. Reads all.json's screenings (lib/sinebu.ts groups them by film); a
-// film opens the film sheet with its screenings of every year.
-import { ChevronLeft, ChevronRight, CircleHelp, Search } from "lucide-react"
+// film opens the film sheet with its screenings of every year. A link leads to
+// SineBU's history (ui/SinebuHistory.tsx).
+import { ChartColumn, ChevronLeft, ChevronRight, CircleHelp, Search } from "lucide-react"
 import { Suspense, lazy, use, useDeferredValue, useEffect, useMemo, useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all } from "../lib/api"
@@ -94,6 +95,15 @@ function Archive({ query }: { query: string }) {
           <p className={caption}>
             {t.archiveSummary(months.length, groups.length, data.screenings.length)} {t.archiveNote}
           </p>
+          <Link
+            to="?view=sinebu-history"
+            state={{ from: "archive" }}
+            className={css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })}
+          >
+            <ChartColumn size={17} aria-hidden />
+            <span className={css({ flex: "1" })}>{t.sinebuHistory}</span>
+            <ChevronRight size={18} aria-hidden />
+          </Link>
           {entries.map((e) =>
             e.kind === "gap" ? (
               <p key={e.from} className={hint}>

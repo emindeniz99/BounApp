@@ -441,6 +441,29 @@ Pills (chips, the campus button, the active tab) are fully round.
   `caption`, then a `card` of films (title, screenings and days). Months
   between two programs with no file are one `hint` with a question mark:
   not known, never "no films".
+- SineBU history: Kampüs's view `?view=sinebu-history`, opened from a
+  `surface-2` pill under the archive pill and from one in the archive. The
+  back link, the title in `headline-md`, then four stat cards in two
+  columns (films, screenings, seasons, years; the label in `caption`
+  `muted`, the number in `stat` with proportional figures) and a `caption`
+  naming the months counted and the years with no program. "Yıl yıl" is a
+  `card` with one `bar` column per year, films shown that year, the value
+  on the tallest column and on the picked one only. A year with no program
+  has no column but a `muted` "?": unknown, never zero. Under each year its
+  count of months with a program. A tap, hover or focus picks a year (a
+  `surface-2` band behind it) and the line under the chart gives its films,
+  screenings, months and, this year, the screenings still to come; a
+  hidden table repeats the data. The directors with two films or more are
+  a ranked `card` list: the rank in `body-lg` `muted`, the name, the counts
+  in `label-sm` `muted`, and their films as 72px poster thumbnails with the
+  title under them. Every film follows as a grid of three poster cards per
+  row under the year it was first shown: a 2:3 frame with radius 12px on
+  `surface-2` (fixed, so nothing moves while the poster loads lazily, at
+  TMDB's 185px size), the title in `label-sm` bold, the original title and
+  "year · director" in `caption` `muted`. A film without a poster gets a
+  typographic card in the same frame: a clapperboard icon, the title in
+  `label-md` at weight 800, "SineBU" in `badge`. Any card opens the film
+  sheet. A `caption` credits TMDB, Wikidata and SineBU.
 - Filters: a "Filtre" button beside a meal's heading opens a card of chips
   (Etsiz, 600 kcal altı, allergens). A dish that fails a filter stays in the
   list, dimmed: its icon tile turns `surface-2`, its name `muted`, and the
