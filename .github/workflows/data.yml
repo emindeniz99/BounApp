@@ -56,6 +56,11 @@ jobs:
             exit "$found"
           fi
       - name: Run the job
+        env:
+          # Optional: a TMDB v4 read access token (repository secret
+          # TMDB_TOKEN) adds posters, overviews, runtimes and genres to
+          # films.json (job/films.py). Without it the job skips TMDB.
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: python -m job.run --data "$RUNNER_TEMP/data"
       - name: Commit and push what changed
         if: ${{ !cancelled() && steps.data.outcome == 'success' }}
