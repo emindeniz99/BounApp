@@ -1,24 +1,33 @@
 {
  "aliases": {
   "1019": "1759",
-  "1025": "608",
+  "1025": "248",
   "1158": "1178",
+  "1184": "564",
   "1235": "265",
   "1485": "411",
   "1511": "1495",
   "1547": "1270",
   "1572": "57",
+  "1628": "1458",
   "1671": "778",
+  "1684": "8",
   "1738": "97",
   "1857": "1752",
+  "1936": "1945",
   "1940": "207",
   "217": "354",
   "225": "199",
   "227": "160",
   "237": "379",
+  "249": "293",
   "375": "397",
   "420": "222",
+  "49": "1935",
+  "495": "125",
   "504": "764",
+  "608": "248",
+  "896": "251",
   "910": "944",
   "legacy:ana-yemekler/acem-kofte": "143",
   "legacy:ana-yemekler/adacayli-kremali-tavuk-sote": "1784",
@@ -123,6 +132,7 @@
   "legacy:ana-yemekler/tavuk-kavurma": "510",
   "legacy:ana-yemekler/tavuk-tantuni": "1192",
   "legacy:ana-yemekler/tavuk-tantuni-lavas": "1839",
+  "legacy:ana-yemekler/tavuk-tantunilavas": "1839",
   "legacy:ana-yemekler/tavuk-tikka": "1528",
   "legacy:ana-yemekler/tavuklu-bezelye": "814",
   "legacy:ana-yemekler/tavuklu-sezar-salata": "1834",
@@ -132,7 +142,7 @@
   "legacy:corbalar/alaca-corba": "24",
   "legacy:corbalar/andaloz-corba": "431",
   "legacy:corbalar/antep-corba": "8",
-  "legacy:corbalar/antep-corbasi": "1684",
+  "legacy:corbalar/antep-corbasi": "8",
   "legacy:corbalar/balkabagi-corbasi": "704",
   "legacy:corbalar/brokoli-corba": "9",
   "legacy:corbalar/bulgur-corba": "138",
@@ -148,10 +158,13 @@
   "legacy:corbalar/kabak-corba": "135",
   "legacy:corbalar/kafkas-corba": "14",
   "legacy:corbalar/kis-corba": "1508",
+  "legacy:corbalar/kis-corbasi": "1508",
+  "legacy:corbalar/koy-corbasi": "legacy:corbalar/koy-corba",
   "legacy:corbalar/koylu-corba": "82",
   "legacy:corbalar/kremali-domates-corba": "1895",
   "legacy:corbalar/kremali-mantar-corba": "472",
   "legacy:corbalar/krutonlu-domates-corba": "43",
+  "legacy:corbalar/krutonlu-domates-corbasi": "43",
   "legacy:corbalar/krutonlu-ezogelin-corba": "1523",
   "legacy:corbalar/krutonlu-mercimek-corba": "890",
   "legacy:corbalar/krutonlu-suzme-mercimek-corba": "1144",
@@ -159,6 +172,7 @@
   "legacy:corbalar/mantar-corba": "26",
   "legacy:corbalar/mengen-corba": "1098",
   "legacy:corbalar/mercimek-corba": "28",
+  "legacy:corbalar/mercimek-corbasi": "28",
   "legacy:corbalar/mevlana-corba": "1702",
   "legacy:corbalar/minestrone-corba": "90",
   "legacy:corbalar/misir-corba": "456",
@@ -168,14 +182,16 @@
   "legacy:corbalar/salcali-bugday-corbasi": "1282",
   "legacy:corbalar/saray-corba": "1",
   "legacy:corbalar/sebze-corba": "51",
-  "legacy:corbalar/sefin-corba": "1184",
+  "legacy:corbalar/sefin-corba": "564",
   "legacy:corbalar/sefin-corbasi": "564",
+  "legacy:corbalar/sefin-corbasi-0": "564",
   "legacy:corbalar/sehriye-corba": "31",
   "legacy:corbalar/sifa-corba": "32",
   "legacy:corbalar/sogan-corbasi": "350",
   "legacy:corbalar/suleymaniye-corba": "582",
   "legacy:corbalar/sultan-mahmut-corba": "legacy:corbalar/sultan-mahmut-corba-0",
   "legacy:corbalar/suzme-mercimek-corba": "36",
+  "legacy:corbalar/suzme-mercimek-corbasi": "36",
   "legacy:corbalar/tarhana-corba": "85",
   "legacy:corbalar/tavuk-suyu-corba": "70",
   "legacy:corbalar/tel-sehriye-corba": "332",
@@ -192,9 +208,11 @@
   "legacy:secmeliler/baklava": "272",
   "legacy:secmeliler/balli-balim-tatlisi": "1270",
   "legacy:secmeliler/borulce-salatasi": "1820",
+  "legacy:secmeliler/bostana-salatasi": "legacy:secmeliler/bostana-salata",
   "legacy:secmeliler/brokoli-salatasi": "607",
   "legacy:secmeliler/browni": "1915",
   "legacy:secmeliler/brownie": "574",
+  "legacy:secmeliler/bugday-salatasi": "legacy:secmeliler/bugday-salata",
   "legacy:secmeliler/cevizli-baklava-0": "301",
   "legacy:secmeliler/cheescake": "1068",
   "legacy:secmeliler/cig-kofte": "113",
@@ -224,6 +242,7 @@
   "legacy:secmeliler/kazandibi": "102",
   "legacy:secmeliler/kefir": "1760",
   "legacy:secmeliler/kemalpasa-tatli": "1161",
+  "legacy:secmeliler/kereviz-salata": "legacy:secmeliler/kereviz-salatasi",
   "legacy:secmeliler/keskul": "281",
   "legacy:secmeliler/kibris-tatlisi": "1473",
   "legacy:secmeliler/kirmizi-lahana-salata": "569",
@@ -238,9 +257,11 @@
   "legacy:secmeliler/mercimekli-kuskus-salatasi": "1357",
   "legacy:secmeliler/mevsim-salata": "265",
   "legacy:secmeliler/mevsim-salata-0": "265",
+  "legacy:secmeliler/mevsim-salatasi": "265",
   "legacy:secmeliler/meyve": "72",
   "legacy:secmeliler/misirli-kirmizi-lahana-salatasi": "1251",
   "legacy:secmeliler/misirli-mor-salata": "468",
+  "legacy:secmeliler/misirli-roka-salatasi": "legacy:secmeliler/misirli-roka-salata",
   "legacy:secmeliler/misirli-salata": "411",
   "legacy:secmeliler/misirli-yesil-salata-0": "1261",
   "legacy:secmeliler/mor-salata": "448",
@@ -256,7 +277,8 @@
   "legacy:secmeliler/portakalli-gazoz": "427",
   "legacy:secmeliler/profiterol": "75",
   "legacy:secmeliler/roka-salata": "1256",
-  "legacy:secmeliler/rus-salata": "1628",
+  "legacy:secmeliler/roka-salatasi": "1256",
+  "legacy:secmeliler/rus-salata": "1458",
   "legacy:secmeliler/rus-salatasi": "1458",
   "legacy:secmeliler/sari-burma": "538",
   "legacy:secmeliler/sezar-salata": "1896",
@@ -278,6 +300,7 @@
   "legacy:secmeliler/tursu": "114",
   "legacy:secmeliler/tursu-0": "114",
   "legacy:secmeliler/visneli-tayfir": "1877",
+  "legacy:secmeliler/yesil-mercimek-salata": "1296",
   "legacy:secmeliler/yesil-mercimek-salatasi": "1296",
   "legacy:secmeliler/yesil-salata": "364",
   "legacy:secmeliler/yogurt": "65",
@@ -337,12 +360,17 @@
   "legacy:vejetaryenvegan/vegan-kofte": "1034",
   "legacy:vejetaryenvegan/vegan-misket-kofte": "1128",
   "legacy:vejetaryenvegan/yesil-mercimek-yemegi": "722",
-  "legacy:vejetaryenvegan/zy-barbunya": "legacy:yardimci-yemekler/zy-barbunya-0",
-  "legacy:vejetaryenvegan/zy-brokoli": "legacy:yardimci-yemekler/zy-brokoli",
-  "legacy:vejetaryenvegan/zy-bruksel-lahana": "legacy:yardimci-yemekler/zy-bruksel-lahana",
-  "legacy:vejetaryenvegan/zy-kereviz": "896",
-  "legacy:vejetaryenvegan/zy-orbit-fasulye": "608",
+  "legacy:vejetaryenvegan/zy-bamya": "397",
+  "legacy:vejetaryenvegan/zy-barbunya": "354",
+  "legacy:vejetaryenvegan/zy-brokoli": "245",
+  "legacy:vejetaryenvegan/zy-bruksel-lahana": "1292",
+  "legacy:vejetaryenvegan/zy-dolma": "379",
+  "legacy:vejetaryenvegan/zy-enginar": "247",
+  "legacy:vejetaryenvegan/zy-kereviz": "251",
+  "legacy:vejetaryenvegan/zy-mantar": "legacy:vejetaryenvegan/zymantar",
+  "legacy:vejetaryenvegan/zy-orbit-fasulye": "248",
   "legacy:vejetaryenvegan/zy-taze-fasulye": "293",
+  "legacy:vejetaryenvegan/zy-yaprak-sarma": "legacy:yardimci-yemekler/zyyaprak-sarma",
   "legacy:vejetaryenvegan/zybamya": "397",
   "legacy:vejetaryenvegan/zybarbunya": "354",
   "legacy:vejetaryenvegan/zybrokoli": "245",
@@ -352,9 +380,10 @@
   "legacy:vejetaryenvegan/zyispanak": "legacy:yardimci-yemekler/zyispanak",
   "legacy:vejetaryenvegan/zykereviz": "251",
   "legacy:vejetaryenvegan/zyorbit-fasulye": "248",
+  "legacy:vejetaryenvegan/zypatlican-dolma-0": "legacy:vejetaryenvegan/zy-patlican-dolma",
   "legacy:vejetaryenvegan/zypirasa": "legacy:yardimci-yemekler/zypirasa-0",
   "legacy:vejetaryenvegan/zysarma": "250",
-  "legacy:vejetaryenvegan/zytaze-fasulye": "249",
+  "legacy:vejetaryenvegan/zytaze-fasulye": "293",
   "legacy:vejetaryenvegan/zyyaprak-sarma": "legacy:yardimci-yemekler/zyyaprak-sarma",
   "legacy:vejetaryenvegan/zyyaprak-sarma-0": "legacy:yardimci-yemekler/zyyaprak-sarma",
   "legacy:yardimci-yemekler/arpa-sehriye-pilavi": "313",
@@ -376,7 +405,7 @@
   "legacy:yardimci-yemekler/gul-boregi": "6",
   "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": "97",
   "legacy:yardimci-yemekler/ic-pilav": "1935",
-  "legacy:yardimci-yemekler/ic-pilavi": "49",
+  "legacy:yardimci-yemekler/ic-pilavi": "1935",
   "legacy:yardimci-yemekler/imambayildi": "legacy:vejetaryenvegan/imambayildi",
   "legacy:yardimci-yemekler/karisik-kizartma": "207",
   "legacy:yardimci-yemekler/kekik-soslu-makarna": "664",
@@ -404,10 +433,11 @@
   "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi-0": "119",
   "legacy:yardimci-yemekler/patates-graten": "764",
   "legacy:yardimci-yemekler/patates-kizartmasi": "885",
-  "legacy:yardimci-yemekler/patates-salatasi": "495",
+  "legacy:yardimci-yemekler/patates-salatasi": "125",
   "legacy:yardimci-yemekler/patlicanli-pirinc-pilavi": "367",
   "legacy:yardimci-yemekler/penne-makarna": "544",
   "legacy:yardimci-yemekler/pesto-soslu-makarna": "701",
+  "legacy:yardimci-yemekler/pirinc-pilav": "1771",
   "legacy:yardimci-yemekler/pirinc-pilavi": "1771",
   "legacy:yardimci-yemekler/pirinc-pilavi-0": "1771",
   "legacy:yardimci-yemekler/portakalli-kereviz": "1157",
@@ -427,13 +457,20 @@
   "legacy:yardimci-yemekler/su-boregi": "74",
   "legacy:yardimci-yemekler/yesil-mercimekli-bulgur-pilavi": "710",
   "legacy:yardimci-yemekler/zerdecalli-makarna": "778",
-  "legacy:yardimci-yemekler/zy-barbunya": "legacy:yardimci-yemekler/zy-barbunya-0",
-  "legacy:yardimci-yemekler/zy-dolma-0": "legacy:vejetaryenvegan/zy-dolma",
-  "legacy:yardimci-yemekler/zy-enginar": "legacy:vejetaryenvegan/zy-enginar",
-  "legacy:yardimci-yemekler/zy-kereviz": "896",
-  "legacy:yardimci-yemekler/zy-orbit-fasulye": "608",
+  "legacy:yardimci-yemekler/zeytinyagli-barbunya": "354",
+  "legacy:yardimci-yemekler/zeytinyagli-dolma": "379",
+  "legacy:yardimci-yemekler/zy-barbunya": "354",
+  "legacy:yardimci-yemekler/zy-barbunya-0": "354",
+  "legacy:yardimci-yemekler/zy-brokoli": "245",
+  "legacy:yardimci-yemekler/zy-bruksel-lahana": "1292",
+  "legacy:yardimci-yemekler/zy-dolma-0": "379",
+  "legacy:yardimci-yemekler/zy-enginar": "247",
+  "legacy:yardimci-yemekler/zy-kereviz": "251",
+  "legacy:yardimci-yemekler/zy-orbit-fasulye": "248",
+  "legacy:yardimci-yemekler/zy-pirasa": "legacy:yardimci-yemekler/zypirasa-0",
+  "legacy:yardimci-yemekler/zy-sarma": "250",
   "legacy:yardimci-yemekler/zy-taze-fasulye": "293",
-  "legacy:yardimci-yemekler/zy-yaprak-sarma": "legacy:vejetaryenvegan/zy-yaprak-sarma",
+  "legacy:yardimci-yemekler/zy-yaprak-sarma": "legacy:yardimci-yemekler/zyyaprak-sarma",
   "legacy:yardimci-yemekler/zybamya": "397",
   "legacy:yardimci-yemekler/zybarbunya": "354",
   "legacy:yardimci-yemekler/zybarbunya-0": "354",
@@ -444,12 +481,13 @@
   "legacy:yardimci-yemekler/zykereviz": "251",
   "legacy:yardimci-yemekler/zymantar": "legacy:vejetaryenvegan/zymantar",
   "legacy:yardimci-yemekler/zyorbit-fasulye-0": "248",
-  "legacy:yardimci-yemekler/zypatlican-dolma": "legacy:vejetaryenvegan/zypatlican-dolma-0",
+  "legacy:yardimci-yemekler/zypatlican-dolma": "legacy:vejetaryenvegan/zy-patlican-dolma",
   "legacy:yardimci-yemekler/zysarma-0": "250",
-  "legacy:yardimci-yemekler/zytaze-fasulye": "249",
+  "legacy:yardimci-yemekler/zytaze-fasulye": "293",
   "name:bakla-yemegi": "341",
   "name:etsiz-nohut": "243",
   "name:falafel": "234",
+  "name:maydonozlu-sehriye-corbasi": "legacy:corbalar/maydonozlu-sehriye-corba",
   "name:naneli-yogurt-corba": "109"
  },
  "dishes": {
@@ -1335,30 +1373,6 @@
    "times_served": 12,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soguk-cay/1178"
   },
-  "1184": {
-   "allergens": [
-    "gluten",
-    "milk"
-   ],
-   "category": "soup",
-   "first_served": "2025-01-31",
-   "ingredients": [
-    "Yoğurt",
-    "Tel Şehriye",
-    "Un",
-    "Sıvıyağ",
-    "Havuç",
-    "Tuz",
-    "Limon suyu",
-    "Kırmızı Toz Biber"
-   ],
-   "kcal": 116,
-   "last_served": "2026-12-19",
-   "name": "Şefin Çorba",
-   "name_en": "Chef's Soup",
-   "times_served": 8,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-corba/1184"
-  },
   "119": {
    "allergens": [],
    "category": "side",
@@ -1563,10 +1577,10 @@
     "Karabiber"
    ],
    "kcal": 214,
-   "last_served": "2026-11-07",
+   "last_served": "2026-11-19",
    "name": "Patates Salata",
    "name_en": "Potato Salad",
-   "times_served": 43,
+   "times_served": 45,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-salata/125"
   },
   "1251": {
@@ -1581,12 +1595,12 @@
   },
   "1256": {
    "category": "extra",
-   "first_served": "2025-03-16",
+   "first_served": "2019-06-15",
    "ingredients": [],
    "last_served": "2026-12-17",
    "name": "Roka Salata",
    "name_en": "Rocket Salad",
-   "times_served": 7,
+   "times_served": 26,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/roka-salata/1256"
   },
   "1258": {
@@ -1774,18 +1788,18 @@
   },
   "1292": {
    "category": "main",
-   "first_served": "2025-04-19",
+   "first_served": "2022-10-11",
    "ingredients": [],
    "last_served": "2026-11-29",
    "name": "Zy.Brüksel Lahana",
    "name_en": "Brussels Sprouts in Olive Oil",
-   "times_served": 10,
+   "times_served": 44,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybruksel-lahana/1292"
   },
   "1296": {
    "allergens": [],
    "category": "extra",
-   "first_served": "2025-04-30",
+   "first_served": "2024-12-05",
    "ingredients": [
     "Yeşil Mercimek",
     "Mısır",
@@ -1800,7 +1814,7 @@
    "last_served": "2026-12-02",
    "name": "Yeşil Mercimek Salatası",
    "name_en": "Green Lentil Salad",
-   "times_served": 23,
+   "times_served": 28,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-mercimek-salatasi/1296"
   },
   "130": {
@@ -2184,7 +2198,7 @@
    "last_served": "2026-12-15",
    "name": "Rus Salatası",
    "name_en": "Russian Salad",
-   "times_served": 16,
+   "times_served": 25,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/rus-salatasi/1458"
   },
   "1473": {
@@ -2338,7 +2352,7 @@
     "celery"
    ],
    "category": "soup",
-   "first_served": "2025-11-16",
+   "first_served": "2021-11-10",
    "ingredients": [
     "Pırasa",
     "Havuç",
@@ -2354,7 +2368,7 @@
    "last_served": "2026-12-13",
    "name": "Kış Çorba",
    "name_en": "Winter Vegetable Soup",
-   "times_served": 8,
+   "times_served": 31,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kis-corba/1508"
   },
   "151": {
@@ -2787,16 +2801,6 @@
    "times_served": 1,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni-durum/1626"
   },
-  "1628": {
-   "category": "extra",
-   "first_served": "2026-03-31",
-   "ingredients": [],
-   "last_served": "2026-12-13",
-   "name": "Rus Salata",
-   "name_en": "Russian Salad",
-   "times_served": 9,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/rus-salata/1628"
-  },
   "1632": {
    "category": "extra",
    "first_served": "2026-10-26",
@@ -2958,28 +2962,6 @@
    "name_en": "Sinop Mantı with Meat",
    "times_served": 5,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-sinop-manti/1673"
-  },
-  "1684": {
-   "allergens": [
-    "gluten"
-   ],
-   "category": "soup",
-   "first_served": "2026-03-27",
-   "ingredients": [
-    "Kırmızı Mercimek",
-    "Salça",
-    "Sıvıyağ",
-    "Un",
-    "Tuz",
-    "Pulbiber",
-    "Limon suyu"
-   ],
-   "kcal": 135,
-   "last_served": "2026-11-20",
-   "name": "Antep Çorbası",
-   "name_en": "Antep Soup (red lentil)",
-   "times_served": 2,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/antep-corbasi/1684"
   },
   "1688": {
    "category": "extra",
@@ -3248,7 +3230,7 @@
    "last_served": "2026-10-31",
    "name": "Pirinç Pilavı",
    "name_en": "Rice Pilaf",
-   "times_served": 1553,
+   "times_served": 1567,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pirinc-pilavi/1771"
   },
   "178": {
@@ -3420,12 +3402,12 @@
   },
   "1839": {
    "category": "main",
-   "first_served": "2026-07-11",
+   "first_served": "2026-04-26",
    "ingredients": [],
    "last_served": "2026-11-22",
    "name": "Tavuk Tantuni + Lavaş",
    "name_en": "Chicken Tantuni with Lavash",
-   "times_served": 3,
+   "times_served": 7,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni-lavas/1839"
   },
   "1842": {
@@ -3837,21 +3819,11 @@
    "category": "side",
    "first_served": "2019-04-17",
    "ingredients": [],
-   "last_served": "2026-12-25",
+   "last_served": "2026-12-31",
    "name": "İç Pilav",
    "name_en": "İç Pilav (spiced rice with currants)",
-   "times_served": 52,
+   "times_served": 64,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilav/1935"
-  },
-  "1936": {
-   "category": "extra",
-   "first_served": "2026-11-17",
-   "ingredients": [],
-   "last_served": "2026-11-17",
-   "name": "Şef'in Pasta",
-   "name_en": "Chef's Cake",
-   "times_served": 1,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1936"
   },
   "1937": {
    "category": "main",
@@ -3905,12 +3877,12 @@
   },
   "1945": {
    "category": "extra",
-   "first_served": "2026-12-09",
+   "first_served": "2026-11-17",
    "ingredients": [],
    "last_served": "2026-12-09",
    "name": "Şefin Pasta",
    "name_en": "Chef's Cake",
-   "times_served": 1,
+   "times_served": 2,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1945"
   },
   "1946": {
@@ -4505,7 +4477,7 @@
    "last_served": "2026-12-27",
    "name": "Zy.Brokoli",
    "name_en": "Broccoli in Olive Oil",
-   "times_served": 33,
+   "times_served": 38,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybrokoli/245"
   },
   "247": {
@@ -4526,7 +4498,7 @@
    "last_served": "2026-12-27",
    "name": "Zy.Enginar",
    "name_en": "Artichokes in Olive Oil",
-   "times_served": 102,
+   "times_served": 113,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zyenginar/247"
   },
   "248": {
@@ -4547,27 +4519,8 @@
    "last_served": "2026-12-24",
    "name": "Zy.Orbit Fasulye",
    "name_en": "Flat Green Beans in Olive Oil",
-   "times_served": 103,
+   "times_served": 168,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zyorbit-fasulye/248"
-  },
-  "249": {
-   "allergens": [],
-   "category": "side",
-   "first_served": "2019-05-18",
-   "ingredients": [
-    "Taze Fasulye",
-    "Domates",
-    "Soğan",
-    "Zeytinyağı",
-    "Toz Şeker",
-    "Tuz"
-   ],
-   "kcal": 203,
-   "last_served": "2026-12-31",
-   "name": "Zy.Taze Fasulye",
-   "name_en": "Green Beans in Olive Oil",
-   "times_served": 56,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zytaze-fasulye/249"
   },
   "25": {
    "allergens": [
@@ -4612,7 +4565,7 @@
    "last_served": "2026-12-24",
    "name": "Zy.Sarma",
    "name_en": "Stuffed Vine Leaves in Olive Oil",
-   "times_served": 36,
+   "times_served": 47,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zysarma/250"
   },
   "251": {
@@ -4639,7 +4592,7 @@
    "last_served": "2026-12-17",
    "name": "Zy.Kereviz",
    "name_en": "Celeriac in Olive Oil",
-   "times_served": 48,
+   "times_served": 57,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zykereviz/251"
   },
   "26": {
@@ -4707,7 +4660,7 @@
    "last_served": "2026-12-31",
    "name": "Mevsim Salata",
    "name_en": "Seasonal Salad",
-   "times_served": 400,
+   "times_served": 401,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mevsim-salata/265"
   },
   "271": {
@@ -4766,7 +4719,7 @@
    "last_served": "2026-12-31",
    "name": "Mercimek Çorba",
    "name_en": "Lentil Soup",
-   "times_served": 301,
+   "times_served": 302,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimek-corba/28"
   },
   "280": {
@@ -4883,10 +4836,10 @@
     "Toz Şeker"
    ],
    "kcal": 203,
-   "last_served": "2026-12-29",
+   "last_served": "2026-12-31",
    "name": "Zy. Taze Fasulye",
    "name_en": "Green Beans in Olive Oil",
-   "times_served": 66,
+   "times_served": 121,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zy-taze-fasulye/293"
   },
   "294": {
@@ -5490,7 +5443,7 @@
    "last_served": "2026-12-27",
    "name": "Zy.Barbunya",
    "name_en": "Borlotti Beans in Olive Oil",
-   "times_served": 199,
+   "times_served": 225,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybarbunya/354"
   },
   "355": {
@@ -5562,7 +5515,7 @@
    "last_served": "2026-12-26",
    "name": "Süzme Mercimek Çorba",
    "name_en": "Strained Lentil Soup",
-   "times_served": 131,
+   "times_served": 134,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/suzme-mercimek-corba/36"
   },
   "360": {
@@ -5700,7 +5653,7 @@
    "last_served": "2026-12-24",
    "name": "Zy.Dolma",
    "name_en": "Dolma in Olive Oil",
-   "times_served": 114,
+   "times_served": 126,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zydolma/379"
   },
   "380": {
@@ -5868,7 +5821,7 @@
    "last_served": "2026-12-27",
    "name": "Zy.Bamya",
    "name_en": "Okra in Olive Oil",
-   "times_served": 25,
+   "times_served": 28,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybamya/397"
   },
   "40": {
@@ -6127,7 +6080,7 @@
    "last_served": "2026-12-30",
    "name": "Krutonlu Domates Çorba",
    "name_en": "Tomato Soup with Croutons",
-   "times_served": 82,
+   "times_served": 83,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/krutonlu-domates-corba/43"
   },
   "431": {
@@ -6367,27 +6320,6 @@
    "times_served": 724,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-makarna/48"
   },
-  "49": {
-   "allergens": [],
-   "category": "side",
-   "first_served": "2024-05-12",
-   "ingredients": [
-    "Pirinç",
-    "Sıvıyağ",
-    "Soğan",
-    "Dere Otu",
-    "Kuş Üzümü",
-    "Tuz",
-    "Karabiber",
-    "Tarçın"
-   ],
-   "kcal": 413,
-   "last_served": "2026-12-31",
-   "name": "İç Pilavı",
-   "name_en": "İç Pilav (spiced rice with currants)",
-   "times_served": 13,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
-  },
   "494": {
    "allergens": [
     "gluten",
@@ -6413,16 +6345,6 @@
    "name_en": "Portuguese Chicken",
    "times_served": 27,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-portekiz/494"
-  },
-  "495": {
-   "category": "extra",
-   "first_served": "2020-05-05",
-   "ingredients": [],
-   "last_served": "2026-11-19",
-   "name": "Patates Salatası",
-   "name_en": "Potato Salad",
-   "times_served": 2,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-salatasi/495"
   },
   "498": {
    "allergens": [],
@@ -6796,10 +6718,10 @@
     "Limon suyu"
    ],
    "kcal": 116,
-   "last_served": "2026-11-11",
+   "last_served": "2026-12-19",
    "name": "Şef'in Çorbası",
    "name_en": "Chef's Soup",
-   "times_served": 34,
+   "times_served": 50,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-corbasi/564"
   },
   "568": {
@@ -7122,26 +7044,6 @@
    "name_en": "Broccoli Salad",
    "times_served": 2,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-salatasi/607"
-  },
-  "608": {
-   "allergens": [],
-   "category": "side",
-   "first_served": "2022-01-05",
-   "ingredients": [
-    "Orbit Fasulye",
-    "Domates",
-    "Soğan",
-    "Sıvıyağ",
-    "Kapya",
-    "Limon suyu",
-    "Şeker",
-    "Tuz"
-   ],
-   "last_served": "2026-11-12",
-   "name": "Zy. Orbit Fasulye",
-   "name_en": "Flat Green Beans in Olive Oil",
-   "times_served": 65,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zy-orbit-fasulye/608"
   },
   "611": {
    "allergens": [
@@ -8030,7 +7932,7 @@
    "last_served": "2026-12-15",
    "name": "Antep Çorba",
    "name_en": "Antep Soup (red lentil)",
-   "times_served": 230,
+   "times_served": 231,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/antep-corba/8"
   },
   "805": {
@@ -8461,31 +8363,6 @@
    "name_en": "Tabbouleh",
    "times_served": 15,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tabule/893"
-  },
-  "896": {
-   "allergens": [
-    "gluten",
-    "celery"
-   ],
-   "category": "main",
-   "first_served": "2024-03-10",
-   "ingredients": [
-    "Kereviz",
-    "Patates",
-    "Bezelye",
-    "Sıvıyağ",
-    "Havuç",
-    "Maydanoz",
-    "Tuz",
-    "Dereotu",
-    "Limon suyu",
-    "Un"
-   ],
-   "last_served": "2026-12-17",
-   "name": "Zy. Kereviz",
-   "name_en": "Celeriac in Olive Oil",
-   "times_served": 10,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zy-kereviz/896"
   },
   "9": {
    "allergens": [
@@ -13312,14 +13189,6 @@
    "name_en": "Chicken Stroganoff",
    "times_served": 2
   },
-  "legacy:ana-yemekler/tavuk-tantunilavas": {
-   "category": "main",
-   "first_served": "2026-04-26",
-   "last_served": "2026-08-07",
-   "name": "Tavuk Tantuni+Lavaş",
-   "name_en": "Chicken Tantuni with Lavash",
-   "times_served": 4
-  },
   "legacy:ana-yemekler/tavuk-yahni": {
    "allergens": [],
    "category": "main",
@@ -13965,30 +13834,6 @@
    "name_en": "Celeriac Soup",
    "times_served": 5
   },
-  "legacy:corbalar/kis-corbasi": {
-   "allergens": [
-    "gluten",
-    "celery"
-   ],
-   "category": "soup",
-   "first_served": "2021-11-10",
-   "ingredients": [
-    "Pırasa",
-    "Havuç",
-    "Kereviz",
-    "Ispanak",
-    "Sıvıyağ",
-    "Soğan",
-    "Un",
-    "Kırmızı Toz Biber",
-    "Tuz"
-   ],
-   "kcal": 124,
-   "last_served": "2026-02-01",
-   "name": "Kış Çorbası",
-   "name_en": "Winter Vegetable Soup",
-   "times_served": 23
-  },
   "legacy:corbalar/kis-sebzeli-corba": {
    "category": "soup",
    "first_served": "2022-03-02",
@@ -14016,28 +13861,7 @@
    "last_served": "2025-06-16",
    "name": "Köy Çorba",
    "name_en": "Village Soup (noodles and mint)",
-   "times_served": 33
-  },
-  "legacy:corbalar/koy-corbasi": {
-   "allergens": [
-    "gluten"
-   ],
-   "category": "soup",
-   "first_served": "2024-05-04",
-   "ingredients": [
-    "Erişte 5 gr",
-    "Salça 8 gr",
-    "Tuz 1 gr",
-    "Un 7 gr",
-    "Pulbiber 0",
-    "Nane 0",
-    "Sıvıyağ 8 gr"
-   ],
-   "kcal": 76,
-   "last_served": "2024-08-17",
-   "name": "Köy Çorbası",
-   "name_en": "Village Soup (noodles and mint)",
-   "times_served": 5
+   "times_served": 38
   },
   "legacy:corbalar/koz-biber-corbasi": {
    "allergens": [
@@ -14153,14 +13977,6 @@
    "name_en": "Antep Soup with Croutons",
    "times_served": 1
   },
-  "legacy:corbalar/krutonlu-domates-corbasi": {
-   "category": "soup",
-   "first_served": "2026-04-13",
-   "last_served": "2026-04-13",
-   "name": "Krutonlu Domates Çorbası",
-   "name_en": "Tomato Soup with Croutons",
-   "times_served": 1
-  },
   "legacy:corbalar/mahmudiye-corba": {
    "category": "soup",
    "first_served": "2020-06-16",
@@ -14193,31 +14009,11 @@
   },
   "legacy:corbalar/maydonozlu-sehriye-corba": {
    "category": "soup",
-   "first_served": "2025-03-20",
+   "first_served": "2019-07-23",
    "last_served": "2025-03-20",
    "name": "Maydonozlu Şehriye Çorba",
    "name_en": "Vermicelli Soup with Parsley",
-   "times_served": 1
-  },
-  "legacy:corbalar/mercimek-corbasi": {
-   "allergens": [
-    "gluten"
-   ],
-   "category": "soup",
-   "first_served": "2026-04-16",
-   "ingredients": [
-    "Kırmızı Mercimek",
-    "Sıvıyağ",
-    "Soğan",
-    "Karabiber",
-    "Un",
-    "Tuz"
-   ],
-   "kcal": 155,
-   "last_served": "2026-04-16",
-   "name": "Mercimek Çorbası",
-   "name_en": "Lentil Soup",
-   "times_served": 1
+   "times_served": 2
   },
   "legacy:corbalar/nohutlu-yogurt-corba": {
    "category": "soup",
@@ -14275,30 +14071,6 @@
    "name": "Şefim Çorba",
    "name_en": "Chef's Soup",
    "times_served": 1
-  },
-  "legacy:corbalar/sefin-corbasi-0": {
-   "allergens": [
-    "gluten",
-    "eggs",
-    "milk"
-   ],
-   "category": "soup",
-   "first_served": "2024-03-10",
-   "ingredients": [
-    "Yoğurt",
-    "Tel Şehriye",
-    "Un",
-    "Sıvıyağ",
-    "Limon Tuz",
-    "Nane",
-    "Pul Biber",
-    "Yumurta",
-    "Sarımsak"
-   ],
-   "last_served": "2026-08-16",
-   "name": "Şefin Çorbası",
-   "name_en": "Chef's Soup",
-   "times_served": 8
   },
   "legacy:corbalar/sehriyeli-domates-corba": {
    "allergens": [
@@ -14397,14 +14169,6 @@
    "name": "Sultan Mahmut Çorba",
    "name_en": "Sultan Mahmut Soup (red lentil)",
    "times_served": 4
-  },
-  "legacy:corbalar/suzme-mercimek-corbasi": {
-   "category": "soup",
-   "first_served": "2025-12-31",
-   "last_served": "2026-10-21",
-   "name": "Süzme Mercimek Çorbası",
-   "name_en": "Strained Lentil Soup",
-   "times_served": 3
   },
   "legacy:corbalar/tavuklu-arpa-sehriye-corbasi": {
    "category": "soup",
@@ -14721,36 +14485,20 @@
   },
   "legacy:secmeliler/bostana-salata": {
    "category": "extra",
-   "first_served": "2026-06-16",
+   "first_served": "2023-08-16",
    "last_served": "2026-07-17",
    "name": "Bostana Salata",
    "name_en": "Bostana Salad (tomato and cucumber)",
-   "times_served": 2
-  },
-  "legacy:secmeliler/bostana-salatasi": {
-   "category": "extra",
-   "first_served": "2023-08-16",
-   "last_served": "2025-08-25",
-   "name": "Bostana Salatası",
-   "name_en": "Bostana Salad (tomato and cucumber)",
-   "times_served": 2
+   "times_served": 4
   },
   "legacy:secmeliler/bugday-salata": {
    "category": "extra",
    "first_served": "2019-09-30",
    "kcal": 345,
-   "last_served": "2022-05-28",
+   "last_served": "2026-06-14",
    "name": "Buğday Salata",
    "name_en": "Wheat Salad",
-   "times_served": 10
-  },
-  "legacy:secmeliler/bugday-salatasi": {
-   "category": "extra",
-   "first_served": "2025-06-19",
-   "last_served": "2026-06-14",
-   "name": "Buğday Salatası",
-   "name_en": "Wheat Salad",
-   "times_served": 4
+   "times_served": 14
   },
   "legacy:secmeliler/bulbul-yuvasi-0": {
    "category": "extra",
@@ -15439,14 +15187,6 @@
    "name_en": "Kemalpaşa (cheese dessert in syrup)",
    "times_served": 32
   },
-  "legacy:secmeliler/kereviz-salata": {
-   "category": "extra",
-   "first_served": "2025-11-02",
-   "last_served": "2026-01-26",
-   "name": "Kereviz Salata",
-   "name_en": "Celeriac Salad",
-   "times_served": 2
-  },
   "legacy:secmeliler/kereviz-salatasi": {
    "category": "extra",
    "first_served": "2020-09-09",
@@ -15454,7 +15194,7 @@
    "last_served": "2026-05-31",
    "name": "Kereviz Salatası",
    "name_en": "Celeriac Salad",
-   "times_served": 9
+   "times_served": 11
   },
   "legacy:secmeliler/kibris-tatli": {
    "category": "extra",
@@ -15589,14 +15329,6 @@
    "name_en": "Lentil Salad",
    "times_served": 9
   },
-  "legacy:secmeliler/mevsim-salatasi": {
-   "category": "extra",
-   "first_served": "2026-07-28",
-   "last_served": "2026-07-28",
-   "name": "Mevsim Salatası",
-   "name_en": "Seasonal Salad",
-   "times_served": 1
-  },
   "legacy:secmeliler/meyve-sekerpare": {
    "category": "extra",
    "first_served": "2026-03-23",
@@ -15687,19 +15419,11 @@
   },
   "legacy:secmeliler/misirli-roka-salata": {
    "category": "extra",
-   "first_served": "2025-09-20",
+   "first_served": "2024-11-12",
    "last_served": "2025-10-18",
    "name": "Mısırlı Roka Salata",
    "name_en": "Rocket Salad with Corn",
-   "times_served": 2
-  },
-  "legacy:secmeliler/misirli-roka-salatasi": {
-   "category": "extra",
-   "first_served": "2024-11-12",
-   "last_served": "2024-12-18",
-   "name": "Mısırlı Roka Salatası",
-   "name_en": "Rocket Salad with Corn",
-   "times_served": 2
+   "times_served": 4
   },
   "legacy:secmeliler/misirli-semizotu-salatasi": {
    "category": "extra",
@@ -15868,14 +15592,6 @@
    "name": "Revani",
    "name_en": "Revani (semolina cake)",
    "times_served": 45
-  },
-  "legacy:secmeliler/roka-salatasi": {
-   "category": "extra",
-   "first_served": "2019-06-15",
-   "last_served": "2026-02-27",
-   "name": "Roka Salatası",
-   "name_en": "Rocket Salad",
-   "times_served": 19
   },
   "legacy:secmeliler/rokaturp-salata": {
    "category": "extra",
@@ -16360,14 +16076,6 @@
    "name": "Yeşil Erik",
    "name_en": "Green Plums",
    "times_served": 1
-  },
-  "legacy:secmeliler/yesil-mercimek-salata": {
-   "category": "extra",
-   "first_served": "2024-12-05",
-   "last_served": "2026-09-23",
-   "name": "Yeşil Mercimek Salata",
-   "name_en": "Green Lentil Salad",
-   "times_served": 5
   },
   "legacy:secmeliler/yesil-mercimekli-kuskus": {
    "category": "extra",
@@ -17909,23 +17617,6 @@
    "name_en": "Spinach with Egg",
    "times_served": 3
   },
-  "legacy:vejetaryenvegan/zy-bamya": {
-   "allergens": [],
-   "category": "main",
-   "first_served": "2024-06-06",
-   "ingredients": [
-    "Bamya",
-    "Domates Salça",
-    "Domates",
-    "Sıvıyağ",
-    "Tuz",
-    "Limon suyu"
-   ],
-   "last_served": "2026-05-26",
-   "name": "ZY. Bamya",
-   "name_en": "Okra in Olive Oil",
-   "times_served": 3
-  },
   "legacy:vejetaryenvegan/zy-bruksel-lahanasi": {
    "allergens": [],
    "category": "main",
@@ -17943,22 +17634,6 @@
    "name_en": "Brussels Sprouts in Olive Oil",
    "times_served": 5
   },
-  "legacy:vejetaryenvegan/zy-dolma": {
-   "category": "main",
-   "first_served": "2025-02-25",
-   "last_served": "2026-06-18",
-   "name": "Zy. Dolma",
-   "name_en": "Dolma in Olive Oil",
-   "times_served": 11
-  },
-  "legacy:vejetaryenvegan/zy-enginar": {
-   "category": "main",
-   "first_served": "2025-02-17",
-   "last_served": "2026-08-07",
-   "name": "Zy. Enginar",
-   "name_en": "Artichokes in Olive Oil",
-   "times_served": 11
-  },
   "legacy:vejetaryenvegan/zy-kabak-yemegi": {
    "category": "main",
    "first_served": "2024-12-26",
@@ -17975,14 +17650,6 @@
    "name_en": "Stuffed Dried Aubergines in Olive Oil",
    "times_served": 1
   },
-  "legacy:vejetaryenvegan/zy-mantar": {
-   "category": "main",
-   "first_served": "2024-12-07",
-   "last_served": "2024-12-07",
-   "name": "Zy. Mantar",
-   "name_en": "Mushrooms in Olive Oil",
-   "times_served": 1
-  },
   "legacy:vejetaryenvegan/zy-mantar-yemegi": {
    "category": "main",
    "first_served": "2025-03-25",
@@ -17994,7 +17661,7 @@
   "legacy:vejetaryenvegan/zy-patlican-dolma": {
    "allergens": [],
    "category": "main",
-   "first_served": "2022-06-03",
+   "first_served": "2019-01-01",
    "ingredients": [
     "Pirinç",
     "Kuru Patlıcan",
@@ -18016,7 +17683,7 @@
    "last_served": "2025-01-21",
    "name": "Zy. Patlıcan Dolma",
    "name_en": "Stuffed Aubergines in Olive Oil",
-   "times_served": 17
+   "times_served": 25
   },
   "legacy:vejetaryenvegan/zy-pendik-pilaki": {
    "category": "main",
@@ -18033,14 +17700,6 @@
    "name": "Zy. Pırasa Yemeği",
    "name_en": "Leek Stew in Olive Oil",
    "times_served": 2
-  },
-  "legacy:vejetaryenvegan/zy-yaprak-sarma": {
-   "category": "side",
-   "first_served": "2024-12-11",
-   "last_served": "2026-06-09",
-   "name": "Zy. Yaprak Sarma",
-   "name_en": "Stuffed Vine Leaves in Olive Oil",
-   "times_served": 7
   },
   "legacy:vejetaryenvegan/zybezelye": {
    "category": "main",
@@ -18144,35 +17803,7 @@
    "last_served": "2025-09-20",
    "name": "Zy.Mantar",
    "name_en": "Mushrooms in Olive Oil",
-   "times_served": 39
-  },
-  "legacy:vejetaryenvegan/zypatlican-dolma-0": {
-   "allergens": [],
-   "category": "main",
-   "first_served": "2019-01-01",
-   "ingredients": [
-    "Kuru Palıcan 30 gr",
-    "Pirinç 35 gr",
-    "Zeytinyağı 10 gr",
-    "soğan 10 gr",
-    "Karabiber 1 gr",
-    "Toz Şeker 1 gr",
-    "Domates 30 gr",
-    "Limon 20 gr",
-    "Kuş Üzümü 1 gr",
-    "Çam Fıstık 1 gr",
-    "Maydanoz 1/40 demet",
-    "Nane 0.5 gr",
-    "Yenibahar 1 gr",
-    "Dereotu 1 gr",
-    "Tarçın 1 gr",
-    "Taze Nane 0.5 gr"
-   ],
-   "kcal": 115,
-   "last_served": "2024-06-14",
-   "name": "Zy.Patlıcan Dolma",
-   "name_en": "Stuffed Aubergines in Olive Oil",
-   "times_served": 8
+   "times_served": 40
   },
   "legacy:vejetaryenvegan/zyturlu": {
    "allergens": [],
@@ -19061,14 +18692,6 @@
    "name_en": "Rice Pilaf",
    "times_served": 1
   },
-  "legacy:yardimci-yemekler/pirinc-pilav": {
-   "category": "side",
-   "first_served": "2021-12-17",
-   "last_served": "2023-06-22",
-   "name": "Pirinç Pilav",
-   "name_en": "Rice Pilaf",
-   "times_served": 16
-  },
   "legacy:yardimci-yemekler/pirinc-pilavi-domatesli-bulgur-pilavi": {
    "category": "side",
    "first_served": "2025-10-21",
@@ -19342,22 +18965,6 @@
    "name_en": "Rice Pilaf with Turmeric",
    "times_served": 62
   },
-  "legacy:yardimci-yemekler/zeytinyagli-barbunya": {
-   "category": "side",
-   "first_served": "2024-06-03",
-   "last_served": "2026-04-16",
-   "name": "Zeytinyağlı Barbunya",
-   "name_en": "Borlotti Beans in Olive Oil",
-   "times_served": 2
-  },
-  "legacy:yardimci-yemekler/zeytinyagli-dolma": {
-   "category": "side",
-   "first_served": "2026-04-16",
-   "last_served": "2026-04-16",
-   "name": "Zeytinyağlı Dolma",
-   "name_en": "Dolma in Olive Oil",
-   "times_served": 1
-  },
   "legacy:yardimci-yemekler/zkereviz": {
    "category": "side",
    "first_served": "2025-04-09",
@@ -19382,14 +18989,6 @@
    "name_en": "Borlotti Beans in Olive Oil",
    "times_served": 1
   },
-  "legacy:yardimci-yemekler/zy-barbunya-0": {
-   "category": "side",
-   "first_served": "2024-11-27",
-   "last_served": "2026-07-09",
-   "name": "Zy. Barbunya",
-   "name_en": "Borlotti Beans in Olive Oil",
-   "times_served": 24
-  },
   "legacy:yardimci-yemekler/zy-barbunya-pilaki": {
    "category": "side",
    "first_served": "2025-03-20",
@@ -19398,22 +18997,6 @@
    "name": "Zy. Barbunya Pilaki",
    "name_en": "Borlotti Bean Pilaki (in olive oil)",
    "times_served": 1
-  },
-  "legacy:yardimci-yemekler/zy-brokoli": {
-   "category": "side",
-   "first_served": "2024-02-17",
-   "last_served": "2026-08-16",
-   "name": "Zy. Brokoli",
-   "name_en": "Broccoli in Olive Oil",
-   "times_served": 5
-  },
-  "legacy:yardimci-yemekler/zy-bruksel-lahana": {
-   "category": "main",
-   "first_served": "2022-10-11",
-   "last_served": "2026-07-25",
-   "name": "Zy. Brüksel Lahana",
-   "name_en": "Brussels Sprouts in Olive Oil",
-   "times_served": 34
   },
   "legacy:yardimci-yemekler/zy-fasulye": {
    "category": "side",
@@ -19430,22 +19013,6 @@
    "name": "Zy. Kabak",
    "name_en": "Courgettes in Olive Oil",
    "times_served": 1
-  },
-  "legacy:yardimci-yemekler/zy-pirasa": {
-   "category": "side",
-   "first_served": "2025-12-24",
-   "last_served": "2025-12-24",
-   "name": "Zy. Pırasa",
-   "name_en": "Leeks in Olive Oil",
-   "times_served": 1
-  },
-  "legacy:yardimci-yemekler/zy-sarma": {
-   "category": "side",
-   "first_served": "2025-01-28",
-   "last_served": "2026-05-29",
-   "name": "Zy. Sarma",
-   "name_en": "Stuffed Vine Leaves in Olive Oil",
-   "times_served": 11
   },
   "legacy:yardimci-yemekler/zyispanak": {
    "allergens": [
@@ -19490,7 +19057,7 @@
    "last_served": "2026-02-04",
    "name": "Zy.Pırasa",
    "name_en": "Leeks in Olive Oil",
-   "times_served": 42
+   "times_served": 43
   },
   "legacy:yardimci-yemekler/zyyaprak-sarma": {
    "allergens": [],
@@ -19509,10 +19076,10 @@
     "Tuz"
    ],
    "kcal": 192,
-   "last_served": "2026-02-21",
+   "last_served": "2026-06-09",
    "name": "Zy.Yaprak Sarma",
    "name_en": "Stuffed Vine Leaves in Olive Oil",
-   "times_served": 29
+   "times_served": 36
   },
   "name:balik": {
    "category": "main",
@@ -19660,14 +19227,6 @@
    "name": "Malta Eriği",
    "name_en": "Loquats",
    "times_served": 4
-  },
-  "name:maydonozlu-sehriye-corbasi": {
-   "category": "soup",
-   "first_served": "2019-07-23",
-   "last_served": "2019-07-23",
-   "name": "Maydonozlu Şehriye Çorbası",
-   "name_en": "Vermicelli Soup with Parsley",
-   "times_served": 1
   },
   "name:mevsim-kizartma": {
    "category": "side",
