@@ -9,7 +9,7 @@ import { Bell, BellOff, ChevronRight, CircleAlert, CircleCheck, Download, Heart,
 import { Suspense, use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { all, catalog, entryOf, status } from "../lib/api"
+import { all, catalog, dishName, entryOf, status } from "../lib/api"
 import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
 import { favoriteDishes, withoutDish } from "../lib/favorites"
 import { films, usesTmdb } from "../lib/films"
@@ -219,7 +219,7 @@ function Favorites({ keys }: { keys: string[] }) {
                   <Heart size={18} aria-hidden fill="currentColor" />
                 </span>
                 <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
-                  <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{data.dishes[f.id]?.name}</span>
+                  <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{dishName(data.dishes[f.id] ?? { name: f.key }, lang)}</span>
                   <span className={css({ textStyle: "label-sm", color: f.today ? "accent" : "muted" })}>{detail}</span>
                 </span>
                 <ChevronRight size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />

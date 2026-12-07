@@ -4,7 +4,8 @@
 // the list names actually shipped (and none shipped that it does not name).
 import { readFileSync, readdirSync } from "node:fs"
 import { describe, expect, test } from "vitest"
-import { nameKey } from "./favorites"
+import { learnDishKeys } from "./api"
+import { nameKey, spellingKey } from "./favorites"
 import { type Photos, photoOf } from "./photos"
 
 const DIR = new URL("../../public/photos/", import.meta.url)
@@ -56,5 +57,29 @@ describe("photoOf", () => {
 
   test("gives nothing for a dish without a photo, so the sheet shows none", () => {
     expect(photoOf(photos, "Mercimek Çorba")).toBeUndefined()
+  })
+
+  test("finds the photo of another spelling in the dish's group, but prefers the spelling's own", () => {
+    const two: Photos = {
+      photos: {
+        "etsiz kuru fasulye": { ...photos.photos["ezogelin çorba"]!, file: "etsiz-kuru-fasulye.webp" },
+        "kuru fasülye yemeği": { ...photos.photos["ezogelin çorba"]!, file: "kuru-fasulye-yemegi.webp" },
+      },
+    }
+    learnDishKeys({ "kuru fasulye yemeği": "etsiz kuru fasulye", "etsiz kuru fasulye yemeği": "etsiz kuru fasulye" })
+    expect(photoOf(two, "Etsiz Kuru Fasulye Yemeği")?.file).toBe("etsiz-kuru-fasulye.webp")
+    expect(photoOf(two, "Kuru Fasülye Yemeği")?.file).toBe("kuru-fasulye-yemegi.webp")
+    learnDishKeys({})
+  })
+})
+
+describe("photos.json and the dish groups", () => {
+  test("lists one entry per photo of a dish, since any spelling of the group finds it", () => {
+    const seen = new Map<string, string>()
+    for (const [key, p] of entries) {
+      const at = `${spellingKey(key)} ${p.file}`
+      expect(seen.get(at), key).toBeUndefined()
+      seen.set(at, key)
+    }
   })
 })

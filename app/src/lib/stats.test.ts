@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import type { All } from "./api"
+import { type All, learnDishKeys } from "./api"
 import { around, breakfastOn, fold, onThisDay, perYear, search, servedOn, top } from "./stats"
 
 const all: All = {
@@ -23,6 +23,16 @@ const all: All = {
 }
 
 describe("search", () => {
+  test("finds a dish by its display name, its menu spelling and any spelling of its group", () => {
+    learnDishKeys({ "zeytinyağlı mantar yemeği": "zeytinyağlı mantar" })
+    const mushrooms: All = { ...all, dishes: { "7": { name: "Zy.Mantar", display_name: "Zeytinyağlı Mantar", category: "side", times_served: 40 } } }
+    expect(search(mushrooms, "zeytinyağlı man")).toEqual(["7"]) // the display name
+    expect(search(mushrooms, "zy.man")).toEqual(["7"]) // the menu's abbreviation, by spelling key
+    expect(search(mushrooms, "Zy. Mantar Yemeği")).toEqual(["7"]) // another spelling in its group
+    expect(search(mushrooms, "mantar yemeği")).toEqual([]) // the hot Mantar Yemeği is another dish
+    learnDishKeys({})
+  })
+
   test("finds a dish typed without Turkish letters", () => {
     expect(search(all, "corba")).toEqual(["36", "1"]) // the more served first
     expect(search(all, "iskender")).toEqual(["50"])

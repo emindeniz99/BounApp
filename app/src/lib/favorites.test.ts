@@ -2,19 +2,31 @@
 // by the name the dish sheet stored, across the ids the cafeteria gave it,
 // and must not call a day already past the next one.
 import { readFileSync } from "node:fs"
-import { describe, expect, test } from "vitest"
-import type { All } from "./api"
-import { dishKey, favoriteDishes, isFavorite, nameKey, withoutDish } from "./favorites"
+import { beforeAll, describe, expect, test } from "vitest"
+import { type All, learnDishKeys } from "./api"
+import { dishKey, favoriteDishes, isFavorite, nameKey, spellingKey, withoutDish } from "./favorites"
 
 // The same file job/tests/test_dishes.py reads: the data job merges its
 // catalog by dish_key, so a rule that drifts here splits or joins dishes
 // differently in the app than in the data.
 type Keys = {
-  vectors: { name: string; nameKey: string; dishKey: string }[]
+  vectors: { name: string; nameKey: string; spellingKey: string; dishKey: string }[]
   sameDish: { dishKey: string; names: string[] }[]
   differentDishes: [string, string][]
 }
 const KEYS: Keys = JSON.parse(readFileSync(new URL("../../../job/tests/fixtures/dish_keys.json", import.meta.url), "utf8"))
+
+// The dish groups as dishes.json publishes them ("keys", job/dishes.py build):
+// every spelling of a group -> the spelling key of its first name, where the two differ.
+type Groups = { groups: { names: string[] }[]; apart: { names: [string, string] }[] }
+const GROUPS: Groups = JSON.parse(readFileSync(new URL("../../../job/dish_groups.json", import.meta.url), "utf8"))
+const published = Object.fromEntries(
+  GROUPS.groups.flatMap(({ names }) => {
+    const key = spellingKey(names[0]!)
+    return names.map((n) => [spellingKey(n), key] as const).filter(([k]) => k !== key)
+  }),
+)
+beforeAll(() => learnDishKeys(published))
 
 const TODAY = "2026-12-07"
 
@@ -72,9 +84,10 @@ describe("favoriteDishes", () => {
   })
 })
 
-describe("nameKey and dishKey", () => {
-  test.each(KEYS.vectors)("$name", ({ name, nameKey: stored, dishKey: dish }) => {
+describe("nameKey, spellingKey and dishKey", () => {
+  test.each(KEYS.vectors)("$name", ({ name, nameKey: stored, spellingKey: spelled, dishKey: dish }) => {
     expect(nameKey(name)).toBe(stored)
+    expect(spellingKey(name)).toBe(spelled)
     expect(dishKey(name)).toBe(dish)
     // A favorite is stored as a name key, so folding it again must land on the same dish.
     expect(dishKey(stored)).toBe(dish)
@@ -86,6 +99,32 @@ describe("nameKey and dishKey", () => {
 
   test.each(KEYS.differentDishes)("%s and %s stay apart", (a, b) => {
     expect(dishKey(a)).not.toBe(dishKey(b))
+  })
+
+  test.each(GROUPS.apart.map((p) => p.names))("%s and %s, judged apart in the groups file, stay apart", (a, b) => {
+    expect(dishKey(a)).not.toBe(dishKey(b))
+  })
+
+  test("joins a group's spellings only once the published groups arrive", () => {
+    // A dishes.json written before the groups has no "keys": spelling rules only, as before.
+    learnDishKeys({})
+    expect(dishKey("Zy. Mantar Yemeği")).toBe("zeytinyağlı mantar yemeği")
+    learnDishKeys(published)
+    expect(dishKey("Zy. Mantar Yemeği")).toBe(dishKey("Zy.Mantar"))
+    // A file without them (an older all.json) leaves the groups already learned.
+    learnDishKeys(undefined)
+    expect(dishKey("Zy. Mantar Yemeği")).toBe(dishKey("Zy.Mantar"))
+  })
+
+  test("a favorite saved under one spelling of a group finds the dish under another", () => {
+    // job/dish_groups.json: "Tavuk Sote" and "Piliç Sote" are one dish.
+    const sote: All = {
+      dishes: { "77": { name: "Tavuk Sote", category: "main", times_served: 31 } },
+      days: { "2026-12-10": { dinner: { standard: ["77"] } } },
+      screenings: [],
+    }
+    expect(favoriteDishes(sote, ["piliç sote"], TODAY)[0]).toMatchObject({ id: "77", next: "2026-12-10" })
+    expect(isFavorite(["piliç sote"], "Tavuk Sote")).toBe(true)
   })
 })
 

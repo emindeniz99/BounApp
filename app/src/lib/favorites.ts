@@ -1,5 +1,5 @@
 // Favorite dishes, kept on the phone by name, and when each is served next.
-import type { All } from "./api"
+import { type All, dishGroupOf } from "./api"
 import { breakfastOn, servedOn } from "./stats"
 
 /** Favorites are kept by name, which survives the cafeteria renumbering its dishes. */
@@ -7,7 +7,7 @@ export const nameKey = (name: string) => name.toLocaleLowerCase("tr").replace(/\
 
 // Words the menu spells more than one way for the same dish: "Zy.Barbunya",
 // "Zy. Barbunya" and "Zeytinyağlı Barbunya"; "Antep Çorbası" beside "Antep
-// Çorba"; "İç Pilav" beside "İç Pilavı" (one meal, 2026-12-25). job/dishes.py
+// Çorba"; "İç Pilav" beside "İç Pilavı" (one meal, 2026-12-25). job/names.py
 // SPELLINGS is the same list: the data job merges the catalog by this rule.
 const SPELLINGS: Record<string, string> = {
   zy: "zeytinyağlı",
@@ -19,21 +19,31 @@ const SPELLINGS: Record<string, string> = {
 }
 
 /**
- * One dish, whatever spelling or id the menu gives it: nameKey, then
- * apostrophes dropped, "." and "+" read as spaces and the SPELLINGS
- * unified. The cafeteria lists one dish under two numbers, even in one meal
- * (2026-12-08 lunch: Zy.Barbunya is 354 on the standard menu, 217 on the
- * vegan one), so the menu list matches dishes by this key, never by id.
- * nameKey itself stays as it is: it is the favorite stored on the phone, the
- * push tag job/push.py hashes, and the key of photos.json. job/dishes.py
- * dish_key is the same rule in Python; both test suites check the vectors in
- * job/tests/fixtures/dish_keys.json.
+ * A name by the spelling rules alone: nameKey, then apostrophes dropped,
+ * ".", "+" and "-" read as spaces ("Tahin-Pekmez" is "Tahin Pekmez") and the
+ * SPELLINGS unified. job/names.py spelling_key is the same rule in Python;
+ * both test suites check the vectors in job/tests/fixtures/dish_keys.json.
  */
-export const dishKey = (name: string) =>
-  nameKey(name.replace(/['’]/g, "").replace(/[.+]/g, " "))
+export const spellingKey = (name: string) =>
+  nameKey(name.replace(/['’]/g, "").replace(/[.+-]/g, " "))
     .split(" ")
     .map((w) => SPELLINGS[w] ?? w)
     .join(" ")
+
+/**
+ * One dish, whatever spelling or id the menu gives it: the spelling key, then
+ * its group ("Zy. Mantar Yemeği" is "Zy. Mantar"). The cafeteria lists one
+ * dish under two numbers, even in one meal (2026-12-08 lunch: Zy.Barbunya is
+ * 354 on the standard menu, 217 on the vegan one), so the menu list matches
+ * dishes by this key, never by id. The groups come with dishes.json and
+ * all.json (lib/api.ts learnDishKeys). nameKey itself stays as it is: it is the
+ * favorite stored on the phone, the push tag job/push.py hashes, and the key
+ * of photos.json. job/names.py dish_key is the same in Python.
+ */
+export const dishKey = (name: string) => {
+  const key = spellingKey(name)
+  return dishGroupOf(key) ?? key
+}
 
 export type Favorite = {
   key: string

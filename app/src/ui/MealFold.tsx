@@ -60,7 +60,10 @@ function Highlight({ date, meal }: { date: string; meal: Meal }) {
   const ids = highlightOf(d, meal, mealView(d, meal), vegan, historyOfAll(history))
   if (ids.length === 0) return null
   // an English name's explanation ("Pişi (fried dough)") is for the list, not the summary
-  const names = ids.map((id) => dishName({ name: d.dishes[id]!.name, name_en: entryOf(cat, id)?.name_en?.replace(/ \([^()]*\)$/, "") }, lang))
+  const names = ids.map((id) => {
+    const entry = entryOf(cat, id)
+    return dishName({ name: d.dishes[id]!.name, display_name: entry?.display_name, name_en: entry?.name_en?.replace(/ \([^()]*\)$/, "") }, lang)
+  })
   return <span className={css({ textStyle: "label-md", fontWeight: "500", color: "muted" })}>{names.join(" · ")}</span>
 }
 

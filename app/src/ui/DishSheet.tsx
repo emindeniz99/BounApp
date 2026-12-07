@@ -59,7 +59,7 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
           <p className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })}>{t.categories[dish.category]}</p>
           <Drawer.Title className={css({ textStyle: "title-lg" })}>{dishName(dish, prefs.lang)}</Drawer.Title>
           {/* The cafeteria's own boards and the university's page use the Turkish name. */}
-          {dishName(dish, prefs.lang) !== dish.name && <p lang="tr" className={css({ textStyle: "label-md", color: "muted" })}>{dish.name}</p>}
+          {dishName(dish, prefs.lang) !== dishName(dish, "tr") && <p lang="tr" className={css({ textStyle: "label-md", color: "muted" })}>{dishName(dish, "tr")}</p>}
         </div>
         <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0" })}>
           <X size={18} aria-hidden />
