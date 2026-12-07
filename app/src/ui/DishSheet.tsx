@@ -1,14 +1,18 @@
 // The dish sheet: slides up over the list when a dish is tapped. It tells
 // what the university's list says (kcal, ingredients, the allergens those
-// mention) and how often the dish was served, and links out.
+// mention) and how often the dish was served, and links out. A dish with a
+// representative photo (lib/photos.ts) shows it at the top.
 import { Drawer } from "@base-ui/react/drawer"
 import { ExternalLink, Heart, Search, X } from "lucide-react"
+import { Suspense } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type CatalogDish, type Dish, dishName } from "../lib/api"
 import { monthYear } from "../lib/dates"
 import { nameKey } from "../lib/favorites"
+import { photos } from "../lib/photos"
 import { setPrefs, usePrefs } from "../lib/prefs"
+import { DishPhoto } from "./DishPhoto"
 import { Load, Skeleton } from "./Load"
 import { ServedHistory } from "./ServedHistory"
 
@@ -28,6 +32,7 @@ const action = css({
 
 /** id: the dish's current id, to show its record from all.json; left out where that record cannot be trusted. */
 export function DishSheet({ dish, history, id, onClose }: { dish: (Dish & Partial<CatalogDish>) | null; history: CatalogDish | undefined; id?: string; onClose: () => void }) {
+  void photos() // read the photo list before a dish is tapped, so the sheet opens with its photo in place
   return (
     <Drawer.Root open={dish !== null} onOpenChange={(open) => !open && onClose()}>
       <Drawer.Portal>
@@ -83,6 +88,9 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
   return (
     <Drawer.Content className={css({ px: "5", pt: "3", display: "flex", flexDirection: "column", gap: "4" })}>
       <div aria-hidden className={css({ width: "40px", height: "5px", rounded: "full", bg: "line", mx: "auto" })} />
+      <Suspense fallback={null}>
+        <DishPhoto name={dish.name} alt={dishName(dish, prefs.lang)} />
+      </Suspense>
       <div className={css({ display: "flex", alignItems: "flex-start", gap: "3" })}>
         <div className={css({ flex: "1" })}>
           <p className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })}>{t.categories[dish.category]}</p>

@@ -1,0 +1,59 @@
+// The dish photos are other people's work, shown under their licences. These
+// tests hold the list to what makes that lawful and honest: only free
+// licences, every photo credited and linked to its source, and every file
+// the list names actually shipped (and none shipped that it does not name).
+import { readFileSync, readdirSync } from "node:fs"
+import { describe, expect, test } from "vitest"
+import { nameKey } from "./favorites"
+import { type Photos, photoOf } from "./photos"
+
+const DIR = new URL("../../public/photos/", import.meta.url)
+const list: Photos = JSON.parse(readFileSync(new URL("photos.json", DIR), "utf8"))
+const entries = Object.entries(list.photos)
+
+describe("photos.json", () => {
+  test("has photos", () => {
+    expect(entries.length).toBeGreaterThan(0)
+  })
+
+  test("uses only the free licences the owner allowed: CC0, public domain, CC BY, CC BY-SA", () => {
+    for (const [key, p] of entries) {
+      expect(p.license, key).toMatch(/^(CC0|Public domain|CC BY(-SA)? \d\.\d)$/)
+      expect(p.license_url, key).toMatch(/^https:\/\//)
+    }
+  })
+
+  test("credits every photo to a named author and links its Commons page", () => {
+    for (const [key, p] of entries) {
+      expect(p.author.trim(), key).not.toBe("")
+      expect(p.author, key).not.toMatch(/[<>]/) // no HTML left from the Commons metadata
+      expect(p.source, key).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      expect(p.site, key).toBe("commons")
+    }
+  })
+
+  test("is keyed the way favorites are, so a respelled dish finds its photo", () => {
+    for (const [key] of entries) expect(nameKey(key)).toBe(key)
+  })
+
+  test("names only files that ship, and every shipped photo is named", () => {
+    const shipped = readdirSync(DIR).filter((f) => f.endsWith(".webp")).sort()
+    const named = [...new Set(entries.map(([, p]) => p.file))].sort()
+    expect(named).toEqual(shipped)
+  })
+})
+
+describe("photoOf", () => {
+  const photos: Photos = {
+    photos: { "ezogelin çorba": { file: "ezogelin-corba.webp", width: 800, height: 533, name: "Ezogelin Çorba", source: "", author: "A", license: "CC0", license_url: "", site: "commons" } },
+  }
+
+  test("finds a photo whatever the menu's spelling or case", () => {
+    expect(photoOf(photos, "Ezogelin  Çorba")?.file).toBe("ezogelin-corba.webp")
+    expect(photoOf(photos, "EZOGELİN ÇORBA")?.file).toBe("ezogelin-corba.webp")
+  })
+
+  test("gives nothing for a dish without a photo, so the sheet shows none", () => {
+    expect(photoOf(photos, "Mercimek Çorba")).toBeUndefined()
+  })
+})
