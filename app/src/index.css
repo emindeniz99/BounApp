@@ -7,3 +7,22 @@
     animation: none !important;
   }
 }
+
+/* Hotjar's survey (src/lib/trackers.ts) docks at the bottom of the screen,
+   where it would cover the tab bar. Its outer layer is made the frame of its
+   fixed parts (contain: paint) and ends at the top of the tab bar (69px in
+   ui/Shell.tsx), so the survey sits above the tabs and is cut off there.
+   That layer now spans the page, so it lets taps through; only the survey
+   panel (the part holding its <section>) takes them. While the dish sheet
+   is open the survey is hidden, as on the classic page. */
+[id^="survey_"] :not([class^="hj-survey-"]) > [class^="hj-survey-"] {
+  inset: 0 0 calc(69px + env(safe-area-inset-bottom)) 0 !important;
+  contain: paint;
+  pointer-events: none;
+}
+[id^="survey_"] [class^="hj-survey-"]:has(> section) {
+  pointer-events: auto;
+}
+body:has([role="dialog"]) [id^="survey_"] {
+  display: none !important;
+}

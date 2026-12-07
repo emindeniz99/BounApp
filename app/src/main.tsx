@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router"
 import { App } from "./App"
 import { API } from "./lib/api"
 import "./lib/install" // listens for the browser's install prompt from the first moment
+import { loadTrackers } from "./lib/trackers"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -33,3 +34,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     })
   }
 }
+
+// Sentry and Hotjar (src/lib/trackers.ts) on the real site only, so a local
+// preview or a test run sends nothing.
+if (import.meta.env.PROD && location.hostname === "boun.app") addEventListener("load", loadTrackers)
