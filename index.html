@@ -989,7 +989,18 @@
 
 				var d = new Date()
 				document.getElementById("tarih").innerHTML =
-					"Bugün: " + d.toLocaleString()
+					"Bugün: " + tarihYazisi(d, true)
+				// "7 Aralık 2026 Pazartesi" (with the time: "... 08:01") on
+				// every phone; the year keeps old screenshots readable
+				function tarihYazisi(gun, saatli) {
+					var secenek = { day: "numeric", month: "long", year: "numeric", weekday: "long" }
+					if (saatli) {
+						secenek.hour = "2-digit"
+						secenek.minute = "2-digit"
+					}
+					return gun.toLocaleString("tr-TR", secenek)
+				}
+
 				// A menu's key: "YYYY-MM-DD" in the phone's own time
 				function gunAnahtari(gun) {
 					var mm = gun.getMonth() + 1
@@ -1136,7 +1147,7 @@
 					isle(gun)
 					tumu()
 					document.getElementById("listetarihi").innerHTML =
-						"<br>Menü Tarihi: " + gun
+						"<br>Menü Tarihi: " + tarihYazisi(gosterilen)
 					// Votes count for today only
 					if (gun == originaldate) {
 						oygoster()
