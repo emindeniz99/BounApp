@@ -3,7 +3,7 @@
 // own ("Vegan menüde") when it replaces none, take-away as its own
 // list at the end, the filters, a "+" on each dish for the tray, the tray bar, and
 // the dish sheet.
-import { Ban, Check, Coffee, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
+import { Ban, Check, ChevronUp, Coffee, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
 import { Suspense, lazy, use, useId, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
@@ -41,8 +41,9 @@ function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
   }
 }
 
-/** One meal of one day: its dishes as one list, take-away, and the dish sheet. */
-export function MealList({ date, meal, heading, link = false }: { date: string; meal: Meal; heading: string; link?: boolean }) {
+/** One meal of one day: its dishes as one list, take-away, and the dish sheet.
+ * With onFold (ui/MealFold.tsx) the heading is a button that closes the meal. */
+export function MealList({ date, meal, heading, link = false, onFold, focus = false }: { date: string; meal: Meal; heading: string; link?: boolean; onFold?: () => void; focus?: boolean }) {
   const t = useStrings()
   const { vegan } = usePrefs()
   const d = use(day(date))
@@ -81,7 +82,16 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
       <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}>
-        <h2 className={css({ textStyle: "title-md" })}>{heading}</h2>
+        <h2 className={css({ textStyle: "title-md" })}>
+          {onFold ? (
+            <button type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
+              {heading}
+              <ChevronUp size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+            </button>
+          ) : (
+            heading
+          )}
+        </h2>
         <div className={css({ display: "flex", alignItems: "baseline", gap: "3" })}>
           <button
             type="button"

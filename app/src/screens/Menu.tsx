@@ -17,7 +17,8 @@ import type { Story } from "../lib/story"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
-import { MealList, card } from "../ui/Meal"
+import { card } from "../ui/Meal"
+import { MealFold } from "../ui/MealFold"
 import { tapTarget } from "../ui/target"
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -211,8 +212,9 @@ function DayMeals({ date }: { date: string }) {
   if (!d) return <p className={hint}>{t.noMenu}</p>
   return (
     <>
+      {/* breakfast is mostly the same every day: closed, with what is different today */}
       {MEALS.filter((m) => d.meals[m]).map((m) => (
-        <MealList key={m} date={date} meal={m} heading={t.meals[m]} />
+        <MealFold key={m} open={m !== "breakfast"} date={date} meal={m} heading={t.meals[m]} />
       ))}
     </>
   )
