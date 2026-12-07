@@ -2,8 +2,9 @@
 // the next university events,
 // the cafeteria hours of the student's campus with the meal prices,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
-// buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
-import { CalendarX, ChevronRight, ExternalLink, History } from "lucide-react"
+// buses, and the university's sites. ?view=sinebu shows SineBU's archive instead,
+// ?view=sinebu-history its history in numbers and posters.
+import { CalendarX, ChartColumn, ChevronRight, ExternalLink, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
@@ -30,6 +31,7 @@ import { tapTarget } from "../ui/target"
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
 // The archive reads all.json (150 KB compressed), so it loads only when opened.
 const SinebuArchive = lazy(() => import("../ui/SinebuArchive").then((m) => ({ default: m.SinebuArchive })))
+const SinebuHistory = lazy(() => import("../ui/SinebuHistory").then((m) => ({ default: m.SinebuHistory })))
 
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
@@ -40,18 +42,16 @@ const h2 = css({ textStyle: "title-md" })
 const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
+const pill = css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })
 const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
 
 export function Campus() {
   const t = useStrings()
   const { date: today } = useNow()
   const [params] = useSearchParams()
-  if (params.get("view") === "sinebu") {
-    return (
-      <Suspense fallback={<Skeleton height="640px" />}>
-        <SinebuArchive />
-      </Suspense>
-    )
+  const view = params.get("view")
+  if (view === "sinebu" || view === "sinebu-history") {
+    return <Suspense fallback={<Skeleton height="640px" />}>{view === "sinebu" ? <SinebuArchive /> : <SinebuHistory />}</Suspense>
   }
   return (
     <div className={stack}>
@@ -77,13 +77,14 @@ export function Campus() {
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
-        <Link
-          to="?view=sinebu"
-          state={{ fromCampus: true }}
-          className={css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })}
-        >
+        <Link to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
           <History size={17} aria-hidden />
           <span className={css({ flex: "1" })}>{t.sinebuArchive}</span>
+          <ChevronRight size={18} aria-hidden />
+        </Link>
+        <Link to="?view=sinebu-history" state={{ from: "campus" }} className={pill}>
+          <ChartColumn size={17} aria-hidden />
+          <span className={css({ flex: "1" })}>{t.sinebuHistory}</span>
           <ChevronRight size={18} aria-hidden />
         </Link>
       </section>
