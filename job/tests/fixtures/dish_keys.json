@@ -1,135 +1,215 @@
 {
-  "about": "Shared vectors for the dish name keys: job/dishes.py name_key and dish_key, app/src/lib/favorites.ts nameKey and dishKey. Both test suites read this file, so the two languages cannot drift. sameDish: the spelling groups the published catalog had as separate entries on 2026-12-07 (each must fold to its dishKey). differentDishes: names close enough to tempt a looser rule that are different dishes.",
+  "about": "Shared vectors for the dish name keys: job/names.py name_key, spelling_key and dish_key, app/src/lib/favorites.ts nameKey, spellingKey and dishKey. Both test suites read this file, so the two languages cannot drift. dishKey goes through the groups in job/dish_groups.json (the app learns them from dishes.json \"keys\"; its test builds them from the groups file). sameDish: names the menu writes for one dish, by spelling rules or by the groups (each must fold to its dishKey). differentDishes: names close enough to tempt a looser rule that are different dishes; the groups file's \"apart\" list adds more.",
   "vectors": [
     {
       "name": "İç Pilavı",
       "nameKey": "iç pilavı",
+      "spellingKey": "iç pilav",
       "dishKey": "iç pilav"
     },
     {
       "name": "İÇ PİLAV",
       "nameKey": "iç pilav",
+      "spellingKey": "iç pilav",
       "dishKey": "iç pilav"
     },
     {
       "name": "IZGARA KÖFTE",
       "nameKey": "ızgara köfte",
+      "spellingKey": "ızgara köfte",
       "dishKey": "ızgara köfte"
     },
     {
       "name": "Ispanak Graten",
       "nameKey": "ıspanak graten",
+      "spellingKey": "ıspanak graten",
       "dishKey": "ıspanak graten"
     },
     {
       "name": "İMAM  Bayıldı",
       "nameKey": "imam bayıldı",
-      "dishKey": "imam bayıldı"
+      "spellingKey": "imam bayıldı",
+      "dishKey": "imambayıldı"
     },
     {
       "name": "KIŞ ÇORBASI",
       "nameKey": "kış çorbası",
+      "spellingKey": "kış çorba",
       "dishKey": "kış çorba"
     },
     {
       "name": "  Mercimek   Çorba ",
       "nameKey": "mercimek çorba",
+      "spellingKey": "mercimek çorba",
       "dishKey": "mercimek çorba"
     },
     {
       "name": "Et\tHaşlama",
       "nameKey": "et haşlama",
+      "spellingKey": "et haşlama",
       "dishKey": "et haşlama"
     },
     {
       "name": "Et Haşlama",
       "nameKey": "et haşlama",
+      "spellingKey": "et haşlama",
       "dishKey": "et haşlama"
     },
     {
       "name": "Zy.Taze Fasulye",
       "nameKey": "zy.taze fasulye",
+      "spellingKey": "zeytinyağlı taze fasulye",
       "dishKey": "zeytinyağlı taze fasulye"
     },
     {
       "name": "Zy. Taze Fasulye",
       "nameKey": "zy. taze fasulye",
+      "spellingKey": "zeytinyağlı taze fasulye",
       "dishKey": "zeytinyağlı taze fasulye"
     },
     {
       "name": "ZY. Bamya",
       "nameKey": "zy. bamya",
+      "spellingKey": "zeytinyağlı bamya",
       "dishKey": "zeytinyağlı bamya"
     },
     {
       "name": "Zy.Bamya",
       "nameKey": "zy.bamya",
+      "spellingKey": "zeytinyağlı bamya",
       "dishKey": "zeytinyağlı bamya"
     },
     {
       "name": "Zeytinyağlı Barbunya",
       "nameKey": "zeytinyağlı barbunya",
+      "spellingKey": "zeytinyağlı barbunya",
       "dishKey": "zeytinyağlı barbunya"
     },
     {
       "name": "Zy. kereviz",
       "nameKey": "zy. kereviz",
+      "spellingKey": "zeytinyağlı kereviz",
       "dishKey": "zeytinyağlı kereviz"
     },
     {
       "name": "Zy. Taze Fasülye",
       "nameKey": "zy. taze fasülye",
+      "spellingKey": "zeytinyağlı taze fasulye",
       "dishKey": "zeytinyağlı taze fasulye"
     },
     {
       "name": "Şef'in Çorbası",
       "nameKey": "şef'in çorbası",
+      "spellingKey": "şefin çorba",
       "dishKey": "şefin çorba"
     },
     {
       "name": "Şef’in Çorbası",
       "nameKey": "şef’in çorbası",
+      "spellingKey": "şefin çorba",
       "dishKey": "şefin çorba"
     },
     {
       "name": "Tavuk Tantuni+Lavaş",
       "nameKey": "tavuk tantuni+lavaş",
+      "spellingKey": "tavuk tantuni lavaş",
       "dishKey": "tavuk tantuni lavaş"
     },
     {
       "name": "Tavuk Tantuni + Lavaş",
       "nameKey": "tavuk tantuni + lavaş",
+      "spellingKey": "tavuk tantuni lavaş",
       "dishKey": "tavuk tantuni lavaş"
     },
     {
       "name": "Antep Çorbası",
       "nameKey": "antep çorbası",
+      "spellingKey": "antep çorba",
       "dishKey": "antep çorba"
     },
     {
       "name": "İzmir Köftesi",
       "nameKey": "izmir köftesi",
+      "spellingKey": "izmir köfte",
       "dishKey": "izmir köfte"
     },
     {
       "name": "Köfteli Patates",
       "nameKey": "köfteli patates",
+      "spellingKey": "köfteli patates",
       "dishKey": "köfteli patates"
     },
     {
       "name": "Rus Salatası",
       "nameKey": "rus salatası",
+      "spellingKey": "rus salata",
       "dishKey": "rus salata"
     },
     {
       "name": "Salatalık",
       "nameKey": "salatalık",
+      "spellingKey": "salatalık",
       "dishKey": "salatalık"
     },
     {
       "name": "Bulgur Pilavı. Melek Pilavı",
       "nameKey": "bulgur pilavı. melek pilavı",
+      "spellingKey": "bulgur pilav melek pilav",
       "dishKey": "bulgur pilav melek pilav"
+    },
+    {
+      "name": "Tahin-Pekmez",
+      "nameKey": "tahin-pekmez",
+      "spellingKey": "tahin pekmez",
+      "dishKey": "tahin pekmez"
+    },
+    {
+      "name": "Biber Kızartma",
+      "nameKey": "biber kızartma",
+      "spellingKey": "biber kızartma",
+      "dishKey": "biber kızartması"
+    },
+    {
+      "name": "Kaşar Peynir",
+      "nameKey": "kaşar peynir",
+      "spellingKey": "kaşar peynir",
+      "dishKey": "kaşar peynir"
+    },
+    {
+      "name": "Dere Otlu Poğaça",
+      "nameKey": "dere otlu poğaça",
+      "spellingKey": "dere otlu poğaça",
+      "dishKey": "dereotlu poğaça"
+    },
+    {
+      "name": "Zy. Mantar Yemeği",
+      "nameKey": "zy. mantar yemeği",
+      "spellingKey": "zeytinyağlı mantar yemeği",
+      "dishKey": "zeytinyağlı mantar"
+    },
+    {
+      "name": "Krotonlu Domates Çorba",
+      "nameKey": "krotonlu domates çorba",
+      "spellingKey": "krotonlu domates çorba",
+      "dishKey": "krutonlu domates çorba"
+    },
+    {
+      "name": "İmambayıldı",
+      "nameKey": "imambayıldı",
+      "spellingKey": "imambayıldı",
+      "dishKey": "imambayıldı"
+    },
+    {
+      "name": "Piliç Sote",
+      "nameKey": "piliç sote",
+      "spellingKey": "piliç sote",
+      "dishKey": "tavuk sote"
+    },
+    {
+      "name": "Zy. Yaprak Sarma",
+      "nameKey": "zy. yaprak sarma",
+      "spellingKey": "zeytinyağlı yaprak sarma",
+      "dishKey": "zeytinyağlı sarma"
     }
   ],
   "sameDish": [
@@ -138,6 +218,13 @@
       "names": [
         "Antep Çorba",
         "Antep Çorbası"
+      ]
+    },
+    {
+      "dishKey": "biber kızartması",
+      "names": [
+        "Biber Kızartma",
+        "Biber Kızartması"
       ]
     },
     {
@@ -155,10 +242,31 @@
       ]
     },
     {
+      "dishKey": "dereotlu poğaça",
+      "names": [
+        "Dereotlu Poğaça",
+        "Dere Otlu Poğaça"
+      ]
+    },
+    {
+      "dishKey": "imambayıldı",
+      "names": [
+        "İmam Bayıldı",
+        "İmambayıldı"
+      ]
+    },
+    {
       "dishKey": "iç pilav",
       "names": [
         "İç Pilav",
         "İç Pilavı"
+      ]
+    },
+    {
+      "dishKey": "kaşar peynir",
+      "names": [
+        "Kaşar Peynir",
+        "Kaşar Peyniri"
       ]
     },
     {
@@ -172,6 +280,13 @@
       "dishKey": "krutonlu domates çorba",
       "names": [
         "Krutonlu Domates Çorba",
+        "Krutonlu Domates Çorbası"
+      ]
+    },
+    {
+      "dishKey": "krutonlu domates çorba",
+      "names": [
+        "Krotonlu Domates Çorba",
         "Krutonlu Domates Çorbası"
       ]
     },
@@ -190,7 +305,7 @@
       ]
     },
     {
-      "dishKey": "maydonozlu şehriye çorba",
+      "dishKey": "maydanozlu şehriye çorba",
       "names": [
         "Maydonozlu Şehriye Çorba",
         "Maydonozlu Şehriye Çorbası"
@@ -250,6 +365,20 @@
       "names": [
         "Süzme Mercimek Çorba",
         "Süzme Mercimek Çorbası"
+      ]
+    },
+    {
+      "dishKey": "tahin pekmez",
+      "names": [
+        "Tahin Pekmez",
+        "Tahin-Pekmez"
+      ]
+    },
+    {
+      "dishKey": "tavuk sote",
+      "names": [
+        "Piliç Sote",
+        "Tavuk Sote"
       ]
     },
     {
@@ -325,6 +454,13 @@
       ]
     },
     {
+      "dishKey": "zeytinyağlı mantar",
+      "names": [
+        "Zy. Mantar",
+        "Zy. Mantar Yemeği"
+      ]
+    },
+    {
       "dishKey": "zeytinyağlı orbit fasulye",
       "names": [
         "Zy. Orbit Fasulye",
@@ -353,17 +489,17 @@
       ]
     },
     {
+      "dishKey": "zeytinyağlı sarma",
+      "names": [
+        "Zy. Yaprak Sarma",
+        "Zy.Yaprak Sarma"
+      ]
+    },
+    {
       "dishKey": "zeytinyağlı taze fasulye",
       "names": [
         "Zy. Taze Fasulye",
         "Zy.Taze Fasulye"
-      ]
-    },
-    {
-      "dishKey": "zeytinyağlı yaprak sarma",
-      "names": [
-        "Zy. Yaprak Sarma",
-        "Zy.Yaprak Sarma"
       ]
     },
     {
@@ -432,8 +568,20 @@
       "Bulgur Pilavı. Melek Pilavı"
     ],
     [
-      "Zy. Mantar",
-      "Zy. Mantar Yemeği"
+      "Göbek + Roka",
+      "Göbek+Tere/Roka/Kuzu Kulağı"
+    ],
+    [
+      "Barbunya",
+      "Barbunya Yemeği"
+    ],
+    [
+      "Melek Pilavı",
+      "Şehriyeli Pirinç Pilavı"
+    ],
+    [
+      "Mantar Yemeği",
+      "Zy. Mantar"
     ]
   ]
 }

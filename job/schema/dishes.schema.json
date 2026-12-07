@@ -28,12 +28,18 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The menu's own spelling, as served last under the current id. The app keys favorites and push tags by it (its name key), so it is never rewritten: show display_name."
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The name to show: the Turkish name of the dish's group in job/dish_groups.json (\"Zeytinyağlı Taze Fasulye\" for \"Zy.Taze Fasulye\"), or, for a name no group lists yet, the raw name tidied by job/names.py. Written since 2026-12; absent in older files: show 'name'."
           },
           "name_en": {
             "type": "string",
             "minLength": 1,
-            "description": "English name, from job/names_en.json by the current name's dish key. Absent for a dish not yet translated: show 'name'."
+            "description": "English name: the group's in job/dish_groups.json, else the one an older catalog gave a listed id. Absent for a dish not yet translated: show display_name."
           },
           "category": {
             "enum": [
@@ -110,6 +116,74 @@
       },
       "additionalProperties": {
         "$ref": "day.schema.json#/$defs/dish_id"
+      }
+    },
+    "keys": {
+      "type": "object",
+      "description": "Spellings that are one dish: a spelling key (job/names.py spelling_key, the app's spellingKey) -> the key of its dish group, for every spelling whose group key differs from its own. The groups in job/dish_groups.json plus the names the build joined to a group by job/dish_match.py. A spelling not listed is its own group key. Written since 2026-12.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "new_names": {
+      "type": "array",
+      "description": "Spellings job/dish_groups.json does not list yet, for the next judgment pass, with what job/dish_match.py decided: 'join' (joined to the candidate group, published in 'keys'), 'review' (close to the candidate, kept apart) or 'own' (a dish of its own). The data-health job opens an issue listing them. Written since 2026-12.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "id",
+          "decision",
+          "score",
+          "why"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "As served last."
+          },
+          "id": {
+            "$ref": "day.schema.json#/$defs/dish_id",
+            "description": "The catalog entry it is listed under."
+          },
+          "decision": {
+            "enum": [
+              "join",
+              "review",
+              "own"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "description": "Name score plus data adjustments (job/dish_match.py THRESHOLDS)."
+          },
+          "why": {
+            "type": "string",
+            "description": "The evidence: how the names agree, ingredient overlap, kcal, and any veto."
+          },
+          "candidate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "display_name"
+            ],
+            "description": "The best group the matcher saw; absent when none came close.",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "display_name": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
       }
     }
   }
