@@ -23,12 +23,13 @@ describe("photos.json", () => {
     }
   })
 
-  test("credits every photo to a named author and links its Commons page", () => {
+  test("credits every photo to a named author and links its page on the site the credit names", () => {
+    const page = { commons: /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, flickr: /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+$/ }
     for (const [key, p] of entries) {
       expect(p.author.trim(), key).not.toBe("")
-      expect(p.author, key).not.toMatch(/[<>]/) // no HTML left from the Commons metadata
-      expect(p.source, key).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
-      expect(p.site, key).toBe("commons")
+      expect(p.author, key).not.toMatch(/[<>]/) // no HTML left from the source's metadata
+      expect(Object.keys(page), key).toContain(p.site)
+      expect(p.source, key).toMatch(page[p.site])
     }
   })
 

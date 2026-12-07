@@ -1,5 +1,5 @@
 // Representative dish photos: the university publishes none, so the app
-// carries free-licensed photos from Wikimedia Commons in public/photos/,
+// carries free-licensed photos from Wikimedia Commons and Flickr in public/photos/,
 // listed in photos.json by the dish's name key (lib/favorites.ts), so a dish
 // keeps its photo across the cafeteria's renumbering. A photo shows what the
 // dish looks like, never the cafeteria's own plate.
@@ -18,8 +18,12 @@ export type Photo = {
   author: string
   license: string
   license_url: string
-  site: "commons"
+  site: Site
 }
+export type Site = "commons" | "flickr"
+
+/** The site a photo's source page is on, as the credit names it. */
+export const SITE_NAME: Record<Site, string> = { commons: "Wikimedia Commons", flickr: "Flickr" }
 export type Photos = { photos: Record<string, Photo> }
 
 /** public/photos/, under whatever base the app is served from. */
