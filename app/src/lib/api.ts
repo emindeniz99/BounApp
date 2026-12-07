@@ -38,6 +38,12 @@ export type Shuttle = { source: string; read_on: string; routes: ShuttleRoute[] 
 export type Announcement = { id: string; url: string; title: string; date: string; body: string; first_seen: string }
 /** announcements.json: newest first; prices names the newest price announcement per audience. */
 export type Announcements = { announcements: Announcement[]; prices?: { student?: string; staff?: string } }
+/** events.json: university events that end today or later, by start. Times are Istanbul
+ * time with their offset ("2026-12-02T19:30:00+03:00"); a language is present only where
+ * the calendar has the event in it, and end only where the calendar's end is not before the start. */
+export type EventText = { tr?: string; en?: string }
+export type CampusEvent = { title: EventText; start: string; end?: string; place?: string; url: EventText }
+export type Events = { source: { tr: string; en: string }; events: CampusEvent[] }
 /** status.json: the last data run, and for each source whether it worked. */
 export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
 
@@ -71,6 +77,7 @@ export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")
 export const announcements = () => load<Announcements>("announcements.json")
+export const events = () => load<Events>("events.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]

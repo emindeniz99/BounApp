@@ -1,4 +1,5 @@
 // Kampüs: the academic calendar with countdowns, the SineBU program by day,
+// the next university events,
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, and the university's sites.
 import { CalendarPlus } from "lucide-react"
@@ -12,6 +13,7 @@ import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
+import { EventsSection } from "../ui/Events"
 import { Fold } from "../ui/Fold"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
@@ -57,6 +59,10 @@ export function Campus() {
           <Cinema today={today} />
         </Load>
       </section>
+
+      <Load skeleton={null}>
+        <EventsSection />
+      </Load>
 
       <Hours />
 
