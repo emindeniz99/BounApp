@@ -1,6 +1,12 @@
 {
  "date": "2026-12-14",
  "dishes": {
+  "1089": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Fındık Ezme",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/findik-ezme/1089"
+  },
   "113": {
    "category": "extra",
    "ingredients": [
@@ -102,6 +108,36 @@
    "name": "Ekşili Köfte",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/eksili-kofte/151"
   },
+  "1640": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Açma",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/acma/1640"
+  },
+  "1650": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Çeçil Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/cecil-peynir/1650"
+  },
+  "1743": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısır Gevreği+Süt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1745": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Izgara Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-zeytin/1745"
+  },
+  "1769": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Simit",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/simit/1769"
+  },
   "1862": {
    "category": "extra",
    "ingredients": [],
@@ -188,6 +224,32 @@
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
   },
+  "870": {
+   "category": "extra",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "name": "Yumurta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "871": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Domates",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates/871"
+  },
+  "873": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Siyah Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "880": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Salatalık",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salatalik/880"
+  },
   "90": {
    "category": "soup",
    "ingredients": [
@@ -205,9 +267,37 @@
    "kcal": 90,
    "name": "Minestrone Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/minestrone-corba/90"
+  },
+  "919": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/corba/919"
+  },
+  "947": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Reçel",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/recel/947"
   }
  },
  "meals": {
+  "breakfast": {
+   "standard": [
+    "870",
+    "1743",
+    "919",
+    "1640",
+    "1769",
+    "873",
+    "1745",
+    "871",
+    "880",
+    "1650",
+    "947",
+    "1089"
+   ]
+  },
   "dinner": {
    "standard": [
     "1144",
