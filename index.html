@@ -1179,9 +1179,20 @@
 					document.getElementById(
 						"sinesaat" + x
 					).textContent = Object.keys(doc.data()["" + x])[0]
-					document.getElementById("sine" + x).textContent = doc.data()[
-						"" + x
-					][Object.keys(doc.data()["" + x])[0]]
+					var film = doc.data()["" + x][Object.keys(doc.data()["" + x])[0]]
+					var cell = document.getElementById("sine" + x)
+					cell.textContent = ""
+					if (film == "-") {
+						cell.textContent = film
+					} else {
+						var link = document.createElement("a")
+						link.href =
+							"https://www.google.com/search?q=" +
+							encodeURIComponent(film + " film")
+						link.textContent = film
+						link.style.color = "black"
+						cell.appendChild(link)
+					}
 				}
 
 				// mart 2019
