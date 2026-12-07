@@ -18,13 +18,15 @@
     "origin": {
       "enum": [
         "sinebu",
-        "archive:cati"
-      ]
+        "archive:cati",
+        "archive:wayback"
+      ],
+      "description": "sinebu: read from SineBU's program file. archive:cati: migrated from boun.app's Firestore. archive:wayback: read from a program file the Wayback Machine saved (job/wayback_import.py)."
     },
     "source": {
       "type": "string",
       "format": "uri",
-      "description": "The program file read (sinebu origin)."
+      "description": "The program file read (sinebu), or the Wayback Machine copy of it (archive:wayback)."
     },
     "screenings": {
       "type": "array",
