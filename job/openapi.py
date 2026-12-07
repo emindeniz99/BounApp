@@ -1,0 +1,229 @@
+"""openapi.json: an OpenAPI 3.1 description of every file under /api/v2.
+
+python -m job.openapi <dir> writes <dir>/openapi.json. The site deploy runs it
+next to job/feeds.py, so the description always matches the schemas it
+publishes: each JSON file's response schema is its schema from job/schema,
+copied into components. Standard library only: the deploy job installs
+nothing.
+
+The schemas refer to each other's parts ("day.schema.json#/$defs/dish_id",
+"dishes.schema.json#/properties/..."). Many OpenAPI clients, ChatGPT's GPT
+Actions among them, follow only "#/components/schemas/<name>" references, so
+each file's $defs become components of their own (Day_dish_id) and a
+reference into any other part is replaced by a copy of that part.
+"""
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+SCHEMAS = Path(__file__).with_name("schema")
+SERVER = "https://boun.app/api/v2"
+DOCS = "https://boun.app/api/"
+
+# The data job reads the university's pages at 05:31 and 10:31 Istanbul time
+# (data.yml) and redeploys the site; files made at deploy time follow it.
+FRESH = "Rewritten by the data job at 05:31 and 10:31 Istanbul time."
+
+YEAR = {"name": "year", "in": "path", "required": True, "description": "Four-digit year.",
+        "schema": {"type": "string", "pattern": "^\\d{4}$"}, "example": "2026"}
+NOT_FOUND = {"description": "No such file. GitHub Pages answers with the site's HTML 404 page."}
+
+
+def name_of(file):
+    """'day.schema.json' -> 'Day'."""
+    return file.removesuffix(".schema.json").title().replace("-", "")
+
+
+def components(schemas):
+    """{component name: schema} from {file name: schema}, with every $ref
+    pointing at "#/components/schemas/<name>"."""
+
+    def target(file, pointer):
+        node = schemas[file]
+        for part in filter(None, pointer.split("/")):
+            node = node[part.replace("~1", "/").replace("~0", "~")]
+        return node
+
+    def convert(node, file):
+        if isinstance(node, list):
+            return [convert(n, file) for n in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            ref_file, _, pointer = node["$ref"].partition("#")
+            ref_file = ref_file or file
+            rest = {k: convert(v, file) for k, v in node.items() if k != "$ref"}
+            parts = pointer.strip("/").split("/") if pointer.strip("/") else []
+            if not parts:
+                return {"$ref": f"#/components/schemas/{name_of(ref_file)}", **rest}
+            if len(parts) == 2 and parts[0] == "$defs":
+                return {"$ref": f"#/components/schemas/{name_of(ref_file)}_{parts[1]}", **rest}
+            return {**convert(copy.deepcopy(target(ref_file, pointer)), ref_file), **rest}
+        return {k: convert(v, file) for k, v in node.items()}
+
+    out = {}
+    for file, schema in sorted(schemas.items()):
+        body = {k: v for k, v in schema.items() if k not in ("$schema", "$id", "$defs")}
+        out[name_of(file)] = convert(body, file)
+        for key, sub in schema.get("$defs", {}).items():
+            out[f"{name_of(file)}_{key}"] = convert(sub, file)
+    return out
+
+
+def json_file(op, summary, description, schema, parameters=(), missing=False):
+    responses = {"200": {"description": "The file.", "content": {
+        "application/json": {"schema": {"$ref": f"#/components/schemas/{schema}"}}}}}
+    if missing:
+        responses["404"] = NOT_FOUND
+    return {"get": {"operationId": op, "summary": summary, "description": description,
+                    **({"parameters": list(parameters)} if parameters else {}), "responses": responses}}
+
+
+def text_file(op, summary, description, media, parameters=(), missing=False):
+    responses = {"200": {"description": "The file.", "content": {media: {"schema": {"type": "string"}}}}}
+    if missing:
+        responses["404"] = NOT_FOUND
+    return {"get": {"operationId": op, "summary": summary, "description": description,
+                    **({"parameters": list(parameters)} if parameters else {}), "responses": responses}}
+
+
+def paths(schema_files):
+    return {
+        "/days/{year}/{date}.json": json_file(
+            "getDay", "The cafeteria menu of one date",
+            "Breakfast, lunch and dinner of one Istanbul date, each with its menu types (standard, vegan, "
+            "package; vegetarian in the 2019-2026 archive), and every dish it names with category, kcal and "
+            "ingredients. Dish names are Turkish. A date without a menu (weekends, holidays) has no file "
+            "and answers 404, as does a date whose month is not published yet (status.json says when the "
+            "data was last read). Past dates are never rewritten. The whole history is in all.json. " + FRESH,
+            "Day",
+            [YEAR, {"name": "date", "in": "path", "required": True,
+                    "description": "The Istanbul date, YYYY-MM-DD; its year must equal {year}.",
+                    "schema": {"type": "string", "format": "date"}, "example": "2026-12-08"}],
+            missing=True),
+        "/dishes.json": json_file(
+            "getDishes", "Every dish served since 2019",
+            "One entry per dish (about 1,300) with its English name, kcal, ingredients, allergen hints, "
+            "first and last date served and times served; 'aliases' maps older ids used in day files to "
+            "the current one. About 470 KB. " + FRESH,
+            "Dishes"),
+        "/all.json": json_file(
+            "getAll", "Every menu and screening in one file",
+            "Every day's meals with current dish ids, the dish catalog's search fields and every SineBU "
+            "screening. About 1.1 MB: use it for search and statistics, and getDay for one date.",
+            "All"),
+        "/cinema/{month}.json": json_file(
+            "getCinemaMonth", "SineBU screenings of one month",
+            "Date, time, title and length of each SineBU film screening at Boğaziçi University in a month. "
+            "A month without a program answers 404. Past months are never rewritten.",
+            "Cinema",
+            [{"name": "month", "in": "path", "required": True, "description": "YYYY-MM.",
+              "schema": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "example": "2026-12"}],
+            missing=True),
+        "/films.json": json_file(
+            "getFilms", "Facts and links for each SineBU film",
+            "Keyed by the title as the cinema files write it: year, director and runtime from SineBU, "
+            "Wikidata, IMDb, TMDB and Letterboxd ids where they match, and TMDB's overview and genres.",
+            "Films"),
+        "/academic.json": json_file(
+            "getAcademic", "Upcoming academic dates",
+            "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr). " + FRESH,
+            "Academic"),
+        "/academic.ics": text_file(
+            "getAcademicCalendar", "Academic dates as iCalendar",
+            "The same dates as academic.json, as a calendar feed to subscribe to.", "text/calendar"),
+        "/events.json": json_file(
+            "getEvents", "Upcoming university events",
+            "Events from takvim.bogazici.edu.tr that end on the day of the last data run or later, by start time, "
+            "Istanbul time. "
+            "The list may be empty. " + FRESH,
+            "Events"),
+        "/announcements.json": json_file(
+            "getAnnouncements", "Cafeteria announcements",
+            "The newest announcements of yemekhane.bogazici.edu.tr (closures, prices, services), newest "
+            "first, in Turkish. " + FRESH,
+            "Announcements"),
+        "/shuttle.json": json_file(
+            "getShuttle", "Mekik (inter-campus shuttle) routes and departures",
+            "Routes and departure times of the university's ring shuttles from mekik.bogazici.edu.tr, "
+            "Istanbul time. " + FRESH,
+            "Shuttle"),
+        "/iett.json": json_file(
+            "getIett", "İETT buses 59RK and 59HS: planned departures",
+            "Planned departures of İETT lines 59RK and 59HS from both ends for weekdays, Saturday and "
+            "Sunday, and each line's notices of the day. Planned times only: no cancellations. " + FRESH,
+            "Iett"),
+        "/status.json": json_file(
+            "getStatus", "The last data run",
+            "When the data job last ran and, for each source, whether it worked and how many items it read.",
+            "Status"),
+        "/menu.rss": text_file(
+            "getMenuFeed", "RSS: lunch and dinner",
+            "RSS 2.0, one item per day of the latest two months in the data, lunch and dinner in Turkish.",
+            "application/rss+xml"),
+        "/events.rss": text_file(
+            "getEventsFeed", "RSS: upcoming university events",
+            "RSS 2.0, one item per event of events.json.", "application/rss+xml"),
+        "/announcements.rss": text_file(
+            "getAnnouncementsFeed", "RSS: cafeteria announcements",
+            "RSS 2.0, one item per announcement of announcements.json.", "application/rss+xml"),
+        "/films.rss": text_file(
+            "getFilmsFeed", "RSS: SineBU films",
+            "RSS 2.0, one item per film of the latest two months' SineBU programs, with its screenings.",
+            "application/rss+xml"),
+        "/csv/{year}.csv": text_file(
+            "getMenuCsv", "A year of menus as CSV",
+            "One row per date, meal, menu type and dish: date, meal, variant, category, name, name_en, kcal, "
+            "dish_id. UTF-8 with a byte order mark. Years from 2019.",
+            "text/csv", [YEAR], missing=True),
+        "/schema/{name}.schema.json": {"get": {
+            "operationId": "getSchema", "summary": "The JSON Schema of a file",
+            "description": "The JSON Schema (draft 2020-12) each JSON file is checked against before it is published.",
+            "parameters": [{"name": "name", "in": "path", "required": True,
+                            "schema": {"type": "string", "enum": sorted(f.removesuffix(".schema.json") for f in schema_files)}}],
+            "responses": {"200": {"description": "The schema.",
+                                  "content": {"application/schema+json": {"schema": {"type": "object"}}}}}}},
+    }
+
+
+def build(schemas):
+    """The OpenAPI document from {file name: JSON Schema}."""
+    return {
+        "openapi": "3.1.0",
+        "info": {
+            "title": "boun.app open data",
+            "version": "2",
+            "summary": "Boğaziçi University cafeteria menus, SineBU films, events and transport as static files.",
+            "description": (
+                "Read-only static files on GitHub Pages: no key, no sign-up, CORS open to every origin. "
+                "Every menu of the Boğaziçi University cafeteria since 2019, the SineBU film program, the "
+                "academic calendar, university events, cafeteria announcements, the inter-campus shuttle and "
+                "İETT's planned times for lines 59RK and 59HS. Keys are English; names and texts stay Turkish "
+                "as the university writes them. Dates and times are Istanbul time. boun.app is a student "
+                "project, not a university service."
+            ),
+            "contact": {"name": "boun.app", "url": "https://github.com/emindeniz99/BounApp"},
+        },
+        "externalDocs": {"description": "Human-readable documentation", "url": DOCS},
+        "servers": [{"url": SERVER}],
+        "paths": paths(schemas),
+        "components": {"schemas": components(schemas)},
+    }
+
+
+def load(folder=SCHEMAS):
+    return {p.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(folder).glob("*.schema.json"))}
+
+
+def main(root):
+    doc = build(load())
+    text = json.dumps(doc, ensure_ascii=False, indent=1)
+    (Path(root) / "openapi.json").write_text(text + "\n", encoding="utf-8")
+    print(f"openapi.json: {len(doc['paths'])} paths, {len(doc['components']['schemas'])} schemas, {len(text) // 1024} KB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))
