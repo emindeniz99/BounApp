@@ -51,6 +51,16 @@ jobs:
       - name: Note a missing all.json
         if: ${{ steps.bundle.outcome != 'success' }}
         run: echo "::warning::all.json was not made; the site is published without it"
+      # The RSS feed, today.txt and the yearly CSV files repeat the data as
+      # well, so they are made here the same way (job/feeds.py). today.txt
+      # holds the Istanbul date of this run.
+      - name: Make menu.rss, today.txt and the yearly CSV files
+        id: feeds
+        continue-on-error: true
+        run: python3 -m job.feeds "$RUNNER_TEMP/site/api/v2"
+      - name: Note missing feeds
+        if: ${{ steps.feeds.outcome != 'success' }}
+        run: echo "::warning::menu.rss, today.txt or the CSV files were not made; the site is published without them"
       # The beta must never hold back the data: if it fails to build, the
       # site goes out without /beta and the run shows a warning.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
