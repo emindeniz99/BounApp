@@ -1,5 +1,5 @@
 {
- "about": "Which menu names are one dish as eaten, and the name to show for it: a judgment pass over every name the cafeteria has served (2019-01 to 2026-12-07), read with its category, kcal, ingredients and dates. job/names.py reads it: a name's spelling_key finds its group, and the group's key is the spelling_key of its first name. 'names' lists one spelling per spelling_key; spellings that differ only in case, spaces, '.', '+', '-', apostrophes or job/names.py SPELLINGS are the same name already. 'why' explains a merge that is not plainly a respelling; 'apart' records close names judged to be different dishes. Same dish only: similar but different dishes stay apart. A name not listed here is matched by job/dish_match.py and listed for the next pass.",
+ "about": "Which menu names are one dish as eaten, and the name to show for it: a judgment pass over every name the cafeteria has served (2019-01 to 2026-12-07), read with its category, kcal, ingredients and dates. job/names.py reads it: a name's spelling_key finds its group, and the group's key is the spelling_key of its first name. 'names' lists one spelling per spelling_key; spellings that differ only in case, spaces, '.', '+', '-', apostrophes or job/names.py SPELLINGS are the same name already. 'why' explains a merge that is not plainly a respelling; 'apart' records close names judged to be different dishes. Same dish only: similar but different dishes stay apart. A name not listed here is matched by job/dish_match.py and listed for the next pass. 'same_en' lists groups that share an English name on purpose, and why; any other English name belongs to one group only (job/tests/test_names.py checks it).",
  "style": [
   "Turkish, Turkish title case (İ and I), every word capitalised except ve, ile, ya da, veya.",
   "No abbreviations: Zy., Z. and Zt. are Zeytinyağlı.",
@@ -233,7 +233,7 @@
   },
   {
    "tr": "Arpa Şehriyeli Çorba",
-   "en": "Orzo Soup",
+   "en": "Orzo Soup with Tomato Paste",
    "names": [
     "Arpa Şehriyeli Çorba"
    ]
@@ -756,7 +756,7 @@
   },
   {
    "tr": "Bulgur Pilavı ya da Melek Pilavı",
-   "en": "Bulgur Pilaf / Rice Pilaf with Vermicelli",
+   "en": "Bulgur Pilaf / Melek Pilaf",
    "names": [
     "Bulgur Pilavı. Melek Pilavı"
    ]
@@ -2048,7 +2048,7 @@
   },
   {
    "tr": "Fırın Tavuk",
-   "en": "Roast Chicken",
+   "en": "Oven-Baked Chicken with Potatoes",
    "names": [
     "Fırın Tavuk"
    ]
@@ -2689,7 +2689,7 @@
   },
   {
    "tr": "Kabak Borani",
-   "en": "Courgettes with Yogurt",
+   "en": "Courgette Borani (sautéed, with garlic yogurt)",
    "names": [
     "Kabak Borani"
    ]
@@ -2788,7 +2788,7 @@
   },
   {
    "tr": "Kakaolu Puding",
-   "en": "Chocolate Pudding",
+   "en": "Cocoa Pudding",
    "names": [
     "Kakaolu Puding"
    ]
@@ -4120,14 +4120,14 @@
   },
   {
    "tr": "Melek Pilavı",
-   "en": "Rice Pilaf with Vermicelli",
+   "en": "Melek Pilaf (rice with angel-hair vermicelli)",
    "names": [
     "Melek Pilavı"
    ]
   },
   {
    "tr": "Melek Pilavı ya da Soslu Makarna",
-   "en": "Rice Pilaf with Vermicelli / Pasta with Sauce",
+   "en": "Melek Pilaf / Pasta with Sauce",
    "names": [
     "Melek Pilavı. Soslu Makarna"
    ]
@@ -5183,7 +5183,7 @@
   },
   {
    "tr": "Piliç Tava",
-   "en": "Pan-Fried Chicken",
+   "en": "Fried Chicken",
    "names": [
     "Piliç Tava"
    ]
@@ -5907,7 +5907,7 @@
   },
   {
    "tr": "Semizotu Borani",
-   "en": "Purslane with Yogurt",
+   "en": "Purslane Borani (sautéed, with garlic yogurt)",
    "names": [
     "Semizotu Borani"
    ]
@@ -7268,7 +7268,7 @@
   },
   {
    "tr": "Yoğurtlu Nane Çorbası",
-   "en": "Yogurt Soup with Mint",
+   "en": "Yogurt Soup with Mint and Egg",
    "names": [
     "Yoğurtlu Nane Çorba"
    ]
@@ -8318,6 +8318,120 @@
     "Yoğurtlu Semizotu Salatası"
    ],
    "why": "Probably one dish, both in 2025-2026; no list proves it."
+  }
+ ],
+ "same_en": [
+  {
+   "groups": [
+    "Balkabağı Tatlısı",
+    "Kabak Tatlısı"
+   ],
+   "why": "Kabak tatlısı is made of balkabağı (pumpkin): two names for one dessert. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Buğday Çorbası",
+    "Yağlı Buğday Çorbası"
+   ],
+   "why": "The lists agree (wheat, chickpeas, tomato paste) and Yağlı has the lower kcal, so 'yağlı' names no difference an English name could say. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Damla Sakızlı Muhallebi",
+    "Sakızlı Muhallebi"
+   ],
+   "why": "Damla sakızı is the mastic that sakız names here. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Erişte",
+    "Erişte Makarna"
+   ],
+   "why": "Erişte Makarna only adds 'makarna' (pasta) to the same noodle; see 'apart'. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Sebze Türlüsü",
+    "Sebze Yemeği"
+   ],
+   "why": "Sebze Yemeği's list (aubergine, courgette, potato, peas and carrot in tomato paste) is a türlü's; both were on the menu from 2019 to 2024. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Fırın Baget ve Ay Dilim Patates",
+    "Fırın Baget ve Elma Dilim Patates"
+   ],
+   "why": "Ay dilim and elma dilim are both potato wedges. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Fırın Patates Oturtma",
+    "Patates Oturtma"
+   ],
+   "why": "An oturtma is baked: 'fırın' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Karışık Kızartma",
+    "Karışık Sebze Kızartması"
+   ],
+   "why": "A karışık kızartma is fried vegetables: 'sebze' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Nohut Türlüsü",
+    "Nohutlu Türlü"
+   ],
+   "why": "Nohut and nohutlu türlü are one stew in two word forms. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Nugget ve Patates",
+    "Piliç Nugget ve Patates"
+   ],
+   "why": "The nuggets are chicken either way. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Patates Püreli Şinitzel",
+    "Şinitzel ve Püre"
+   ],
+   "why": "Schnitzel with mashed potatoes, written two ways. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Piliç Sultan Kebabı",
+    "Tavuklu Sultan Kebabı"
+   ],
+   "why": "Piliç and tavuk both name chicken. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Soslu Şakşuka",
+    "Şakşuka"
+   ],
+   "why": "Şakşuka is served in its tomato sauce: 'soslu' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Tavuk Sandal",
+    "Tavuklu Kabak Sandal"
+   ],
+   "why": "A sandal is a courgette boat: 'kabak' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Tel Şehriye Çorbası",
+    "Şehriye Çorbası"
+   ],
+   "why": "Both lists name tel şehriye (angel-hair vermicelli) with the same tomato base and 95 kcal. Probably one dish; a candidate to join on the next judgment pass."
+  },
+  {
+   "groups": [
+    "Tel Şehriyeli Bulgur Pilavı",
+    "Şehriyeli Bulgur Pilavı"
+   ],
+   "why": "The cafeteria's şehriye is tel şehriye (see the two vermicelli soups). Probably one dish; a candidate to join on the next judgment pass."
   }
  ]
 }

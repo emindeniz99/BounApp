@@ -67,7 +67,7 @@
 <a class="wordmark" href="/">boun.app</a>
 <h1>API v2: open data</h1>
 <p lang="tr" class="lede">Boğaziçi Üniversitesi yemekhanesinin 2019'dan bu yana her menüsü, SineBU programı ve akademik takvim, herkesin okuyabileceği dosyalar olarak. Anahtar gerektirmez; botunuzda, kısayolunuzda ya da tablonuzda kullanın.</p>
-<p>Every menu of the Boğaziçi University cafeteria since 2019, the SineBU film program and the academic calendar, as plain files anyone can read. No key, no sign-up, no rate limit beyond GitHub Pages' own. Keys are English; the content (dish names, film titles, calendar events) stays Turkish as the university writes it.</p>
+<p>Every menu of the Boğaziçi University cafeteria since 2019, the SineBU film program and the academic calendar, as plain files anyone can read. No key, no sign-up, no rate limit beyond GitHub Pages' own. Keys are English; the content (dish names, film titles, calendar events) stays Turkish as the university writes it. Day files keep each dish name exactly as the menu wrote it that day; <code>dishes.json</code> adds the name to show (<code>display_name</code>, "Zeytinyağlı Taze Fasulye" for the menu's "Zy.Taze Fasulye"), which the app, the feeds and the CSV files use.</p>
 
 <h2 id="files">Files</h2>
 <p>Everything lives under <code>https://boun.app/api/v2/</code>. Each JSON file has a <a href="https://json-schema.org/">JSON Schema</a> (draft 2020-12) under <code>/api/v2/schema/</code>; the schemas describe every field.</p>
@@ -76,7 +76,7 @@
 <thead><tr><th scope="col">Path</th><th scope="col">Holds</th><th scope="col">Schema</th></tr></thead>
 <tbody>
 <tr><td><code>days/YYYY/YYYY-MM-DD.json</code></td><td>One day: breakfast, lunch and dinner with each menu type (<code>standard</code>, <code>vegan</code>, <code>package</code>; <code>vegetarian</code> in the 2019-2026 archive), and every dish it names with category, kcal, ingredients and the university's link. A day without a menu has no file (HTTP 404). Past days are never rewritten.</td><td data-label="Schema"><a href="/api/v2/schema/day.schema.json">day</a></td></tr>
-<tr><td><code>dishes.json</code></td><td>The catalog: one entry per dish (about 1,300) with its English name, kcal, ingredients, allergen hints, first and last date served and times served. <code>aliases</code> maps the older ids a day file may use to the current one.</td><td data-label="Schema"><a href="/api/v2/schema/dishes.schema.json">dishes</a></td></tr>
+<tr><td><code>dishes.json</code></td><td>The catalog: one entry per dish (about 1,100) with the menu's own name (<code>name</code>), the name to show (<code>display_name</code>), its English name, kcal, ingredients, allergen hints, first and last date served and times served. <code>aliases</code> maps the older ids a day file may use to the current one.</td><td data-label="Schema"><a href="/api/v2/schema/dishes.schema.json">dishes</a></td></tr>
 <tr><td><code>all.json</code></td><td>Every day's meals (with current dish ids), the catalog's search fields and every screening in one file: 1.1 MB, 150 KB compressed (December 2026). Use it instead of downloading thousands of day files.</td><td data-label="Schema"><a href="/api/v2/schema/all.schema.json">all</a></td></tr>
 <tr><td><code>cinema/YYYY-MM.json</code></td><td>SineBU screenings of a month: date, time, title, length.</td><td data-label="Schema"><a href="/api/v2/schema/cinema.schema.json">cinema</a></td></tr>
 <tr><td><code>films.json</code></td><td>Each SineBU film by its title in the cinema files: year, director and runtime from SineBU, and, where a Wikidata film has the same title, director and year, its Wikidata, IMDb, TMDB and Letterboxd ids. With TMDB data: poster path, overview, runtime and genres. A film that fits nothing says why.</td><td data-label="Schema"><a href="/api/v2/schema/films.schema.json">films</a></td></tr>
@@ -133,7 +133,7 @@ else {
 
 <h2 id="feeds">Feeds</h2>
 <h3>RSS: <a href="/api/v2/menu.rss"><code>menu.rss</code></a></h3>
-<p>One item per day of the latest two months in the data, newest first, with lunch and dinner in Turkish ("Alternatif" is the vegan menu's main course). The cafeteria publishes a month ahead, so the feed holds days still to come, each under its own date. Each item links to that day in the app, for example <code>https://boun.app/menu/?date=2026-12-08</code>. Add <code>https://boun.app/api/v2/menu.rss</code> to any feed reader, or to a Slack or Discord RSS bot.</p>
+<p>One item per day of the latest two months in the data, newest first, with lunch and dinner in Turkish ("Alternatif" is the vegan menu's main course), each dish by its <code>display_name</code>. The cafeteria publishes a month ahead, so the feed holds days still to come, each under its own date. Each item links to that day in the app, for example <code>https://boun.app/menu/?date=2026-12-08</code>. Add <code>https://boun.app/api/v2/menu.rss</code> to any feed reader, or to a Slack or Discord RSS bot.</p>
 <p>The other feeds work the same way, in Turkish:</p>
 <ul>
 <li><a href="/api/v2/films.rss"><code>films.rss</code></a>: one item per film of the latest two months' SineBU programs, with its screening days and times, director, year and TMDB's overview. Per film rather than per screening, since a month has about 70 screenings of 5 or 6 films. The item's date is the film's first screening that month.</li>
@@ -156,6 +156,7 @@ else {
 <tr><td><code>name_en</code></td><td>English name from <code>dishes.json</code>; empty when not translated yet</td></tr>
 <tr><td><code>kcal</code></td><td>Per portion, as the source gave it that day; empty when unknown</td></tr>
 <tr><td><code>dish_id</code></td><td>The dish's current id in <code>dishes.json</code>, the same across years even where the university renumbered it</td></tr>
+<tr><td><code>display_name</code></td><td>The dish's Turkish name as boun.app shows it, from <code>dishes.json</code> <code>display_name</code>: abbreviations written out and one name for every spelling of the dish. Added in December 2026 as the last column, so a sheet that reads the columns by position still works</td></tr>
 </tbody>
 </table>
 </div>

@@ -18,6 +18,12 @@ writes into <dir>:
 - csv/<year>.csv  one row per date, meal, variant and dish; UTF-8 with a BOM
                   so Excel shows Turkish letters
 
+Dishes go by their display names from dishes.json ("Zeytinyağlı Taze
+Fasulye" for the menu's "Zy.Taze Fasulye"), as the app and the Telegram
+channel show them. The CSV keeps the menu's own name in "name", as it always
+has, and adds the display name as its last column, so a spreadsheet that
+reads the columns by position keeps working.
+
 Like all.json (job/bundle.py) these repeat the data branch's files, so the
 site deploy makes them and they are never committed. Nothing here reads the
 clock: what a file holds follows from the data alone, so it stays right
@@ -52,7 +58,8 @@ MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 WEEKDAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
 MEAL_ORDER = ("breakfast", "lunch", "dinner")
 VARIANT_ORDER = ("standard", "vegan", "vegetarian", "package")
-CSV_COLUMNS = ("date", "meal", "variant", "category", "name", "name_en", "kcal", "dish_id")
+# New columns go at the end: a spreadsheet may read them by position.
+CSV_COLUMNS = ("date", "meal", "variant", "category", "name", "name_en", "kcal", "dish_id", "display_name")
 
 
 def turkish_date(date, year=True):
@@ -64,11 +71,11 @@ def day_link(date):
     return f"{SITE}/menu/?date={date.isoformat()}"
 
 
-def meal_groups(day, meal):
+def meal_groups(day, meal, catalog=None):
     """A meal as the Telegram channel writes it, without its heading: soups, mains
     (with the vegan menu's other main as 'Alternatif'), sides, extras. [] when the
-    day has no standard menu for it."""
-    text = telegram.meal_text(day, meal)
+    day has no standard menu for it. catalog: dishes.json, for the display names."""
+    text = telegram.meal_text(day, meal, catalog)
     return text.split("\n")[1:] if text else []
 
 
@@ -109,11 +116,12 @@ def latest_months(months):
     return set(sorted(set(months))[-FEED_MONTHS:])
 
 
-def rss(days):
+def rss(days, catalog=None):
     """The RSS document (str) for every day with a lunch or dinner in the latest
     FEED_MONTHS months in the data, newest first. The data, not the clock,
     sets the window: the published month runs ahead of today, and a reader
-    shows each item under its own date."""
+    shows each item under its own date. Dishes go by their display names in
+    catalog (dishes.json), by the menu's own without it."""
     root, chan = channel(
         "boun.app yemek menüsü",
         f"{SITE}/menu/",
@@ -125,7 +133,7 @@ def rss(days):
         if iso[:7] not in months:
             continue
         date = datetime.date.fromisoformat(iso)
-        meals = [(MEAL_NAMES[m], groups) for m in MEAL_NAMES if (groups := meal_groups(days[iso], m))]
+        meals = [(MEAL_NAMES[m], groups) for m in MEAL_NAMES if (groups := meal_groups(days[iso], m, catalog))]
         if not meals:
             continue
         add_item(
@@ -412,7 +420,8 @@ def events_ics(doc):
 def csv_rows(days, catalog):
     """Rows for every dish of every meal and variant, in date, meal, variant and menu order.
     dish_id is the dish's current id in dishes.json, so one dish counts as one id
-    across the years; name is the name it had that day."""
+    across the years; name is the name it had that day, as the day file has it;
+    display_name is the name the app shows for the dish."""
     aliases, entries = catalog.get("aliases", {}), catalog["dishes"]
     for iso in sorted(days):
         day = days[iso]
@@ -423,7 +432,8 @@ def csv_rows(days, catalog):
                     dish = day["dishes"][dish_id]
                     current = aliases.get(dish_id, dish_id)
                     yield (iso, meal, variant, dish["category"], dish["name"],
-                           entries.get(current, {}).get("name_en", ""), dish.get("kcal", ""), current)
+                           entries.get(current, {}).get("name_en", ""), dish.get("kcal", ""), current,
+                           telegram.display_name(dish_id, dish, catalog))
 
 
 def csv_files(days, catalog):
@@ -450,8 +460,9 @@ def main(root):
     days = {p.stem: read(p) for p in sorted(root.glob("days/*/*-*-*.json"))}
     if not days:
         raise SystemExit(f"no day files under {root}/days")
-    (root / "menu.rss").write_text(rss(days), encoding="utf-8")
-    files = csv_files(days, read(root / "dishes.json"))
+    catalog = read(root / "dishes.json")
+    (root / "menu.rss").write_text(rss(days, catalog), encoding="utf-8")
+    files = csv_files(days, catalog)
     (root / "csv").mkdir(exist_ok=True)
     for year, data in files.items():
         (root / "csv" / f"{year}.csv").write_bytes(data)

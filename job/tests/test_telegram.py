@@ -72,6 +72,61 @@ def test_a_vegan_main_that_is_also_the_standard_one_is_no_alternative():
     assert "Alternatif" not in telegram.meal_text(day, "lunch")
 
 
+# dishes.json for DAY, trimmed: the display names the app shows. 36 is listed
+# under a newer id, as a renumbered dish is.
+CATALOG = {
+    "dishes": {
+        "1400": {"name": "Süzme Mercimek Çorba", "display_name": "Süzme Mercimek Çorbası"},
+        "70": {"name": "Tavuk Suyu Çorba", "display_name": "Tavuk Suyu Çorbası"},
+        "569": {"name": "Kırmızı Lahana Salata", "display_name": "Kırmızı Lahana Salatası"},
+        "1318": {"name": "Et Haşlama", "display_name": "Et Haşlama"},
+    },
+    "aliases": {"36": "1400"},
+}
+
+
+def test_the_post_names_each_dish_as_the_app_does():
+    # The menu writes "Süzme Mercimek Çorba"; the app shows the dish group's
+    # "Süzme Mercimek Çorbası", and the channel must read the same. A dish the
+    # catalog does not list keeps the menu's name.
+    assert telegram.message(DAY, ["lunch", "dinner"], CATALOG) == (
+        "ÖĞLE\n"
+        "Süzme Mercimek Çorbası\n"
+        "Et Haşlama (Alternatif: Ispanak Graten)\n"
+        "Nohutlu Pirinç Pilavı, Domates Soslu Makarna\n"
+        "Profiterol, Portakallı Gazoz, Mercimekli Kuskus Salatası\n"
+        "\n"
+        "AKŞAM\n"
+        "Tavuk Suyu Çorbası\n"
+        "Izgara Köfte (Alternatif: Pırasa Yemeği)\n"
+        "Patlıcanlı Pirinç Pilavı, Zerdeçallı Makarna\n"
+        "Kola, Kırmızı Lahana Salatası, Hayrabolu Tatlısı"
+    )
+
+
+def test_a_vegan_main_spelled_another_way_is_the_same_dish_and_no_alternative():
+    # 2026-12-08: the vegan menu lists the standard main under a second id
+    # and spelling; by display name they are one dish.
+    day = json.loads(json.dumps(DAY))
+    day["dishes"]["2318"] = {"name": "Et Haslama", "category": "main"}
+    day["meals"]["lunch"]["vegan"] = ["2318"]
+    catalog = {"dishes": CATALOG["dishes"], "aliases": {"2318": "1318"}}
+    assert "Alternatif" not in telegram.meal_text(day, "lunch", catalog)
+    assert "Alternatif: Et Haslama" in telegram.meal_text(day, "lunch")
+
+
+def test_the_post_reads_the_display_names_from_dishes_json(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    (tmp_path / "days/2026").mkdir(parents=True)
+    (tmp_path / "days/2026/2026-12-07.json").write_text(json.dumps(DAY), encoding="utf-8")
+    telegram.main(["--data", str(tmp_path), "--date", "2026-12-07"])
+    out = capsys.readouterr()
+    assert "Süzme Mercimek Çorba\n" in out.out and "dishes.json is missing" in out.err
+    (tmp_path / "dishes.json").write_text(json.dumps(CATALOG), encoding="utf-8")
+    telegram.main(["--data", str(tmp_path), "--date", "2026-12-07"])
+    assert "Süzme Mercimek Çorbası\n" in capsys.readouterr().out
+
+
 def test_a_day_without_the_meal_posts_nothing():
     # The old poster stayed silent on days with no menu (November 2026).
     day = {"meals": {"breakfast": {"standard": ["870"]}}, "dishes": DAY["dishes"]}
