@@ -4,6 +4,7 @@
 // 2026-10, so mixing it in would rank olives and cheese above every dish of
 // the seven years before; a breakfast dish still has its dates, with a note.
 import type { All } from "./api"
+import { dishKey } from "./favorites"
 
 const FOLD: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }
 
@@ -23,13 +24,19 @@ function rankIn(name: string, q: string): number | null {
   return at === 0 || name[at - 1] === " " || name[at - 1] === "(" ? 0 : 1
 }
 
-/** Dish ids whose Turkish or English name contains the query: matches at a word's start first, then the most served. */
+/**
+ * Dish ids whose Turkish or English name contains the query: matches at a word's start first, then the most served.
+ * The catalog lists a dish under one of its spellings (job/dishes.py merges the others), so the query
+ * is also matched by dishKey: "zy.taze" finds "Zy. Taze Fasulye" and "iç pilavı" finds "İç Pilav".
+ */
 export function search(all: All, query: string, limit = 30): string[] {
   const q = fold(query)
   if (!q) return []
+  const qd = fold(dishKey(query))
   const hits: { id: string; rank: number; times: number }[] = []
   for (const [id, dish] of Object.entries(all.dishes)) {
-    const ranks = [dish.name, dish.name_en].flatMap((n) => (n ? [rankIn(fold(n), q)] : [])).filter((r) => r !== null)
+    const named = [dish.name, dish.name_en].flatMap((n) => (n ? [rankIn(fold(n), q)] : []))
+    const ranks = [...named, qd ? rankIn(fold(dishKey(dish.name)), qd) : null].filter((r) => r !== null)
     if (ranks.length === 0) continue
     hits.push({ id, rank: Math.min(...ranks), times: dish.times_served ?? 0 })
   }
