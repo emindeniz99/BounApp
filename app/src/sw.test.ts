@@ -19,11 +19,18 @@ const FILES = ["index.html", "assets/index-abc.js", "manifest.json"]
 const PAGES = ["", "menu", "campus", "more"]
 const ONESIGNAL = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"
 
-type Options = { script?: string; importScripts?: (url: string) => void }
+type Build = { version: string; files: string[] }
+type Stores = Map<string, Map<string, Response>>
+// Two builds share one browser's caches, as an old worker and its update do.
+type Options = { script?: string; importScripts?: (url: string) => void; build?: Build; stores?: Stores }
 
-function worker({ script = `${ORIGIN}/OneSignalSDKWorker.js`, importScripts = () => {} }: Options = {}) {
+function worker({
+  script = `${ORIGIN}/OneSignalSDKWorker.js`,
+  importScripts = () => {},
+  build = { version: "v1", files: FILES },
+  stores = new Map(),
+}: Options = {}) {
   const listeners = new Map<string, Handler>()
-  const stores = new Map<string, Map<string, Response>>()
   const precached: string[] = []
   const key = (r: string | URL | Req) => (typeof r === "string" ? r : r instanceof URL ? r.href : r.url)
   const caches = {
@@ -32,9 +39,10 @@ function worker({ script = `${ORIGIN}/OneSignalSDKWorker.js`, importScripts = ()
       stores.set(name, store)
       return {
         async addAll(reqs: Req[]) {
+          if (!net.online) throw new TypeError("Failed to fetch")
           for (const r of reqs) {
             precached.push(key(r))
-            store.set(key(r), new Response(`file ${key(r)}`))
+            store.set(key(r), new Response(net.served.get(key(r)) ?? `file ${key(r)}`))
           }
         },
         async keys() {
@@ -73,7 +81,7 @@ function worker({ script = `${ORIGIN}/OneSignalSDKWorker.js`, importScripts = ()
   }
   const source = readFileSync(new URL("./sw.js", import.meta.url), "utf8").replace(
     "const BUILD = __BUILD__",
-    `const BUILD = ${JSON.stringify({ version: "v1", files: FILES, pages: PAGES })}`,
+    `const BUILD = ${JSON.stringify({ ...build, pages: PAGES })}`,
   )
   new Function("self", "caches", "fetch", "importScripts", source)(self, caches, fetch, importScripts)
 
@@ -255,6 +263,61 @@ describe("service worker", () => {
     w.stores.set("boun-app-photos", new Map())
     await w.lifecycle("activate")
     expect([...w.stores.keys()].sort()).toEqual(["boun-app-api", "boun-app-photos"])
+  })
+})
+
+// Every deploy installs a new worker on every phone that opens the app. If
+// it downloaded the whole precache again, each update would cost about 1 MB
+// of mobile data for a one-line change; under a content-hashed name the
+// bytes cannot have changed, so those files come from the old precache.
+describe("service worker update", () => {
+  const V1 = ["index.html", "manifest.json", "assets/index-AbC12345.js", "assets/Menu-Xy_9-8zZ.js", "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"]
+  const V2 = ["index.html", "manifest.json", "assets/index-NeW_6789.js", "assets/Menu-Xy_9-8zZ.js", "assets/inter-latin-wght-normal-Dx4kXJAl.woff2"]
+
+  async function update(dropFromOld: string[] = []) {
+    const stores: Stores = new Map()
+    const v1 = worker({ build: { version: "v1", files: V1 }, stores })
+    v1.net.served.set(`${SCOPE}index.html`, "v1 page")
+    await v1.lifecycle("install")
+    await v1.lifecycle("activate")
+    for (const f of dropFromOld) stores.get("boun-app-shell-v1")!.delete(SCOPE + f)
+    const v2 = worker({ build: { version: "v2", files: V2 }, stores })
+    v2.net.served.set(`${SCOPE}index.html`, "v2 page")
+    await v2.lifecycle("install")
+    return { stores, v2 }
+  }
+
+  it("downloads only the changed files and the unhashed ones, and copies the rest", async () => {
+    const { stores, v2 } = await update()
+    // index.html and manifest.json keep their names when they change, so
+    // they are fetched every time; the old index chunk is not wanted at all
+    expect(v2.precached.sort()).toEqual([`${SCOPE}assets/index-NeW_6789.js`, `${SCOPE}index.html`, `${SCOPE}manifest.json`])
+    const shell = stores.get("boun-app-shell-v2")!
+    expect([...shell.keys()].sort()).toEqual(V2.map((f) => SCOPE + f).sort())
+    expect(await shell.get(`${SCOPE}assets/Menu-Xy_9-8zZ.js`)!.clone().text()).toBe(`file ${SCOPE}assets/Menu-Xy_9-8zZ.js`)
+    expect(await shell.get(`${SCOPE}index.html`)!.clone().text()).toBe("v2 page")
+  })
+
+  // An old precache can be incomplete (an install cut short, the browser
+  // clearing an entry): a gap there must not become a gap in the new one,
+  // or that file is missing offline.
+  it("downloads a hashed file the old precache does not have", async () => {
+    const { stores, v2 } = await update(["assets/Menu-Xy_9-8zZ.js"])
+    expect(v2.precached).toContain(`${SCOPE}assets/Menu-Xy_9-8zZ.js`)
+    expect(v2.precached).not.toContain(`${SCOPE}assets/inter-latin-wght-normal-Dx4kXJAl.woff2`)
+    expect([...stores.get("boun-app-shell-v2")!.keys()].sort()).toEqual(V2.map((f) => SCOPE + f).sort())
+  })
+
+  // The copied files must survive the old precache being dropped, and the
+  // pages must be the new build's, or the app runs half old, half new.
+  it("opens every tab offline after the update, with the new build", async () => {
+    const { stores, v2 } = await update()
+    await v2.lifecycle("activate")
+    expect([...stores.keys()]).toEqual(["boun-app-shell-v2"])
+    v2.net.online = false
+    for (const page of ["/", "/menu/", "/campus/", "/more/"]) expect(await v2.request(page, { mode: "navigate" })).toBe("v2 page")
+    expect(await v2.request("/assets/Menu-Xy_9-8zZ.js")).toBe(`file ${SCOPE}assets/Menu-Xy_9-8zZ.js`)
+    expect(await v2.request("/assets/index-NeW_6789.js")).toBe(`file ${SCOPE}assets/index-NeW_6789.js`)
   })
 })
 

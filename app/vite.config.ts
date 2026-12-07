@@ -98,6 +98,8 @@ function serviceWorker(): Plugin {
       }
       for (const name of readdirSync(publicDir, { recursive: true, encoding: "utf8" })) {
         const path = join(publicDir, name)
+        // the worker takes every assets/ URL for a content-hashed one (sw.js)
+        if (name.startsWith("assets/")) throw new Error(`public/${name}: public/assets/ would be taken for Vite's hashed files`)
         if (name.startsWith("photos/") && name.endsWith(".webp")) continue // cached one by one as seen (sw.js)
         if (statSync(path).isFile() && name !== "og.png") files.set(name, readFileSync(path))
       }
