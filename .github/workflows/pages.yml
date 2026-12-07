@@ -1,0 +1,61 @@
+# Publishes boun.app: the site files of master plus the v2 data branch,
+# served at /api/v2. Needs the repository's Pages source set to
+# "GitHub Actions" (Settings > Pages); until then the deploy job fails.
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+      - name: Assemble the site and the v2 data
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          # tracked files only, without the code and tests that build the site
+          git archive HEAD | tar -x -C "$site"
+          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/.gitignore"
+          mkdir -p "$site/api/v2/schema"
+          cp job/schema/*.json "$site/api/v2/schema/"
+          if git fetch --depth=1 origin data; then
+            git archive FETCH_HEAD | tar -x -C "$site/api/v2"
+          else
+            echo "::warning::no data branch yet; /api/v2 has only the schemas"
+          fi
+          echo "files: $(find "$site" -type f | wc -l), api/v2 days: $(find "$site/api/v2" -path '*/days/*' -type f | wc -l)"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true # .well-known/assetlinks.json links the Android app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
