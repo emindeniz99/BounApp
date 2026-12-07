@@ -1,4 +1,4 @@
-"""The RSS feeds and the yearly CSV files: what other students' readers, bots
+"""The RSS feeds, sinebu.ics and the yearly CSV files: what other students' readers, bots
 and spreadsheets get from boun.app.
 
 They are made at deploy time from the published files, so a mistake here
@@ -8,9 +8,12 @@ never from the day the deploy ran.
 """
 
 import csv
+import datetime
 import email.utils
 import io
 import xml.etree.ElementTree as ET
+
+import pytest
 
 from job import feeds
 from job.files import Store
@@ -278,6 +281,8 @@ def test_main_makes_every_feed_it_has_data_for_and_then_fails_loudly(tmp_path):
     assert not (tmp_path / "events.rss").exists()
     for name in ("menu.rss", "announcements.rss", "films.rss"):
         rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))
+    assert list(calendar_events((tmp_path / "sinebu.ics").read_text(encoding="utf-8", newline=""))) == [
+        "sinebu-20261204-1900-akira@boun.app"]
 
 
 def test_main_writes_every_file_into_the_published_folder(tmp_path):
@@ -295,3 +300,76 @@ def test_main_writes_every_file_into_the_published_folder(tmp_path):
     assert sorted(p.name for p in (tmp_path / "csv").iterdir()) == ["2019.csv", "2026.csv"]
     for name, count in (("events.rss", 2), ("announcements.rss", 2), ("films.rss", 1)):
         assert len(rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))) == count
+
+
+def calendar_events(text):
+    """sinebu.ics read by a real iCalendar parser, as calendar apps would: {UID: event}."""
+    import icalendar
+
+    raw = text.encode("utf-8")
+    assert all(len(line) <= 75 for line in raw.split(b"\r\n")), "RFC 5545 folds lines at 75 octets"
+    assert b"\n" not in raw.replace(b"\r\n", b""), "RFC 5545 ends every line with CRLF"
+    cal = icalendar.Calendar.from_ical(raw)
+    events = {str(e["UID"]): e for e in cal.walk("VEVENT")}
+    assert len(events) == len(cal.walk("VEVENT")), "every event has its own UID"
+    return events
+
+
+def test_sinebu_calendar_puts_each_screening_at_istanbul_time_for_its_runtime():
+    months = [cinema_month("2026-12",
+                           ("2026-12-02", "19:00", "KEFARET / ATONEMENT"),
+                           ("2026-12-04", "21:30", "AKIRA"))]
+    months[0]["screenings"].append({"date": "2026-12-05", "time": "13:30", "title": "AKIRA", "minutes": 125})
+    events = calendar_events(feeds.sinebu_ics(months, FILMS))
+    kefaret = events["sinebu-20261202-1900-kefaret-atonement@boun.app"]
+    # 19:00 in Istanbul is 16:00 UTC whatever zone the reader's phone is in.
+    assert kefaret.decoded("DTSTART").astimezone(datetime.UTC) == datetime.datetime(2026, 12, 2, 16, 0, tzinfo=datetime.UTC)
+    assert kefaret["DTSTART"].params["TZID"] == "Europe/Istanbul"
+    # The runtime films.json knows (118 minutes), the program's own when it gives one,
+    # and two hours for a film nobody gave a runtime for.
+    assert kefaret.decoded("DTEND") - kefaret.decoded("DTSTART") == datetime.timedelta(minutes=118)
+    assert (events["sinebu-20261205-1330-akira@boun.app"].decoded("DTEND").hour,
+            events["sinebu-20261205-1330-akira@boun.app"].decoded("DTEND").minute) == (15, 35)
+    akira = events["sinebu-20261204-2130-akira@boun.app"]
+    assert akira.decoded("DTEND") - akira.decoded("DTSTART") == datetime.timedelta(hours=2)
+    assert str(kefaret["SUMMARY"]) == "SineBU: KEFARET / ATONEMENT"
+    assert "Kuzey Kampüs" in str(kefaret["LOCATION"])
+    assert str(kefaret["DESCRIPTION"]) == "Yönetmen: Reed Van Dyk · 2026 · 118 dk\nhttps://boun.app/campus/"
+
+
+def test_sinebu_calendar_gives_a_day_without_times_as_one_all_day_event_per_film():
+    # The 2019 programs list days, not times, and sometimes the same film twice a day:
+    # two identical events would only say twice that nobody knows when.
+    months = [{"month": "2019-05", "origin": "archive:cati", "screenings": [
+        {"date": "2019-05-17", "title": "YUVA", "minutes": 119},
+        {"date": "2019-05-17", "title": "YUVA", "minutes": 119},
+        {"date": "2019-05-18", "title": "YUVA", "minutes": 119},
+    ]}]
+    events = calendar_events(feeds.sinebu_ics(months, {}))
+    assert sorted(events) == ["sinebu-20190517-yuva@boun.app", "sinebu-20190518-yuva@boun.app"]
+    day = events["sinebu-20190517-yuva@boun.app"]
+    assert day.decoded("DTSTART") == datetime.date(2019, 5, 17)
+    assert day.decoded("DTEND") == datetime.date(2019, 5, 18)  # exclusive: one day
+    assert str(day["DESCRIPTION"]).startswith("2 gösterim; saatleri programda yok.")
+    assert str(events["sinebu-20190518-yuva@boun.app"]["DESCRIPTION"]).startswith("Saati programda yok.")
+
+
+def test_sinebu_calendar_keeps_an_events_uid_when_the_program_grows():
+    # A subscribed calendar matches events by UID: a changed UID would show a screening twice.
+    before = cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA"))
+    after = cinema_month("2026-12", ("2026-12-01", "16:00", "KEFARET / ATONEMENT"), ("2026-12-04", "19:00", "AKIRA"))
+    assert set(calendar_events(feeds.sinebu_ics([before], {}))) < set(calendar_events(feeds.sinebu_ics([after], FILMS)))
+
+
+def test_sinebu_calendar_refuses_a_date_before_istanbuls_fixed_offset():
+    # The VTIMEZONE says UTC+3 always, which is true only from 2016-09-07.
+    month = cinema_month("2016-03", ("2016-03-27", "19:00", "AKIRA"))
+    with pytest.raises(ValueError, match="2016-03-27"):
+        feeds.sinebu_ics([month], {})
+
+
+def test_sinebu_slug_matches_the_apps_for_turkish_titles():
+    # lib/calendar.ts builds the same UID for a single screening; calendar.test.ts checks these too.
+    assert feeds.slug("KEFARET / ATONEMENT") == "kefaret-atonement"
+    assert feeds.slug("GÜNEŞİN ALTINDA YENİ BİR ŞEY YOK") == "gunesin-altinda-yeni-bir-sey-yok"
+    assert feeds.slug("L’IMMENSITA / UÇSUZ BUCAKSIZ") == "l-immensita-ucsuz-bucaksiz"
