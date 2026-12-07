@@ -1,19 +1,25 @@
 """Feeds and downloads made from the published data at deploy time.
 
 python -m job.feeds <dir>, where <dir> holds the published data (days/,
-dishes.json). It writes into <dir>:
+dishes.json, events.json, announcements.json, cinema/, films.json). It
+writes into <dir>:
 
-- menu.rss        RSS 2.0: lunch and dinner of the last 14 and the next 7
-                  days, one item per day, in Turkish
-- today.txt       today's lunch and dinner (Istanbul date) as short Turkish
-                  text, for an iOS Shortcut to read aloud
+- menu.rss        RSS 2.0: lunch and dinner of every day in the latest two
+                  months in the data, one item per day, in Turkish
+- events.rss      RSS 2.0: the events of events.json, one item per event
+- announcements.rss  RSS 2.0: the cafeteria announcements of
+                  announcements.json, one item per announcement
+- films.rss       RSS 2.0: SineBU films of the latest two months in the
+                  data, one item per film of a month's program
 - csv/<year>.csv  one row per date, meal, variant and dish; UTF-8 with a BOM
                   so Excel shows Turkish letters
 
 Like all.json (job/bundle.py) these repeat the data branch's files, so the
-site deploy makes them and they are never committed. today.txt is as fresh
-as the last deploy: the data job redeploys twice a day. Standard library
-only: the deploy job installs nothing.
+site deploy makes them and they are never committed. Nothing here reads the
+clock: what a file holds follows from the data alone, so it stays right
+however long ago the last deploy ran (GitHub Actions may not run for days),
+and every item carries its own date for the reader to compare with today.
+Standard library only: the deploy job installs nothing.
 """
 
 import csv
@@ -32,7 +38,9 @@ from job import telegram
 ISTANBUL = zoneinfo.ZoneInfo("Europe/Istanbul")
 SITE = "https://boun.app"
 FEED_URL = f"{SITE}/api/v2/menu.rss"
-PAST, AHEAD = 14, 7  # days the feed covers before and after today
+# menu.rss and films.rss: the latest months in the data. The rest of the
+# history is in the JSON files (all.json), so the feeds have no archive pages.
+FEED_MONTHS = 2
 MEAL_NAMES = {"lunch": "Öğle", "dinner": "Akşam"}
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
           "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
@@ -59,53 +67,174 @@ def meal_groups(day, meal):
     return text.split("\n")[1:] if text else []
 
 
-def rss(days, now):
-    """The RSS document (str) for the days around now's Istanbul date, newest first."""
-    today = now.astimezone(ISTANBUL).date()
-    first, last = today - datetime.timedelta(days=PAST), today + datetime.timedelta(days=AHEAD)
+def channel(title, link, description, feed_url):
+    """An RSS 2.0 document's root and its channel, in Turkish, naming its own URL."""
     ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
     root = ET.Element("rss", version="2.0")
-    channel = ET.SubElement(root, "channel")
+    chan = ET.SubElement(root, "channel")
     for tag, text in (
-        ("title", "boun.app yemek menüsü"),
-        ("link", f"{SITE}/menu/"),
-        ("description", "Boğaziçi Üniversitesi yemekhanesinin öğle ve akşam menüsü: son 14 gün ve önümüzdeki 7 gün."),
+        ("title", title),
+        ("link", link),
+        ("description", description),
         ("language", "tr"),
-        ("lastBuildDate", email.utils.format_datetime(now.astimezone(datetime.UTC))),
     ):
-        ET.SubElement(channel, tag).text = text
-    ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=FEED_URL, rel="self", type="application/rss+xml")
+        ET.SubElement(chan, tag).text = text
+    ET.SubElement(chan, "{http://www.w3.org/2005/Atom}link", href=feed_url, rel="self", type="application/rss+xml")
+    return root, chan
 
-    for iso in sorted(days, reverse=True):
-        date = datetime.date.fromisoformat(iso)
-        if not first <= date <= last:
-            continue
-        meals = [(MEAL_NAMES[m], groups) for m in MEAL_NAMES if (groups := meal_groups(days[iso], m))]
-        if not meals:
-            continue
-        item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = turkish_date(date)
-        ET.SubElement(item, "link").text = day_link(date)
-        ET.SubElement(item, "guid", isPermaLink="true").text = day_link(date)
-        midnight = datetime.datetime.combine(date, datetime.time(), ISTANBUL)
-        ET.SubElement(item, "pubDate").text = email.utils.format_datetime(midnight)
-        ET.SubElement(item, "description").text = "".join(
-            f"<p><strong>{name}</strong><br>{'<br>'.join(html.escape(g) for g in groups)}</p>" for name, groups in meals
-        )
+
+def add_item(chan, title, link, guid, published, description="", permalink=True):
+    """An item; published is an aware datetime, written as RFC 822 in its own offset."""
+    item = ET.SubElement(chan, "item")
+    ET.SubElement(item, "title").text = title
+    ET.SubElement(item, "link").text = link
+    ET.SubElement(item, "guid", isPermaLink="true" if permalink else "false").text = guid
+    ET.SubElement(item, "pubDate").text = email.utils.format_datetime(published)
+    if description:
+        ET.SubElement(item, "description").text = description
+
+
+def document(root):
     ET.indent(root, space=" ")
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
 
-def today_text(days, now):
-    """Today's lunch and dinner in a few short Turkish sentences."""
-    today = now.astimezone(ISTANBUL).date()
-    day = days.get(today.isoformat())
-    lines = [f"Bugün {turkish_date(today, year=False)}."]
-    meals = [(MEAL_NAMES[m], groups) for m in MEAL_NAMES if day and (groups := meal_groups(day, m))]
-    if not meals:
-        lines.append("Yemekhane menüsü yok.")
-    lines += [f"{name}: {', '.join(groups)}." for name, groups in meals]
-    return "\n".join(lines) + "\n"
+def latest_months(months):
+    """The FEED_MONTHS latest of these YYYY-MM months."""
+    return set(sorted(set(months))[-FEED_MONTHS:])
+
+
+def rss(days):
+    """The RSS document (str) for every day with a lunch or dinner in the latest
+    FEED_MONTHS months in the data, newest first. The data, not the clock,
+    sets the window: the published month runs ahead of today, and a reader
+    shows each item under its own date."""
+    root, chan = channel(
+        "boun.app yemek menüsü",
+        f"{SITE}/menu/",
+        "Boğaziçi Üniversitesi yemekhanesinin öğle ve akşam menüsü: yayımlanan son iki ayın her günü.",
+        FEED_URL,
+    )
+    months = latest_months(iso[:7] for iso in days)
+    for iso in sorted(days, reverse=True):
+        if iso[:7] not in months:
+            continue
+        date = datetime.date.fromisoformat(iso)
+        meals = [(MEAL_NAMES[m], groups) for m in MEAL_NAMES if (groups := meal_groups(days[iso], m))]
+        if not meals:
+            continue
+        add_item(
+            chan,
+            turkish_date(date),
+            day_link(date),
+            day_link(date),
+            datetime.datetime.combine(date, datetime.time(), ISTANBUL),
+            "".join(f"<p><strong>{name}</strong><br>{'<br>'.join(html.escape(g) for g in groups)}</p>" for name, groups in meals),
+        )
+    return document(root)
+
+
+def clock(moment):
+    return moment.strftime("%H:%M")
+
+
+def event_when(event):
+    """'2 Aralık 2026 Çarşamba 19:30–21:30', or with the end's date when it ends on another day."""
+    start = datetime.datetime.fromisoformat(event["start"])
+    text = f"{turkish_date(start.date())} {clock(start)}"
+    if "end" in event:
+        end = datetime.datetime.fromisoformat(event["end"])
+        text += f"–{clock(end)}" if end.date() == start.date() else f" – {turkish_date(end.date())} {clock(end)}"
+    return text
+
+
+def events_rss(doc):
+    """events.json as RSS: one item per event, soonest first, linked to its
+    official page. pubDate is the event's start: the calendar gives no date of
+    publication, and a reader sorting by it lists the events in time order."""
+    root, chan = channel(
+        "boun.app etkinlikler",
+        f"{SITE}/campus/",
+        "Boğaziçi Üniversitesi etkinlik takviminden yaklaşan etkinlikler (takvim.bogazici.edu.tr).",
+        f"{SITE}/api/v2/events.rss",
+    )
+    for event in doc["events"]:
+        link = event["url"].get("tr") or event["url"]["en"]
+        details = [event_when(event)] + ([event["place"]] if "place" in event else [])
+        description = f"<p>{'<br>'.join(html.escape(d) for d in details)}</p>"
+        if "tr" in event["title"] and "en" in event["title"]:
+            description += f'<p lang="en">{html.escape(event["title"]["en"])}</p>'
+        add_item(chan, event["title"].get("tr") or event["title"]["en"], link, link,
+                 datetime.datetime.fromisoformat(event["start"]), description)
+    return document(root)
+
+
+def announcements_rss(doc):
+    """announcements.json as RSS: one item per announcement, newest first, dated
+    the day the cafeteria's site gives it. The text is the start the job keeps
+    (at most 400 characters); the link opens the whole announcement."""
+    root, chan = channel(
+        "boun.app yemekhane duyuruları",
+        doc["source"],
+        "Boğaziçi Üniversitesi yemekhanesinin duyuruları (yemekhane.bogazici.edu.tr).",
+        f"{SITE}/api/v2/announcements.rss",
+    )
+    for a in doc["announcements"]:
+        body = "<br>".join(html.escape(line) for line in a["body"].split("\n"))
+        add_item(chan, a["title"], a["url"], a["url"],
+                 datetime.datetime.combine(datetime.date.fromisoformat(a["date"]), datetime.time(), ISTANBUL),
+                 f"<p>{body}</p>" if body else "")
+    return document(root)
+
+
+def film_facts(film):
+    """'Yönetmen: Reed Van Dyk · 2026 · 118 dk' from SineBU's own credits; '' without them."""
+    credits = film.get("sinebu", {})
+    minutes = credits.get("minutes") or film.get("tmdb", {}).get("minutes")
+    parts = ([f"Yönetmen: {', '.join(credits['directors'])}"] if credits.get("directors") else []) + (
+        [str(credits["year"])] if "year" in credits else []) + ([f"{minutes} dk"] if minutes else [])
+    return " · ".join(parts)
+
+
+def films_rss(months, films):
+    """SineBU as RSS: one item per film of a month's program, newest first, with
+    every screening of it that month. Per film rather than per screening: a
+    month has about 70 screenings of 5 or 6 films, so a reader would get the
+    same film a dozen times. The guid is the month and the title, which a new
+    run does not change; pubDate is the film's first screening that month.
+    The latest FEED_MONTHS months in the data are listed."""
+    latest = latest_months(m["month"] for m in months)
+    root, chan = channel(
+        "boun.app SineBU programı",
+        f"{SITE}/campus/",
+        "Boğaziçi Üniversitesi'nde SineBU'nun gösterdiği filmler: ayın programındaki her film, gösterim gün ve saatleriyle.",
+        f"{SITE}/api/v2/films.rss",
+    )
+    runs = {}
+    for month in months:
+        if month["month"] not in latest:
+            continue
+        for s in month["screenings"]:
+            runs.setdefault((month["month"], s["title"]), []).append(s)
+    shown = []
+    for (month, title), screenings in runs.items():
+        screenings.sort(key=lambda s: (s["date"], s.get("time", "")))
+        start = screenings[0]
+        opens = datetime.datetime.combine(datetime.date.fromisoformat(start["date"]),
+                                          datetime.time.fromisoformat(start.get("time", "00:00")), ISTANBUL)
+        shown.append((opens, month, title, screenings))
+    for opens, month, title, screenings in sorted(shown, key=lambda r: (r[0], r[2]), reverse=True):
+        film = films.get(title, {})
+        overview = film.get("tmdb", {}).get("overview", {})
+        times = [f"{turkish_date(datetime.date.fromisoformat(s['date']), year=False)}{' ' + s['time'] if 'time' in s else ''}"
+                 for s in screenings]
+        description = "".join((
+            f"<p>{html.escape(facts)}</p>" if (facts := film_facts(film)) else "",
+            f"<p>{html.escape(text)} (Özet: TMDB)</p>" if (text := overview.get("tr") or overview.get("en")) else "",
+            f"<p><strong>Gösterimler</strong><br>{'<br>'.join(times)}</p>",
+        ))
+        add_item(chan, title, f"{SITE}/campus/", f"sinebu:{month}:{title}", opens, description, permalink=False)
+    return document(root)
 
 
 def csv_rows(days, catalog):
@@ -144,19 +273,35 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main(root, now=None):
+def main(root):
     root = Path(root)
-    now = now or datetime.datetime.now(datetime.UTC)
     days = {p.stem: read(p) for p in sorted(root.glob("days/*/*-*-*.json"))}
     if not days:
         raise SystemExit(f"no day files under {root}/days")
-    (root / "menu.rss").write_text(rss(days, now), encoding="utf-8")
-    (root / "today.txt").write_text(today_text(days, now), encoding="utf-8")
+    (root / "menu.rss").write_text(rss(days), encoding="utf-8")
     files = csv_files(days, read(root / "dishes.json"))
     (root / "csv").mkdir(exist_ok=True)
     for year, data in files.items():
         (root / "csv" / f"{year}.csv").write_bytes(data)
-    print(f"menu.rss, today.txt, csv: {', '.join(sorted(files))} ({sum(len(d) for d in files.values()) // 1024} KB)")
+    print(f"menu.rss, csv: {', '.join(sorted(files))} ({sum(len(d) for d in files.values()) // 1024} KB)")
+    # Each of the other feeds needs its own file; one that is missing costs
+    # that feed only, and the run still fails so the deploy shows a warning.
+    missing = []
+    for name, make in (
+        ("events.rss", lambda: events_rss(read(root / "events.json"))),
+        ("announcements.rss", lambda: announcements_rss(read(root / "announcements.json"))),
+        ("films.rss", lambda: films_rss([read(p) for p in sorted(root.glob("cinema/*.json"))],
+                                        read(root / "films.json")["films"])),
+    ):
+        try:
+            text = make()
+        except FileNotFoundError as err:
+            missing.append(f"{name} ({Path(err.filename).name} is missing)")
+            continue
+        (root / name).write_text(text, encoding="utf-8")
+        print(f"{name}: {text.count('<item>')} items")
+    if missing:
+        raise SystemExit(f"not made: {', '.join(missing)}")
     return 0
 
 

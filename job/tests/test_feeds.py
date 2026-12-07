@@ -1,12 +1,14 @@
-"""menu.rss, today.txt and the yearly CSV files: what other students' readers,
-Shortcuts and spreadsheets get from boun.app.
+"""The RSS feeds and the yearly CSV files: what other students' readers, bots
+and spreadsheets get from boun.app.
 
 They are made at deploy time from the published files, so a mistake here
-reaches every subscriber without any day file being wrong.
+reaches every subscriber without any day file being wrong. And since
+GitHub Actions may not deploy for days, they must follow from the data alone,
+never from the day the deploy ran.
 """
 
 import csv
-import datetime
+import email.utils
 import io
 import xml.etree.ElementTree as ET
 
@@ -41,26 +43,24 @@ def days(*dated):
     return {d["date"]: d for d in dated}
 
 
-# 22:30 UTC on 7 December is already 8 December in Istanbul: every file
-# must follow the cafeteria's date, not the runner's.
-NOW = datetime.datetime(2026, 12, 7, 22, 30, tzinfo=datetime.UTC)
-
-
 def items(text):
     root = ET.fromstring(text)
     return root.find("channel").findall("item")
 
 
-def test_feed_covers_the_last_14_and_next_7_days_of_istanbul_newest_first():
-    data = days(*(menu_day(f"2026-11-{d:02d}") for d in range(20, 31)), *(menu_day(f"2026-12-{d:02d}") for d in range(1, 20)))
-    links = [i.findtext("link") for i in items(feeds.rss(data, NOW))]
-    assert links[0] == "https://boun.app/menu/?date=2026-12-15"  # 8 Dec + 7
-    assert links[-1] == "https://boun.app/menu/?date=2026-11-24"  # 8 Dec - 14
-    assert len(links) == 22
+def test_feed_covers_every_day_of_the_latest_two_months_in_the_data_newest_first():
+    data = days(menu_day("2026-10-30"),  # an older month: its history is in the JSON files
+                *(menu_day(f"2026-11-{d:02d}") for d in range(1, 31)),
+                *(menu_day(f"2026-12-{d:02d}") for d in range(1, 31)),
+                menu_day("2026-12-31", lunch=False, dinner=False, breakfast=True))  # nothing to show
+    links = [i.findtext("link") for i in items(feeds.rss(data))]
+    assert links[0] == "https://boun.app/menu/?date=2026-12-30"
+    assert links[-1] == "https://boun.app/menu/?date=2026-11-01"
+    assert len(links) == 60
 
 
 def test_feed_item_is_one_day_in_turkish_with_both_meals_and_escaped_names():
-    (item,) = items(feeds.rss(days(menu_day("2026-12-08")), NOW))
+    (item,) = items(feeds.rss(days(menu_day("2026-12-08"))))
     assert item.findtext("title") == "8 Aralık 2026 Salı"
     assert item.findtext("guid") == item.findtext("link")
     assert item.findtext("pubDate") == "Tue, 08 Dec 2026 00:00:00 +0300"
@@ -73,27 +73,14 @@ def test_feed_item_is_one_day_in_turkish_with_both_meals_and_escaped_names():
 
 def test_feed_skips_a_day_with_only_breakfast():
     data = days(menu_day("2026-12-08", lunch=False, dinner=False, breakfast=True), menu_day("2026-12-09"))
-    assert [i.findtext("title") for i in items(feeds.rss(data, NOW))] == ["9 Aralık 2026 Çarşamba"]
+    assert [i.findtext("title") for i in items(feeds.rss(data))] == ["9 Aralık 2026 Çarşamba"]
 
 
 def test_feed_names_itself_for_readers_that_check():
-    channel = ET.fromstring(feeds.rss({}, NOW)).find("channel")
+    channel = ET.fromstring(feeds.rss({})).find("channel")
     assert channel.findtext("language") == "tr"
     self_link = channel.find("{http://www.w3.org/2005/Atom}link")
     assert self_link.get("href") == "https://boun.app/api/v2/menu.rss" and self_link.get("rel") == "self"
-
-
-def test_today_text_reads_istanbul_today_lunch_and_dinner_aloud():
-    data = days(menu_day("2026-12-07"), menu_day("2026-12-08", dinner=False))
-    assert feeds.today_text(data, NOW) == (
-        "Bugün 8 Aralık Salı.\n"
-        "Öğle: Mercimek Çorba, Et Haşlama (Alternatif: Ispanak & Pirinç), Ayran, büyük.\n"
-    )
-
-
-def test_today_text_says_so_when_there_is_no_menu():
-    data = days(menu_day("2026-12-08", lunch=False, dinner=False, breakfast=True))
-    assert feeds.today_text(data, NOW) == "Bugün 8 Aralık Salı.\nYemekhane menüsü yok.\n"
 
 
 CATALOG = {
@@ -139,12 +126,172 @@ def test_csv_counts_a_renumbered_dish_under_its_current_id_with_the_name_of_that
     assert rows[2] == ["2019-01-02", "lunch", "vegetarian", "main", "Nohut", "", "", "name:nohut"]
 
 
+
+
+# events.rss, announcements.rss and films.rss: what a feed reader or a Slack
+# or Discord RSS bot shows for the calendar, the cafeteria's notices and SineBU.
+
+
+def rss_items_checked(text):
+    """The items of an RSS 2.0 document, after the checks a strict reader makes:
+    well-formed XML, the channel's required elements, a title or description
+    and a unique guid on every item, and an RFC 822 pubDate with its offset."""
+    root = ET.fromstring(text)
+    assert root.tag == "rss" and root.get("version") == "2.0"
+    channel = root.find("channel")
+    assert all(channel.findtext(tag) for tag in ("title", "link", "description"))
+    found = channel.findall("item")
+    guids = [i.findtext("guid") for i in found]
+    assert len(set(guids)) == len(guids)
+    for i in found:
+        assert i.findtext("title") or i.findtext("description")
+        assert email.utils.parsedate_to_datetime(i.findtext("pubDate")).tzinfo is not None
+    return found
+
+
+EVENTS = {
+    "source": {"tr": "https://takvim.bogazici.edu.tr/tr", "en": "https://takvim.bogazici.edu.tr/en"},
+    "events": [
+        {
+            "title": {"tr": "Romantik İzler", "en": "Romantic Traces"},
+            "start": "2026-12-09T19:30:00+03:00",
+            "end": "2026-12-09T21:00:00+03:00",
+            "place": "Albert Long Hall",
+            "url": {"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/romantik-izler/16873",
+                    "en": "https://takvim.bogazici.edu.tr/en/events/bu/romantic-traces/16874"},
+        },
+        {
+            "title": {"en": "Spring Festival"},
+            "start": "2026-12-10T10:00:00+03:00",
+            "end": "2026-12-12T17:00:00+03:00",
+            "url": {"en": "https://takvim.bogazici.edu.tr/en/events/bu/spring-festival/16900"},
+        },
+    ],
+}
+
+
+def test_events_feed_has_an_item_per_event_linked_to_its_official_page_in_turkish_first():
+    first, second = rss_items_checked(feeds.events_rss(EVENTS))
+    assert first.findtext("title") == "Romantik İzler"
+    assert first.findtext("link") == first.findtext("guid") == EVENTS["events"][0]["url"]["tr"]
+    assert first.findtext("pubDate") == "Wed, 09 Dec 2026 19:30:00 +0300"
+    assert first.findtext("description") == (
+        "<p>9 Aralık 2026 Çarşamba 19:30–21:00<br>Albert Long Hall</p><p lang=\"en\">Romantic Traces</p>"
+    )
+    # An event the calendar has only in English is still listed, in English.
+    assert second.findtext("title") == "Spring Festival"
+    assert second.findtext("guid") == EVENTS["events"][1]["url"]["en"]
+    assert second.findtext("description") == "<p>10 Aralık 2026 Perşembe 10:00 – 12 Aralık 2026 Cumartesi 17:00</p>"
+
+
+def test_events_feed_without_events_is_still_a_valid_feed():
+    assert rss_items_checked(feeds.events_rss({**EVENTS, "events": []})) == []
+
+
+ANNOUNCEMENTS = {
+    "source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements",
+    "announcements": [
+        {"id": "8981", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/kiosk/8981",
+         "title": "Güney Kampüs Kiosk Büfe", "date": "2026-11-13", "first_seen": "2026-12-07",
+         "body": "Paket yemek <yeni> & ucuz.\nBilginize sunar, iyi günler dileriz."},
+        {"id": "8638", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/afis/8638",
+         "title": "Afiş", "date": "2026-11-11", "first_seen": "2026-12-07", "body": ""},
+    ],
+}
+
+
+def test_announcements_feed_dates_each_by_the_site_and_keeps_its_text_as_text():
+    first, picture = rss_items_checked(feeds.announcements_rss(ANNOUNCEMENTS))
+    assert first.findtext("guid") == first.findtext("link") == ANNOUNCEMENTS["announcements"][0]["url"]
+    # The site's date, not the day the job first read it: a reader orders by it.
+    assert first.findtext("pubDate") == "Fri, 13 Nov 2026 00:00:00 +0300"
+    assert first.findtext("description") == (
+        "<p>Paket yemek &lt;yeni&gt; &amp; ucuz.<br>Bilginize sunar, iyi günler dileriz.</p>"
+    )
+    # A picture-only announcement has its title and link, and no empty paragraph.
+    assert picture.find("description") is None
+
+
+def cinema_month(month, *screenings):
+    return {"month": month, "origin": "sinebu", "screenings": [
+        {"date": d, "time": t, "title": title} for d, t, title in screenings]}
+
+
+FILMS = {
+    "KEFARET / ATONEMENT": {
+        "sinebu": {"directors": ["Reed Van Dyk"], "minutes": 118, "year": 2026},
+        "tmdb": {"checked": "2026-12-07", "overview": {"tr": "Bir aile & bir asker.", "en": "A family."}},
+    },
+}
+
+
+def test_films_feed_has_one_item_per_film_of_a_month_with_all_its_screenings():
+    months = [
+        cinema_month("2026-10", ("2026-10-10", "19:00", "AKIRA")),  # before the latest two months
+        cinema_month("2026-11", ("2026-11-24", "19:00", "AKIRA")),
+        cinema_month("2026-12",
+                     ("2026-12-09", "21:30", "KEFARET / ATONEMENT"),
+                     ("2026-12-02", "19:00", "KEFARET / ATONEMENT"),
+                     ("2026-12-04", "19:00", "AKIRA")),
+    ]
+    found = rss_items_checked(feeds.films_rss(months, FILMS))
+    # Newest first by first screening; AKIRA's November and December runs are two items.
+    assert [(i.findtext("title"), i.findtext("guid")) for i in found] == [
+        ("AKIRA", "sinebu:2026-12:AKIRA"),
+        ("KEFARET / ATONEMENT", "sinebu:2026-12:KEFARET / ATONEMENT"),
+        ("AKIRA", "sinebu:2026-11:AKIRA"),
+    ]
+    kefaret = found[1]
+    assert kefaret.find("guid").get("isPermaLink") == "false"
+    assert kefaret.findtext("pubDate") == "Wed, 02 Dec 2026 19:00:00 +0300"
+    assert kefaret.findtext("description") == (
+        "<p>Yönetmen: Reed Van Dyk · 2026 · 118 dk</p>"
+        "<p>Bir aile &amp; bir asker. (Özet: TMDB)</p>"
+        "<p><strong>Gösterimler</strong><br>2 Aralık Çarşamba 19:00<br>9 Aralık Çarşamba 21:30</p>"
+    )
+    # A film films.json does not know yet still gets its screenings.
+    assert found[0].findtext("description") == "<p><strong>Gösterimler</strong><br>4 Aralık Cuma 19:00</p>"
+
+
+def test_films_feed_guid_does_not_change_when_the_program_grows():
+    before = cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA"))
+    after = cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA"), ("2026-12-11", "16:00", "AKIRA"))
+    (a,) = rss_items_checked(feeds.films_rss([before], {}))
+    (b,) = rss_items_checked(feeds.films_rss([after], {}))
+    assert a.findtext("guid") == b.findtext("guid")
+
+
+def test_main_makes_every_feed_it_has_data_for_and_then_fails_loudly(tmp_path):
+    store = Store(tmp_path)
+    store.write("days/2026/2026-12-08.json", menu_day("2026-12-08"), "day.schema.json")
+    store.write("dishes.json", CATALOG, "dishes.schema.json")
+    store.write("announcements.json", ANNOUNCEMENTS, "announcements.schema.json")
+    store.write("cinema/2026-12.json", cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA")), "cinema.schema.json")
+    store.write("films.json", {"films": FILMS}, "films.schema.json")
+    # events.json is missing: its feed alone is not made, and the run says so.
+    try:
+        feeds.main(tmp_path)
+    except SystemExit as exit:
+        assert "events.rss (events.json is missing)" in str(exit)
+    else:
+        raise AssertionError("main() should fail when a feed's file is missing")
+    assert not (tmp_path / "events.rss").exists()
+    for name in ("menu.rss", "announcements.rss", "films.rss"):
+        rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))
+
+
 def test_main_writes_every_file_into_the_published_folder(tmp_path):
     store = Store(tmp_path)
     for d in (ARCHIVE_DAY, menu_day("2026-12-08")):
         store.write(f"days/{d['date'][:4]}/{d['date']}.json", d, "day.schema.json")
     store.write("dishes.json", CATALOG, "dishes.schema.json")
-    assert feeds.main(tmp_path, NOW) == 0
-    assert len(items((tmp_path / "menu.rss").read_text(encoding="utf-8"))) == 1
-    assert (tmp_path / "today.txt").read_text(encoding="utf-8").startswith("Bugün 8 Aralık Salı.\nÖğle: ")
+    store.write("events.json", EVENTS, "events.schema.json")
+    store.write("announcements.json", ANNOUNCEMENTS, "announcements.schema.json")
+    store.write("cinema/2026-12.json", cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA")), "cinema.schema.json")
+    store.write("films.json", {"films": FILMS}, "films.schema.json")
+    assert feeds.main(tmp_path) == 0
+    assert len(items((tmp_path / "menu.rss").read_text(encoding="utf-8"))) == 2
+    assert not (tmp_path / "today.txt").exists()
     assert sorted(p.name for p in (tmp_path / "csv").iterdir()) == ["2019.csv", "2026.csv"]
+    for name, count in (("events.rss", 2), ("announcements.rss", 2), ("films.rss", 1)):
+        assert len(rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))) == count
