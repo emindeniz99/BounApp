@@ -1,0 +1,30 @@
+# Tests the data job (job/) on every branch and pull request that changes
+# it, so a job change is checked before it reaches master. The scheduled
+# run itself is data.yml.
+name: job tests
+
+on:
+  push:
+    branches-ignore: [data]
+    paths: [job/**, .github/workflows/job.yml]
+  pull_request:
+    paths: [job/**, .github/workflows/job.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the job's and the tests' dependencies
+        run: python -m pip install --require-hashes --only-binary :all: --no-deps -r job/requirements-test.txt
+      - name: Test
+        run: python -m pytest -q -rs job/tests
