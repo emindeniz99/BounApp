@@ -13,7 +13,7 @@ import { useStrings } from "../i18n"
 import type { Screening } from "../lib/api"
 import { type ScreeningEvent, screeningEvent } from "../lib/calendar"
 import { dayMonthYear, longDate } from "../lib/dates"
-import { type FilmFacts, type LinkKey, film, films, screeningsOf } from "../lib/films"
+import { type FilmFacts, type LinkKey, factsOf, film, films, screeningsOf } from "../lib/films"
 import { usePrefs } from "../lib/prefs"
 import { stripMarker } from "../lib/sinebu"
 import { useNow } from "../lib/useNow"
@@ -52,8 +52,7 @@ export function FilmSheet({ title, onClose, ...rest }: Omit<Props, "title"> & { 
 }
 
 function WithFacts(props: Props) {
-  const all = use(films())
-  const facts = [props.title, ...(props.titles ?? [])].map((t) => all?.films[t]).find(Boolean)
+  const facts = factsOf([props.title, ...(props.titles ?? [])], use(films()))
   return <Body {...props} facts={facts} />
 }
 
