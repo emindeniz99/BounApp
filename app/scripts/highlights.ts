@@ -23,12 +23,14 @@ registerHooks({
     }
   },
 })
-const { compact, expand, table } = await import("./highlightTable.ts")
+const { compact, expand, groupKeys, table } = await import("./highlightTable.ts")
+const { learnDishKeys } = await import("../src/lib/api.ts")
 
 const root = process.argv[2]
 if (!root) throw new Error("usage: node scripts/highlights.ts <data branch checkout>")
 const daysDir = join(root, "days")
 const days = readdirSync(daysDir).flatMap((year) => readdirSync(join(daysDir, year)).map((f) => JSON.parse(readFileSync(join(daysDir, year, f), "utf8")) as Day))
+learnDishKeys(groupKeys())
 const short = compact(days)
 writeFileSync(new URL("../src/lib/fixtures/highlight-days.json", import.meta.url), `${JSON.stringify(short)}\n`)
 process.stdout.write(table(expand(short)))
