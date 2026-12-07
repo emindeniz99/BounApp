@@ -35,11 +35,11 @@ export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
   campus: {
     tr: {
       title: "Kampüs · boun.app",
-      description: "Boğaziçi akademik takvimi, SineBU programı, yemekhane saatleri ve fiyatları, ring seferleri ve kampüs bağlantıları.",
+      description: "Boğaziçi akademik takvimi, SineBU programı, etkinlikler, yemekhane saatleri ve fiyatları, ring seferleri ve kampüs bağlantıları.",
     },
     en: {
       title: "Campus · boun.app",
-      description: "Boğaziçi's academic calendar, the SineBU programme, cafeteria hours and prices, shuttles and campus links.",
+      description: "Boğaziçi's academic calendar, the SineBU programme, events, cafeteria hours and prices, shuttles and campus links.",
     },
   },
   more: {
