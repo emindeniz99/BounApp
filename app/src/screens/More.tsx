@@ -6,12 +6,13 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
 import { Switch } from "@base-ui/react/switch"
 import { Bell, BellOff, ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
-import { use, useId, useState } from "react"
+import { Suspense, use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all, catalog, entryOf, status } from "../lib/api"
 import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
 import { favoriteDishes } from "../lib/favorites"
+import { films, usesTmdb } from "../lib/films"
 import { CAMPUSES, campus as campusOf, hhmm } from "../lib/hours"
 import { install, platform, standalone, useCanInstall } from "../lib/install"
 import { pickFromLocation, stopAutoCampus, useLocateStatus } from "../lib/locate"
@@ -78,6 +79,10 @@ export function More() {
 
       <PhotoCredits />
 
+      <Suspense fallback={null}>
+        <TmdbCredit />
+      </Suspense>
+
       <section className={section}>
         <h2 className={h2}>{t.aboutTitle}</h2>
         <p className={css({ textStyle: "body-md" })}>{t.unofficial}</p>
@@ -96,6 +101,23 @@ export function More() {
         </div>
       </section>
     </div>
+  )
+}
+
+/** TMDB's terms ask for this notice and their name wherever their data is
+ * shown; it appears once films.json carries anything from TMDB. */
+function TmdbCredit() {
+  const t = useStrings()
+  if (!usesTmdb(use(films()))) return null
+  return (
+    <section className={section}>
+      <h2 className={h2}>{t.filmCreditsTitle}</h2>
+      <p className={css({ textStyle: "body-md" })}>{t.tmdbCredit}</p>
+      <p lang="en" className={caption}>
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+      <Links items={[{ href: "https://www.themoviedb.org/", title: "TMDB", detail: "themoviedb.org" }]} />
+    </section>
   )
 }
 

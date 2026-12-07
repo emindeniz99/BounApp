@@ -329,6 +329,21 @@ Pills (chips, the campus button, the active tab) are fully round.
   licence · Wikimedia Commons", linking to the photo's page. A dish without
   a photo gets no frame and no gap. Daha's "Fotoğraflar" lists every photo
   with its author and licence.
+- Film sheet: the same `sheet` as the dish's, opened from any SineBU
+  screening row (Kampüs's program, Bugün's "SineBU bugün"). Each screening
+  is a 44px row button ending in a `chevron`. The header: the poster when
+  TMDB has one, a 96px 2:3 frame with radius 12px on `surface-2` beside the
+  text (no frame and no gap without one, or when it fails); "SineBU" in
+  `overline`; the Turkish title in `title-lg`, the original title under it
+  in `label-md` `muted`; then year, director and runtime, and the genres, in
+  `label-sm` `muted`. The overview follows in `body-md`, marked with its
+  language when it is not the reader's. "Gösterimler" lists the film's days
+  on a `surface-2` tile, one 44px row per day with its times in tabular
+  figures; a past day is `muted`, today has the `badge`. The links sit in
+  the dish sheet's two-column grid of 48px buttons on `surface-2`: Google
+  always, IMDb, Letterboxd and TMDB when their ids are known. A `caption`
+  `muted` line names where the facts come from (SineBU, Wikidata, TMDB).
+  Daha credits TMDB, as its terms ask, once any TMDB data is shown.
 - Filters: a "Filtre" button beside a meal's heading opens a card of chips
   (Etsiz, 600 kcal altı, allergens). A dish that fails a filter stays in the
   list, dimmed: its icon tile turns `surface-2`, its name `muted`, and the

@@ -164,7 +164,7 @@ const tr = {
   statusTitle: "Veri durumu",
   lastUpdate: (when: string, ago: string) => `Son güncelleme ${when} (${ago})`,
   ago: (m: number) => (m < 1 ? "az önce" : m < 60 ? `${m} dk önce` : m < 1440 ? `${Math.floor(m / 60)} sa önce` : `${Math.floor(m / 1440)} gün önce`),
-  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri", iett: "İETT saatleri", announcements: "Yemekhane duyuruları", events: "Etkinlikler" } as Record<string, string>,
+  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri", iett: "İETT saatleri", announcements: "Yemekhane duyuruları", events: "Etkinlikler", films: "Film bilgileri" } as Record<string, string>,
   sourceOk: (items?: number) => (items === undefined ? "Çalışıyor" : `Çalışıyor · ${items} kayıt`),
   sourceError: (error?: string) => (error ? `Hata: ${error}` : "Hata"),
   runLog: "Çalışma kaydı",
@@ -239,6 +239,12 @@ const tr = {
   photosTitle: "Fotoğraflar",
   photosText: "Yemek sayfalarındaki fotoğraflar temsili: yemeğin genel görünüşünü gösterir, yemekhanenin tabağını değil. Hepsi Wikimedia Commons'tan, özgür lisanslı; uygulama için kırpılıp küçültüldü.",
   photosList: (n: number) => `Fotoğraflar ve lisansları (${n})`,
+  screenings: "Gösterimler",
+  directedBy: (names: string[]) => `${names.length > 1 ? "Yönetmenler" : "Yönetmen"}: ${names.join(", ")}`,
+  posterOf: (title: string) => `${title} filminin afişi`,
+  filmSources: (names: string[]) => `Bilgiler: ${names.join(", ")}`,
+  filmCreditsTitle: "Film bilgileri",
+  tmdbCredit: "SineBU filmlerinin afiş, özet ve türleri TMDB'den.",
 }
 
 type Strings = typeof tr
@@ -397,7 +403,7 @@ const en: Strings = {
   statusTitle: "Data status",
   lastUpdate: (when, ago) => `Last update ${when} (${ago})`,
   ago: (m) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`),
-  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times", iett: "İETT times", announcements: "Cafeteria announcements", events: "Events" },
+  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times", iett: "İETT times", announcements: "Cafeteria announcements", events: "Events", films: "Film details" },
   sourceOk: (items) => (items === undefined ? "Working" : `Working · ${items} items`),
   sourceError: (error) => (error ? `Error: ${error}` : "Error"),
   runLog: "Run log",
@@ -472,6 +478,12 @@ const en: Strings = {
   photosTitle: "Photos",
   photosText: "The photos on dish pages are examples: they show what the dish usually looks like, not the cafeteria's plate. All come from Wikimedia Commons under free licences, cropped and resized for the app.",
   photosList: (n) => `Photos and licences (${n})`,
+  screenings: "Screenings",
+  directedBy: (names) => `${names.length > 1 ? "Directors" : "Director"}: ${names.join(", ")}`,
+  posterOf: (title) => `Poster of ${title}`,
+  filmSources: (names) => `Facts: ${names.join(", ")}`,
+  filmCreditsTitle: "Film details",
+  tmdbCredit: "Posters, overviews and genres of SineBU films come from TMDB.",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }
