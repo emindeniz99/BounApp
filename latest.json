@@ -1,5 +1,5 @@
 {
-  "ran_at": "2026-12-07T10:44:50+00:00",
+  "ran_at": "2026-12-07T10:58:18+00:00",
   "ok": true,
   "checks": [
     {
@@ -7,7 +7,7 @@
       "status": 200,
       "bytes": 211910,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 1.41,
+      "seconds": 2.8,
       "needed_intermediate": false,
       "name": "menu, lunch and dinner",
       "items": 725
@@ -17,7 +17,7 @@
       "status": 200,
       "bytes": 47376,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 0.85,
+      "seconds": 1.66,
       "needed_intermediate": false,
       "name": "menu, breakfast",
       "items": 167
@@ -27,7 +27,7 @@
       "status": 200,
       "bytes": 56021,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 0.93,
+      "seconds": 2.0,
       "needed_intermediate": false,
       "name": "dish page",
       "mentions_kcal": true
@@ -37,7 +37,7 @@
       "status": 200,
       "bytes": 26019,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 0.9,
+      "seconds": 1.77,
       "needed_intermediate": false,
       "name": "SineBU program page",
       "xlsx_links": 1
@@ -47,7 +47,7 @@
       "status": 200,
       "bytes": 13168,
       "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "seconds": 0.63,
+      "seconds": 1.69,
       "needed_intermediate": false,
       "name": "SineBU xlsx",
       "is_zip": true
@@ -57,7 +57,7 @@
       "status": 200,
       "bytes": 85685,
       "content_type": "text/html; charset=UTF-8",
-      "seconds": 0.91,
+      "seconds": 1.83,
       "needed_intermediate": false,
       "name": "academic calendar",
       "items": 111
@@ -65,9 +65,9 @@
     {
       "url": "https://api.open-meteo.com/v1/forecast?latitude=41.0839&longitude=29.0503&current=temperature_2m,weather_code&timezone=Europe%2FIstanbul",
       "status": 200,
-      "bytes": 386,
+      "bytes": 385,
       "content_type": "application/json; charset=utf-8",
-      "seconds": 0.1,
+      "seconds": 0.07,
       "needed_intermediate": false,
       "name": "weather (Open-Meteo)"
     }
