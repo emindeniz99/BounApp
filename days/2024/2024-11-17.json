@@ -1,0 +1,216 @@
+{
+ "date": "2024-11-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kibris-tatli",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pirasa-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 2 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr",
+    "Süt 2 gr."
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk": {
+   "name": "Köri Soslu Tavuk",
+   "category": "main",
+   "kcal": 210,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Krema",
+    "Çarliston",
+    "Kapya",
+    "Kuru Soğan",
+    "Köri",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kaşar Peyniri 5 gr",
+    "Yumurta 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-yemegi": {
+   "name": "Mantar Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Mantar 150 gr",
+    "Salça 5 gr",
+    "Patates 20 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Tuz 1 gr",
+    "Kuru Soğan 5 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Pirinç 5 gr",
+    "Nane 1 gr",
+    "un 6 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 7 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 15 gr",
+    "Sarımsak 0.5 gr",
+    "Yoğurt 50 gr",
+    "Domates 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/kibris-tatli": {
+   "name": "Kıbrıs Tatlı",
+   "category": "extra",
+   "kcal": 325
+  },
+  "legacy:vejetaryenvegan/pirasa-yemegi": {
+   "name": "Pırasa Yemeği",
+   "category": "main",
+   "kcal": 176,
+   "ingredients": [
+    "Pırasa 50 gr",
+    "Zeytiyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

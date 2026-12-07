@@ -1,0 +1,204 @@
+{
+ "date": "2025-04-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-dolma",
+    "legacy:yardimci-yemekler/cevizli-eriste",
+    "legacy:yardimci-yemekler/peynirli-kol-boregi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zydolma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/cin-usulu-tavuk",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/cin-usulu-tavuk": {
+   "name": "Çin Usulü Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-dolma": {
+   "name": "Etli Dolma",
+   "category": "main",
+   "kcal": 189,
+   "ingredients": [
+    "Dolmalık Biber",
+    "Dana Eti",
+    "Yoğurt",
+    "Soğan",
+    "Pirinç",
+    "Domates",
+    "Salça",
+    "Dereotu",
+    "Tuz",
+    "Nane",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/cevizli-eriste": {
+   "name": "Cevizli Erişte",
+   "category": "side",
+   "kcal": 140,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Ceviz İçi",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-kol-boregi": {
+   "name": "Peynirli Kol Böreği",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "kcal": 273,
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Nane"
+   ]
+  }
+ }
+}

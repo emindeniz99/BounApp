@@ -1,0 +1,165 @@
+{
+ "date": "2020-12-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyorbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Süt 10 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Mantı 100 gr",
+    "Yoğurt 90 gr",
+    "Sıvıyağ 10 gr",
+    "Toz Biber 0.300 gr",
+    "Pulbiber 0.200g r",
+    "Nane 0.300 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Yoğurt 60 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyorbit-fasulye": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 130 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Zeytinyağı 10 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Bezelye 20 gr",
+    "Havuç 15 gr",
+    "Patlıcan 15 gr",
+    "Patates 20 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 4 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 40 gr",
+    "Patlıcan 40 gr",
+    "Kabak 40 gr",
+    "Havuç 40 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

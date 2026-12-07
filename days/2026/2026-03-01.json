@@ -1,0 +1,255 @@
+{
+ "date": "2026-03-01",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/cordon-bleu",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kemalpasa"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/firin-kofte",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/balli-balim-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte": {
+   "name": "Fırın Köfte",
+   "category": "main",
+   "kcal": 596,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Soğan",
+    "Ekmek",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Pirinç",
+    "Tuz",
+    "Sıvıyağ",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/balli-balim-tatlisi": {
+   "name": "Ballı Balım Tatlısı",
+   "category": "extra",
+   "kcal": 520,
+   "ingredients": [
+    "Un",
+    "Şeker",
+    "Sıvıyağ",
+    "Pudra Şekeri",
+    "Nişasta",
+    "İrmik",
+    "badem",
+    "Kakao",
+    "Vanilya",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates",
+    "Kırmızı Şerit Biber",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Biber",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/cordon-bleu": {
+   "name": "Cordon Bleu",
+   "category": "main",
+   "kcal": 391,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Kaşar",
+    "Salam",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kemalpasa": {
+   "name": "Kemalpaşa",
+   "category": "extra",
+   "kcal": 405
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  }
+ }
+}

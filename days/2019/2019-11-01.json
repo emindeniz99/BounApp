@@ -1,0 +1,224 @@
+{
+ "date": "2019-11-01",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mandalina",
+    "legacy:secmeliler/hayrabolu-tatli"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mandalina": {
+   "name": "Mandalina",
+   "category": "extra",
+   "kcal": 50
+  },
+  "legacy:secmeliler/hayrabolu-tatli": {
+   "name": "Hayrabolu Tatlı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı 50 gr",
+    "Şeker 35 gr",
+    "Ceviz 7 gr",
+    "Tahin 7 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Sıvıyağ",
+    "Tel Şehriye",
+    "Domates",
+    "Domates Salçası",
+    "Çarliston Biber",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Taze Fasulye",
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Pulbiber"
+   ]
+  }
+ }
+}

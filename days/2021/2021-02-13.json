@@ -1,0 +1,173 @@
+{
+ "date": "2021-02-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/kiymali-mercimek",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/orbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "Salça 8 gr",
+    "Un 1 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Ekmek 16 gr",
+    "Patates 100 gr",
+    "Sıvıyağ 10 gr",
+    "Kimyon 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/orbit-fasulye": {
+   "name": "Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 130 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Zeytinyağı 10 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-mercimek": {
+   "name": "Kıymalı Mercimek",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

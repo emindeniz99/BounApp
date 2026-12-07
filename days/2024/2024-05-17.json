@@ -1,0 +1,210 @@
+{
+ "date": "2024-05-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-mercimek-corba",
+    "legacy:ana-yemekler/meksika-soslu-tavuk",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "name:naneli-yogurt-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/hayrabolu-tatlisi",
+    "legacy:secmeliler/vegan-tatli-4"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "name:naneli-yogurt-corba": {
+   "name": "Naneli Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 154,
+   "ingredients": [
+    "Yoğurt 15 gr",
+    "Aşurelik  Buğday 10 gr",
+    "Sıvıyağ 10 gr",
+    "Nane 1 gr",
+    "Tuz 2 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Dana Kuşbaşı 70 gr",
+    "Havuç 25 gr",
+    "Patates 80 gr",
+    "Ayçiçek Yağ 8 gr",
+    "Tuz 2 gr",
+    "Domates 5 gr",
+    "Çarliston 4 gr",
+    "Domates Salçası 10 gr",
+    "Kabak 40 gr",
+    "Taze Fasulye 20 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/hayrabolu-tatlisi": {
+   "name": "Hayrabolu Tatlısı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı 50 gr",
+    "Şeker 35 gr",
+    "Ceviz 7 gr",
+    "Tahin 7 gr."
+   ]
+  },
+  "legacy:secmeliler/vegan-tatli-4": {
+   "name": "Vegan Tatlı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/krutonlu-mercimek-corba": {
+   "name": "Krutonlu Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/meksika-soslu-tavuk": {
+   "name": "Meksika Soslu Tavuk",
+   "category": "main",
+   "kcal": 465,
+   "ingredients": [
+    "Tavuk Bonfile 150 gr",
+    "Patates 70 gr",
+    "Krema 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 7 gr",
+    "Şili Biber 5 gr",
+    "Sivri Biber 5 gr",
+    "Kapya Biber 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kuru Soğan 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 303,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Ayçiçek Yağ 18 gr",
+    "Domates 15 gr",
+    "Çarliston 15 gr",
+    "Soğan 20 gr",
+    "Maydanoz 0",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr",
+    "Domates Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Un 5 gr",
+    "Galeta Unu 12 gr",
+    "Ayçiçek Yağı 20 gr",
+    "Tuz 1 gr",
+    "Nohut 50 gr",
+    "Karabiber 1 gr",
+    "Dereotu 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr",
+    "Göbek 20 gr"
+   ]
+  }
+ }
+}

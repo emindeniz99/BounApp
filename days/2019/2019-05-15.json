@@ -1,0 +1,206 @@
+{
+ "date": "2019-05-15",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/tavuk-kulbasti",
+    "legacy:yardimci-yemekler/arpa-sehriye-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/hosmerim"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-bezelye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Kaşar",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Tuz",
+    "Kimyon",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 142,
+   "ingredients": [
+    "Kabak",
+    "Limon",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Patates",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-kulbasti": {
+   "name": "Tavuk Külbastı",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriye-pilavi": {
+   "name": "Arpa Şehriye Pilavı",
+   "category": "side",
+   "kcal": 405,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/hosmerim": {
+   "name": "Höşmerim",
+   "category": "extra",
+   "kcal": 345
+  },
+  "legacy:vejetaryenvegan/etsiz-bezelye": {
+   "name": "Etsiz Bezelye",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr"
+   ]
+  }
+ }
+}

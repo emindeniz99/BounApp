@@ -1,0 +1,186 @@
+{
+ "date": "2021-06-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/sari-burma",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-turlu-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/pilic-emense",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Salça 10 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-emense": {
+   "name": "Piliç Emense",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Tavuk Eti 150 gr",
+    "Havuç 15 gr",
+    "Patates 80 gr",
+    "Kornişon Turşu 10 gr",
+    "Krema 12 gr",
+    "Kırmızı Kapya Biber 5 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Sarımsak 0.5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Buğday 15 gr",
+    "Nohut 5 gr",
+    "Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patates 30 gr",
+    "Havuç 20 gr",
+    "Kabak 20 gr",
+    "Domates 20 gr",
+    "Patlıcan 30 gr",
+    "Taze Fasulye 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 10 gr",
+    "Sarımsak 0.05 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/sari-burma": {
+   "name": "Sarı Burma",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-turlu-0": {
+   "name": "Etsiz Türlü",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  }
+ }
+}

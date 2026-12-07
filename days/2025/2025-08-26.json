@@ -1,0 +1,117 @@
+{
+ "date": "2025-08-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:yardimci-yemekler/fasulye-diblesi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/cheescake"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-bamya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kıyma",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Ceviz İçi",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/fasulye-diblesi": {
+   "name": "Fasulye Diblesi",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cheescake": {
+   "name": "Cheescake",
+   "category": "extra",
+   "ingredients": [
+    "Labne Peynir",
+    "Jöle",
+    "Toz Şeker",
+    "Bisküvi",
+    "Tereyağı",
+    "Krema",
+    "Yoğurt",
+    "Nişasta",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-bamya": {
+   "name": "ZY. Bamya",
+   "category": "main",
+   "ingredients": [
+    "Bamya",
+    "Domates Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Tuz",
+    "Limon suyu"
+   ]
+  }
+ }
+}

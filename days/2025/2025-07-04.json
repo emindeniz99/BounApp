@@ -1,0 +1,239 @@
+{
+ "date": "2025-07-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/kori-soslu-penne-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/trilece"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/etli-karisik-dolma",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/zytaze-fasulye",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/islak-kek",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zydolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-karisik-dolma": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Dolmalık Biber 30 gr",
+    "Kuru Patlıcan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "side",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/islak-kek": {
+   "name": "Islak Kek",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Şeker",
+    "Süt",
+    "Un",
+    "Kakao",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Hindistan Cevizi",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "kcal": 273,
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Kıyma Pişmiş Döner",
+    "Patates",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-penne-makarna": {
+   "name": "Köri Soslu Penne Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

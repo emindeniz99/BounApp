@@ -1,0 +1,178 @@
+{
+ "date": "2021-03-03",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/coban-kavurma",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-dolma",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-dolma": {
+   "name": "Etli Dolma",
+   "category": "main",
+   "kcal": 189,
+   "ingredients": [
+    "Dolmalık Biber 100 gr",
+    "Dana Eti 60 gr",
+    "Soğan 20 gr",
+    "Nane 0.1 gr",
+    "Pirinç 15 gr",
+    "Domates 10 gr",
+    "Maydanoz 1/40 demet",
+    "Salça 5 gr",
+    "Dereotu 1/40 demet",
+    "Yoğurt 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15 gr",
+    "Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-dolma": {
+   "name": "Etsiz Dolma",
+   "category": "main"
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 5 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/coban-kavurma": {
+   "name": "Çoban Kavurma",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "soğan 10 gr",
+    "Sivri Biber 10 gr",
+    "Domates 10 gr",
+    "Sarımsak 2 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 55,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

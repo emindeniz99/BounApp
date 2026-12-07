@@ -1,0 +1,260 @@
+{
+ "date": "2020-02-16",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/orman-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/kabak-borani"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/firin-baget",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Bezelye",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Kereviz Yaprağı",
+    "Kabak",
+    "Ispanak",
+    "Pırasa",
+    "Beyaz Lahana",
+    "Un",
+    "Domates",
+    "Süt",
+    "Maydanoz",
+    "Tuz",
+    "Sarımsak",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/orman-kebabi": {
+   "name": "Orman Kebabı",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Bezelye",
+    "Patlıcan",
+    "Havuç",
+    "Patates",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Sarımsak",
+    "Un",
+    "Defne Yaprağı"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kabak-borani": {
+   "name": "Kabak Borani",
+   "category": "extra",
+   "kcal": 247,
+   "ingredients": [
+    "Kabak",
+    "Yoğurt",
+    "Süzme Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/firin-baget": {
+   "name": "Fırın Baget",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak",
+    "Süt",
+    "Soğan",
+    "Un",
+    "Kaşar",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Pulbiber",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  }
+ }
+}

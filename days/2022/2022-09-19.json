@@ -1,0 +1,100 @@
+{
+ "date": "2022-09-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/kuskus-makarna",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı  10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus-makarna": {
+   "name": "Kuskus Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus 60 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Domates 4 gr",
+    "Çarliston Biber 3 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  }
+ }
+}

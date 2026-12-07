@@ -1,0 +1,210 @@
+{
+ "date": "2023-07-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/adana-kofte",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/cacik"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 15 gr",
+    "Nohut 5 gr",
+    "Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr",
+    "Dana Eti  Kıyma 90 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kaşar 5 gr",
+    "Yumurta 1/10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Petibör Biküvi 70 gr",
+    "Süt 35 gr",
+    "Şeker 20 gr",
+    "Kakao 6 gr",
+    "Margarin 8 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber  0.1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr."
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Salça 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Yıldız Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/adana-kofte": {
+   "name": "Adana Köfte",
+   "category": "main",
+   "kcal": 478,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "soğan 10 gr",
+    "Yumurta 1/10 gr",
+    "Sıvıyağ 10 gr",
+    "Maydanoz 1/40 demet",
+    "Kimyon 0.1 gr",
+    "Kırmızı Toz 0.1 gr",
+    "Domates 70 gr",
+    "Sivri Biber 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sarımsak 2 gr",
+    "Soğan 2 gr",
+    "Salça 8 gr",
+    "Un 5 gr",
+    "Yağ 5 gr",
+    "Reyhan 0.5 gr",
+    "Domates 3 gr."
+   ]
+  }
+ }
+}

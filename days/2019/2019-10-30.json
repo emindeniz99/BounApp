@@ -1,0 +1,245 @@
+{
+ "date": "2019-10-30",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/supangle"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:vejetaryenvegan/zykereviz",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/armut"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Nohut",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Bezelye",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Kereviz Yaprağı",
+    "Kabak",
+    "Ispanak",
+    "Pırasa",
+    "Beyaz Lahana",
+    "Un",
+    "Domates",
+    "Süt",
+    "Maydanoz",
+    "Tuz",
+    "Sarımsak",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates 80",
+    "Süt",
+    "Sıvıyağ",
+    "Çarliston",
+    "Un",
+    "Soğan",
+    "Domates Salçası",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:vejetaryenvegan/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/armut": {
+   "name": "Armut",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

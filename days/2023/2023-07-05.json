@@ -1,0 +1,217 @@
+{
+ "date": "2023-07-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/erik",
+    "legacy:secmeliler/zerde-tatlisi",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koy-corba",
+    "legacy:ana-yemekler/patlican-oturtma",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koy-corba": {
+   "name": "Köy Çorba",
+   "category": "soup",
+   "kcal": 76,
+   "ingredients": [
+    "Erişte 5 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Un 7 gr",
+    "Pulbiber 01 gr",
+    "Limon 1/8 adet",
+    "Nane 0.1  gr",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-oturtma": {
+   "name": "Patlıcan Oturtma",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Patlıcan 220 gr",
+    "Sıvıyağ 15 gr",
+    "Dana Eti 60 gr",
+    "Tuz 1 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 15 gr",
+    "Maydanoz 19 gr",
+    "Salça 8 gr",
+    "Kuru Soğan 15 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Sıvıyağ 10 gr",
+    "Kuru Soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Pulbiber 1 gr",
+    "Biber 10 gr",
+    "Tuz 1 gr",
+    "Sarımsak 0.5 gr",
+    "Kırmızı Şerit Biber 15 gr."
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 5 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Havuç 30 gr",
+    "Soğan 30 gr",
+    "Salça 5 gr",
+    "Sıvıyağ  10 gr",
+    "Un 10 gr",
+    "Patates 50 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/erik": {
+   "name": "Erik",
+   "category": "extra",
+   "kcal": 47
+  },
+  "legacy:secmeliler/zerde-tatlisi": {
+   "name": "Zerde Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Pirinç",
+    "Nişasta",
+    "Kuş Üzümü"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

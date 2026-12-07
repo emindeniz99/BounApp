@@ -1,0 +1,241 @@
+{
+ "date": "2025-05-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/pideli-kofte",
+    "legacy:yardimci-yemekler/feslegen-soslu-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/incirli-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/incirli-muhallebi": {
+   "name": "İncirli Muhallebi",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/pideli-kofte": {
+   "name": "Pideli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Kıyma",
+    "Tırnak Pide",
+    "Yoğurt",
+    "Köfte Harcı",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Soğan",
+    "Galeta Unu",
+    "Karabiber",
+    "Tuz",
+    "Kimyon",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/feslegen-soslu-makarna": {
+   "name": "Fesleğen Soslu Makarna",
+   "category": "side",
+   "kcal": 169,
+   "ingredients": [
+    "Makarna",
+    "Fesleğen",
+    "Kaşar",
+    "Sarımsak",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Çarliston",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Sirke",
+    "Şeker",
+    "Sarımsak"
+   ]
+  }
+ }
+}

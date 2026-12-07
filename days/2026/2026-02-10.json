@@ -1,0 +1,239 @@
+{
+ "date": "2026-02-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/arpa-sehriye-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/misirli-mor-salata",
+    "legacy:secmeliler/tiramisu"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/pilic-topkapi",
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/yesil-mercimek-salatasi",
+    "legacy:secmeliler/halka-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-topkapi": {
+   "name": "Piliç Topkapı",
+   "category": "main",
+   "kcal": 560,
+   "ingredients": [
+    "Tavuk But",
+    "Pirinç",
+    "Sıvıyağ",
+    "Kuş Üzümü",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Yenibahar",
+    "Tarçın",
+    "Dereotu"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "side",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimek-salatasi": {
+   "name": "Yeşil Mercimek Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Maydanoz",
+    "Taze Soğan",
+    "Zeytinyağı",
+    "Tuz",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/halka-tatlisi": {
+   "name": "Halka Tatlısı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Kıyma Pişmiş Döner",
+    "Patates",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriye-pilavi": {
+   "name": "Arpa Şehriye Pilavı",
+   "category": "side",
+   "kcal": 405,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "date": "2025-10-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/kremali-sebzeli-makarna",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/kalburabasti",
+    "legacy:secmeliler/meyveli-icecek"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/eksili-kofte",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/balli-balim-tatlisi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/eksili-kofte": {
+   "name": "Ekşili Köfte",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Patates",
+    "Dana Kıyma",
+    "Havuç",
+    "Soğan",
+    "Ayçiçek yağı",
+    "Yoğurt",
+    "Pirinç",
+    "Dereotu",
+    "Un",
+    "Maydanoz",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Limon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/balli-balim-tatlisi": {
+   "name": "Ballı Balım Tatlısı",
+   "category": "extra",
+   "kcal": 520,
+   "ingredients": [
+    "Un",
+    "Şeker",
+    "Sıvıyağ",
+    "Pudra Şekeri",
+    "Nişasta",
+    "İrmik",
+    "badem",
+    "Kakao",
+    "Vanilya",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates",
+    "Kırmızı Şerit Biber",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Biber",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-sebzeli-makarna": {
+   "name": "Kremalı Sebzeli Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kalburabasti": {
+   "name": "Kalburabastı",
+   "category": "extra",
+   "kcal": 470,
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Margarin",
+    "Yumurta",
+    "İrmik",
+    "Yoğurt",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/meyveli-icecek": {
+   "name": "Meyveli İçecek",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  }
+ }
+}

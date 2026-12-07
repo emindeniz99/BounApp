@@ -1,0 +1,209 @@
+{
+ "date": "2023-09-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/kalburabasti",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/soslu-tavuk-biftek",
+    "legacy:yardimci-yemekler/makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/karisik-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybrokoli"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Salça 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Yıldız Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-tavuk-biftek": {
+   "name": "Soslu Tavuk Biftek",
+   "category": "main",
+   "kcal": 398,
+   "ingredients": [
+    "Tavuk Fileto 160 gr",
+    "Salça 8 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Sarımsak 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 1 gr",
+    "Un 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna": {
+   "name": "Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/karisik-salata": {
+   "name": "Karışık Salata",
+   "category": "extra",
+   "kcal": 17,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon Sosu",
+    "Zeytinyağı ."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybrokoli": {
+   "name": "Zy.Brokoli",
+   "category": "main",
+   "kcal": 116,
+   "ingredients": [
+    "Brokoli 200 gr",
+    "Salça 5 gr",
+    "Zeytinyağı 8 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek  25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı  10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/kalburabasti": {
+   "name": "Kalburabastı",
+   "category": "extra",
+   "kcal": 470,
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Margarin",
+    "Yumurta",
+    "İrmik",
+    "Yoğurt",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  }
+ }
+}

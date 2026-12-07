@@ -1,0 +1,171 @@
+{
+ "date": "2020-12-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-yemegi-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "name:naneli-yogurt-corba",
+    "legacy:ana-yemekler/kiymali-mercimek",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/keskul",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "name:naneli-yogurt-corba": {
+   "name": "Naneli Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 154,
+   "ingredients": [
+    "Yoğurt 15 gr",
+    "Buğday 10 gr",
+    "Sıvıyağ 10 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-mercimek": {
+   "name": "Kıymalı Mercimek",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Kapya Biber 5 gr"
+   ]
+  },
+  "legacy:secmeliler/keskul": {
+   "name": "Keşkül",
+   "category": "extra",
+   "kcal": 260,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Fındık İçi",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Süt 10 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 80 gr",
+    "Yumurta 0.01",
+    "Süt 25 gr",
+    "Kaşar 5 gr",
+    "Un 10 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 7 gr",
+    "Sarımsak 0.5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-yemegi-0": {
+   "name": "Sebze Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "date": "2026-07-29",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/pilic-portekiz",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/cheesecake"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/misirli-patates-koftesi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/barbeku-soslu-kofte",
+    "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/mac-and-cheese",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/cevizli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/barbunya-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/barbeku-soslu-kofte": {
+   "name": "Barbekü Soslu Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi": {
+   "name": "Bezelyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 420,
+   "ingredients": [
+    "Pirinç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mac-and-cheese": {
+   "name": "Mac And Cheese",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/barbunya-yemegi": {
+   "name": "Barbunya Yemeği",
+   "category": "main",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Havuç",
+    "Salça",
+    "Tuz",
+    "Şeker"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Sıvıyağ",
+    "Tel Şehriye",
+    "Domates",
+    "Domates Salçası",
+    "Çarliston Biber",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-portekiz": {
+   "name": "Piliç Portekiz",
+   "category": "main",
+   "kcal": 215,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Süt",
+    "Un",
+    "Salça",
+    "Kuru Soğan",
+    "Kaşar",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cheesecake": {
+   "name": "Cheesecake",
+   "category": "extra",
+   "ingredients": [
+    "Labne Peynir",
+    "Jöle",
+    "Toz Şeker",
+    "Bisküvi",
+    "Tereyağı",
+    "Krema",
+    "Yoğurt",
+    "Nişasta",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/misirli-patates-koftesi": {
+   "name": "Mısırlı Patates Köftesi",
+   "category": "main"
+  }
+ }
+}

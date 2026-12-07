@@ -1,0 +1,230 @@
+{
+ "date": "2025-06-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/pilic-kavurma",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/semizotu-borani"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/sebzeli-eriste",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/trilece"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Dana Kıyma",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Havuç",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-eriste": {
+   "name": "Sebzeli Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Domates",
+    "Bezelye",
+    "Havuç",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak",
+    "Süt",
+    "Soğan",
+    "Un",
+    "Kaşar",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Pulbiber",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-kavurma": {
+   "name": "Piliç Kavurma",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Patates",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Köri",
+    "Kekik",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/semizotu-borani": {
+   "name": "Semizotu Borani",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ]
+  }
+ }
+}

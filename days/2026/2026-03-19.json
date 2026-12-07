@@ -1,0 +1,250 @@
+{
+ "date": "2026-03-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/sebzeli-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/acili-ezme"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/misir-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/misirli-salata",
+    "legacy:secmeliler/cevizli-kadayif"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/misir-corba": {
+   "name": "Mısır Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Mısır",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/misirli-salata": {
+   "name": "Mısırlı Salata",
+   "category": "extra",
+   "kcal": 94,
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ]
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Şeker",
+    "Kadayıf",
+    "Su",
+    "ceviz",
+    "Limon",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-graten": {
+   "name": "Mantar Graten",
+   "category": "main",
+   "ingredients": [
+    "Mantar Graten",
+    "Kapya",
+    "Çarliston",
+    "Kuru Soğan",
+    "Salça",
+    "Kaşar",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-kofte": {
+   "name": "Sebzeli Köfte",
+   "category": "main",
+   "kcal": 510,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Patlıcan",
+    "Havuç",
+    "Bezelye",
+    "Kabak",
+    "Galeta Unu",
+    "Salça",
+    "Çarliston",
+    "Domates",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Domates",
+    "Karışık Turşu",
+    "Salatalık",
+    "Domates Salçası",
+    "Çarliston",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  }
+ }
+}

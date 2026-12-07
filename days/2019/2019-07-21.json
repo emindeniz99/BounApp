@@ -1,0 +1,219 @@
+{
+ "date": "2019-07-21",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/kemalpasa",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/firin-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kemalpasa": {
+   "name": "Kemalpaşa",
+   "category": "extra",
+   "kcal": 405
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte": {
+   "name": "Fırın Köfte",
+   "category": "main",
+   "kcal": 596,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Soğan",
+    "Ekmek",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur Köftelik",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Nane",
+    "Maydanoz"
+   ]
+  }
+ }
+}

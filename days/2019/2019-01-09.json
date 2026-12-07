@@ -1,0 +1,126 @@
+{
+ "date": "2019-01-09",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/mandalina",
+    "legacy:secmeliler/portakalli-gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zypirasa"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/mandalina": {
+   "name": "Mandalina",
+   "category": "extra",
+   "kcal": 50
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zypirasa": {
+   "name": "Zy.Pırasa",
+   "category": "main",
+   "kcal": 226,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Zeytinyağı",
+    "Limon suyu",
+    "Domates Salçası",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

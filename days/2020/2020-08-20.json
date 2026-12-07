@@ -1,0 +1,225 @@
+{
+ "date": "2020-08-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/garniturlu-hasanpasa-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/seftali",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/coban-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "name:naneli-yogurt-corba",
+    "legacy:ana-yemekler/kiymali-karnabahar",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "name:naneli-yogurt-corba": {
+   "name": "Naneli Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 154,
+   "ingredients": [
+    "Yoğurt 15 gr",
+    "Buğday 10 gr",
+    "Sıvıyağ 10 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-karnabahar": {
+   "name": "Kıymalı Karnabahar",
+   "category": "main",
+   "kcal": 187,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Dana Eti 90 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "yumurta 4/1",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Patates 40 gr",
+    "Soğan 20 gr",
+    "maydanoz 1/8 demet",
+    "Karabiber 1"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/garniturlu-hasanpasa-kofte": {
+   "name": "Garnitürlü Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 510,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Ekmek 25 gr",
+    "Sıvıyağ 5 gr",
+    "Pulbiber 1 gr",
+    "soğan 5 gr",
+    "Yumurta 6 gr",
+    "Süt 25 gr",
+    "Patates 10 gr",
+    "Kaşar 3 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 0.8 gr",
+    "Kimyon 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/seftali": {
+   "name": "Şeftali",
+   "category": "extra",
+   "kcal": 47
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 130 gr",
+    "Salatalık 60 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Limon 25 gr",
+    "Zeytinyağı 3 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  }
+ }
+}

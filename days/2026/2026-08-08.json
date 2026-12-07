@@ -1,0 +1,195 @@
+{
+ "date": "2026-08-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/garniturlu-tavuk-sote",
+    "legacy:yardimci-yemekler/mac-and-cheese-1",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-buketi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-ezogelin-corba",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:secmeliler/profiterol",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/borulce-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-ezogelin-corba": {
+   "name": "Krutonlu Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Dana Kıyma",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Havuç",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/profiterol": {
+   "name": "Profiterol",
+   "category": "extra",
+   "kcal": 334,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Bitter Çikolata",
+    "Pralin",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/borulce-salatasi": {
+   "name": "Börülce Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/garniturlu-tavuk-sote": {
+   "name": "Garnitürlü Tavuk Sote",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/mac-and-cheese-1": {
+   "name": "Mac and Cheese",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi": {
+   "name": "Yeşil Mercimekli Kuskus Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "main",
+   "ingredients": [
+    "Brokoli",
+    "Karnabahar",
+    "Havuç",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

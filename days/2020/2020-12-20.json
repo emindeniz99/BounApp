@@ -1,0 +1,155 @@
+{
+ "date": "2020-12-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/tavuk-sinitzel",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/tursu-0"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 389,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Nohut 5 gr",
+    "Yeşil Mercimek 5 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1.1",
+    "Erişte 5 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sinitzel": {
+   "name": "Tavuk Şinitzel",
+   "category": "main",
+   "kcal": 285,
+   "ingredients": [
+    "Şinitzel 140 gr",
+    "Sıvıyağ 10 gr",
+    "Patates 60 gr",
+    "Tuz 1 gr",
+    "Garnitür 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Soğan 15 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0.1 gr",
+    "maydanoz 1/8 demet"
+   ]
+  }
+ }
+}

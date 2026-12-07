@@ -1,0 +1,229 @@
+{
+ "date": "2022-12-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/rosto-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/bulbul-yuvasi-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybrokoli"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/cesmi-nigar-corba",
+    "legacy:ana-yemekler/pilic-emense",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/zybarbunya",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/komposto"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/cesmi-nigar-corba": {
+   "name": "Çeşmi Nigar Çorba",
+   "category": "soup",
+   "kcal": 287,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Süt 5 gr",
+    "Yumurta 1/4",
+    "Un 7 gr",
+    "Kuru Soğan 3 gr",
+    "Limon 1/8 adet",
+    "Nane 0",
+    "Pulbiber 0",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-emense": {
+   "name": "Piliç Emense",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Tavuk Eti 150 gr",
+    "Havuç 15 gr",
+    "Patates 80 gr",
+    "Kornişon Turşu 10 gr",
+    "Krema 12 gr",
+    "Kırmızı Kapya Biber 5 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Sarımsak 0.5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Zeytinyağı",
+    "Havuç",
+    "Patates",
+    "soğan",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Limon",
+    "Maydanoz."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker",
+    "Kuru Üzüm",
+    "Kuru Kayısı"
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sarımsak 2 gr",
+    "Soğan 2 gr",
+    "Salça 8 gr",
+    "Un 5 gr",
+    "Yağ 5 gr",
+    "Reyhan 0.5 gr",
+    "Domates 3 gr."
+   ]
+  },
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/rosto-kofte": {
+   "name": "Rosto Köfte",
+   "category": "main",
+   "kcal": 296,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Ekmek 16 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "Çarliston Biber 10 gr",
+    "Yumurta 1/10 gr",
+    "Patates 100 gr",
+    "Süt 1 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kaşar 5 gr",
+    "Yumurta 1/10 gr"
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/bulbul-yuvasi-0": {
+   "name": "Bülbül Yuvası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybrokoli": {
+   "name": "Zy.Brokoli",
+   "category": "main",
+   "kcal": 116,
+   "ingredients": [
+    "Brokoli 200 gr",
+    "Salça 5 gr",
+    "Zeytinyağı 8 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr"
+   ]
+  }
+ }
+}

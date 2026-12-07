@@ -1,0 +1,146 @@
+{
+ "date": "2020-04-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/tavuk-sote",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-bezelye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/meyve-suyu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-bezelye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-bezelye": {
+   "name": "Etli Bezelye",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-bezelye": {
+   "name": "Etsiz Bezelye",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sote": {
+   "name": "Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Eti 150 gr",
+    "Patates 60 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 5 gr",
+    "Köri 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 1 gr",
+    "Sarımsak 0.1 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 40 gr",
+    "Patlıcan 40 gr",
+    "Kabak 40 gr",
+    "Havuç 40 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

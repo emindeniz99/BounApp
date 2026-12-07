@@ -1,0 +1,211 @@
+{
+ "date": "2026-06-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/sefin-ozel-doneri",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/sekerpare"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-mercimek-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-mercimek-corba": {
+   "name": "Krutonlu Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Yoğurt",
+    "Buğday",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sefin-ozel-doneri": {
+   "name": "Şef'in Özel Döneri",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/sekerpare": {
+   "name": "Şekerpare",
+   "category": "extra",
+   "kcal": 441,
+   "ingredients": [
+    "Şekerpare Kuru",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

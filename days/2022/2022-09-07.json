@@ -1,0 +1,109 @@
+{
+ "date": "2022-09-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/mantar-soslu-tavuk-sinitzel",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/cevizli-kadayif",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zymantar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 2 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr",
+    "Süt 2 gr."
+   ]
+  },
+  "legacy:ana-yemekler/mantar-soslu-tavuk-sinitzel": {
+   "name": "Mantar Soslu Tavuk Şinitzel",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Kadayıf 35 gr",
+    "Sıvıyağ 1 gr",
+    "Şeker 70 gr",
+    "Ceviz 10 gr",
+    "Su 30 gr",
+    "Limon 0.1 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zymantar": {
+   "name": "Zy.Mantar",
+   "category": "main",
+   "kcal": 163,
+   "ingredients": [
+    "Mantar 220 gr",
+    "Domates 7 gr",
+    "Zeytinyağı 10 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/20 demet",
+    "Şeker 0.1 gr"
+   ]
+  }
+ }
+}

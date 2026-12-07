@@ -1,0 +1,224 @@
+{
+ "date": "2026-07-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/misir-corba",
+    "legacy:ana-yemekler/tavuk-tantuni-lavas",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/akdeniz-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-tantuni"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/etli-karisik-dolma",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/domates-soslu-spagetti",
+    "legacy:secmeliler/yesil-mercimek-salatasi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/nevzine-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zydolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-karisik-dolma": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti",
+    "Dolmalık Biber",
+    "Kuru Patlıcan",
+    "Domates",
+    "Pirinç",
+    "Soğan",
+    "Salça",
+    "Karabiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Taze Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domates-soslu-spagetti": {
+   "name": "Domates Soslu Spagetti",
+   "category": "side"
+  },
+  "legacy:secmeliler/yesil-mercimek-salatasi": {
+   "name": "Yeşil Mercimek Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Maydanoz",
+    "Taze Soğan",
+    "Zeytinyağı",
+    "Tuz",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/nevzine-tatlisi": {
+   "name": "Nevzine Tatlısı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "kcal": 273,
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/misir-corba": {
+   "name": "Mısır Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Mısır",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-tantuni-lavas": {
+   "name": "Tavuk Tantuni + Lavaş",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-tantuni": {
+   "name": "Mantar Tantuni",
+   "category": "main",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Biber Salçası",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

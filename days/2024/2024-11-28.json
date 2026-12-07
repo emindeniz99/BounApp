@@ -1,0 +1,205 @@
+{
+ "date": "2024-11-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/ciftlik-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/sakizli-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bezelye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Domates Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 1 gr",
+    "Tuz 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kofte": {
+   "name": "Çiftlik Köfte",
+   "category": "main",
+   "kcal": 490,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "soğan 10 gr",
+    "Maydanoz 0",
+    "Ekmek 15 gr",
+    "Patates 30 gr",
+    "Patlıcan 40 gr",
+    "Kabak 20 gr",
+    "Havuç 20 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Un 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Defne Yaprağı 0",
+    "Bezelye 20 gr",
+    "Yumurta 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sakizli-muhallebi": {
+   "name": "Sakızlı Muhallebi",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bezelye-yemegi": {
+   "name": "Bezelye Yemeği",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Bezelye 100 gr",
+    "Patates 50 gr",
+    "Havuç 20 gr",
+    "Kuru Soğan 10 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 7 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt 80 gr",
+    "Tuz 2 gr",
+    "Beyaz Lahana 60 gr",
+    "Mayonez 30 gr",
+    "Mısır 5 gr",
+    "Sarımsak 0"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

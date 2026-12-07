@@ -1,0 +1,230 @@
+{
+ "date": "2022-04-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/dana-haslama",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/enginar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yoruk-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/bulbul-yuvasi-0",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yoruk-corba": {
+   "name": "Yörük Çorba",
+   "category": "soup",
+   "kcal": 125,
+   "ingredients": [
+    "Buğday 10 gr",
+    "Yeşil Mercimek 10 gr",
+    "Yeşil Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti",
+    "soğan",
+    "Taze Fasulye",
+    "Domates",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "pirinç",
+    "Tuz",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "soğan",
+    "Tuz",
+    "Salça."
+   ]
+  },
+  "legacy:secmeliler/bulbul-yuvasi-0": {
+   "name": "Bülbül Yuvası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates 160 gr",
+    "Göbek Marul 20 gr",
+    "Nane 1 gr",
+    "Yeşil Soğan 10 gr",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "soğan",
+    "Salça",
+    "Domates",
+    "Pulbiber",
+    "Sıvıyağ",
+    "Tuz",
+    "Çarliston Biber"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "pirinç",
+    "Bulgur",
+    "şehriye",
+    "Nane",
+    "maydanoz",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Sıvıyağ",
+    "Salça",
+    "soğan",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/dana-haslama": {
+   "name": "Dana Haşlama",
+   "category": "main",
+   "kcal": 563,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 30 gr",
+    "Soğan 20 gr",
+    "Havuç 30 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Defne Yaprağı 0.1 gr",
+    "Limon 25 gr",
+    "Yoğurt 8 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna",
+    "Peynir",
+    "maydanoz",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber."
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "pirinç",
+    "Tuz",
+    "Sıvıyağ",
+    "Tel Şehriye"
+   ]
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana 150 gr",
+    "Maydanoz 1/40 demet",
+    "Sirke 4 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/enginar-yemegi": {
+   "name": "Enginar Yemeği",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar 100 gr",
+    "Havuç 20 gr",
+    "Bezelye 15 gr",
+    "Patates 15 gr",
+    "soğan 10 gr",
+    "Limon 20 gr",
+    "Dereotu 1/5 demet",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr"
+   ]
+  }
+ }
+}

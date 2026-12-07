@@ -1,0 +1,161 @@
+{
+ "date": "2021-05-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/etli-biber-dolma",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/sari-burma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-biber-dolma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/julyen-kebap",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/julyen-kebap": {
+   "name": "Julyen Kebap",
+   "category": "main",
+   "kcal": 545,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "Yoğurt 50 gr",
+    "Salça 10 gr",
+    "Un 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 10 gr",
+    "Sarımsak 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 303,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr"
+   ]
+  },
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 3 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-biber-dolma": {
+   "name": "Etli Biber Dolma",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Dolmalık Biber 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sari-burma": {
+   "name": "Sarı Burma",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-biber-dolma": {
+   "name": "Etsiz Biber Dolma",
+   "category": "main"
+  }
+ }
+}

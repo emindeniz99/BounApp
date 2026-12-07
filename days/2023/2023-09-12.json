@@ -1,0 +1,108 @@
+{
+ "date": "2023-09-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/pureli-rosto-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/spagetti",
+    "legacy:secmeliler/baklava",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-rosto-kofte": {
+   "name": "Püreli Rosto Köfte",
+   "category": "main",
+   "kcal": 460,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Ekmek 16 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Domates 20 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "Yeşil Biber 10 gr",
+    "Yumurta 1/10",
+    "Püresi 100 gr",
+    "Püre Gramajları",
+    "Patates 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/spagetti": {
+   "name": "Spagetti",
+   "category": "side"
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "date": "2026-04-03",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/cesmi-nigar-corba",
+    "legacy:ana-yemekler/ispanakli-tavuk-sarma",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/mor-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/yas-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-suzme-mercimek-corba": {
+   "name": "Krutonlu Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz",
+    "Krutonlu Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Nohut",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/yas-pasta": {
+   "name": "Yaş Pasta",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Çikolata",
+    "Pralin",
+    "Kakao",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:corbalar/cesmi-nigar-corba": {
+   "name": "Çeşmi Nigar Çorba",
+   "category": "soup",
+   "kcal": 287,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Süt",
+    "Un",
+    "Kuru Soğan",
+    "Limon",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/ispanakli-tavuk-sarma": {
+   "name": "Ispanaklı Tavuk Sarma",
+   "category": "main",
+   "kcal": 333,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-yemegi": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "kcal": 217,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Patates",
+    "Sıvıyağ",
+    "Havuç",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  }
+ }
+}

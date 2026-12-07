@@ -1,0 +1,224 @@
+{
+ "date": "2025-03-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ispanak-corba",
+    "legacy:ana-yemekler/cordon-bleu",
+    "legacy:yardimci-yemekler/mantar-soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ice-tea-0",
+    "legacy:secmeliler/mor-dunya",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/zy-orbit-fasulye",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/manti"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Kapya",
+    "Tuz",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/manti": {
+   "name": "Mantı",
+   "category": "main"
+  },
+  "legacy:corbalar/ispanak-corba": {
+   "name": "Ispanak Çorba",
+   "category": "soup",
+   "kcal": 144,
+   "ingredients": [
+    "Ispanak",
+    "Süt",
+    "Un",
+    "Karabiber",
+    "Sıvıyağ",
+    "Tuz",
+    "Havuç"
+   ]
+  },
+  "legacy:ana-yemekler/cordon-bleu": {
+   "name": "Cordon Bleu",
+   "category": "main",
+   "kcal": 391,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Kaşar",
+    "Salam",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/mantar-soslu-makarna": {
+   "name": "Mantar Soslu Makarna",
+   "category": "side",
+   "kcal": 145,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Mantar",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Köri"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea-0": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-dunya": {
+   "name": "Mor Dünya",
+   "category": "extra",
+   "kcal": 150,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Mayonez",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

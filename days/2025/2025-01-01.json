@@ -1,0 +1,215 @@
+{
+ "date": "2025-01-01",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/eksili-kofte",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybarbunya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriyeli-yogurt-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/hashasli-revani"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriyeli-yogurt-corba": {
+   "name": "Şehriyeli Yoğurt Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Nohut",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/hashasli-revani": {
+   "name": "Haşhaşlı Revani",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/eksili-kofte": {
+   "name": "Ekşili Köfte",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Patates",
+    "Dana Kıyma",
+    "Havuç",
+    "Soğan",
+    "Ayçiçek yağı",
+    "Yoğurt",
+    "Pirinç 5",
+    "Dereotu 5",
+    "Un 5",
+    "Maydanoz",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Limon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

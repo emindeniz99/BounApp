@@ -1,0 +1,181 @@
+{
+ "date": "2026-08-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/tavuklu-sezar-salata",
+    "legacy:yardimci-yemekler/saksuka",
+    "legacy:yardimci-yemekler/enginarli-pirinc-pilavi",
+    "legacy:secmeliler/spangle",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kavun"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-akdeniz-salata"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/minestrone-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/dondurma",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bezelye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/minestrone-corba": {
+   "name": "Minestrone Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Kabak",
+    "Havuç",
+    "Ispanak",
+    "Sıvıyağ",
+    "Patates",
+    "Erişte",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bezelye-yemegi": {
+   "name": "Bezelye Yemeği",
+   "category": "main",
+   "kcal": 330,
+   "ingredients": [
+    "Bezelye",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/tavuklu-sezar-salata": {
+   "name": "Tavuklu Sezar Salata",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/saksuka": {
+   "name": "Şakşuka",
+   "category": "side",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Biber",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Sirke",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/enginarli-pirinc-pilavi": {
+   "name": "Enginarlı Pirinç Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/spangle": {
+   "name": "Spangle",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kavun": {
+   "name": "Kavun",
+   "category": "extra",
+   "kcal": 35
+  },
+  "legacy:vejetaryenvegan/nohutlu-akdeniz-salata": {
+   "name": "Nohutlu Akdeniz Salata",
+   "category": "main"
+  }
+ }
+}

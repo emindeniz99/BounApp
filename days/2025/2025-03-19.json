@@ -1,0 +1,220 @@
+{
+ "date": "2025-03-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/et-fajita",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Soğan",
+    "Karabiber",
+    "Pulbiber",
+    "Kabak"
+   ]
+  },
+  "legacy:ana-yemekler/et-fajita": {
+   "name": "Et Fajita",
+   "category": "main",
+   "kcal": 459,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Çarliston",
+    "Kırmızı Kapi Biber",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Soya Sosu",
+    "Karabiber",
+    "Kimyon",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi": {
+   "name": "Bulgurlu Pazı Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Aşurelik Buğday",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Yoğurt",
+    "Tavuk",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye-yemegi": {
+   "name": "Kuru Fasülye Yemeği",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  }
+ }
+}

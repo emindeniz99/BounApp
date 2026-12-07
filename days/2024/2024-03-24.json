@@ -1,0 +1,231 @@
+{
+ "date": "2024-03-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/eksili-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/yesil-salata",
+    "legacy:secmeliler/kazandibi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/tas-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr",
+    "Un 3 gr",
+    "Salça 4 gr."
+   ]
+  },
+  "legacy:ana-yemekler/tas-kebabi": {
+   "name": "Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Eti",
+    "soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Un",
+    "Salça",
+    "Domates",
+    "Çarliston Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul 60 gr",
+    "Havuç 20 gr",
+    "Kırmızı Lahana 20 gr",
+    "Maydanoz 1/40 demet",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak": {
+   "name": "Nohutlu Kabak",
+   "category": "main",
+   "kcal": 167,
+   "ingredients": [
+    "Kabak 120 gr",
+    "Nohut 30 gr",
+    "Salça 8 gr",
+    "Domates 3 gr",
+    "Dereotu 2 gr",
+    "Soğan 2 gr",
+    "Nane 0.5 gr",
+    "Yağ 5 gr",
+    "Un 5 gr."
+   ]
+  },
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates 15 gr",
+    "Havuç 5 gr",
+    "Tavuk Eti 10 gr",
+    "Maydanoz 1/40 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Un 7 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/eksili-kofte": {
+   "name": "Ekşili Köfte",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Dana Kıyma 90 gr",
+    "Pirinç 5 gr",
+    "soğan 10 gr",
+    "Maydanoz 2 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Dereotu 5 gr",
+    "Sıvıyağ 10 gr",
+    "Un 5 gr",
+    "Yumurta 1/10",
+    "Limon 0.5 gr",
+    "Yoğurt 10 gr",
+    "Patates 100 gr",
+    "Havuç 20 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/yesil-salata": {
+   "name": "Yeşil Salata",
+   "category": "extra",
+   "kcal": 190,
+   "ingredients": [
+    "Göbek 110 gr",
+    "Roka 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Sirke 3 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/kazandibi": {
+   "name": "Kazandibi",
+   "category": "extra",
+   "kcal": 250,
+   "ingredients": [
+    "Süt 80 gr",
+    "Su 15 gr",
+    "Şeker 15 gr",
+    "Pirinç Unu 5 gr",
+    "Mısır Nişastası 5 gr",
+    "Tavuk Göğüs Eti 1 gr",
+    "Tuz 0.2 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  }
+ }
+}

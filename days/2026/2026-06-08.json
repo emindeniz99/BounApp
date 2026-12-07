@@ -1,0 +1,239 @@
+{
+ "date": "2026-06-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/besamel-soslu-et-sote",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/zytaze-fasulye",
+    "legacy:secmeliler/trilece",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/begendili-kofte",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/akdeniz-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-misket-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar",
+    "Brokoli",
+    "Bezelye",
+    "Kabak",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/begendili-kofte": {
+   "name": "Beğendili Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-misket-kofte": {
+   "name": "Vegan Misket Köfte",
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Bezelye",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Kereviz Yaprağı",
+    "Kabak",
+    "Ispanak",
+    "Pırasa",
+    "Beyaz Lahana",
+    "Un",
+    "Domates",
+    "Süt",
+    "Maydanoz",
+    "Tuz",
+    "Sarımsak",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/besamel-soslu-et-sote": {
+   "name": "Beşamel Soslu Et Sote",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "side",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  }
+ }
+}

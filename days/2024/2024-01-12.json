@@ -1,0 +1,213 @@
+{
+ "date": "2024-01-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyorbit-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/tursu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti Kıyma 130 gr",
+    "Yumurta 0.1",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:vejetaryenvegan/zyorbit-fasulye": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 130 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Zeytinyağı 10 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

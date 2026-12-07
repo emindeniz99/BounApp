@@ -1,0 +1,216 @@
+{
+ "date": "2022-03-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kis-sebzeli-corba",
+    "legacy:ana-yemekler/et-sote",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kabak-tatli",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 10 gr",
+    "Yoğurt 10 gr",
+    "Yumurta 1/2 adet",
+    "Limon 1/6",
+    "Tuz 1 gr",
+    "Nane 0.1 gr",
+    "Pulbiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Dana Kıyma",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Havuç",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Soğan 6 gr",
+    "Bulgur 7 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 3 gr",
+    "Domates 2 gr",
+    "Kırmızı Kapya Biber 2 gr",
+    "Pulbiber 0.2 gr",
+    "Karabiber 0.2  gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/kis-sebzeli-corba": {
+   "name": "Kış Sebzeli Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/et-sote": {
+   "name": "Et Sote",
+   "category": "main",
+   "kcal": 214,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Salça 8 gr",
+    "soğan 10 gr",
+    "Patates 100 gr",
+    "Çarliston Biber 5 gr",
+    "Domates 7 gr",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Maydanoz 1/20 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/kabak-tatli": {
+   "name": "Kabak Tatlı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Kabak 250 gr",
+    "Şeker 100 gr",
+    "Ceviz 20 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 40 gr",
+    "Patlıcan 40 gr",
+    "Kabak 40 gr",
+    "Havuç 40 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

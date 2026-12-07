@@ -1,0 +1,246 @@
+{
+ "date": "2019-04-16",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/etli-bezelye",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-bezelye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/karisik-izgara",
+    "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mozaik-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-bezelye": {
+   "name": "Etli Bezelye",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Bezelye",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-bezelye": {
+   "name": "Etsiz Bezelye",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-izgara": {
+   "name": "Karışık Izgara",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Patates",
+    "Dana Kıyma",
+    "Kök Kanat",
+    "Ekmek",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Domates",
+    "Pulbiber",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi": {
+   "name": "Dereotlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 326,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Dereotu 1/25 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör",
+    "Şeker",
+    "Sıvıyağ",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

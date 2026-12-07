@@ -1,0 +1,221 @@
+{
+ "date": "2025-12-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/vitamin-corba",
+    "legacy:ana-yemekler/firin-tavuk-firin-patates",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/sutlac"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye-yemegi": {
+   "name": "Kuru Fasülye Yemeği",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/vitamin-corba": {
+   "name": "Vitamin Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Patates",
+    "Havuç",
+    "Çarliston Biber",
+    "Soğan",
+    "Dereotu",
+    "Sıvıyağ",
+    "Un",
+    "Pirinç",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/firin-tavuk-firin-patates": {
+   "name": "Fırın Tavuk But + Fırın Patates",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Beyaz Lahana",
+    "Mayonez",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "date": "2025-11-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/sweet-chili-soslu-tavuk",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/feslegen-soslu-makarna",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/elma",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-patates-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/karisik-oturtma",
+    "legacy:yardimci-yemekler/cevizli-eriste",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/saray-sarma",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/kisir"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imam-bayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-oturtma": {
+   "name": "Karışık Oturtma",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Patlıcan",
+    "Çarliston",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "Kimyon",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/cevizli-eriste": {
+   "name": "Cevizli Erişte",
+   "category": "side",
+   "kcal": 140,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Ceviz İçi",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/saray-sarma": {
+   "name": "Saray Sarma",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/imam-bayildi": {
+   "name": "İmam Bayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/sweet-chili-soslu-tavuk": {
+   "name": "Sweet Chili Soslu Tavuk",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Salça",
+    "Ketçap",
+    "Sıvıyağ",
+    "Şili Biber",
+    "Domates",
+    "Nişasta",
+    "Tuz",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Toz Şeker",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/feslegen-soslu-makarna": {
+   "name": "Fesleğen Soslu Makarna",
+   "category": "side",
+   "kcal": 169,
+   "ingredients": [
+    "Makarna",
+    "Fesleğen",
+    "Kaşar",
+    "Sarımsak",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/elma": {
+   "name": "Elma",
+   "category": "extra",
+   "kcal": 85
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebzeli-patates-kofte": {
+   "name": "Sebzeli Patates Köfte",
+   "category": "main"
+  }
+ }
+}

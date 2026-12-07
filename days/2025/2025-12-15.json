@@ -1,0 +1,225 @@
+{
+ "date": "2025-12-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/citir-balik",
+    "legacy:yardimci-yemekler/sade-pirinc-pilavi",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:secmeliler/roka-salata",
+    "legacy:secmeliler/tahin-helvasi",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-yesil-mercimek-corbasi",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/kabak-tatlisi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/havuc-tarator"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-yesil-mercimek-corbasi": {
+   "name": "Erişteli Yeşil Mercimek Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Erişte",
+    "Yeşil Mercimek",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Yumurta",
+    "Soğan",
+    "Yoğurt",
+    "Tuz",
+    "Kimyon",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Ekmek"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/kabak-tatlisi": {
+   "name": "Kabak Tatlısı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bal Kabağı",
+    "Şeker",
+    "Ceviz İçi",
+    "Tahin"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates",
+    "Mantar",
+    "Soğan",
+    "Çarliston Biber",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/citir-balik": {
+   "name": "Çıtır Balık",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sade-pirinc-pilavi": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/roka-salata": {
+   "name": "Roka Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tahin-helvasi": {
+   "name": "Tahin Helvası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

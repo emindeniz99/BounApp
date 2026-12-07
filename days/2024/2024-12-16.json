@@ -1,0 +1,227 @@
+{
+ "date": "2024-12-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-suzme-mercimek-corba",
+    "legacy:ana-yemekler/bofstrogonof",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-nohut-yemegi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tiramisu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 0",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut-yemegi": {
+   "name": "Etli Nohut Yemeği",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Nohut",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohut-yemegi": {
+   "name": "Nohut Yemeği",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Soğan",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/krutonlu-suzme-mercimek-corba": {
+   "name": "Krutonlu Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz",
+    "Krutonlu Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/bofstrogonof": {
+   "name": "Böfstrogonof",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Kuşbaşı 110 gr",
+    "Süt 5 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 3 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 10 gr",
+    "Mantar 100 gr",
+    "Kornişon Turşu 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Yeşil Mercimek 5 gr",
+    "Bulgur 55 gr",
+    "Çarliston 5 gr",
+    "Ayçiçek Yağ 17 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "soğan 5 gr",
+    "Domates 5 gr"
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç 50 gr",
+    "Yoğurt 50 gr",
+    "Mayonez 10 gr",
+    "Zeytinyağ 3 gr",
+    "Tuz 1 gr",
+    "Limon Soyu 2 gr",
+    "Sarımsak 0",
+    "Maydanoz 0"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  }
+ }
+}

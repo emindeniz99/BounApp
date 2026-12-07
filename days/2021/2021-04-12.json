@@ -1,0 +1,163 @@
+{
+ "date": "2021-04-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/tavuk-kulbasti",
+    "legacy:yardimci-yemekler/arpa-sehriye-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Nohut 5 gr",
+    "Yeşil Mercimek 5 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1.1",
+    "Erişte 5 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-kulbasti": {
+   "name": "Tavuk Külbastı",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Tavuk Fileto 200 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Kekik 0.1 gr",
+    "Patates 50 gr",
+    "Havuç 30 gr",
+    "Sivri Biber 10 gr",
+    "Soğan 20 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriye-pilavi": {
+   "name": "Arpa Şehriye Pilavı",
+   "category": "side",
+   "kcal": 405,
+   "ingredients": [
+    "Arpa Şehriye 55 gr",
+    "Salça 3 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-yemegi": {
+   "name": "Patlıcan Yemeği",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Soğan 20 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 20 gr",
+    "Salça 5 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Patlıcan 150 gr",
+    "Domates 20 gr"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 389,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  }
+ }
+}

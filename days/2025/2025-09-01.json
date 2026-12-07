@@ -1,0 +1,109 @@
+{
+ "date": "2025-09-01",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/saray-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/kremali-mantarli-makarna",
+    "legacy:secmeliler/cevizli-kadayif",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/saray-kofte": {
+   "name": "Saray Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-mantarli-makarna": {
+   "name": "Kremalı Mantarlı Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Şeker",
+    "Kadayıf",
+    "Su",
+    "ceviz",
+    "Limon",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

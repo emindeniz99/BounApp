@@ -1,0 +1,187 @@
+{
+ "date": "2026-09-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/cokertme-kebabi",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ekler",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mevlana-corba",
+    "legacy:ana-yemekler/yaz-turlusu",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-arpa-sehriye-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/kavun"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mevlana-corba": {
+   "name": "Mevlana Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/yaz-turlusu": {
+   "name": "Yaz Türlüsü",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-arpa-sehriye-pilavi": {
+   "name": "Domatesli Arpa Şehriye Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kavun": {
+   "name": "Kavun",
+   "category": "extra",
+   "kcal": 35
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/cokertme-kebabi": {
+   "name": "Çökertme Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka",
+    "Ispanak",
+    "Soğan",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Peynir",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/ekler": {
+   "name": "Ekler",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Çikolata",
+    "Pralin",
+    "Un",
+    "Margarin"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

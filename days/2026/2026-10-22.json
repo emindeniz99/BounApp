@@ -1,0 +1,223 @@
+{
+ "date": "2026-10-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:secmeliler/trilece",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/ispanak-begendili-kofte",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Sıvıyağ",
+    "Tel Şehriye",
+    "Domates",
+    "Domates Salçası",
+    "Çarliston Biber",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/ispanak-begendili-kofte": {
+   "name": "Ispanak Beğendili Köfte",
+   "category": "main",
+   "kcal": 450,
+   "ingredients": [
+    "Dana Eti",
+    "Ispanak",
+    "Süt",
+    "Kaşar",
+    "Sıvı Yağ",
+    "Galete Unu",
+    "Un",
+    "Salça",
+    "Kapya",
+    "Domates",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi": {
+   "name": "Yeşil Mercimekli Kuskus Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/mantar-graten": {
+   "name": "Mantar Graten",
+   "category": "main",
+   "ingredients": [
+    "Mantar Graten",
+    "Kapya",
+    "Çarliston",
+    "Kuru Soğan",
+    "Salça",
+    "Kaşar",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

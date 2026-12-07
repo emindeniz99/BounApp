@@ -1,0 +1,239 @@
+{
+ "date": "2020-01-03",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:secmeliler/kabak-borani",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/zybarbunya-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/sehriyeli-pilav",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cevizli-baklava-0",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mercimek-kofte"
+   ],
+   "vegetarian": [
+    "name:bugdayli-pazi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Yumurta",
+    "Soğan",
+    "Yoğurt",
+    "Tuz",
+    "Kimyon",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Ekmek"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kabak-borani": {
+   "name": "Kabak Borani",
+   "category": "extra",
+   "kcal": 247,
+   "ingredients": [
+    "Kabak",
+    "Yoğurt",
+    "Süzme Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates 80",
+    "Süt",
+    "Sıvıyağ",
+    "Çarliston",
+    "Un",
+    "Soğan",
+    "Domates Salçası",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pilav": {
+   "name": "Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 334,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/cevizli-baklava-0": {
+   "name": "Cevizli Baklava",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "name:bugdayli-pazi": {
+   "name": "Buğdaylı Pazı",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Yoğurt 60 gr ( isteğe bağlı )",
+    "soğan 10 gr",
+    "Buğday 3 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  }
+ }
+}

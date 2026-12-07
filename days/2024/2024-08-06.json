@@ -1,0 +1,226 @@
+{
+ "date": "2024-08-06",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:secmeliler/meyveli-gazoz",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koy-corbasi",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koy-corbasi": {
+   "name": "Köy Çorbası",
+   "category": "soup",
+   "kcal": 76,
+   "ingredients": [
+    "Erişte 5 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Un 7 gr",
+    "Pulbiber 0",
+    "Nane 0",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Kuşbaşı 90 gr",
+    "Taze Fasulye 150 gr",
+    "Soğan 15 gr",
+    "Domates 20 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur 55 gr",
+    "Domates 10 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 7 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Çarliston Biber 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/taze-fasulye": {
+   "name": "Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr"
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Domates Salçası 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Arpa Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Yumurta 0",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Ekmek 30 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr",
+    "Soğan 10gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyveli-gazoz": {
+   "name": "Meyveli Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Sütlaç 120 gr",
+    "Nişasta 10 gr",
+    "Şeker 35 gr",
+    "Pirinç 5 gr",
+    "Vanilya 0"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Domates Salçası 8 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0"
+   ]
+  }
+ }
+}

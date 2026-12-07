@@ -1,0 +1,234 @@
+{
+ "date": "2024-02-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/kabak-tatlisi",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/fanta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 10 gr",
+    "Yoğurt 10 gr",
+    "Yumurta 1/2 adet",
+    "Limon 1/6",
+    "Tuz 1 gr",
+    "Nane 0.1 gr",
+    "Pulbiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 80 gr",
+    "Yumurta 0.01",
+    "Süt 25 gr",
+    "Kaşar 5 gr",
+    "Un 10 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 7 gr",
+    "Sarımsak 0.5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 1.5 gr",
+    "Nohut 20 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Yeşil Mercimek 5 gr",
+    "Bulgur 50 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 17 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 20 gr",
+    "Soğan 25 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/fanta": {
+   "name": "Fanta",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Havuç 35 gr",
+    "Kabak 35 gr",
+    "Bezelye 35 gr",
+    "Patates 50 gr",
+    "soğan 5 gr",
+    "Sıvıyağ 8 gr",
+    "Salça 8 gr",
+    "Süt 20 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kaşar 10 gr"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 15 gr",
+    "Nohut 5 gr",
+    "Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Taze Fasulye 150 gr",
+    "Soğan 15 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/kabak-tatlisi": {
+   "name": "Kabak Tatlısı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Kabak 250 gr",
+    "Şeker 100 gr",
+    "Ceviz 20 gr."
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul 60 gr",
+    "Havuç 20 gr",
+    "Kırmızı Lahana 20 gr",
+    "Maydanoz 1/40 demet",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr."
+   ]
+  }
+ }
+}

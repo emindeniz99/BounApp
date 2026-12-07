@@ -1,0 +1,125 @@
+{
+ "date": "2025-09-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/karniyarik",
+    "legacy:yardimci-yemekler/domatesli-arpa-sehriye-pilavi",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/karniyarik": {
+   "name": "Karnıyarık",
+   "category": "main",
+   "kcal": 475,
+   "ingredients": [
+    "Patlıcan",
+    "Dana Eti",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-arpa-sehriye-pilavi": {
+   "name": "Domatesli Arpa Şehriye Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  }
+ }
+}

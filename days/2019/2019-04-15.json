@@ -1,0 +1,238 @@
+{
+ "date": "2019-04-15",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cevizli-kadayif"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/firin-hindi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Şeker",
+    "Kadayıf",
+    "Su",
+    "ceviz",
+    "Limon",
+    "Sıvıyağ"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Bezelye",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Kereviz Yaprağı",
+    "Kabak",
+    "Ispanak",
+    "Pırasa",
+    "Beyaz Lahana",
+    "Un",
+    "Domates",
+    "Süt",
+    "Maydanoz",
+    "Tuz",
+    "Sarımsak",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/firin-hindi": {
+   "name": "Fırın Hindi",
+   "category": "main",
+   "kcal": 205,
+   "ingredients": [
+    "Hindi Fileto",
+    "Patates",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Salça",
+    "Tuz",
+    "Köri",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Sarımsak",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Çarliston",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Sirke",
+    "Şeker",
+    "Sarımsak"
+   ]
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "date": "2026-07-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/cantik-pide",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:yardimci-yemekler/zykereviz",
+    "legacy:secmeliler/misirli-yesil-salata-0",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/muzlu-puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/semizotu-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör",
+    "Şeker",
+    "Sıvıyağ",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/semizotu-yemegi": {
+   "name": "Semizotu Yemeği",
+   "category": "main",
+   "kcal": 242,
+   "ingredients": [
+    "Semizotu",
+    "Yoğurt",
+    "Soğan",
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates",
+    "Tavuk Eti",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/cantik-pide": {
+   "name": "Cantık Pide",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/muzlu-puding": {
+   "name": "Muzlu Puding",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Muzlu Puding",
+    "Şeker",
+    "Nişasta"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

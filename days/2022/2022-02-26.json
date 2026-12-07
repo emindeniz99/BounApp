@@ -1,0 +1,229 @@
+{
+ "date": "2022-02-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/etli-patates-yemegi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koy-corba",
+    "legacy:ana-yemekler/tavuk-fajita",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koy-corba": {
+   "name": "Köy Çorba",
+   "category": "soup",
+   "kcal": 76,
+   "ingredients": [
+    "Erişte 5 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Un 7 gr",
+    "Pulbiber 01 gr",
+    "Limon 1/8 adet",
+    "Nane 0.1  gr",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-fajita": {
+   "name": "Tavuk Fajita",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Tavuk Fileto 20 gr",
+    "Patates 60 gr",
+    "Kırmızı Kapya Biber 10 gr",
+    "Çarliston Biber 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 10 gr",
+    "Yoğurt 10 gr",
+    "Yumurta 1/2 adet",
+    "Limon 1/6",
+    "Tuz 1 gr",
+    "Nane 0.1 gr",
+    "Pulbiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patates-yemegi": {
+   "name": "Etli Patates Yemeği",
+   "category": "main",
+   "kcal": 336,
+   "ingredients": [
+    "Patates 150 gr",
+    "Dana Eti 60 gr",
+    "Salça 8 gr",
+    "Sıvıyağ 12 gr",
+    "Kuru Soğan 10 gr",
+    "Domates 8 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 00.1 gr",
+    "Karabiber 00.1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15 gr",
+    "Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr"
+   ]
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt 120 gr",
+    "Nişasta 8 gr",
+    "Pirinç 7 gr",
+    "Şeker 35 gr",
+    "Tarçın 00.1 gr",
+    "Vanilya 1 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Soğan 15 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0.1 gr",
+    "maydanoz 1/8 demet"
+   ]
+  }
+ }
+}

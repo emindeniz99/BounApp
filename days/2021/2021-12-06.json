@@ -1,0 +1,228 @@
+{
+ "date": "2021-12-06",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kabak-tatli"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/bofstrogonof",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sicak-barbunya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/bofstrogonof": {
+   "name": "Böfstrogonof",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Mantar 50 gr",
+    "Patates 50 gr",
+    "Krema 10 gr",
+    "Tuz 1 gr",
+    "Turşu 10 gr",
+    "Çarliston Biber 5 gr",
+    "Kırmızı Kapi Biber 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sicak-barbunya": {
+   "name": "Sıcak Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya 50 gr",
+    "Zeytinyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kabak-tatli": {
+   "name": "Kabak Tatlı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Kabak 250 gr",
+    "Şeker 100 gr",
+    "Ceviz 20 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

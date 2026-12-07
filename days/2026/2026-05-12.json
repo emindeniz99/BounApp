@@ -1,0 +1,208 @@
+{
+ "date": "2026-05-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/cesminigar-corba",
+    "legacy:ana-yemekler/davutpasa-kofte",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/acili-ezme",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybamya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/soslu-sinop-manti",
+    "legacy:yardimci-yemekler/zy-barbunya-0",
+    "legacy:yardimci-yemekler/zykereviz",
+    "legacy:secmeliler/brownie",
+    "legacy:secmeliler/borulce-salatasi",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-manti"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-sinop-manti": {
+   "name": "Soslu Sinop Mantı",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/zy-barbunya-0": {
+   "name": "Zy. Barbunya",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/brownie": {
+   "name": "Brownie",
+   "category": "extra",
+   "kcal": 466,
+   "ingredients": [
+    "Brownie",
+    "Süt",
+    "Sıvıyağ",
+    "Su",
+    "Yumurta",
+    "Şeker",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/borulce-salatasi": {
+   "name": "Börülce Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-manti": {
+   "name": "Etsiz Mantı",
+   "category": "main",
+   "kcal": 258,
+   "ingredients": [
+    "Yoğurt",
+    "Donuk Mantı",
+    "Sıvıyağ",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/cesminigar-corba": {
+   "name": "Çeşminigâr Çorba",
+   "category": "soup",
+   "kcal": 287,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Süt",
+    "Un",
+    "Kuru Soğan",
+    "Limon",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/davutpasa-kofte": {
+   "name": "Davutpaşa Köfte",
+   "category": "main",
+   "kcal": 320,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Galeta Unu",
+    "Soğan",
+    "Domates Salçası",
+    "Çarliston",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Domates",
+    "Karışık Turşu",
+    "Salatalık",
+    "Domates Salçası",
+    "Çarliston",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybamya": {
+   "name": "Zy.Bamya",
+   "category": "main",
+   "kcal": 86,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Domates Salça 8 gr",
+    "Domates 5 gr",
+    "Zeytinyağı 5 gr",
+    "Tuz 2 gr",
+    "Limon suyu 2 gr"
+   ]
+  }
+ }
+}

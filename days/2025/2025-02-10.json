@@ -1,0 +1,205 @@
+{
+ "date": "2025-02-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kis-corbasi",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/karisik-tursu",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/kok-kanat-firin-patates",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/yas-pasta"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kok-kanat-firin-patates": {
+   "name": "Kök Kanat + Fırın Patates",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yas-pasta": {
+   "name": "Yaş Pasta",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Çikolata",
+    "Pralin",
+    "Kakao",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/kis-corbasi": {
+   "name": "Kış Çorbası",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa",
+    "Havuç",
+    "Kereviz",
+    "Ispanak",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Kırmızı Toz Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/karisik-tursu": {
+   "name": "Karışık Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  }
+ }
+}

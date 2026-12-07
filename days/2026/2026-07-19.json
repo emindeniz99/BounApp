@@ -1,0 +1,210 @@
+{
+ "date": "2026-07-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/izgara-kofte-biber-domates",
+    "legacy:yardimci-yemekler/pesto-soslu-makarna",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/tarator",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybamya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sogan-corbasi",
+    "legacy:ana-yemekler/citir-tavuk",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/profiterol"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zykereviz"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sogan-corbasi": {
+   "name": "Soğan Çorbası",
+   "category": "soup",
+   "kcal": 117,
+   "ingredients": [
+    "Yoğurt",
+    "Soğan",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Kırmızı Toz Biber",
+    "Karabiber",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/citir-tavuk": {
+   "name": "Çıtır Tavuk",
+   "category": "main",
+   "kcal": 611,
+   "ingredients": [
+    "Tavuk Fileto",
+    "Yumurta",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/profiterol": {
+   "name": "Profiterol",
+   "category": "extra",
+   "kcal": 334,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Bitter Çikolata",
+    "Pralin",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/izgara-kofte-biber-domates": {
+   "name": "Izgara Köfte + Biber + Domates",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pesto-soslu-makarna": {
+   "name": "Pesto Soslu Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/tarator": {
+   "name": "Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybamya": {
+   "name": "Zy.Bamya",
+   "category": "main",
+   "kcal": 86,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Domates Salça 8 gr",
+    "Domates 5 gr",
+    "Zeytinyağı 5 gr",
+    "Tuz 2 gr",
+    "Limon suyu 2 gr"
+   ]
+  }
+ }
+}

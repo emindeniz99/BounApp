@@ -1,0 +1,219 @@
+{
+ "date": "2025-11-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/sinitselpure",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/feslegen-soslu-makarna",
+    "legacy:secmeliler/zerde-tatlisi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/kisir"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pirasa-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/bakliyat-corba",
+    "legacy:ana-yemekler/mitite-kofte",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/hashasli-revani",
+    "legacy:secmeliler/makarna-salatasi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bamya-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/bakliyat-corba": {
+   "name": "Bakliyat Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Un",
+    "Domates",
+    "Çarliston Biber",
+    "Buğday",
+    "Salça",
+    "Sıvıyağ",
+    "Yeşil Mercimek",
+    "Nohut",
+    "Maydanoz",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/mitite-kofte": {
+   "name": "Mitite Köfte",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Galeta Unu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta",
+    "Karabiber",
+    "Pulbiber",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Çarliston Biber",
+    "Kuru Soğan",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/hashasli-revani": {
+   "name": "Haşhaşlı Revani",
+   "category": "extra"
+  },
+  "legacy:secmeliler/makarna-salatasi": {
+   "name": "Makarna Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bamya-yemegi": {
+   "name": "Bamya Yemeği",
+   "category": "main",
+   "kcal": 77,
+   "ingredients": [
+    "Bamya",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sinitselpure": {
+   "name": "Şinitsel+Püre",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/feslegen-soslu-makarna": {
+   "name": "Fesleğen Soslu Makarna",
+   "category": "side",
+   "kcal": 169,
+   "ingredients": [
+    "Makarna",
+    "Fesleğen",
+    "Kaşar",
+    "Sarımsak",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/zerde-tatlisi": {
+   "name": "Zerde Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Pirinç",
+    "Nişasta",
+    "Kuş Üzümü"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/pirasa-yemegi": {
+   "name": "Pırasa Yemeği",
+   "category": "main",
+   "kcal": 176,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Limon",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

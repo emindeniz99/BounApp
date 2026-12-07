@@ -1,0 +1,179 @@
+{
+ "date": "2021-03-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/rosto-kofte",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli 60 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 5 gr",
+    "Patates 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "soğan 5 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Soğan 15 gr",
+    "Taze Fasulye 150 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr"
+   ]
+  },
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 3 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/rosto-kofte": {
+   "name": "Rosto Köfte",
+   "category": "main",
+   "kcal": 296,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Ekmek 16 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "Çarliston Biber 10 gr",
+    "Yumurta 1/10 gr",
+    "Patates 100 gr",
+    "Süt 1 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur 40 gr",
+    "Biber Salçası 4 gr",
+    "Salça 5 gr",
+    "Soğan 3 gr",
+    "İsot 1.5 gr",
+    "Zeytinyağı 15 gr",
+    "Sarımsak 1 gr",
+    "Maydanoz 1/25 demet",
+    "Nar Ekşisi 20 gr",
+    "Limon 10 gr",
+    "Göbek Marul 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

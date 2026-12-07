@@ -1,0 +1,232 @@
+{
+ "date": "2019-12-05",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bugday-corba",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/firin-sutlac",
+    "name:karisik-soda",
+    "legacy:secmeliler/karisik-salata"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/zyispanak"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tavuk-suyu-corba",
+    "legacy:ana-yemekler/kiymali-mercimek",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/portakal"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/bugday-corba": {
+   "name": "Buğday Çorba",
+   "category": "soup",
+   "kcal": 250,
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Yumurta",
+    "Soğan",
+    "Yoğurt",
+    "Tuz",
+    "Kimyon",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Ekmek"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "name:karisik-soda": {
+   "name": "Karışık Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/karisik-salata": {
+   "name": "Karışık Salata",
+   "category": "extra",
+   "kcal": 17,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon Sosu",
+    "Zeytinyağı ."
+   ]
+  },
+  "legacy:yardimci-yemekler/zyispanak": {
+   "name": "Zy.Ispanak",
+   "category": "main",
+   "kcal": 84,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Havuç 10 gr",
+    "Pirinç 5 gr",
+    "Yoğurt 40 gr"
+   ]
+  },
+  "legacy:corbalar/tavuk-suyu-corba": {
+   "name": "Tavuk Suyu Çorba",
+   "category": "soup",
+   "kcal": 132,
+   "ingredients": [
+    "Bütün Tavuk",
+    "Un",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-mercimek": {
+   "name": "Kıymalı Mercimek",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar",
+    "Beyaz Peynir",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/portakal": {
+   "name": "Portakal",
+   "category": "extra",
+   "kcal": 94
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz."
+   ]
+  }
+ }
+}

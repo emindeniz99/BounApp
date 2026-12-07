@@ -1,0 +1,205 @@
+{
+ "date": "2025-04-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/mantarli-et-sote",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/kabak-tarator",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/firin-special-0",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/incirli-muhallebi",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/firin-special-0": {
+   "name": "Fırın Special But",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/incirli-muhallebi": {
+   "name": "İncirli Muhallebi",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/mantarli-et-sote": {
+   "name": "Mantarlı Et Sote",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Dana Kuşbaşı",
+    "Sıvıyağ",
+    "Havuç",
+    "Soğan",
+    "Çarliston",
+    "Domates Salçası",
+    "Domates",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kabak-tarator": {
+   "name": "Kabak Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/mantar-graten": {
+   "name": "Mantar Graten",
+   "category": "main",
+   "ingredients": [
+    "Mantar Graten",
+    "Kapya",
+    "Çarliston",
+    "Kuru Soğan",
+    "Salça",
+    "Kaşar",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

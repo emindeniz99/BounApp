@@ -1,0 +1,235 @@
+{
+ "date": "2019-10-04",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/zytaze-fasulye",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/uzum"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/tavuk-sote",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/meyveli-soda",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/elma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zypirasa"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates 80",
+    "Süt",
+    "Sıvıyağ",
+    "Çarliston",
+    "Un",
+    "Soğan",
+    "Domates Salçası",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "side",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/uzum": {
+   "name": "Üzüm",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sote": {
+   "name": "Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Göğüs Fleto 140 gr",
+    "Patates 60 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 0.1 gr",
+    "Salça 5 gr",
+    "Ayçiçek Yağı 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/elma": {
+   "name": "Elma",
+   "category": "extra",
+   "kcal": 85
+  },
+  "legacy:vejetaryenvegan/zypirasa": {
+   "name": "Zy.Pırasa",
+   "category": "main",
+   "kcal": 226,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Zeytinyağı",
+    "Limon suyu",
+    "Domates Salçası",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

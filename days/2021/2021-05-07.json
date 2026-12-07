@@ -1,0 +1,154 @@
+{
+ "date": "2021-05-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pilav",
+    "legacy:secmeliler/gullac",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Buğday 15 gr",
+    "Nohut 5 gr",
+    "Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Havuç 30 gr",
+    "Soğan 30 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 10 gr",
+    "Un 10 gr",
+    "Patates 50 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-yemegi": {
+   "name": "Patlıcan Yemeği",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Soğan 20 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 20 gr",
+    "Salça 5 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Patlıcan 150 gr",
+    "Domates 20 gr"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Krema 5 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Sirke 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Soğan 15 gr",
+    "Taze Fasulye 150 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pilav": {
+   "name": "Arpa Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 250,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr",
+    "Arpa Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/gullac": {
+   "name": "Güllaç",
+   "category": "extra",
+   "kcal": 136
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr"
+   ]
+  }
+ }
+}

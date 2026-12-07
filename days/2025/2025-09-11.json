@@ -1,0 +1,113 @@
+{
+ "date": "2025-09-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krotonlu-mercimek-corba",
+    "legacy:ana-yemekler/firin-baget",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/feslegen-soslu-makarna",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krotonlu-mercimek-corba": {
+   "name": "Krotonlu Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/firin-baget": {
+   "name": "Fırın Baget",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/feslegen-soslu-makarna": {
+   "name": "Fesleğen Soslu Makarna",
+   "category": "side",
+   "kcal": 169,
+   "ingredients": [
+    "Makarna",
+    "Fesleğen",
+    "Kaşar",
+    "Sarımsak",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

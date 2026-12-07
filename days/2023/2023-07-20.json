@@ -1,0 +1,208 @@
+{
+ "date": "2023-07-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kafkas-corba",
+    "legacy:ana-yemekler/kekikli-misket-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/coban-salata"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/tavuk-kulbasti",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/erik"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Nohut 20 gr",
+    "Aşurelik Buğday 10 gr",
+    "Yoğurt 20 gr",
+    "Nane 1 gr",
+    "Tuz 2 gr",
+    "Un 3 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-kulbasti": {
+   "name": "Tavuk Külbastı",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Tavuk Fileto 200 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Kekik 0.1 gr",
+    "Patates 50 gr",
+    "Havuç 30 gr",
+    "Sivri Biber 10 gr",
+    "Soğan 20 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek 17 gr",
+    "Şehriye 5 Gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/erik": {
+   "name": "Erik",
+   "category": "extra",
+   "kcal": 47
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Havuç 35 gr",
+    "Kabak 35 gr",
+    "Bezelye 35 gr",
+    "Patates 50 gr",
+    "soğan 5 gr",
+    "Sıvıyağ 8 gr",
+    "Salça 8 gr",
+    "Süt 20 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kaşar 10 gr"
+   ]
+  },
+  "legacy:corbalar/kafkas-corba": {
+   "name": "Kafkas Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Beyaz Lahana 10 gr",
+    "Havuç 10 gr",
+    "Arpa Şehriye 10 gr",
+    "soğan 5 gr",
+    "Sıvıyağ 10 gr",
+    "Un 3 gr",
+    "Maydanoz 1/25 demet"
+   ]
+  },
+  "legacy:ana-yemekler/kekikli-misket-kofte": {
+   "name": "Kekikli Misket Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 60 gr",
+    "Salça 8 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 130 gr",
+    "Salatalık 60 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Limon 25 gr",
+    "Zeytinyağı 3 gr"
+   ]
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Maydanoz 0.01 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

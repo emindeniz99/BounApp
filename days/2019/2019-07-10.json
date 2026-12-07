@@ -1,0 +1,215 @@
+{
+ "date": "2019-07-10",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/hayrabolu-tatli"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/zybarbunya-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yoruk-corba",
+    "legacy:ana-yemekler/dana-haslama",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/revani",
+    "legacy:secmeliler/kiraz",
+    "legacy:secmeliler/mercimek-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybamya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Yoğurt",
+    "Tavuk",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/hayrabolu-tatli": {
+   "name": "Hayrabolu Tatlı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı 50 gr",
+    "Şeker 35 gr",
+    "Ceviz 7 gr",
+    "Tahin 7 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/yoruk-corba": {
+   "name": "Yörük Çorba",
+   "category": "soup",
+   "kcal": 125,
+   "ingredients": [
+    "Buğday 10 gr",
+    "Yeşil Mercimek 10 gr",
+    "Yeşil Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/dana-haslama": {
+   "name": "Dana Haşlama",
+   "category": "main",
+   "kcal": 563,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 30 gr",
+    "Soğan 20 gr",
+    "Havuç 30 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr",
+    "Defne Yaprağı 0.1 gr",
+    "Limon 25 gr",
+    "Yoğurt 8 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/revani": {
+   "name": "Revani",
+   "category": "extra",
+   "kcal": 390,
+   "ingredients": [
+    "Su",
+    "Şeker",
+    "Un",
+    "Yoğurt",
+    "Yumurta",
+    "Kabartma Tozu",
+    "Limon"
+   ]
+  },
+  "legacy:secmeliler/kiraz": {
+   "name": "Kiraz",
+   "category": "extra",
+   "kcal": 89
+  },
+  "legacy:secmeliler/mercimek-salata": {
+   "name": "Mercimek Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybamya": {
+   "name": "Zy.Bamya",
+   "category": "main",
+   "kcal": 86,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Domates Salça 8 gr",
+    "Domates 5 gr",
+    "Zeytinyağı 5 gr",
+    "Tuz 2 gr",
+    "Limon suyu 2 gr"
+   ]
+  }
+ }
+}

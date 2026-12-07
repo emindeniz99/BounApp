@@ -1,0 +1,240 @@
+{
+ "date": "2019-07-14",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/kiymali-mercimek",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/tavuk-gogsu",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/tavuk-sinitzel",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/semizotu-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Soğan",
+    "Karabiber",
+    "Pulbiber",
+    "Kabak"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-mercimek": {
+   "name": "Kıymalı Mercimek",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi": {
+   "name": "Dereotlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 326,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Dereotu 1/25 demet"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/tavuk-gogsu": {
+   "name": "Tavuk Göğsü",
+   "category": "extra",
+   "kcal": 275,
+   "ingredients": [
+    "Süt 80 gr",
+    "Su 20 gr",
+    "Şeker 13 gr",
+    "Pirinç Unu 10 gr",
+    "Mısır Nişastası 10 gr",
+    "Tavuk Göğüs Eti 1 gr",
+    "Tuz 0.2 gr",
+    "Tarçın 1 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz."
+   ]
+  },
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sinitzel": {
+   "name": "Tavuk Şinitzel",
+   "category": "main",
+   "kcal": 285,
+   "ingredients": [
+    "Şinitzel 100 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Patates 60 gr",
+    "Tuz 1 gr",
+    "Garnitür ( haşlanmış sebze) 50 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/semizotu-yemegi": {
+   "name": "Semizotu Yemeği",
+   "category": "main",
+   "kcal": 242,
+   "ingredients": [
+    "Semizotu",
+    "Yoğurt",
+    "Soğan",
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

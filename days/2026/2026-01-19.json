@@ -1,0 +1,189 @@
+{
+ "date": "2026-01-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/arnavut-cigeri",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/kefir",
+    "legacy:secmeliler/piyaz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/acem-kofte",
+    "legacy:yardimci-yemekler/kekikli-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/yesil-mercimekli-kuskus",
+    "legacy:secmeliler/tarator",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kapuska"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates",
+    "Tavuk Eti",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/acem-kofte": {
+   "name": "Acem Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Domates",
+    "Ekmek",
+    "Soğan",
+    "Tuz",
+    "Kimyon",
+    "Karabiber",
+    "Pulbiber",
+    "Un",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekikli-makarna": {
+   "name": "Kekikli Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/yesil-mercimekli-kuskus": {
+   "name": "Yeşil Mercimekli Kuskus",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tarator": {
+   "name": "Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/kapuska": {
+   "name": "Kapuska",
+   "category": "main",
+   "ingredients": [
+    "Beyaz Lahana",
+    "Havuç",
+    "Salça",
+    "Kuru Soğan",
+    "Pirinç",
+    "Sıvıyağ",
+    "Domates",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/arnavut-cigeri": {
+   "name": "Arnavut Ciğeri",
+   "category": "main",
+   "kcal": 554,
+   "ingredients": [
+    "Dana Ciğer",
+    "Patates",
+    "Sıvıyağ",
+    "Un",
+    "Çarliston",
+    "Maydanoz",
+    "Tuz",
+    "Kırmızı Toz Biber",
+    "Karabiber",
+    "İsot"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/kefir": {
+   "name": "Kefir",
+   "category": "extra"
+  },
+  "legacy:secmeliler/piyaz": {
+   "name": "Piyaz",
+   "category": "extra",
+   "kcal": 162,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Göbek",
+    "Taze Soğan",
+    "Siyah Zeytin",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  }
+ }
+}

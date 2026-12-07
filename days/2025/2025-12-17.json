@@ -1,0 +1,220 @@
+{
+ "date": "2025-12-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/ispanakli-tavuk-sarma",
+    "legacy:yardimci-yemekler/domates-soslu-makarna",
+    "legacy:yardimci-yemekler/sade-pirinc-pilavi",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bamya-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/karisik-tursu",
+    "legacy:secmeliler/firin-sutlac",
+    "legacy:secmeliler/cacik"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/karisik-tursu": {
+   "name": "Karışık Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/ispanakli-tavuk-sarma": {
+   "name": "Ispanaklı Tavuk Sarma",
+   "category": "main",
+   "kcal": 333,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/domates-soslu-makarna": {
+   "name": "Domates Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sade-pirinc-pilavi": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Beyaz Lahana",
+    "Mayonez",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bamya-yemegi": {
+   "name": "Bamya Yemeği",
+   "category": "main",
+   "kcal": 77,
+   "ingredients": [
+    "Bamya",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Limon",
+    "Tuz"
+   ]
+  }
+ }
+}

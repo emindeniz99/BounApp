@@ -1,0 +1,241 @@
+{
+ "date": "2025-01-21",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/bugu-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cevizli-kadayif",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/karisik-dolma",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/tahinli-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-patlican-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-dolma": {
+   "name": "Karışık Dolma",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Kuru Patlıcan",
+    "Kuru Biber Dolmalık",
+    "Pirinç",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Dereotu",
+    "Maydanoz",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tahinli-muhallebi": {
+   "name": "Tahinli Muhallebi",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Tahin",
+    "Nişasta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-patlican-dolma": {
+   "name": "Zy. Patlıcan Dolma",
+   "category": "main",
+   "ingredients": [
+    "Pirinç",
+    "Kuru Patlıcan",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Kuru Nane"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/bugu-kebabi": {
+   "name": "Buğu Kebabı",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Şeker",
+    "Kadayıf",
+    "Su",
+    "ceviz",
+    "Limon",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Çarliston Biber",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

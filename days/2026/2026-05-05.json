@@ -1,0 +1,181 @@
+{
+ "date": "2026-05-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/izgara-kofte-biber",
+    "legacy:yardimci-yemekler/zysarma-0",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/spoonful",
+    "legacy:secmeliler/misirli-mor-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-patlican-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/kazandibi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-tava"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patlican-kebabi": {
+   "name": "Etli Patlıcan kebabı",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/kazandibi": {
+   "name": "Kazandibi",
+   "category": "extra",
+   "kcal": 250,
+   "ingredients": [
+    "Süt",
+    "Toz Kazandibi"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-tava": {
+   "name": "Patlıcan Tava",
+   "category": "main"
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/izgara-kofte-biber": {
+   "name": "Izgara Köfte + Biber",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/zysarma-0": {
+   "name": "Zy.Sarma",
+   "category": "side",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/spoonful": {
+   "name": "Spoonful",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  }
+ }
+}

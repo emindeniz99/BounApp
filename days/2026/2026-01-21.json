@@ -1,0 +1,254 @@
+{
+ "date": "2026-01-21",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bamya-corba",
+    "legacy:ana-yemekler/lazanya",
+    "legacy:yardimci-yemekler/saksuka",
+    "legacy:yardimci-yemekler/zysarma-0",
+    "legacy:secmeliler/tiramisu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tabule"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk-sote",
+    "legacy:yardimci-yemekler/zerdecalli-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kabak-borani",
+    "legacy:secmeliler/sade-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk-sote": {
+   "name": "Köri Soslu Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Patates",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz",
+    "Köri",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-makarna": {
+   "name": "Zerdeçallı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Zerdeçal",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kabak-borani": {
+   "name": "Kabak Borani",
+   "category": "extra",
+   "kcal": 247,
+   "ingredients": [
+    "Kabak",
+    "Yoğurt",
+    "Süzme Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/sade-soda": {
+   "name": "Sade Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Çarliston Biber",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/bamya-corba": {
+   "name": "Bamya Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Dana Eti",
+    "Domates Salça",
+    "Bamya",
+    "Kuru Soğan",
+    "Un",
+    "Sirke",
+    "Limon",
+    "Tuz",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/lazanya": {
+   "name": "Lazanya",
+   "category": "main",
+   "ingredients": [
+    "Kıyma",
+    "Lazanya",
+    "Süt",
+    "Kaşar",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates",
+    "Çarliston Biber",
+    "Kapya Biber",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/saksuka": {
+   "name": "Şakşuka",
+   "category": "side",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Biber",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Sirke",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/zysarma-0": {
+   "name": "Zy.Sarma",
+   "category": "side",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tabule": {
+   "name": "Tabule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi": {
+   "name": "Bulgurlu Pazı Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Aşurelik Buğday",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

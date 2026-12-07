@@ -1,0 +1,204 @@
+{
+ "date": "2026-10-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/sefin-ozel-iskenderi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/soslu-sinop-manti",
+    "legacy:yardimci-yemekler/zysarma-0",
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0",
+    "legacy:secmeliler/borulce-salatasi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-manti"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-sinop-manti": {
+   "name": "Soslu Sinop Mantı",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/zysarma-0": {
+   "name": "Zy.Sarma",
+   "category": "side",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "side",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/borulce-salatasi": {
+   "name": "Börülce Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-manti": {
+   "name": "Etsiz Mantı",
+   "category": "main",
+   "kcal": 258,
+   "ingredients": [
+    "Yoğurt",
+    "Donuk Mantı",
+    "Sıvıyağ",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/sefin-ozel-iskenderi": {
+   "name": "Şef'in Özel İskenderi",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  }
+ }
+}

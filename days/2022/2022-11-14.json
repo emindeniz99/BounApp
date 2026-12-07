@@ -1,0 +1,223 @@
+{
+ "date": "2022-11-14",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/sebzeli-pilic-kebap",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/irmik-tatli",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Taze Fasulye 150 gr",
+    "Soğan 15 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz %1",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Bezelye 5 gr",
+    "Havuç 5 gr"
+   ]
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  },
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Kereviz 5 gr",
+    "Bezelye 5 gr",
+    "Soğan 2 gr",
+    "Pirinç 7 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 0.01 gr",
+    "Pulbiber 0.01 gr"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-pilic-kebap": {
+   "name": "Sebzeli Piliç Kebap",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/irmik-tatli": {
+   "name": "İrmik Tatlı",
+   "category": "extra",
+   "kcal": 262
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Havuç 35 gr",
+    "Kabak 35 gr",
+    "Bezelye 35 gr",
+    "Patates 50 gr",
+    "soğan 5 gr",
+    "Sıvıyağ 8 gr",
+    "Salça 8 gr",
+    "Süt 20 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kaşar 10 gr"
+   ]
+  }
+ }
+}

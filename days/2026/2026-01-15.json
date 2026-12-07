@@ -1,0 +1,228 @@
+{
+ "date": "2026-01-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bakliyat-corba",
+    "legacy:ana-yemekler/kagit-kebabi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:secmeliler/misirli-mor-salata",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kereviz-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/havuc-corba",
+    "legacy:ana-yemekler/kok-kanat",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:yardimci-yemekler/mantarli-pirinc-pilavi",
+    "legacy:secmeliler/sobiyet",
+    "legacy:secmeliler/acili-ezme",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/havuc-corba": {
+   "name": "Havuç Çorba",
+   "category": "soup",
+   "kcal": 151,
+   "ingredients": [
+    "Havuç",
+    "Süt",
+    "Un",
+    "Sıvı Yağ",
+    "Sarımsak",
+    "Karabiber",
+    "Tuz",
+    "Dere Otu"
+   ]
+  },
+  "legacy:ana-yemekler/kok-kanat": {
+   "name": "Kök Kanat",
+   "category": "main",
+   "ingredients": [
+    "Kök Kanat",
+    "Patates",
+    "Yoğurt",
+    "Salça",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mantarli-pirinc-pilavi": {
+   "name": "Mantarlı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Mantar",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/sobiyet": {
+   "name": "Şöbiyet",
+   "category": "extra",
+   "kcal": 492
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Domates",
+    "Karışık Turşu",
+    "Salatalık",
+    "Domates Salçası",
+    "Çarliston",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/bakliyat-corba": {
+   "name": "Bakliyat Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Un",
+    "Domates",
+    "Çarliston Biber",
+    "Buğday",
+    "Salça",
+    "Sıvıyağ",
+    "Yeşil Mercimek",
+    "Nohut",
+    "Maydanoz",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kagit-kebabi": {
+   "name": "Kağıt Kebabı",
+   "category": "main",
+   "kcal": 412,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates 30 gr",
+    "Bezelye",
+    "Havuç",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kereviz-yemegi": {
+   "name": "Kereviz Yemeği",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Zeytinyağı",
+    "Limon",
+    "Un",
+    "Toz Şeker",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  }
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "date": "2025-08-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/iskender-kebap",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/iskender-kebap": {
+   "name": "İskender Kebap",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Pide",
+    "Yoğurt",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör",
+    "Şeker",
+    "Sıvıyağ",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": {
+   "name": "Nohutlu Kabak Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

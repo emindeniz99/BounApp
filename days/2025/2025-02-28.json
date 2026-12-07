@@ -1,0 +1,221 @@
+{
+ "date": "2025-02-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/taze-fasulye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krotonlu-domates-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/yogurtlu-kereviz-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krotonlu-domates-corba": {
+   "name": "Krotonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates 80",
+    "Süt",
+    "Sıvıyağ",
+    "Çarliston",
+    "Un",
+    "Soğan",
+    "Domates Salçası",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurtlu-kereviz-salata": {
+   "name": "Yoğurtlu Kereviz Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak",
+    "Süt",
+    "Soğan",
+    "Un",
+    "Kaşar",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Pulbiber",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Taze Fasulye",
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:vejetaryenvegan/taze-fasulye-yemegi": {
+   "name": "Taze Fasulye Yemeği",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Pulbiber"
+   ]
+  }
+ }
+}

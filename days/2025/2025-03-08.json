@@ -1,0 +1,211 @@
+{
+ "date": "2025-03-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/baharatli-firin-patates",
+    "legacy:yardimci-yemekler/saksuka",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/coleslaw-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sogan-corbasi",
+    "legacy:ana-yemekler/pideli-parmak-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi-melek-pilavi",
+    "legacy:secmeliler/meyveli-soda",
+    "legacy:secmeliler/magnolia",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sogan-corbasi": {
+   "name": "Soğan Çorbası",
+   "category": "soup",
+   "kcal": 117,
+   "ingredients": [
+    "Yoğurt",
+    "Soğan",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Kırmızı Toz Biber",
+    "Karabiber",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/pideli-parmak-kofte": {
+   "name": "Pideli Parmak Köfte",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Dana Eti",
+    "Yoğurt",
+    "Pide",
+    "Salça",
+    "Ekmek",
+    "Tereyağı",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Un",
+    "Karabiber",
+    "Maydanoz",
+    "Yumurta",
+    "Sarımsak",
+    "Kimyon",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi-melek-pilavi": {
+   "name": "Bulgur Pilavı. Melek Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/magnolia": {
+   "name": "Magnolia",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Meyve",
+    "Şeker",
+    "Un",
+    "Bisküvi",
+    "Nişasta",
+    "Karamel Jöle"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/baharatli-firin-patates": {
+   "name": "Baharatlı Fırın Patates",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/saksuka": {
+   "name": "Şakşuka",
+   "category": "side",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Biber",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Sirke",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Beyaz Lahana",
+    "Mayonez",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

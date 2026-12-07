@@ -1,0 +1,172 @@
+{
+ "date": "2026-07-03",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayran-asi-corba",
+    "legacy:ana-yemekler/meksika-soslu-kofte",
+    "legacy:yardimci-yemekler/mac-and-cheese",
+    "legacy:yardimci-yemekler/mantarli-pirinc-pilavi",
+    "legacy:secmeliler/soguk-mesrubat",
+    "legacy:secmeliler/mevsim-salata-0",
+    "legacy:secmeliler/karamelli-latte-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/alinazik-kebabi",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve-suyu",
+    "legacy:secmeliler/misirli-kirmizi-lahana-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-tava"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/alinazik-kebabi": {
+   "name": "Alinazik Kebabı",
+   "category": "main",
+   "kcal": 495,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Yoğurt",
+    "Patlıcan",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-kirmizi-lahana-salatasi": {
+   "name": "Mısırlı Kırmızı Lahana Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-tava": {
+   "name": "Patlıcan Tava",
+   "category": "main"
+  },
+  "legacy:corbalar/ayran-asi-corba": {
+   "name": "Ayran Aşı Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/meksika-soslu-kofte": {
+   "name": "Meksika Soslu Köfte",
+   "category": "main",
+   "kcal": 452,
+   "ingredients": [
+    "Dana Eti",
+    "Galeta Unu",
+    "Domates",
+    "Kuru Soğan",
+    "Süt",
+    "Kırmızı Kapya Biber",
+    "Şili Biber",
+    "Un",
+    "Maydanoz",
+    "Yumurta",
+    "Karabiber",
+    "Acı Tozbiber",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/mac-and-cheese": {
+   "name": "Mac And Cheese",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/mantarli-pirinc-pilavi": {
+   "name": "Mantarlı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Mantar",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soguk-mesrubat": {
+   "name": "Soğuk Meşrubat",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata-0": {
+   "name": "Mevsim Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/karamelli-latte-pasta": {
+   "name": "Karamelli Latte Pasta",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ]
+  }
+ }
+}

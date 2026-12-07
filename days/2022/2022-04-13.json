@@ -1,0 +1,196 @@
+{
+ "date": "2022-04-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suleymaniye-corba",
+    "legacy:ana-yemekler/sebzeli-tavuk-sote",
+    "legacy:yardimci-yemekler/orbit-fasulye",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "name:bugdayli-pazi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/sahan-kofte",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/gullac",
+    "legacy:secmeliler/kereviz-salatasi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kapuska"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/sahan-kofte": {
+   "name": "Sahan Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Salça 8 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Patates 100 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side",
+   "kcal": 413,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Sıvıyağ 15 gr",
+    "Tarçın 0.1 gr",
+    "Soğan 4 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Kuş Üzümü 5 gr",
+    "Çam Fıstık 5 gr",
+    "Dereotu 1/1 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna",
+    "Tuz",
+    "Domates",
+    "Salça",
+    "Karabiber",
+    "maydanoz",
+    "soğan"
+   ]
+  },
+  "legacy:secmeliler/gullac": {
+   "name": "Güllaç",
+   "category": "extra",
+   "kcal": 136
+  },
+  "legacy:secmeliler/kereviz-salatasi": {
+   "name": "Kereviz Salatası",
+   "category": "extra",
+   "kcal": 123
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kapuska": {
+   "name": "Etsiz Kapuska",
+   "category": "main",
+   "kcal": 118,
+   "ingredients": [
+    "Beyaz Lahana 200 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Pirinç 5 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/suleymaniye-corba": {
+   "name": "Süleymaniye Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Dana Eti 10 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Havuç 5 gr",
+    "Kabak 5 gr",
+    "un 6 gr",
+    "Sıvıyağ 6 gr",
+    "Tuz",
+    "Pulbiber  0",
+    "Limon 29 gr"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-tavuk-sote": {
+   "name": "sebzeli tavuk Sote",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Bonfile 130 gr",
+    "Bezelye 20 gr",
+    "Patates 20 gr",
+    "Havuç 15 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Domates 7 gr",
+    "Kuru Soğan 7 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/orbit-fasulye": {
+   "name": "Orbit Fasulye",
+   "category": "side"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "name:bugdayli-pazi": {
+   "name": "Buğdaylı Pazı",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Yoğurt 60 gr ( isteğe bağlı )",
+    "soğan 10 gr",
+    "Buğday 3 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  }
+ }
+}

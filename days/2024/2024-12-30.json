@@ -1,0 +1,224 @@
+{
+ "date": "2024-12-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/balik-pane",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-kuskus",
+    "legacy:secmeliler/tahin-helva",
+    "legacy:secmeliler/roka-salatasi",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/vitamin-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/vitamin-corba": {
+   "name": "Vitamin Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Pirinç 3 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Dereotu 5 gr",
+    "Nane 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 15 gr",
+    "Sarımsak 0.5 gr",
+    "Yoğurt 50 gr",
+    "Domates 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates 180 gr",
+    "Soğan 30 gr",
+    "Un 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Süt 20 gr",
+    "Kaşar Peyniri 5 gr"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 5 gr",
+    "Tel Şehriye 7 gr",
+    "Maydanoz 0",
+    "Tuz 2 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon Suyu 0",
+    "Un 3 gr",
+    "Domates Salçası 4 gr"
+   ]
+  },
+  "legacy:ana-yemekler/balik-pane": {
+   "name": "Balık Pane",
+   "category": "main",
+   "kcal": 473,
+   "ingredients": [
+    "Mezgit Fileto Pane 100 gr",
+    "Ayçiçek Yağ 30 gr",
+    "Patates 90 gr",
+    "Limon 30 gr",
+    "Tuz 3 gr",
+    "Karabiber",
+    "Pulbiber 1 gr",
+    "Roka 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-kuskus": {
+   "name": "Sebzeli Kuskus",
+   "category": "side",
+   "ingredients": [
+    "Kuskus",
+    "Havuç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/tahin-helva": {
+   "name": "Tahin Helva",
+   "category": "extra"
+  },
+  "legacy:secmeliler/roka-salatasi": {
+   "name": "Roka Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "date": "2025-05-25",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-kuskus",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/ice-tea-0",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/taze-fasulye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/pilic-emense",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/baklava"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zykabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-emense": {
+   "name": "Piliç Emense",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Mantar",
+    "Püre Patates",
+    "Havuç",
+    "Kornişon Turşu",
+    "Çarliston",
+    "Soğan",
+    "Sıvıyağ",
+    "Un",
+    "Kapya",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:vejetaryenvegan/zykabak-kalye": {
+   "name": "Zy.Kabak Kalye",
+   "category": "main"
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-kuskus": {
+   "name": "Sebzeli Kuskus",
+   "category": "side",
+   "ingredients": [
+    "Kuskus",
+    "Havuç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea-0": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/taze-fasulye-yemegi": {
+   "name": "Taze Fasulye Yemeği",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Pulbiber"
+   ]
+  }
+ }
+}

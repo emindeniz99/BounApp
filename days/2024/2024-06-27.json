@@ -1,0 +1,215 @@
+{
+ "date": "2024-06-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/domates-soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/sucuklu-kuru-fasulye",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/sucuklu-kuru-fasulye": {
+   "name": "Sucuklu Kuru Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Dana Sucuk 10 gr",
+    "Ayçiçek Yağ 8 gr",
+    "Tuz 2 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates Salçası 8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Ayçiçek Yağ 18 gr",
+    "Domates 15 gr",
+    "Çarliston 15 gr",
+    "Soğan 20 gr",
+    "Maydanoz 0",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr",
+    "Domates Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Kimyon 2 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr",
+    "Limon Suyu 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Ayçiçek Yağ  20 gr",
+    "Patates 100 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Dana Kıyma Pişmiş Döner 110 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domates-soslu-makarna": {
+   "name": "Domates Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Un 5 gr",
+    "Galeta Unu 12 gr",
+    "Ayçiçek Yağı 20 gr",
+    "Tuz 1 gr",
+    "Nohut 50 gr",
+    "Karabiber 1 gr",
+    "Dereotu 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr",
+    "Göbek 20 gr"
+   ]
+  }
+ }
+}

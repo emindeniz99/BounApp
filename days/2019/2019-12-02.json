@@ -1,0 +1,226 @@
+{
+ "date": "2019-12-02",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/zytaze-fasulye",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/sutlu-nuriye",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/misirli-mor-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/bodrum-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/mandalina",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/barbunya-pilaki"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Kıyma Pişmiş Döner",
+    "Patates",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "side",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/sutlu-nuriye": {
+   "name": "Sütlü Nuriye",
+   "category": "extra",
+   "kcal": 445
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/bodrum-kofte": {
+   "name": "Bodrum Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti 130",
+    "Patates 80",
+    "Yoğurt",
+    "Ekmek",
+    "Çarliston Biber",
+    "Soğan",
+    "Salça",
+    "Tuz",
+    "Kimyon",
+    "Maydanoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/mandalina": {
+   "name": "Mandalina",
+   "category": "extra",
+   "kcal": 50
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/barbunya-pilaki": {
+   "name": "Barbunya Pilaki",
+   "category": "main",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Limon",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Şeker",
+    "Maydanoz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "date": "2024-07-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/adana-kofte",
+    "legacy:yardimci-yemekler/zybarbunya",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/iki-renkli-muhallebi",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 2 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr",
+    "Süt 2 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı 90 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Domates Salçası 8 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Nohut 6 gr",
+    "Yoğurt 120 gr",
+    "Nane 1 gr",
+    "Dereotu 1 gr",
+    "Mısır 4 gr",
+    "Aşurelik Buğday 5 gr",
+    "Kuru Fasulye 6 gr"
+   ]
+  },
+  "legacy:ana-yemekler/adana-kofte": {
+   "name": "Adana Köfte",
+   "category": "main",
+   "kcal": 478,
+   "ingredients": [
+    "Donuk Adana Köfte 120 gr",
+    "Ayçiçek Yağ 25 gr",
+    "Tuz 3 gr",
+    "Patates 120 gr",
+    "Pul biber 1 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Zeytinyağı",
+    "Havuç",
+    "Patates",
+    "soğan",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Limon",
+    "Maydanoz."
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr",
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/iki-renkli-muhallebi": {
+   "name": "İki Renkli Muhallebi",
+   "category": "extra",
+   "kcal": 115
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  }
+ }
+}

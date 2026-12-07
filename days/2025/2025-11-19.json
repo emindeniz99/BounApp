@@ -1,0 +1,224 @@
+{
+ "date": "2025-11-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/firin-baget",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/incirli-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kis-corba",
+    "legacy:ana-yemekler/pureli-rosto-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-kuskus",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kis-corba": {
+   "name": "Kış Çorba",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa",
+    "Havuç",
+    "Kereviz",
+    "Ispanak",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Kırmızı Toz Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-rosto-kofte": {
+   "name": "Püreli Rosto Köfte",
+   "category": "main",
+   "kcal": 460,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre",
+    "Domates",
+    "Ekmek",
+    "Soğan",
+    "Yeşil Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-kuskus": {
+   "name": "Sebzeli Kuskus",
+   "category": "side",
+   "ingredients": [
+    "Kuskus",
+    "Havuç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/firin-baget": {
+   "name": "Fırın Baget",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Sıvıyağ",
+    "Lor Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/incirli-muhallebi": {
+   "name": "İncirli Muhallebi",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi": {
+   "name": "Bulgurlu Pazı Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Aşurelik Buğday",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

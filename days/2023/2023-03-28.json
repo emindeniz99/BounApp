@@ -1,0 +1,221 @@
+{
+ "date": "2023-03-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/cin-usulu-sebzeli-tavuk",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "name:bugdayli-pazi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/patlican-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/kirmizi-pancar-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/patlican-kebabi": {
+   "name": "Patlıcan Kebabı",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "soğan 10 gr",
+    "Patlıcan 140 gr",
+    "Çarliston Biber 15 gr",
+    "Domates 20 gr",
+    "Sarımsak 0.1 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Kırmızı Biber 2 gr",
+    "Kekik 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/kirmizi-pancar-salata": {
+   "name": "Kırmızı Pancar Salata",
+   "category": "extra",
+   "kcal": 123,
+   "ingredients": [
+    "Kırmızı Pancar 60 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 40 gr",
+    "Limon Suyu 5 gr",
+    "Sirke 4 gr",
+    "Göbek 20 gr",
+    "Zeytinyağı 5 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-yemegi": {
+   "name": "Patlıcan Yemeği",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Soğan 20 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 20 gr",
+    "Salça 5 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Patlıcan 150 gr",
+    "Domates 20 gr"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/cin-usulu-sebzeli-tavuk": {
+   "name": "Çin Usulü Sebzeli Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Petibör Biküvi 70 gr",
+    "Süt 35 gr",
+    "Şeker 20 gr",
+    "Kakao 6 gr",
+    "Margarin 8 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:bugdayli-pazi": {
+   "name": "Buğdaylı Pazı",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Yoğurt 60 gr ( isteğe bağlı )",
+    "soğan 10 gr",
+    "Buğday 3 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  }
+ }
+}

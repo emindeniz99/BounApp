@@ -1,0 +1,216 @@
+{
+ "date": "2022-05-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/firin-baget",
+    "legacy:yardimci-yemekler/domatesli-makarna",
+    "legacy:yardimci-yemekler/sehriyeli-pilav",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Patates",
+    "maydanoz",
+    "Nane",
+    "Tuz",
+    "Un",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:ana-yemekler/firin-baget": {
+   "name": "Fırın Baget",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Tavuk But 280 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "soğan 10 gr",
+    "Patates 80 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-makarna": {
+   "name": "Domatesli Makarna",
+   "category": "side",
+   "kcal": 178,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1gr",
+    "Karabiber 1 gr",
+    "Domates 15 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pilav": {
+   "name": "Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 334,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr"
+   ]
+  }
+ }
+}

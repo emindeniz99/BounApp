@@ -1,0 +1,204 @@
+{
+ "date": "2019-11-14",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/sebzeli-tavuk-sarma",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/sahan-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:vejetaryenvegan/zykereviz",
+    "legacy:secmeliler/cevizli-baklava-0",
+    "legacy:secmeliler/mandalina",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-tavuk-sarma": {
+   "name": "Sebzeli Tavuk Sarma",
+   "category": "main",
+   "kcal": 435,
+   "ingredients": [
+    "Tavuk Bonfile 200 gr",
+    "Bezelye 10 gr",
+    "Patates 120 gr",
+    "soğan 10 gr",
+    "Salça 4 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Kabak 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sahan-kofte": {
+   "name": "Sahan Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Çarliston Biber",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/cevizli-baklava-0": {
+   "name": "Cevizli Baklava",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mandalina": {
+   "name": "Mandalina",
+   "category": "extra",
+   "kcal": 50
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur Köftelik",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Nane",
+    "Maydanoz"
+   ]
+  }
+ }
+}

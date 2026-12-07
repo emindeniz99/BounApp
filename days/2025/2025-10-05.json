@@ -1,0 +1,229 @@
+{
+ "date": "2025-10-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/meksika-soslu-kofte",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/misirli-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/balli-balim-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/fellah-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/firin-tavuk-0",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:secmeliler/humus",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/firin-tavuk-0": {
+   "name": "Fırın Tavuk But",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Nohut",
+    "Sıvıyağ",
+    "Tahin",
+    "Limon Soyu",
+    "Kimyon",
+    "Maydanoz",
+    "Dereotu",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/meksika-soslu-kofte": {
+   "name": "Meksika Soslu Köfte",
+   "category": "main",
+   "kcal": 452,
+   "ingredients": [
+    "Dana Eti",
+    "Galeta Unu",
+    "Domates",
+    "Kuru Soğan",
+    "Süt",
+    "Kırmızı Kapya Biber",
+    "Şili Biber",
+    "Un",
+    "Maydanoz",
+    "Yumurta",
+    "Karabiber",
+    "Acı Tozbiber",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/misirli-salata": {
+   "name": "Mısırlı Salata",
+   "category": "extra",
+   "kcal": 94,
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ]
+  },
+  "legacy:secmeliler/balli-balim-tatlisi": {
+   "name": "Ballı Balım Tatlısı",
+   "category": "extra",
+   "kcal": 520,
+   "ingredients": [
+    "Un",
+    "Şeker",
+    "Sıvıyağ",
+    "Pudra Şekeri",
+    "Nişasta",
+    "İrmik",
+    "badem",
+    "Kakao",
+    "Vanilya",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/fellah-kofte": {
+   "name": "Fellah Köfte",
+   "category": "main",
+   "kcal": 310,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Domates",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

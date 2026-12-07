@@ -1,0 +1,216 @@
+{
+ "date": "2025-07-29",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/etli-guvec",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/rosto-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-eriste",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/coban-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/rosto-kofte": {
+   "name": "Rosto Köfte",
+   "category": "main",
+   "kcal": 296,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Galeta Unu",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Un",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-eriste": {
+   "name": "Sebzeli Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Domates",
+    "Bezelye",
+    "Havuç",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/etli-guvec": {
+   "name": "Etli Güveç",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti",
+    "Taze Fasulye",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-sebze-sote": {
+   "name": "Nohutlu Sebze Sote",
+   "category": "main"
+  }
+ }
+}

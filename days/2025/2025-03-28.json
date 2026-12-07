@@ -1,0 +1,201 @@
+{
+ "date": "2025-03-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/et-doner-kuzu-incik",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/profiterol",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-misket-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar",
+    "Brokoli",
+    "Bezelye",
+    "Kabak",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Yumurta",
+    "Soğan",
+    "Yoğurt",
+    "Tuz",
+    "Kimyon",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Ekmek"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz."
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner-kuzu-incik": {
+   "name": "Et Döner - Kuzu İncik",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/profiterol": {
+   "name": "Profiterol",
+   "category": "extra",
+   "kcal": 334,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Bitter Çikolata",
+    "Pralin",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-misket-kofte": {
+   "name": "Vegan Misket Köfte",
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "date": "2025-01-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/pilic-roti",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/tahinli-muhallebi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/taze-fasulye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Taze Fasulye",
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tahinli-muhallebi": {
+   "name": "Tahinli Muhallebi",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Tahin",
+    "Nişasta"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/taze-fasulye-yemegi": {
+   "name": "Taze Fasulye Yemeği",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-roti": {
+   "name": "Piliç Roti",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "date": "2025-03-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/etli-bezelye-yemegi",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bezelye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/firin-tavuk-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/incirli-muhallebi",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/firin-tavuk-0": {
+   "name": "Fırın Tavuk But",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/incirli-muhallebi": {
+   "name": "İncirli Muhallebi",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar",
+    "Süt",
+    "Un",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-bezelye-yemegi": {
+   "name": "Etli Bezelye Yemeği",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Bezelye",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Sıvıyağ",
+    "Lor Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/bezelye-yemegi": {
+   "name": "Bezelye Yemeği",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Bezelye",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

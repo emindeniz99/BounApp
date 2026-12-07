@@ -1,0 +1,176 @@
+{
+ "date": "2025-03-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/maydonozlu-sehriye-corba",
+    "legacy:ana-yemekler/palamut",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zy-barbunya-pilaki",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/tahin-helva",
+    "legacy:secmeliler/misirli-yesil-salata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/brokoli-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/etli-sebze-turlu",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/kuskus-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/hayrabolu-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/etli-sebze-turlu": {
+   "name": "Etli Sebze Türlü",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/kuskus-salata": {
+   "name": "Kuskus Salata",
+   "category": "extra",
+   "kcal": 195,
+   "ingredients": [
+    "Kuskus Makarna",
+    "Yeşil Soğan",
+    "Sıvıyağ",
+    "Kapya Biber",
+    "Limon",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/hayrabolu-tatlisi": {
+   "name": "Hayrabolu Tatlısı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı",
+    "Şeker",
+    "ceviz",
+    "Tahin"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  },
+  "legacy:corbalar/maydonozlu-sehriye-corba": {
+   "name": "Maydonozlu Şehriye Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/palamut": {
+   "name": "Palamut",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-barbunya-pilaki": {
+   "name": "Zy. Barbunya Pilaki",
+   "category": "side",
+   "kcal": 193
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/tahin-helva": {
+   "name": "Tahin Helva",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/brokoli-yemegi": {
+   "name": "Brokoli Yemeği",
+   "category": "main",
+   "kcal": 141,
+   "ingredients": [
+    "Brokoli",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Tuz"
+   ]
+  }
+ }
+}

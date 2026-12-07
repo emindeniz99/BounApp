@@ -1,0 +1,204 @@
+{
+ "date": "2025-06-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/yaz-turlusu",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/mercimekli-kuskus-salatasi",
+    "legacy:secmeliler/kayisi",
+    "legacy:secmeliler/hayrabolu-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/kabak-begendili-et-sote",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/baklava",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-et-sote": {
+   "name": "Kabak Beğendili Et Sote",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Soğan",
+    "Kabak",
+    "Salça",
+    "Domates",
+    "Çarliston Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": {
+   "name": "Nohutlu Kabak Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Yoğurt",
+    "Kuru Fasulye",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Mısır",
+    "Nane",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/yaz-turlusu": {
+   "name": "Yaz Türlüsü",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/mercimekli-kuskus-salatasi": {
+   "name": "Mercimekli Kuskus Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kayisi": {
+   "name": "Kayısı",
+   "category": "extra",
+   "kcal": 48
+  },
+  "legacy:secmeliler/hayrabolu-tatlisi": {
+   "name": "Hayrabolu Tatlısı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı",
+    "Şeker",
+    "ceviz",
+    "Tahin"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Çarliston Biber",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

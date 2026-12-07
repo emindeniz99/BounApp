@@ -1,0 +1,232 @@
+{
+ "date": "2025-06-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/meksika-usulu-tavuk",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/cheesecake",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-burger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/kabak-begendili-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kofte": {
+   "name": "Kabak Beğendili Köfte",
+   "category": "main",
+   "kcal": 365,
+   "ingredients": [
+    "Dana Eti",
+    "Kabak",
+    "Süt",
+    "Soğan",
+    "Salça",
+    "Kaşar",
+    "Karabiber",
+    "Pulbiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/meksika-usulu-tavuk": {
+   "name": "Meksika Usulü Tavuk",
+   "category": "main",
+   "ingredients": [
+    "Tavuk But",
+    "Püre Patates",
+    "Süt",
+    "Meksika Biber",
+    "Domates Salçası",
+    "Un",
+    "Domates",
+    "Soğan",
+    "Kapya",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cheesecake": {
+   "name": "Cheesecake",
+   "category": "extra",
+   "ingredients": [
+    "Labne Peynir",
+    "Jöle",
+    "Toz Şeker",
+    "Bisküvi",
+    "Tereyağı",
+    "Krema",
+    "Yoğurt",
+    "Nişasta",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-burger": {
+   "name": "Vegan Burger",
+   "category": "main"
+  }
+ }
+}

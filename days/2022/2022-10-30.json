@@ -1,0 +1,229 @@
+{
+ "date": "2022-10-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:yardimci-yemekler/zytaze-fasulye",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/soslu-mitite-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/mercimek-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Nohut 5 gr",
+    "Yeşil Mercimek 5 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1.1",
+    "Erişte 5 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-mitite-kofte": {
+   "name": "Soslu Mitite Köfte",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Salça 8 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Patates 100 gr",
+    "Sarımsak 1 gr",
+    "Ekmek 15 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Sıvıyağ 10 gr",
+    "Kuru Soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Pulbiber 1 gr",
+    "Biber 10 gr",
+    "Tuz 1 gr",
+    "Sarımsak 0.5 gr",
+    "Kırmızı Şerit Biber 15 gr."
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek  25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Mantı 100 gr",
+    "Yoğurt 90 gr",
+    "Sıvıyağ 10 gr",
+    "Toz Biber 0.300 gr",
+    "Pulbiber 0.200g r",
+    "Nane 0.300 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Ayçiçek Yağı 15 gr",
+    "Tuz 2 gr",
+    "Yoğurt 60 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "side",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye 130 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Zeytinyağı 10 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak": {
+   "name": "Nohutlu Kabak",
+   "category": "main",
+   "kcal": 167,
+   "ingredients": [
+    "Kabak 120 gr",
+    "Nohut 30 gr",
+    "Salça 8 gr",
+    "Domates 3 gr",
+    "Dereotu 2 gr",
+    "Soğan 2 gr",
+    "Nane 0.5 gr",
+    "Yağ 5 gr",
+    "Un 5 gr."
+   ]
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "date": "2024-07-06",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/cordon-bleu",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/mozaik-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/arpa-sehriye-pilavi",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/coban-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Domates Salçası 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Arpa Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Dana Kıyma",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Havuç",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriye-pilavi": {
+   "name": "Arpa Şehriye Pilavı",
+   "category": "side",
+   "kcal": 405,
+   "ingredients": [
+    "Arpa Şehriye 60 gr",
+    "Domates 5 gr",
+    "Çarliston 3 gr",
+    "Tuz 1 gr",
+    "Ayçiçek Yağ 13 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 60 gr",
+    "Salatalık 30 gr",
+    "Çarliston 5 gr",
+    "Tuz 1 gr",
+    "Limon Suyu 5 gr",
+    "Zeytinyağı 3 gr",
+    "Soğan 30 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-ispanak-yemegi": {
+   "name": "Nohutlu Ispanak Yemeği",
+   "category": "main",
+   "ingredients": [
+    "Ispanak 150 gr",
+    "Nohut 10 gr",
+    "Salça 7 gr",
+    "Sıvıyağ 7 gr",
+    "Kuru Soğan 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 7 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/cordon-bleu": {
+   "name": "Cordon Bleu",
+   "category": "main",
+   "kcal": 391,
+   "ingredients": [
+    "Tavuk Bonfile 100 gr",
+    "Sıvıyağ 15 gr",
+    "Galeta Unu 15 gr",
+    "Kaşar 7 gr",
+    "Salam 5 gr",
+    "Yumurta 1/2 ad",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kaşar Peyniri 5 gr",
+    "Yumurta 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör 80 gr",
+    "Kakao 2 gr",
+    "Ayçiçek Yağ 12 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak 200 gr",
+    "Salça 5 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 7 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Dereotu 1/20 demet",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

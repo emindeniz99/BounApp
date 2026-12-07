@@ -1,0 +1,215 @@
+{
+ "date": "2022-08-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/orbit-fasulye",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zymantar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk-sote",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/meyve-suyu",
+    "legacy:secmeliler/kuskus-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Buğday 10 gr",
+    "Nohut 5 gr",
+    "Yoğurt 100 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk-sote": {
+   "name": "Köri Soslu Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Eti",
+    "Patates",
+    "soğan",
+    "Çarliston Biber",
+    "Köri",
+    "Sıvıyağ",
+    "Tuz",
+    "Un",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Domates 15 gr",
+    "Biber 15 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kuskus-salata": {
+   "name": "Kuskus Salata",
+   "category": "extra",
+   "kcal": 195,
+   "ingredients": [
+    "Kuskus Makarna 40 gr",
+    "Yeşil Soğan 7 gr",
+    "Maydanoz 1/40 gr",
+    "Zeytinyağı 10 gr",
+    "Tuz 00",
+    "Kapya Biberi 5 gr",
+    "Limon 4 gr."
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak": {
+   "name": "Nohutlu Kabak",
+   "category": "main",
+   "kcal": 167,
+   "ingredients": [
+    "Kabak 120 gr",
+    "Nohut 30 gr",
+    "Salça 8 gr",
+    "Domates 3 gr",
+    "Dereotu 2 gr",
+    "Soğan 2 gr",
+    "Nane 0.5 gr",
+    "Yağ 5 gr",
+    "Un 5 gr."
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Salça 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Yıldız Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Mantı 100 gr",
+    "Yoğurt 90 gr",
+    "Sıvıyağ 10 gr",
+    "Toz Biber 0.300 gr",
+    "Pulbiber 0.200g r",
+    "Nane 0.300 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/orbit-fasulye": {
+   "name": "Orbit Fasulye",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Ayçiçek Yağı 15 gr",
+    "Tuz 2 gr",
+    "Yoğurt 60 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/zymantar": {
+   "name": "Zy.Mantar",
+   "category": "main",
+   "kcal": 163,
+   "ingredients": [
+    "Mantar 220 gr",
+    "Domates 7 gr",
+    "Zeytinyağı 10 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/20 demet",
+    "Şeker 0.1 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "date": "2019-05-29",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/tas-kebabi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/sehriyeli-pilav",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/baklava"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Çarliston",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Sirke",
+    "Şeker",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/tas-kebabi": {
+   "name": "Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pilav": {
+   "name": "Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 334,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

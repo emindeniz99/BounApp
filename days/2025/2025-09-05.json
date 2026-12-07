@@ -1,0 +1,107 @@
+{
+ "date": "2025-09-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/iskender",
+    "legacy:yardimci-yemekler/zy-sarma",
+    "legacy:yardimci-yemekler/firinlanmis-sebze-garnitur",
+    "legacy:secmeliler/visne-komposto",
+    "legacy:secmeliler/tiramisu",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-lazanya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/iskender": {
+   "name": "İskender",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Pide",
+    "Yoğurt",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-sarma": {
+   "name": "Zy. Sarma",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/firinlanmis-sebze-garnitur": {
+   "name": "Fırınlanmış Sebze Garnitür",
+   "category": "side"
+  },
+  "legacy:secmeliler/visne-komposto": {
+   "name": "Vişne Komposto",
+   "category": "extra",
+   "ingredients": [
+    "Donuk Vişne",
+    "Şeker",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebzeli-lazanya": {
+   "name": "Sebzeli Lazanya",
+   "category": "main"
+  }
+ }
+}

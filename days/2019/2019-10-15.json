@@ -1,0 +1,221 @@
+{
+ "date": "2019-10-15",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/sandal-sefasi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/tursu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/sulu-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kakaolu-puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-kizartma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sandal-sefasi": {
+   "name": "Sandal Sefası",
+   "category": "main",
+   "kcal": 154,
+   "ingredients": [
+    "Kabak 150 gr",
+    "Dana Eti 80 gr",
+    "Domates 5 gr",
+    "Un 7 gr",
+    "Süt 20 gr",
+    "Kaşar 5 gr",
+    "Kuru Soğan 5 gr",
+    "Karabiber 0.1 gr",
+    "Çarliston Biber 4 gr",
+    "Pulbiber 0.1 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 7 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/sulu-kofte": {
+   "name": "Sulu Köfte",
+   "category": "main",
+   "kcal": 320,
+   "ingredients": [
+    "Dana Kıyma",
+    "Domates",
+    "Çarliston",
+    "Galeta Unu",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Un",
+    "Maydanoz",
+    "Tuz",
+    "Kimyon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/kakaolu-puding": {
+   "name": "Kakaolu Puding",
+   "category": "extra",
+   "kcal": 270
+  },
+  "legacy:vejetaryenvegan/karnabahar-kizartma": {
+   "name": "Karnabahar Kızartma",
+   "category": "main",
+   "kcal": 101,
+   "ingredients": [
+    "Karnabahar 150 gr",
+    "Yumurta 1/10 gr",
+    "Un 7 gr",
+    "Sıvıyağ 10 gr",
+    "Yoğurt 50 gr",
+    "Dereotu 1/25 demet",
+    "Pulbiber 0.1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "date": "2025-07-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tavuk-suyu-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/zyyaprak-sarma",
+    "legacy:yardimci-yemekler/saksuka",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/amerikan-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-burger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/mitite-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/iki-renkli-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/mitite-kofte": {
+   "name": "Mitite Köfte",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Galeta Unu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta",
+    "Karabiber",
+    "Pulbiber",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Çarliston Biber",
+    "Kuru Soğan",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/iki-renkli-muhallebi": {
+   "name": "İki Renkli Muhallebi",
+   "category": "extra",
+   "kcal": 115
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tavuk-suyu-corba": {
+   "name": "Tavuk Suyu Çorba",
+   "category": "soup",
+   "kcal": 132,
+   "ingredients": [
+    "Bütün Tavuk",
+    "Un",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyyaprak-sarma": {
+   "name": "Zy.Yaprak Sarma",
+   "category": "side",
+   "kcal": 192,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Zeytinyağı",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/saksuka": {
+   "name": "Şakşuka",
+   "category": "side",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Biber",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Sirke",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/amerikan-salata": {
+   "name": "Amerikan Salata",
+   "category": "extra",
+   "kcal": 152,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Bezelye",
+    "Maydanoz",
+    "Havuç",
+    "Kornişon Turşu",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-burger": {
+   "name": "Vegan Burger",
+   "category": "main"
+  }
+ }
+}

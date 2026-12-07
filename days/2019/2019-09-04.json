@@ -1,0 +1,127 @@
+{
+ "date": "2019-09-04",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/hayrabolu-tatli",
+    "legacy:secmeliler/erik"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zydolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Kaşar",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Tuz",
+    "Kimyon",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/hayrabolu-tatli": {
+   "name": "Hayrabolu Tatlı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı 50 gr",
+    "Şeker 35 gr",
+    "Ceviz 7 gr",
+    "Tahin 7 gr."
+   ]
+  },
+  "legacy:secmeliler/erik": {
+   "name": "Erik",
+   "category": "extra",
+   "kcal": 47
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "kcal": 273,
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Nane"
+   ]
+  }
+ }
+}

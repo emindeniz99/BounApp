@@ -1,0 +1,203 @@
+{
+ "date": "2025-03-31",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/tavuk-fajita",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kereviz-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/etli-karisik-dolma",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/misirli-yesil-salata-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-kuru-patlican-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/etli-karisik-dolma": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Dolmalık Biber 30 gr",
+    "Kuru Patlıcan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-kuru-patlican-dolma": {
+   "name": "Zy. Kuru Patlıcan Dolma",
+   "category": "main"
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-fajita": {
+   "name": "Tavuk Fajita",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Tavuk Fileto",
+    "Patates",
+    "Soğan",
+    "Kırmızı Kapya Biber",
+    "Çarliston Biber",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/puding": {
+   "name": "Puding",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kereviz-yemegi": {
+   "name": "Kereviz Yemeği",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Zeytinyağı",
+    "Limon",
+    "Un",
+    "Toz Şeker",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  }
+ }
+}

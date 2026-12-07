@@ -1,0 +1,223 @@
+{
+ "date": "2019-11-16",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "name:naneli-yogurt-corba",
+    "legacy:ana-yemekler/tavuk-sote",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/elma",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "name:bugdayli-pazi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/sebzeli-kebap",
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/muzlu-puding",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "name:naneli-yogurt-corba": {
+   "name": "Naneli Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 154,
+   "ingredients": [
+    "Yoğurt",
+    "Aşurelik  Buğday",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sote": {
+   "name": "Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Göğüs Fleto 140 gr",
+    "Patates 60 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 0.1 gr",
+    "Salça 5 gr",
+    "Ayçiçek Yağı 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/elma": {
+   "name": "Elma",
+   "category": "extra",
+   "kcal": 85
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "name:bugdayli-pazi": {
+   "name": "Buğdaylı Pazı",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Yoğurt 60 gr ( isteğe bağlı )",
+    "soğan 10 gr",
+    "Buğday 3 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-kebap": {
+   "name": "Sebzeli Kebap",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Eti",
+    "Patlıcan",
+    "Bezelye",
+    "Sıvıyağ",
+    "Kabak",
+    "Domates",
+    "Havuç",
+    "Salça",
+    "Çarliston Biber",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "side",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/muzlu-puding": {
+   "name": "Muzlu Puding",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Muzlu Puding",
+    "Şeker",
+    "Nişasta"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

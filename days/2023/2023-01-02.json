@@ -1,0 +1,232 @@
+{
+ "date": "2023-01-02",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/cevizli-kadayif",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zykereviz"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/orman-kebabi",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/kirmizi-lahana-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "name:bugdayli-pazi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/orman-kebabi": {
+   "name": "Orman Kebabı",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti 150 gr",
+    "Patates 15 gr",
+    "Bezelye 10 gr",
+    "Havuç 15 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr",
+    "soğan 10 gr",
+    "Sarımsak 3 gr",
+    "Un 3 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Defne Yaprağı 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Havuç 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Domates 15 gr",
+    "Biber 15 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/kirmizi-lahana-salata": {
+   "name": "Kırmızı Lahana Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:bugdayli-pazi": {
+   "name": "Buğdaylı Pazı",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Yoğurt 60 gr ( isteğe bağlı )",
+    "soğan 10 gr",
+    "Buğday 3 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti Kıyma 130 gr",
+    "Yumurta 0.1",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte Makarna 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Şerit Biber 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Kadayıf 35 gr",
+    "Sıvıyağ 1 gr",
+    "Şeker 70 gr",
+    "Ceviz 10 gr",
+    "Su 30 gr",
+    "Limon 0.1 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz 180 gr",
+    "Patates 20 gr",
+    "Un 1 gr",
+    "Havuç 20 gr",
+    "Bezelye 20 gr",
+    "Zeytinyağı 20 gr",
+    "Limon 25 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Dereotu 1/40 demet"
+   ]
+  }
+ }
+}

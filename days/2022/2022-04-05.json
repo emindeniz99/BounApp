@@ -1,0 +1,233 @@
+{
+ "date": "2022-04-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/tas-kebabi",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/humus"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/tavuk-sarma",
+    "legacy:yardimci-yemekler/zybarbunya",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kalburabasti",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/brokoli-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Patates",
+    "maydanoz",
+    "Nane",
+    "Tuz",
+    "Un",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sarma": {
+   "name": "Tavuk Sarma",
+   "category": "main",
+   "kcal": 333,
+   "ingredients": [
+    "Tavuk Eti",
+    "mantar",
+    "Patates",
+    "Bezelye",
+    "Pulbiber",
+    "Toz Biber",
+    "Kekik",
+    "Sıvıyağ",
+    "soğan",
+    "maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Zeytinyağı",
+    "Havuç",
+    "Patates",
+    "soğan",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Limon",
+    "Maydanoz."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "pirinç",
+    "Tuz",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kalburabasti": {
+   "name": "Kalburabastı",
+   "category": "extra",
+   "kcal": 470,
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Margarin",
+    "Yumurta",
+    "İrmik",
+    "Yoğurt",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/brokoli-yemegi": {
+   "name": "Brokoli Yemeği",
+   "category": "main",
+   "kcal": 141,
+   "ingredients": [
+    "Brokoli",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 65,
+   "ingredients": [
+    "Yoğurt",
+    "Salça",
+    "İrmik",
+    "Sıvıyağ",
+    "Tuz."
+   ]
+  },
+  "legacy:ana-yemekler/tas-kebabi": {
+   "name": "Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Eti",
+    "soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Un",
+    "Salça",
+    "Domates",
+    "Çarliston Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Domates",
+    "Çarliston Biber",
+    "maydanoz"
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Nohut",
+    "Tahin",
+    "Limon",
+    "Kimyon",
+    "Tuz",
+    "Zeytinyağı"
+   ]
+  },
+  "legacy:vejetaryenvegan/bruksel-lahana": {
+   "name": "Brüksel Lahana",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahana",
+    "Havuç",
+    "soğan",
+    "Salça",
+    "Pulbiber",
+    "Karabiber",
+    "Zeytinyağı",
+    "Domates Tuz"
+   ]
+  }
+ }
+}

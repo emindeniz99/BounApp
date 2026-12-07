@@ -1,0 +1,249 @@
+{
+ "date": "2019-12-19",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/etli-barbunya",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/trilece",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-barbunya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "name:firinda-patates-kofte",
+    "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/karisik-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-barbunya": {
+   "name": "Etli Barbunya",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Barbunya",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Biber",
+    "Domates",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar",
+    "Beyaz Peynir",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-barbunya": {
+   "name": "Etsiz Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Havuç",
+    "Tuz",
+    "Şeker",
+    "Limon suyu",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "name:firinda-patates-kofte": {
+   "name": "Fırında Patates+Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi": {
+   "name": "Dereotlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 326,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Dereotu 1/25 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/karisik-salata": {
+   "name": "Karışık Salata",
+   "category": "extra",
+   "kcal": 17,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon Sosu",
+    "Zeytinyağı ."
+   ]
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

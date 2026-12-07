@@ -1,0 +1,198 @@
+{
+ "date": "2023-03-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/zy-orbit-fasulye",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vejeteryan-manti"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk-sote",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 1 gr",
+    "Tuz 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk-sote": {
+   "name": "Köri Soslu Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Eti",
+    "Patates",
+    "soğan",
+    "Çarliston Biber",
+    "Köri",
+    "Sıvıyağ",
+    "Tuz",
+    "Un",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Mantı 100 gr",
+    "Yoğurt 90 gr",
+    "Sıvıyağ 10 gr",
+    "Toz Biber 0.300 gr",
+    "Pulbiber 0.200g r",
+    "Nane 0.300 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Kapya",
+    "Tuz",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Ayçiçek Yağı 15 gr",
+    "Tuz 2 gr",
+    "Yoğurt 60 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/vejeteryan-manti": {
+   "name": "Vejeteryan Mantı",
+   "category": "main"
+  }
+ }
+}

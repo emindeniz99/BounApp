@@ -1,0 +1,223 @@
+{
+ "date": "2019-11-20",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/hasanpasa-kofte",
+    "legacy:vejetaryenvegan/zy-taze-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sutlu-irmik-tatli-0",
+    "legacy:secmeliler/armut"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/arpa-sehriye-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/mercimek-salata",
+    "legacy:secmeliler/mandalina"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kapuska"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/hasanpasa-kofte": {
+   "name": "Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Kaşar",
+    "Galeta Unu",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Un",
+    "Tuz",
+    "Sarımsak",
+    "Kimyon",
+    "Maydanoz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "side",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sutlu-irmik-tatli-0": {
+   "name": "Sütlü İrmik Tatlı",
+   "category": "extra",
+   "kcal": 260,
+   "ingredients": [
+    "Süt 100 gr",
+    "İrmik 7gr",
+    "Nişasta 7 gr",
+    "Şeker 32 gr",
+    "Vanilya 1 gr",
+    "Kakao 5 gr."
+   ]
+  },
+  "legacy:secmeliler/armut": {
+   "name": "Armut",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/arpa-sehriye-corba": {
+   "name": "Arpa Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Arpa Şehriye",
+    "maydanoz",
+    "Tuz",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Karabiber",
+    "Limon."
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Sıvıyağ",
+    "Lor Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-salata": {
+   "name": "Mercimek Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mandalina": {
+   "name": "Mandalina",
+   "category": "extra",
+   "kcal": 50
+  },
+  "legacy:vejetaryenvegan/etsiz-kapuska": {
+   "name": "Etsiz Kapuska",
+   "category": "main",
+   "kcal": 118,
+   "ingredients": [
+    "Beyaz Lahana 200 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Pirinç 5 gr",
+    "Karabiber 1 gr"
+   ]
+  }
+ }
+}

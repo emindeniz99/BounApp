@@ -1,0 +1,199 @@
+{
+ "date": "2024-11-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/alinazik-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 10 gr",
+    "Salça 8 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/alinazik-kebabi": {
+   "name": "Alinazik Kebabı",
+   "category": "main",
+   "kcal": 495,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Patlıcan 50 gr",
+    "Dana Kuşbaşı 120 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 1 gr",
+    "Domates Salçası 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt 80 gr",
+    "Tuz 2 gr",
+    "Beyaz Lahana 60 gr",
+    "Mayonez 30 gr",
+    "Mısır 5 gr",
+    "Sarımsak 0"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-yemegi": {
+   "name": "Patlıcan Yemeği",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Soğan 20 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 20 gr",
+    "Salça 5 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Patlıcan 150 gr",
+    "Domates 20 gr"
+   ]
+  },
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar 10 gr",
+    "Bezelye 7 gr",
+    "Brokoli 10 gr",
+    "Kabak 5 gr",
+    "Nane 0.01 gr",
+    "Soğan 2 gr",
+    "Un 3 gr",
+    "Tuz 2 gr",
+    "Karabiber 0.01 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı 90 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohut-yemegi": {
+   "name": "Nohut Yemeği",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Soğan",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

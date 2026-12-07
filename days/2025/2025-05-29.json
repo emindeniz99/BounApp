@@ -1,0 +1,232 @@
+{
+ "date": "2025-05-29",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/iskender",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ice-tea-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-misket-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/supangle"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patlıcan",
+    "Patates",
+    "Kabak",
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Domates",
+    "Domates Salçası",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Maydanoz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": {
+   "name": "Nohutlu Kabak Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/iskender": {
+   "name": "İskender",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Pide",
+    "Yoğurt",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea-0": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-misket-kofte": {
+   "name": "Vegan Misket Köfte",
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "date": "2025-06-21",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/karisik-dolma",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/dondurma",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zykarisik-dolma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/barbunya-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur": {
+   "name": "Sebzeli Bulgur",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/barbunya-yemegi": {
+   "name": "Barbunya Yemeği",
+   "category": "main",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Havuç",
+    "Salça",
+    "Tuz",
+    "Şeker"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-dolma": {
+   "name": "Karışık Dolma",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Kuru Patlıcan",
+    "Kuru Biber Dolmalık",
+    "Pirinç",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Dereotu",
+    "Maydanoz",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/zykarisik-dolma": {
+   "name": "Zy.Karışık Dolma",
+   "category": "main"
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "date": "2026-07-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/minestrone-corba",
+    "legacy:ana-yemekler/garniturlu-hasanpasa-kofte",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/akdeniz-salata",
+    "legacy:secmeliler/cikolatali-meyve-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyorbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk": {
+   "name": "Köri Soslu Tavuk",
+   "category": "main",
+   "kcal": 210,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Krema",
+    "Çarliston",
+    "Kapya",
+    "Kuru Soğan",
+    "Köri",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyorbit-fasulye": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 140 gr",
+    "Domates 10 gr",
+    "soğan 10 gr",
+    "Zeytinyağı 10 gr",
+    "Şeker 1 gr",
+    "Tuz 1 gr",
+    "Kapya 5 gr",
+    "Limon suyu 2 gr"
+   ]
+  },
+  "legacy:corbalar/minestrone-corba": {
+   "name": "Minestrone Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Kabak",
+    "Havuç",
+    "Ispanak",
+    "Sıvıyağ",
+    "Patates",
+    "Erişte",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/garniturlu-hasanpasa-kofte": {
+   "name": "Garnitürlü Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 510,
+   "ingredients": [
+    "Dana Eti",
+    "Ekmek",
+    "Süt",
+    "Patates",
+    "Yumurta",
+    "Salça",
+    "Sıvıyağ",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Maydanoz",
+    "Kimyon",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Pirinç",
+    "Tuz",
+    "Sıvıyağ",
+    "Limon suyu"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  }
+ }
+}

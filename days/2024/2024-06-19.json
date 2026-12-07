@@ -1,0 +1,209 @@
+{
+ "date": "2024-06-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefim-corba",
+    "legacy:ana-yemekler/kekikli-pilic-kavurma",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/makarna",
+    "legacy:secmeliler/meyveli-soda",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/tavuk-gogsu"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/karniyarik",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/tulumba-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 5 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 0",
+    "Un 3 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/karniyarik": {
+   "name": "Karnıyarık",
+   "category": "main",
+   "kcal": 475,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patlıcan 160 gr",
+    "Soğan 20 gr",
+    "Çarliston15 gr",
+    "Domates 20 gr",
+    "Maydanoz 1 gr",
+    "Domates Salça 5 gr",
+    "Ayçiçek Yağ 20 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur 55 gr",
+    "Domates 10 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 7 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Çarliston Biber 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr",
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tulumba-tatlisi": {
+   "name": "Tulumba Tatlısı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt 50 gr",
+    "Soğan 20 gr",
+    "Taze Soğan 30 gr",
+    "Dereotu 1 gr",
+    "Zeytinyağı 15 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:corbalar/sefim-corba": {
+   "name": "Şefim Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/kekikli-pilic-kavurma": {
+   "name": "Kekikli Piliç Kavurma",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 303,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna": {
+   "name": "Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 60 gr",
+    "Salatalık 30 gr",
+    "Çarliston 5 gr",
+    "Tuz 1 gr",
+    "Limon Suyu 5 gr",
+    "Zeytinyağı 3 gr",
+    "Soğan 30 gr"
+   ]
+  },
+  "legacy:secmeliler/tavuk-gogsu": {
+   "name": "Tavuk Göğsü",
+   "category": "extra",
+   "kcal": 275,
+   "ingredients": [
+    "Süt 80 gr",
+    "Su 20 gr",
+    "Şeker 13 gr",
+    "Pirinç Unu 10 gr",
+    "Mısır Nişastası 10 gr",
+    "Tavuk Göğüs Eti 1 gr",
+    "Tuz 0.2 gr",
+    "Tarçın 1 gr."
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Un 5 gr",
+    "Galeta Unu 12 gr",
+    "Ayçiçek Yağı 20 gr",
+    "Tuz 1 gr",
+    "Nohut 50 gr",
+    "Karabiber 1 gr",
+    "Dereotu 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr",
+    "Göbek 20 gr"
+   ]
+  }
+ }
+}

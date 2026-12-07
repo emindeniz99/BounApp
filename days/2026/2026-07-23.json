@@ -1,0 +1,164 @@
+{
+ "date": "2026-07-23",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/tavuklu-sezar-salata",
+    "legacy:yardimci-yemekler/korili-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/falafelli-akdeniz-salata"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/kabak-begendili-kofte",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/bulbul-yuvasi-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kofte": {
+   "name": "Kabak Beğendili Köfte",
+   "category": "main",
+   "kcal": 365,
+   "ingredients": [
+    "Dana Eti",
+    "Kabak",
+    "Süt",
+    "Soğan",
+    "Salça",
+    "Kaşar",
+    "Karabiber",
+    "Pulbiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/bulbul-yuvasi-0": {
+   "name": "Bülbül Yuvası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Yoğurt",
+    "Buğday",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tavuklu-sezar-salata": {
+   "name": "Tavuklu Sezar Salata",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/korili-makarna": {
+   "name": "Körili Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/falafelli-akdeniz-salata": {
+   "name": "Falafelli Akdeniz Salata",
+   "category": "main"
+  }
+ }
+}

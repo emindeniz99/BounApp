@@ -1,0 +1,196 @@
+{
+ "date": "2020-03-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/orman-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/elma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-yemegi-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/orman-kebabi": {
+   "name": "Orman Kebabı",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 10 gr",
+    "Bezelye 10 gr",
+    "Havuç 15 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr",
+    "soğan 10 gr",
+    "Sarımsak 3 gr",
+    "Un 3 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Defne Yaprağı 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul 60 gr",
+    "Havuç 20 gr",
+    "Kırmızı Lahana 20 gr",
+    "Maydanoz 1/10 demet",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/elma": {
+   "name": "Elma",
+   "category": "extra",
+   "kcal": 85
+  },
+  "legacy:vejetaryenvegan/sebze-yemegi-0": {
+   "name": "Sebze Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 389,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Nohut 60 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 85,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut 60 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "date": "2025-08-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/visneli-brownie"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/patates-salata"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/karisik-kizartma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kıyma",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Ceviz İçi",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "side",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "main",
+   "kcal": 360,
+   "ingredients": [
+    "Çarliston",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/visneli-brownie": {
+   "name": "Vişneli Brownie",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Süt",
+    "Sıvıyağ",
+    "Sıvı Krema",
+    "Kabartma Tozu",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar",
+    "Süt",
+    "Un",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

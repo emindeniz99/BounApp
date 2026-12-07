@@ -1,0 +1,242 @@
+{
+ "date": "2019-11-21",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/etli-nohut",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/sobiyet",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/firin-hindi",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:yardimci-yemekler/mantar-soslu-makarna",
+    "legacy:secmeliler/humus",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-bezelye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Sıvıyağ",
+    "Tel Şehriye",
+    "Domates",
+    "Domates Salçası",
+    "Çarliston Biber",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-nohut": {
+   "name": "Etli Nohut",
+   "category": "main",
+   "kcal": 317,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Nohut",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/sobiyet": {
+   "name": "Şöbiyet",
+   "category": "extra",
+   "kcal": 492
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/firin-hindi": {
+   "name": "Fırın Hindi",
+   "category": "main",
+   "kcal": 205,
+   "ingredients": [
+    "Hindi Fileto",
+    "Patates",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Salça",
+    "Tuz",
+    "Köri",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Sarımsak",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mantar-soslu-makarna": {
+   "name": "Mantar Soslu Makarna",
+   "category": "side",
+   "kcal": 145,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Mantar",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Köri"
+   ]
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Nohut",
+    "Sıvıyağ",
+    "Tahin",
+    "Limon Soyu",
+    "Kimyon",
+    "Maydanoz",
+    "Dereotu",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-bezelye": {
+   "name": "Etsiz Bezelye",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "date": "2025-11-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/salcali-bugday-corbasi",
+    "legacy:ana-yemekler/karisik-izgara",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:yardimci-yemekler/fasulye-diblesi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mor-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/fellah-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-ezogelin-corba",
+    "legacy:ana-yemekler/etli-barbunya",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/sekerpare",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/tursu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/barbunya-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-ezogelin-corba": {
+   "name": "Krutonlu Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber",
+    "Kroton Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/etli-barbunya": {
+   "name": "Etli Barbunya",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Barbunya",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Biber",
+    "Domates",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/sekerpare": {
+   "name": "Şekerpare",
+   "category": "extra",
+   "kcal": 441,
+   "ingredients": [
+    "Şekerpare Kuru",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:vejetaryenvegan/barbunya-yemegi": {
+   "name": "Barbunya Yemeği",
+   "category": "main",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Havuç",
+    "Salça",
+    "Tuz",
+    "Şeker"
+   ]
+  },
+  "legacy:corbalar/salcali-bugday-corbasi": {
+   "name": "Salçalı Buğday Çorbası",
+   "category": "soup",
+   "kcal": 187,
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-izgara": {
+   "name": "Karışık Izgara",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Patates",
+    "Dana Kıyma",
+    "Kök Kanat",
+    "Ekmek",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Domates",
+    "Pulbiber",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Bezelye",
+    "Havuç",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/fasulye-diblesi": {
+   "name": "Fasulye Diblesi",
+   "category": "side"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/fellah-kofte": {
+   "name": "Fellah Köfte",
+   "category": "main",
+   "kcal": 310,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Domates",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

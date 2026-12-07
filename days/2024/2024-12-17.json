@@ -1,0 +1,214 @@
+{
+ "date": "2024-12-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/andaloz-corba",
+    "legacy:ana-yemekler/firin-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/elvankiz-corba",
+    "legacy:ana-yemekler/paneli-citir-tavuk",
+    "legacy:yardimci-yemekler/mantar-soslu-penne-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/elvankiz-corba": {
+   "name": "Elvankız Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Pirinç 3 gr",
+    "Havuç 5 gr",
+    "Tuz 1 gr",
+    "Pul biber 1 gr",
+    "Karabiber 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/paneli-citir-tavuk": {
+   "name": "Paneli Çıtır Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/mantar-soslu-penne-makarna": {
+   "name": "Mantar Soslu Penne Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur 40 gr",
+    "Biber Salçası 4 gr",
+    "Salça 5 gr",
+    "Soğan 3 gr",
+    "İsot 1.5 gr",
+    "Zeytinyağı 15 gr",
+    "Sarımsak 1 gr",
+    "Maydanoz 1/25 demet",
+    "Nar Ekşisi 20 gr",
+    "Limon 10 gr",
+    "Göbek Marul 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-kofte": {
+   "name": "Vegan köfte",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/andaloz-corba": {
+   "name": "Andaloz Çorba",
+   "category": "soup",
+   "kcal": 112,
+   "ingredients": [
+    "Pirinç 4 gr",
+    "Un 7 gr",
+    "Sıvıyağ 5 gr",
+    "Domates Salçası 20 gr",
+    "Tuz 2 gr",
+    "Kırmızı Toz Biber 0",
+    "soğan 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte": {
+   "name": "Fırın Köfte",
+   "category": "main",
+   "kcal": 596,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "soğan 10 gr",
+    "Ekmek 20 gr",
+    "Maydanoz 0",
+    "Ayçiçek Yağı 12 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Yumurta 0",
+    "Püre Patates ( 40 gr)"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Zeytinyağ 1",
+    "Ayçiçek Yağ 8",
+    "Şeker 1 gr",
+    "Havuç 20 gr",
+    "Dereotu 1 gr",
+    "Patates 20 gr",
+    "Bezelye 10 gr",
+    "Enginar 7-9 Kalibre 1 Adet",
+    "Limon Suyu 0"
+   ]
+  }
+ }
+}

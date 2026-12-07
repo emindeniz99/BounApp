@@ -1,0 +1,189 @@
+{
+ "date": "2026-05-30",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/havuc-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/zy-orbit-fasulye",
+    "legacy:yardimci-yemekler/zy-bruksel-lahana",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-dolma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/iskender",
+    "legacy:yardimci-yemekler/bulgur-pilavi-melek-pilavi",
+    "legacy:secmeliler/findikli-puding",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/akdeniz-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-misket-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/iskender": {
+   "name": "İskender",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Pide",
+    "Yoğurt",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi-melek-pilavi": {
+   "name": "Bulgur Pilavı. Melek Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/findikli-puding": {
+   "name": "Fındıklı Puding",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-misket-kofte": {
+   "name": "Vegan Misket Köfte",
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/havuc-corba": {
+   "name": "Havuç Çorba",
+   "category": "soup",
+   "kcal": 151,
+   "ingredients": [
+    "Havuç",
+    "Süt",
+    "Un",
+    "Sıvı Yağ",
+    "Sarımsak",
+    "Karabiber",
+    "Tuz",
+    "Dere Otu"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Kapya",
+    "Tuz",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-bruksel-lahana": {
+   "name": "Zy. Brüksel Lahana",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-dolma": {
+   "name": "Zy. Dolma",
+   "category": "main"
+  }
+ }
+}

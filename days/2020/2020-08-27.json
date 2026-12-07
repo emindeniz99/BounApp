@@ -1,0 +1,220 @@
+{
+ "date": "2020-08-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/murdum-erigi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/kiymali-mercimek",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/karpuz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 65,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Salça 5 gr",
+    "İrmik 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-mercimek": {
+   "name": "Kıymalı Mercimek",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "yumurta 4/1",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Patates 40 gr",
+    "Soğan 20 gr",
+    "maydanoz 1/8 demet",
+    "Karabiber 1"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/karpuz": {
+   "name": "Karpuz",
+   "category": "extra",
+   "kcal": 86
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Eti 170 gr",
+    "Kuzu Boşluk 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.5 gr",
+    "Yumurta 1/8",
+    "Süt 5 gr",
+    "soğan 5 gr",
+    "Sarımsak 1 gr",
+    "Garnitür 110 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side",
+   "kcal": 413,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Sıvıyağ 15 gr",
+    "Tarçın 0.1 gr",
+    "Soğan 4 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Kuş Üzümü 5 gr",
+    "Çam Fıstık 5 gr",
+    "Dereotu 1/1 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 1 gr",
+    "Bezelye 10 gr",
+    "Havuç 10 gr"
+   ]
+  },
+  "legacy:secmeliler/murdum-erigi": {
+   "name": "Mürdüm Eriği",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1 gr",
+    "Yoğurt 50 gr ( isteğe göre )",
+    "Nane 2 gr",
+    "Dereotu 2 gr"
+   ]
+  }
+ }
+}

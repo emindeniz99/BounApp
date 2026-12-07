@@ -1,0 +1,200 @@
+{
+ "date": "2026-02-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kereviz-corba",
+    "legacy:ana-yemekler/tavuk-tikka",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/kefir",
+    "legacy:secmeliler/muzlu-puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bamya-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-suzme-mercimek-corba",
+    "legacy:ana-yemekler/feslegen-soslu-kofte",
+    "legacy:yardimci-yemekler/cevizli-eriste",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/misirli-yesil-salata-0",
+    "legacy:secmeliler/sari-burma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/portakalli-kereviz-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-suzme-mercimek-corba": {
+   "name": "Krutonlu Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz",
+    "Krutonlu Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/feslegen-soslu-kofte": {
+   "name": "Fesleğen Soslu Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/cevizli-eriste": {
+   "name": "Cevizli Erişte",
+   "category": "side",
+   "kcal": 140,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Ceviz İçi",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sari-burma": {
+   "name": "Sarı Burma",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/portakalli-kereviz-yemegi": {
+   "name": "Portakallı Kereviz Yemeği",
+   "category": "main",
+   "ingredients": [
+    "Kereviz",
+    "Portakal",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Bezelye",
+    "Limon",
+    "Dereotu",
+    "Sarımsak Tuz"
+   ]
+  },
+  "legacy:corbalar/kereviz-corba": {
+   "name": "Kereviz Çorba",
+   "category": "soup",
+   "kcal": 66,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Süt",
+    "Sıvıyağ",
+    "Havuç",
+    "Kuru Soğan",
+    "Un",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-tikka": {
+   "name": "Tavuk Tikka",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/kefir": {
+   "name": "Kefir",
+   "category": "extra"
+  },
+  "legacy:secmeliler/muzlu-puding": {
+   "name": "Muzlu Puding",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Muzlu Puding",
+    "Şeker",
+    "Nişasta"
+   ]
+  },
+  "legacy:vejetaryenvegan/bamya-yemegi": {
+   "name": "Bamya Yemeği",
+   "category": "main",
+   "kcal": 77,
+   "ingredients": [
+    "Bamya",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Limon",
+    "Tuz"
+   ]
+  }
+ }
+}

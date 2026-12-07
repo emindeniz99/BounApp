@@ -1,0 +1,197 @@
+{
+ "date": "2026-07-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/iskender-kebap",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/bostana-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/arpa-sehriye-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/cevizli-salata",
+    "legacy:secmeliler/magnolia"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-buketi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriye-pilavi": {
+   "name": "Arpa Şehriye Pilavı",
+   "category": "side",
+   "kcal": 405,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/magnolia": {
+   "name": "Magnolia",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Meyve",
+    "Şeker",
+    "Un",
+    "Bisküvi",
+    "Nişasta",
+    "Karamel Jöle"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "main",
+   "ingredients": [
+    "Brokoli",
+    "Karnabahar",
+    "Havuç",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/iskender-kebap": {
+   "name": "İskender Kebap",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Pide",
+    "Yoğurt",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/bostana-salata": {
+   "name": "Bostana Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  }
+ }
+}

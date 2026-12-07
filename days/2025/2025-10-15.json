@@ -1,0 +1,212 @@
+{
+ "date": "2025-10-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/isvec-kofte",
+    "legacy:yardimci-yemekler/cevizli-eriste",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-patates-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Kaşar",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Tuz",
+    "Kimyon",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/isvec-kofte": {
+   "name": "İsveç Köfte",
+   "category": "main",
+   "kcal": 369,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Kuru Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/cevizli-eriste": {
+   "name": "Cevizli Erişte",
+   "category": "side",
+   "kcal": 140,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Ceviz İçi",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/puding": {
+   "name": "Puding",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebzeli-patates-kofte": {
+   "name": "Sebzeli Patates Köfte",
+   "category": "main"
+  }
+ }
+}

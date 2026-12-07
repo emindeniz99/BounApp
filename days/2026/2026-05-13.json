@@ -1,0 +1,197 @@
+{
+ "date": "2026-05-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/patlican-begendili-kebap",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/cikolatali-meyve-salatasi",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/portakalli-gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-yesil-mercimek-corbasi",
+    "legacy:ana-yemekler/soya-soslu-tavuk-kavurma",
+    "legacy:yardimci-yemekler/mac-and-cheese-1",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/pembe-sultan",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-yesil-mercimek-corbasi": {
+   "name": "Erişteli Yeşil Mercimek Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Erişte",
+    "Yeşil Mercimek",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/soya-soslu-tavuk-kavurma": {
+   "name": "Soya Soslu Tavuk Kavurma",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Patates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Pul Biber",
+    "Soya Sosu"
+   ]
+  },
+  "legacy:yardimci-yemekler/mac-and-cheese-1": {
+   "name": "Mac and Cheese",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/pembe-sultan": {
+   "name": "Pembe Sultan",
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Maydanoz",
+    "Sirke",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-begendili-kebap": {
+   "name": "Patlıcan Beğendili Kebap",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka",
+    "Ispanak",
+    "Soğan",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Peynir",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zybruksel-lahana": {
+   "name": "Zy.Brüksel Lahana",
+   "category": "main"
+  }
+ }
+}

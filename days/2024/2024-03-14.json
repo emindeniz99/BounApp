@@ -1,0 +1,228 @@
+{
+ "date": "2024-03-14",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/etli-barbunya",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sicak-barbunya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/spagetti-makarna",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/piyaz"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Nohut 5 gr",
+    "Yeşil Mercimek 5 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1.1",
+    "Erişte 5 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Havuç 30 gr",
+    "Soğan 30 gr",
+    "Salça 5 gr",
+    "Sıvıyağ  10 gr",
+    "Un 10 gr",
+    "Patates 50 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/spagetti-makarna": {
+   "name": "Spagetti Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/piyaz": {
+   "name": "Piyaz",
+   "category": "extra",
+   "kcal": 162,
+   "ingredients": [
+    "Kuru Fasulye 30 gr",
+    "Limon 25 gr",
+    "Zeytinyağı 3 gr",
+    "soğan 10 gr",
+    "maydanoz 1/8 demet",
+    "Yumurta 10 gr",
+    "Göbek Marul 30 gr",
+    "Siyah Zeytin 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-barbunya": {
+   "name": "Etli Barbunya",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Barbunya 60 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Sarımsak 0.05 gr",
+    "Havuç 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr",
+    "Çarliston Biber 5 gr",
+    "Domates 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Domates 15 gr",
+    "Biber 15 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul 60 gr",
+    "Havuç 20 gr",
+    "Kırmızı Lahana 20 gr",
+    "Maydanoz 1/40 demet",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/sicak-barbunya": {
+   "name": "Sıcak Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya 50 gr",
+    "Zeytinyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  }
+ }
+}

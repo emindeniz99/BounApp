@@ -1,0 +1,252 @@
+{
+ "date": "2025-01-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/pilic-portekiz",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imam-bayildi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/terbiyeli-tavuksuyu-corba",
+    "legacy:ana-yemekler/etli-mevsim-turlu",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kirmizi-pancar-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-guvec"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/terbiyeli-tavuksuyu-corba": {
+   "name": "Terbiyeli Tavuksuyu Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/etli-mevsim-turlu": {
+   "name": "Etli Mevsim Türlü",
+   "category": "main",
+   "kcal": 324,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Taze Fasulye",
+    "Patlıcan",
+    "Havuç",
+    "Kabak",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Sarımsak",
+    "Tuz",
+    "Pul Biber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kirmizi-pancar-salata": {
+   "name": "Kırmızı Pancar Salata",
+   "category": "extra",
+   "kcal": 123,
+   "ingredients": [
+    "Kırmızı Pancar",
+    "Havuç",
+    "Göbek",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Sirke",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-guvec": {
+   "name": "Sebze Güveç",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Patates",
+    "Bezelye",
+    "Patlıcan",
+    "Kabak",
+    "Havuç",
+    "Sıvıyağ",
+    "Domates",
+    "Soğan",
+    "Salça",
+    "Çarliston Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-portekiz": {
+   "name": "Piliç Portekiz",
+   "category": "main",
+   "kcal": 215,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Süt",
+    "Un",
+    "Salça",
+    "Kuru Soğan",
+    "Kaşar",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/imam-bayildi": {
+   "name": "İmam Bayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  }
+ }
+}

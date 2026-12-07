@@ -1,0 +1,213 @@
+{
+ "date": "2023-04-01",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/elbasan-tava",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/islak-kek"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Taze Fasulye 150 gr",
+    "Soğan 15 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 60 gr",
+    "Salça 8 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Beyaz Lahana  80 gr",
+    "Mayonez 20 gr",
+    "Mısır 10 gr",
+    "Yoğurt 30 gr",
+    "Havuç 15 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/elbasan-tava": {
+   "name": "Elbasan Tava",
+   "category": "main",
+   "kcal": 423,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 80 gr",
+    "Yumurta 0.01",
+    "Süt 25 gr",
+    "Kaşar 5 gr",
+    "Un 10 gr",
+    "soğan 5 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 7 gr",
+    "Sarımsak 0.5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Havuç 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte Makarna 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Şerit Biber 5 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/islak-kek": {
+   "name": "Islak Kek",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Yumurta 1/4 adt",
+    "Şeker 20 gr",
+    "Süt 10 gr",
+    "Un 10 gr",
+    "Kakao 4 gr",
+    "Kabartma Tozu 2 gr",
+    "Vanilya 1 gr",
+    "Hindistan Cevizi 1 gr"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  }
+ }
+}

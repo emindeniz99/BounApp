@@ -1,0 +1,112 @@
+{
+ "date": "2024-08-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/elvankiz-corba",
+    "legacy:ana-yemekler/mantar-soslu-tavuk",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/elvankiz-corba": {
+   "name": "Elvankız Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Pirinç 3 gr",
+    "Havuç 5 gr",
+    "Tuz 1 gr",
+    "Pul biber 1 gr",
+    "Karabiber 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/mantar-soslu-tavuk": {
+   "name": "Mantar Soslu Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt 80 gr",
+    "Yoğurt 30 gr",
+    "Nane 1 gr",
+    "Tuz 2 gr",
+    "Zeytinyağ 6 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "soğan 5 gr",
+    "Kimyon 1 gr",
+    "Karabiber  1 gr",
+    "Pul biber 1 gr",
+    "Tuz 1 gr",
+    "Galeta Unu 15 gr"
+   ]
+  }
+ }
+}

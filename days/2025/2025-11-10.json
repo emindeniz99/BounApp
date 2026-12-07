@@ -1,0 +1,221 @@
+{
+ "date": "2025-11-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kafkas-corba",
+    "legacy:ana-yemekler/tas-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/puding",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sefin-corba",
+    "legacy:ana-yemekler/cin-usulu-tavuk",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kereviz-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sefin-corba": {
+   "name": "Şefin Çorba",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Yoğurt",
+    "Tel Şehriye",
+    "Un",
+    "Sıvıyağ",
+    "Havuç",
+    "Tuz",
+    "Limon suyu",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:ana-yemekler/cin-usulu-tavuk": {
+   "name": "Çin Usulü Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kereviz-yemegi": {
+   "name": "Kereviz Yemeği",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Zeytinyağı",
+    "Limon",
+    "Un",
+    "Toz Şeker",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:corbalar/kafkas-corba": {
+   "name": "Kafkas Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Süt",
+    "Un",
+    "Aşurelik Buğday",
+    "Kabak",
+    "Havuç",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tas-kebabi": {
+   "name": "Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/puding": {
+   "name": "Puding",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

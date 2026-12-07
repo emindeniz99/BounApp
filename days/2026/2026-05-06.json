@@ -1,0 +1,224 @@
+{
+ "date": "2026-05-06",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/pureli-kebap",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/halka-tatlisi",
+    "legacy:secmeliler/tabule",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-nohut-corba",
+    "legacy:ana-yemekler/garniturlu-tavuk-sarma",
+    "legacy:yardimci-yemekler/feslegen-soslu-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/cilekli-puding-0",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kereviz-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-nohut-corba": {
+   "name": "Erişteli Nohut Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/garniturlu-tavuk-sarma": {
+   "name": "Garnitürlü Tavuk Sarma",
+   "category": "main",
+   "kcal": 333,
+   "ingredients": [
+    "Tavuk Eti",
+    "Mantar",
+    "Patates",
+    "Bezelye",
+    "Pulbiber",
+    "Toz Biber",
+    "Kekik",
+    "Sıvıyağ",
+    "Soğan",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/feslegen-soslu-makarna": {
+   "name": "Fesleğen Soslu Makarna",
+   "category": "side",
+   "kcal": 169,
+   "ingredients": [
+    "Makarna",
+    "Fesleğen",
+    "Kaşar",
+    "Sarımsak",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cilekli-puding-0": {
+   "name": "Çilekli Puding",
+   "category": "extra",
+   "kcal": 163,
+   "ingredients": [
+    "Süt",
+    "Çilekli Puding Toz"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/kereviz-yemegi": {
+   "name": "Kereviz Yemeği",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Zeytinyağı",
+    "Limon",
+    "Un",
+    "Toz Şeker",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-kebap": {
+   "name": "Püreli Kebap",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Kuru Soğan",
+    "Süt",
+    "Salça",
+    "Kapya Biber",
+    "Çarliston Biber",
+    "Domates",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Pirinç",
+    "Tuz",
+    "Sıvıyağ",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/halka-tatlisi": {
+   "name": "Halka Tatlısı",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tabule": {
+   "name": "Tabule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

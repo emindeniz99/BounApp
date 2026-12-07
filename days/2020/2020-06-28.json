@@ -1,0 +1,227 @@
+{
+ "date": "2020-06-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/coban-kavurma",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/kuskus-makarna",
+    "legacy:secmeliler/amerikan-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/kazandibi",
+    "legacy:secmeliler/yesil-salata",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr",
+    "Dana Eti 90 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15 gr",
+    "Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/kazandibi": {
+   "name": "Kazandibi",
+   "category": "extra",
+   "kcal": 250,
+   "ingredients": [
+    "Süt",
+    "Toz Kazandibi"
+   ]
+  },
+  "legacy:secmeliler/yesil-salata": {
+   "name": "Yeşil Salata",
+   "category": "extra",
+   "kcal": 190,
+   "ingredients": [
+    "Göbek 110 gr",
+    "Roka 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Sirke 3 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Soğan 6 gr",
+    "Bulgur 7 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 3 gr",
+    "Domates 2 gr",
+    "Kırmızı Kapya Biber 2 gr",
+    "Pulbiber 0.2 gr",
+    "Karabiber 0.2  gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 1 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/coban-kavurma": {
+   "name": "Çoban Kavurma",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "soğan 10 gr",
+    "Sivri Biber 10 gr",
+    "Domates 10 gr",
+    "Sarımsak 2 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus-makarna": {
+   "name": "Kuskus Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus 60 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Domates 4 gr",
+    "Çarliston Biber 3 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:secmeliler/amerikan-salata": {
+   "name": "Amerikan Salata",
+   "category": "extra",
+   "kcal": 255,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Bezelye",
+    "Maydanoz",
+    "Havuç",
+    "Kornişon Turşu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 40 gr",
+    "Patlıcan 40 gr",
+    "Kabak 40 gr",
+    "Havuç 40 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

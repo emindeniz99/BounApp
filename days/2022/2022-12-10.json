@@ -1,0 +1,218 @@
+{
+ "date": "2022-12-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/ankara-tava",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:yardimci-yemekler/zykereviz",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/komposto"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/pureli-davutpasa-kofte",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/soslu-penne",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Kereviz 5 gr",
+    "Bezelye 5 gr",
+    "Soğan 2 gr",
+    "Pirinç 7 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 0.01 gr",
+    "Pulbiber 0.01 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-davutpasa-kofte": {
+   "name": "Püreli Davutpaşa Köfte",
+   "category": "main",
+   "kcal": 383,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Ekmek 25 gr",
+    "Sıvıyağ 5 gr",
+    "Pulbiber 1 gr",
+    "soğan 5 gr",
+    "Yumurta 6 gr",
+    "Süt 25 gr",
+    "Patates 10 gr",
+    "Kimyon 1 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 0.8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-penne": {
+   "name": "Soslu Penne",
+   "category": "side"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak 200 gr",
+    "Salça 5 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 7 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Dereotu 1/20 demet",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ankara-tava": {
+   "name": "Ankara Tava",
+   "category": "main",
+   "kcal": 457,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Arpa Şehriye 50 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 12 gr",
+    "Salça 5 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Ayçiçek Yağı 15 gr",
+    "Tuz 2 gr",
+    "Yoğurt 60 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz 180 gr",
+    "Patates 20 gr",
+    "Un 1 gr",
+    "Havuç 20 gr",
+    "Bezelye 20 gr",
+    "Zeytinyağı 20 gr",
+    "Limon 25 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Dereotu 1/40 demet"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker",
+    "Kuru Üzüm",
+    "Kuru Kayısı"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  }
+ }
+}

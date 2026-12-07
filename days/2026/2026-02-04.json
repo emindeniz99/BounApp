@@ -1,0 +1,212 @@
+{
+ "date": "2026-02-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/mezgit-tava",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/zypirasa-0",
+    "legacy:secmeliler/roka-salatasi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/irmik-helva"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye-yemegi": {
+   "name": "Kuru Fasülye Yemeği",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/mezgit-tava": {
+   "name": "Mezgit Tava",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zypirasa-0": {
+   "name": "Zy.Pırasa",
+   "category": "side",
+   "kcal": 226,
+   "ingredients": [
+    "Pırasa",
+    "Havuç",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Limon",
+    "Maydanoz",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:secmeliler/roka-salatasi": {
+   "name": "Roka Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/irmik-helva": {
+   "name": "İrmik Helva",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "İrmik",
+    "Süt",
+    "Sıvıyağ",
+    "Dolmalık Fıstık"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  }
+ }
+}

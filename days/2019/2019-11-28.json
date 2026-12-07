@@ -1,0 +1,223 @@
+{
+ "date": "2019-11-28",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/elvankiz-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/bodrum-kofte",
+    "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/un-helvasi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/elvankiz-corba": {
+   "name": "Elvankız Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Pirinç 3 gr",
+    "Havuç 5 gr",
+    "Tuz 1 gr",
+    "Pul biber 1 gr",
+    "Karabiber 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/bodrum-kofte": {
+   "name": "Bodrum Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti 130",
+    "Patates 80",
+    "Yoğurt",
+    "Ekmek",
+    "Çarliston Biber",
+    "Soğan",
+    "Salça",
+    "Tuz",
+    "Kimyon",
+    "Maydanoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/dereotlu-pirinc-pilavi": {
+   "name": "Dereotlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 326,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Dereotu 1/25 demet"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/un-helvasi": {
+   "name": "Un Helvası",
+   "category": "extra"
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur Köftelik",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Nane",
+    "Maydanoz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "date": "2023-06-23",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/kemalpasa"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti Kıyma 130 gr",
+    "Yumurta 0.1",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  },
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 10 gr",
+    "Yoğurt 10 gr",
+    "Yumurta 1/2 adet",
+    "Limon 1/6",
+    "Tuz 1 gr",
+    "Nane 0.1 gr",
+    "Pulbiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kemalpasa": {
+   "name": "Kemalpaşa",
+   "category": "extra",
+   "kcal": 405
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek": {
+   "name": "Yeşil Mercimek",
+   "category": "main",
+   "kcal": 232,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı  10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr."
+   ]
+  }
+ }
+}

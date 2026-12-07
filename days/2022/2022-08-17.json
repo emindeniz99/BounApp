@@ -1,0 +1,219 @@
+{
+ "date": "2022-08-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/pilic-cordon-bleu",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/karisik-kizartma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates 15 gr",
+    "Havuç 5 gr",
+    "Tavuk Eti 10 gr",
+    "Maydanoz 1/40 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Un 7 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 5 gr",
+    "Sarımsak 0.5 gr",
+    "Yoğurt 50 gr",
+    "Domates 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kaşar 5 gr",
+    "Yumurta 1/10 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/pilic-cordon-bleu": {
+   "name": "Piliç Cordon Bleu",
+   "category": "main",
+   "kcal": 398,
+   "ingredients": [
+    "Tavuk Bonfile 150 gr",
+    "Yumurta 1/8",
+    "Kaşar 10 gr",
+    "Galeta 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Patates 120 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt 80 gr",
+    "Kakao 2.5 gr",
+    "Margarin 5 gr",
+    "Nişasta 2 gr",
+    "Vanilya 2 gr",
+    "Şeker 30 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "main",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Yoğurt 60 gr"
+   ]
+  }
+ }
+}

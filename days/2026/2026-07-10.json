@@ -1,0 +1,203 @@
+{
+ "date": "2026-07-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi-0",
+    "legacy:ana-yemekler/sefin-ozel-doneri",
+    "legacy:yardimci-yemekler/mantarli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/cikolatali-meyve-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/tavuklu-kabak-sandal",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/brownie"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuklu-kabak-sandal": {
+   "name": "Tavuklu Kabak Sandal",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/brownie": {
+   "name": "Brownie",
+   "category": "extra",
+   "kcal": 466,
+   "ingredients": [
+    "Brownie",
+    "Süt",
+    "Sıvıyağ",
+    "Su",
+    "Yumurta",
+    "Şeker",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": {
+   "name": "Nohutlu Kabak Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/sefin-corbasi-0": {
+   "name": "Şefin Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Yoğurt",
+    "Tel Şehriye",
+    "Un",
+    "Sıvıyağ",
+    "Limon Tuz",
+    "Nane",
+    "Pul Biber",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/sefin-ozel-doneri": {
+   "name": "Şef'in Özel Döneri",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/mantarli-pirinc-pilavi": {
+   "name": "Mantarlı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Mantar",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye-yemegi": {
+   "name": "Kuru Fasülye Yemeği",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  }
+ }
+}

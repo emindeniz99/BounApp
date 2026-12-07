@@ -1,0 +1,235 @@
+{
+ "date": "2023-12-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/tavuk-baget",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybrokoli"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/firin-kofte",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybarbunya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli 60 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 5 gr",
+    "Patates 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 2 gr",
+    "soğan 5 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte": {
+   "name": "Fırın Köfte",
+   "category": "main",
+   "kcal": 596,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Yumurta 1/10",
+    "Püre Gramajı ( 100 gr)",
+    "Patates 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte Makarna 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Şerit Biber 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya 50 gr",
+    "Zeytinyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr",
+    "Un 3 gr",
+    "Salça 4 gr."
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-baget": {
+   "name": "Tavuk Baget",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Tavuk But 280 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "soğan 10 gr",
+    "Patates 80 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt 100 gr",
+    "Şeker 15 gr",
+    "Pirinç 5 gr",
+    "Mısır Nişastası 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:vejetaryenvegan/zybrokoli": {
+   "name": "Zy.Brokoli",
+   "category": "main",
+   "kcal": 116,
+   "ingredients": [
+    "Brokoli 200 gr",
+    "Salça 5 gr",
+    "Zeytinyağı 8 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr"
+   ]
+  }
+ }
+}

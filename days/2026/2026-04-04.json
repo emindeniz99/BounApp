@@ -1,0 +1,238 @@
+{
+ "date": "2026-04-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi-0",
+    "legacy:ana-yemekler/nugget-patates",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/rus-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/misirli-mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/orman-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/biskuvili-muhallebi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/orman-kebabi": {
+   "name": "Orman Kebabı",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Bezelye",
+    "Patlıcan",
+    "Havuç",
+    "Patates",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Sarımsak",
+    "Un",
+    "Defne Yaprağı"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/biskuvili-muhallebi": {
+   "name": "Bisküvili Muhallebi",
+   "category": "extra",
+   "kcal": 295
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Çarliston Biber",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/sefin-corbasi-0": {
+   "name": "Şefin Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Yoğurt",
+    "Tel Şehriye",
+    "Un",
+    "Sıvıyağ",
+    "Limon Tuz",
+    "Nane",
+    "Pul Biber",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/nugget-patates": {
+   "name": "Nugget + Patates",
+   "category": "main",
+   "ingredients": [
+    "Nugget",
+    "Patates"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/rus-salata": {
+   "name": "Rus Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/misirli-mucver": {
+   "name": "Mısırlı Mücver",
+   "category": "main",
+   "kcal": 235,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Mısır",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

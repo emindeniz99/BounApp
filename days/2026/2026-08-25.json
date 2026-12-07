@@ -1,0 +1,127 @@
+{
+ "date": "2026-08-25",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/misir-corba",
+    "legacy:ana-yemekler/hasanpasa-kofte",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:secmeliler/cheesecake",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/misirli-yesil-salata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/misir-corba": {
+   "name": "Mısır Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Mısır",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/hasanpasa-kofte": {
+   "name": "Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Kaşar",
+    "Galeta Unu",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Un",
+    "Tuz",
+    "Sarımsak",
+    "Kimyon",
+    "Maydanoz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Bezelye",
+    "Havuç",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/cheesecake": {
+   "name": "Cheesecake",
+   "category": "extra",
+   "ingredients": [
+    "Labne Peynir",
+    "Jöle",
+    "Toz Şeker",
+    "Bisküvi",
+    "Tereyağı",
+    "Krema",
+    "Yoğurt",
+    "Nişasta",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  }
+ }
+}

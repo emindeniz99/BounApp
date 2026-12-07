@@ -1,0 +1,221 @@
+{
+ "date": "2025-03-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/kiymali-karnabahar-graten",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/ice-tea-0",
+    "legacy:secmeliler/kabak-tarator",
+    "legacy:secmeliler/yas-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-eriste",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/roka-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-eriste": {
+   "name": "Sebzeli Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Domates",
+    "Bezelye",
+    "Havuç",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/roka-salata": {
+   "name": "Roka Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur Köftelik",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Nane",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-karnabahar-graten": {
+   "name": "Kıymalı Karnabahar Graten",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Karnabahar",
+    "Domates",
+    "Salça",
+    "Kapya Biber",
+    "Sıvıyağ",
+    "Süt",
+    "Kaşar",
+    "Un",
+    "Kuru Soğan",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea-0": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kabak-tarator": {
+   "name": "Kabak Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yas-pasta": {
+   "name": "Yaş Pasta",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Çikolata",
+    "Pralin",
+    "Kakao",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar",
+    "Süt",
+    "Un",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

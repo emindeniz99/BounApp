@@ -1,0 +1,186 @@
+{
+ "date": "2026-06-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/soya-soslu-tavuk",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:secmeliler/yas-pasta",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/halka-tatlisi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patatesli-sebze-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/halka-tatlisi": {
+   "name": "Halka Tatlısı",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patatesli-sebze-yemegi": {
+   "name": "Patatesli Sebze Yemeği",
+   "category": "main"
+  },
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/soya-soslu-tavuk": {
+   "name": "Soya Soslu Tavuk",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Eti",
+    "Patates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Çarliston Biber",
+    "Soya Sosu",
+    "Kırmızı Kapya Biber",
+    "Köri",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/yas-pasta": {
+   "name": "Yaş Pasta",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Çikolata",
+    "Pralin",
+    "Kakao",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ]
+  }
+ }
+}

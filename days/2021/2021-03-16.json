@@ -1,0 +1,168 @@
+{
+ "date": "2021-03-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/ankara-tava",
+    "legacy:yardimci-yemekler/orbit-fasulye",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-yemegi-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Bezelye 20 gr",
+    "Havuç 15 gr",
+    "Patlıcan 15 gr",
+    "Patates 20 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 4 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/sebze-yemegi-0": {
+   "name": "Sebze Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Krema 5 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Sirke 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ankara-tava": {
+   "name": "Ankara Tava",
+   "category": "main",
+   "kcal": 457,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Arpa Şehriye 50 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 12 gr",
+    "Salça 5 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/orbit-fasulye": {
+   "name": "Orbit Fasulye",
+   "category": "side"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/patlican-yemegi": {
+   "name": "Patlıcan Yemeği",
+   "category": "main",
+   "kcal": 191,
+   "ingredients": [
+    "Soğan 20 gr",
+    "Çarliston Biber 15 gr",
+    "Sıvıyağ 20 gr",
+    "Salça 5 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Patlıcan 150 gr",
+    "Domates 20 gr"
+   ]
+  }
+ }
+}

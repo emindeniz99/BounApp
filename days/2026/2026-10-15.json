@@ -1,0 +1,243 @@
+{
+ "date": "2026-10-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/hunkar-begendi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:secmeliler/balli-balim-tatlisi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sezar-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/mogol-tavuk",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/akdeniz-salata",
+    "legacy:secmeliler/magnolia-lotus"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar",
+    "Brokoli",
+    "Bezelye",
+    "Kabak",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/mogol-tavuk": {
+   "name": "Moğol Tavuk",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Patates",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Kırmızı Kapya Biber",
+    "Çarliston Biber",
+    "Domates",
+    "Ketçap",
+    "Soya Sosu",
+    "Yeşil Soğan",
+    "Bal",
+    "Zencefil",
+    "Acı Toz Biber",
+    "Nişasta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Çarliston",
+    "Soğan",
+    "Domates",
+    "Yeşil Mercimek",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/magnolia-lotus": {
+   "name": "Magnolia Lotus",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/hunkar-begendi": {
+   "name": "Hünkar Beğendi",
+   "category": "main",
+   "kcal": 460,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patlıcan",
+    "Domates",
+    "Un",
+    "Süt",
+    "Soğan",
+    "Sıvıyağ",
+    "Kaşar",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/balli-balim-tatlisi": {
+   "name": "Ballı Balım Tatlısı",
+   "category": "extra",
+   "kcal": 520,
+   "ingredients": [
+    "Un",
+    "Şeker",
+    "Sıvıyağ",
+    "Pudra Şekeri",
+    "Nişasta",
+    "İrmik",
+    "badem",
+    "Kakao",
+    "Vanilya",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sezar-salata": {
+   "name": "Sezar Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

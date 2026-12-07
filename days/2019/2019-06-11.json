@@ -1,0 +1,234 @@
+{
+ "date": "2019-06-11",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/pilic-cordon-bleu",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:vejetaryenvegan/zydolma",
+    "legacy:secmeliler/acili-ezme",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/enginar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/arpa-sehriye-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:secmeliler/soda",
+    "name:malta-erigi",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zymantar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-cordon-bleu": {
+   "name": "Piliç Cordon Bleu",
+   "category": "main",
+   "kcal": 398,
+   "ingredients": [
+    "Tavuk Bonfile 150 gr",
+    "Yumurta 1/8",
+    "Kaşar 10 gr",
+    "Galeta 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Patates 120 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "side",
+   "kcal": 273,
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Domates",
+    "Karışık Turşu",
+    "Salatalık",
+    "Domates Salçası",
+    "Çarliston",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya"
+   ]
+  },
+  "legacy:vejetaryenvegan/enginar-yemegi": {
+   "name": "Enginar Yemeği",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar 100 gr",
+    "Havuç 20 gr",
+    "Bezelye 15 gr",
+    "Patates 15 gr",
+    "soğan 10 gr",
+    "Limon 20 gr",
+    "Dereotu 1/5 demet",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr"
+   ]
+  },
+  "legacy:corbalar/arpa-sehriye-corba": {
+   "name": "Arpa Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Arpa Şehriye",
+    "maydanoz",
+    "Tuz",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Karabiber",
+    "Limon."
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "side",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kıyma",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Ceviz İçi",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:malta-erigi": {
+   "name": "Malta Eriği",
+   "category": "extra"
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/zymantar": {
+   "name": "Zy.Mantar",
+   "category": "main",
+   "kcal": 163,
+   "ingredients": [
+    "Mantar",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates",
+    "Tuz",
+    "Maydanoz",
+    "Şeker"
+   ]
+  }
+ }
+}

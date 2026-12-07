@@ -1,0 +1,233 @@
+{
+ "date": "2020-02-06",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bugday-corba",
+    "legacy:ana-yemekler/firin-tavuk",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/firin-sutlac",
+    "name:karisik-soda",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/zytaze-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/etli-barbunya",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/muzlu-puding"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-barbunya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/bugday-corba": {
+   "name": "Buğday Çorba",
+   "category": "soup",
+   "kcal": 250,
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/firin-tavuk": {
+   "name": "Fırın Tavuk",
+   "category": "main",
+   "kcal": 302,
+   "ingredients": [
+    "Tavuk Baget",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Kırmızı Toz Biber",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "name:karisik-soda": {
+   "name": "Karışık Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zytaze-fasulye": {
+   "name": "Zy.Taze Fasulye",
+   "category": "main",
+   "kcal": 203,
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/etli-barbunya": {
+   "name": "Etli Barbunya",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Barbunya",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Biber",
+    "Domates",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/muzlu-puding": {
+   "name": "Muzlu Puding",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Muzlu Puding",
+    "Şeker",
+    "Nişasta"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-barbunya": {
+   "name": "Etsiz Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Soğan",
+    "Havuç",
+    "Tuz",
+    "Şeker",
+    "Limon suyu",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "date": "2021-11-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suleymaniye-corba",
+    "legacy:ana-yemekler/kiymali-ispanak-yemegi",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/baklava",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/komposto"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eriste-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/spagetti",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/visneli-muhallebi"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eriste-corba": {
+   "name": "Erişte Çorba",
+   "category": "soup",
+   "kcal": 52,
+   "ingredients": [
+    "Erişte 10 gr",
+    "Salça 8 gr",
+    "Nane 0",
+    "Pulbiber 0",
+    "un 6 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "Salça 8 gr",
+    "Un 1 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Ekmek 16 gr",
+    "Patates 100 gr",
+    "Sıvıyağ 10 gr",
+    "Kimyon 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/spagetti": {
+   "name": "Spagetti",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 1 gr",
+    "Bezelye 10 gr",
+    "Havuç 10 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/visneli-muhallebi": {
+   "name": "Vişneli Muhallebi",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1 gr",
+    "Yoğurt 50 gr ( isteğe göre )",
+    "Nane 2 gr",
+    "Dereotu 2 gr"
+   ]
+  },
+  "legacy:corbalar/suleymaniye-corba": {
+   "name": "Süleymaniye Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Havuç",
+    "Kabak",
+    "Un",
+    "Patates",
+    "Ispanak",
+    "Soğan",
+    "Tuz",
+    "Limon suyu",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak-yemegi": {
+   "name": "Kıymalı Ispanak Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Dana Kıyma",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Havuç",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker",
+    "Kuru Üzüm",
+    "Kuru Kayısı"
+   ]
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Soğan 6 gr",
+    "Bulgur 7 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 3 gr",
+    "Domates 2 gr",
+    "Kırmızı Kapya Biber 2 gr",
+    "Pulbiber 0.2 gr",
+    "Karabiber 0.2  gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

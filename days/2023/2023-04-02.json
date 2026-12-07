@@ -1,0 +1,204 @@
+{
+ "date": "2023-04-02",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk-sote",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:secmeliler/gobek-salata",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kereviz-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/firin-kofte-patates",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/sobiyet",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-orbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte-patates": {
+   "name": "Fırın Köfte + Patates",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/sobiyet": {
+   "name": "Şöbiyet",
+   "category": "extra",
+   "kcal": 492
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Kapya",
+    "Limon suyu",
+    "Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk-sote": {
+   "name": "Köri Soslu Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Eti",
+    "Patates",
+    "soğan",
+    "Çarliston Biber",
+    "Köri",
+    "Sıvıyağ",
+    "Tuz",
+    "Un",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Arpa Şehriye 5 gr",
+    "Pirinç 70 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 0.1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna 50",
+    "Beyaz Peynir 5 gr",
+    "Maydanoz 1/12 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/gobek-salata": {
+   "name": "Göbek Salata",
+   "category": "extra",
+   "kcal": 79,
+   "ingredients": [
+    "Göbek",
+    "maydanoz",
+    "Limon",
+    "Zeytinyağı",
+    "Sirke."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/kereviz-yemegi": {
+   "name": "Kereviz Yemeği",
+   "category": "main",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz 180 gr",
+    "Patates 20 gr",
+    "Un 1 gr",
+    "Havuç 20 gr",
+    "Bezelye 20 gr",
+    "Zeytinyağı 20 gr",
+    "Limon 25 gr",
+    "Toz Şeker1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Dereotu1/40 Demet."
+   ]
+  }
+ }
+}

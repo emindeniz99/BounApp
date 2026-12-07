@@ -1,0 +1,224 @@
+{
+ "date": "2024-08-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yesil-mercimek-corba",
+    "legacy:ana-yemekler/kiymali-karnabahar-graten",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/arpa-sehriyeli-corba",
+    "legacy:ana-yemekler/tavuk-baget-haslama",
+    "legacy:yardimci-yemekler/peynirli-yuksuk-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/sekerpare",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/arpa-sehriyeli-corba": {
+   "name": "Arpa Şehriyeli Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 4 gr",
+    "Arpa Şehriye 7 gr",
+    "Maydanoz 0",
+    "Sıvıyağ 5 gr",
+    "Çarliston Biber 3 gr",
+    "Domates Salçası 5 gr",
+    "Un 5 gr",
+    "Kırmızı Toz Biber 0"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-baget-haslama": {
+   "name": "Tavuk Baget Haşlama",
+   "category": "main",
+   "kcal": 382,
+   "ingredients": [
+    "Tavuk Baget 250 gr",
+    "Patates 60 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Limon Suyu 1 gr",
+    "Havuç 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-yuksuk-makarna": {
+   "name": "Peynirli Yüksük Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/sekerpare": {
+   "name": "Şekerpare",
+   "category": "extra",
+   "kcal": 441,
+   "ingredients": [
+    "Şekerpare Kuru 80 gr",
+    "Şeker 55 gr",
+    "Limon 0"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan 70 gr",
+    "Çarliston 40 gr",
+    "Kabak 40 gr",
+    "Domates 40 gr",
+    "Zeytinyağı 10 gr",
+    "Soğan 20 gr",
+    "Sarımsak 1 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr",
+    "Domates Salçası 5 gr",
+    "Şeker 1 gr",
+    "Ayçiçek Yağ 12 gr"
+   ]
+  },
+  "legacy:corbalar/yesil-mercimek-corba": {
+   "name": "Yeşil Mercimek Çorba",
+   "category": "soup",
+   "kcal": 120,
+   "ingredients": [
+    "Yeşil Mercimek 20 gr",
+    "Un 7 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Kuru Soğan 3 gr",
+    "Nane 0",
+    "Pulbiber 0",
+    "1 gr Limon 1/8 adet."
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-karnabahar-graten": {
+   "name": "Kıymalı Karnabahar Graten",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Karnabahar",
+    "Domates",
+    "Salça",
+    "Kapya Biber",
+    "Sıvıyağ",
+    "Süt",
+    "Kaşar",
+    "Un",
+    "Kuru Soğan",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates 100 gr",
+    "Göbek 20 gr",
+    "Nane 1 gr",
+    "Taze Soğan 10 gr",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 2",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 0",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar 160 gr",
+    "Süt 10 gr",
+    "Un 10 gr",
+    "Salça 3 gr",
+    "Tuz 1 gr",
+    "soğan 5 gr",
+    "Kaşar 5 gr",
+    "Karabiber 0.1 gr"
+   ]
+  }
+ }
+}

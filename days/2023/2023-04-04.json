@@ -1,0 +1,230 @@
+{
+ "date": "2023-04-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/etli-guvec",
+    "legacy:yardimci-yemekler/tel-sehriyeli-pilav",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-guvec"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:secmeliler/gullac",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/karisik-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 5 gr",
+    "Sarımsak 0.5 gr",
+    "Yoğurt 50 gr",
+    "Domates 5 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/gullac": {
+   "name": "Güllaç",
+   "category": "extra",
+   "kcal": 136
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/karisik-salata": {
+   "name": "Karışık Salata",
+   "category": "extra",
+   "kcal": 17,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon Sosu",
+    "Zeytinyağı ."
+   ]
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan 70 gr",
+    "Biber 40 gr",
+    "Kabak 40 gr",
+    "Domates 40 gr",
+    "Zeytinyağı 10 gr",
+    "Soğan 20 gr",
+    "Sarımsak 1 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr",
+    "Salça 5 gr",
+    "Toz Şeker 1 gr",
+    "Sıvıyağ 12 gr."
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 2 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr",
+    "Süt 2 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-guvec": {
+   "name": "Etli Güveç",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patates 20 gr",
+    "Kabak 25 gr",
+    "Patlıcan 40 gr",
+    "Domates 20 gr",
+    "Taze Fasulye 55 gr",
+    "Sıvıyağ 10 gr",
+    "Sarımsak 0.05 gr",
+    "Tuz 1 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/tel-sehriyeli-pilav": {
+   "name": "Tel Şehriyeli Pilav",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "Köftelik Bulgur 50 gr",
+    "Salça 10 gr",
+    "Taze Soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Pul Biber 0.1 gr",
+    "Limon 1/8 ad",
+    "Maydanoz 1/40 dmt"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-guvec": {
+   "name": "Sebze Güveç",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  }
+ }
+}

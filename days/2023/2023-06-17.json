@@ -1,0 +1,216 @@
+{
+ "date": "2023-06-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/kabak-begendi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/humus",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/vitamin-corba",
+    "legacy:ana-yemekler/nugget-patates",
+    "legacy:yardimci-yemekler/sogan-halkasi-0",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/erik"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/vitamin-corba": {
+   "name": "Vitamin Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Pirinç 3 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Dereotu 5 gr",
+    "Nane 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/nugget-patates": {
+   "name": "Nugget + Patates",
+   "category": "main",
+   "ingredients": [
+    "Nugget",
+    "Patates"
+   ]
+  },
+  "legacy:yardimci-yemekler/sogan-halkasi-0": {
+   "name": "Soğan Halkası",
+   "category": "side",
+   "kcal": 410
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Domates",
+    "Çarliston Biber",
+    "maydanoz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç 100 gr",
+    "Yoğurt 50 gr",
+    "Mayonez 25 gr",
+    "Sıvıyağ 7 gr",
+    "Dereotu 1/40 dmt",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/erik": {
+   "name": "Erik",
+   "category": "extra",
+   "kcal": 47
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sarımsak 2 gr",
+    "Soğan 2 gr",
+    "Salça 8 gr",
+    "Un 5 gr",
+    "Yağ 5 gr",
+    "Reyhan 0.5 gr",
+    "Domates 3 gr."
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendi": {
+   "name": "Kabak Beğendi",
+   "category": "main",
+   "kcal": 384,
+   "ingredients": [
+    "Dana Eti",
+    "Kabak",
+    "Süt",
+    "Kuru Soğan",
+    "Un",
+    "Kaşar",
+    "Sıvıyağ",
+    "Salça",
+    "Çarliston",
+    "Domates",
+    "Sarımsak",
+    "Pul Biber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte Makarna 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Şerit Biber 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Nohut",
+    "Tahin",
+    "Limon",
+    "Kimyon",
+    "Tuz",
+    "Zeytinyağı"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 250,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

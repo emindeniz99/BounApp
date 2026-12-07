@@ -1,0 +1,182 @@
+{
+ "date": "2026-08-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/bahcivan-kebabi",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/napoliten-soslu-spagetti",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/firin-sutlac",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bamya-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/sweet-chili-soslu-tavuk",
+    "legacy:yardimci-yemekler/mac-and-cheese-1",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/cikolatali-puding",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/taze-borulce-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/sweet-chili-soslu-tavuk": {
+   "name": "Sweet Chili Soslu Tavuk",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Salça",
+    "Ketçap",
+    "Sıvıyağ",
+    "Şili Biber",
+    "Domates",
+    "Nişasta",
+    "Tuz",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Toz Şeker",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/mac-and-cheese-1": {
+   "name": "Mac and Cheese",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-puding": {
+   "name": "Çikolatalı Puding",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/taze-borulce-yemegi": {
+   "name": "Taze Börülce Yemeği",
+   "category": "main"
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/bahcivan-kebabi": {
+   "name": "Bahçıvan Kebabı",
+   "category": "main",
+   "kcal": 399,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Çarliston",
+    "Patlıcan",
+    "Patates",
+    "Bezelye",
+    "Havuç",
+    "Kereviz",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi-0": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-spagetti": {
+   "name": "Napoliten Soslu Spagetti",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/bamya-yemegi": {
+   "name": "Bamya Yemeği",
+   "category": "main",
+   "kcal": 77,
+   "ingredients": [
+    "Bamya",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Limon",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "date": "2026-04-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/pilic-portekiz",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:secmeliler/spoonful",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cevizli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/tabule",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/fellah-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/tabule": {
+   "name": "Tabule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/fellah-kofte": {
+   "name": "Fellah Köfte",
+   "category": "main",
+   "kcal": 310,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Domates",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-portekiz": {
+   "name": "Piliç Portekiz",
+   "category": "main",
+   "kcal": 215,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Süt",
+    "Un",
+    "Salça",
+    "Kuru Soğan",
+    "Kaşar",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar",
+    "Beyaz Peynir",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/spoonful": {
+   "name": "Spoonful",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak",
+    "Süt",
+    "Soğan",
+    "Un",
+    "Kaşar",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Pulbiber",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  }
+ }
+}

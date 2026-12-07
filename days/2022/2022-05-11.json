@@ -1,0 +1,233 @@
+{
+ "date": "2022-05-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/ispanakli-besamel-soslu-tavuk",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/revani",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/firin-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Salça 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Yıldız Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/firin-kofte": {
+   "name": "Fırın Köfte",
+   "category": "main",
+   "kcal": 596,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Yumurta 1/10",
+    "Püre Gramajı ( 100 gr)",
+    "Patates 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  },
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli 60 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 5 gr",
+    "Patates 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 2 gr",
+    "soğan 5 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/ispanakli-besamel-soslu-tavuk": {
+   "name": "Ispanaklı Beşamel Soslu Tavuk",
+   "category": "main",
+   "kcal": 298,
+   "ingredients": [
+    "Tavuk Göğüs 150 gr",
+    "Ispanak 60 gr",
+    "Kırmızı Kapya Biber 10 gr",
+    "Süt 10 gr",
+    "Un 5 gr",
+    "Kaşar 4 gr",
+    "Tuz 1 gr",
+    "Salça 6 gr",
+    "Kuru Soğan 10 gr",
+    "Sıvıyağ 5 gr",
+    "Pulbiber 0 .1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz %1",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Bezelye 5 gr",
+    "Havuç 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/revani": {
+   "name": "Revani",
+   "category": "extra",
+   "kcal": 390,
+   "ingredients": [
+    "Un 17 gr",
+    "Yumurta 10",
+    "Yoğurt 5 gr",
+    "Şeker 15 gr",
+    "Kabartma Tozu 0.5 gr",
+    "Şeker (şerbet için) 60 gr",
+    "Limon 0.1 gr",
+    "Su 70 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/bruksel-lahana": {
+   "name": "Brüksel Lahana",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahana",
+    "Havuç",
+    "soğan",
+    "Salça",
+    "Pulbiber",
+    "Karabiber",
+    "Zeytinyağı",
+    "Domates Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "date": "2020-01-31",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yoruk-corba",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:vejetaryenvegan/zybamya",
+    "legacy:secmeliler/kabak-tatli",
+    "name:karisik-soda",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yoruk-corba": {
+   "name": "Yörük Çorba",
+   "category": "soup",
+   "kcal": 125,
+   "ingredients": [
+    "Buğday 10 gr",
+    "Yeşil Mercimek 10 gr",
+    "Yeşil Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Salça",
+    "Yumurta",
+    "Soğan",
+    "Yoğurt",
+    "Tuz",
+    "Kimyon",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Ekmek"
+   ]
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zybamya": {
+   "name": "Zy.Bamya",
+   "category": "side",
+   "kcal": 86,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Domates Salça 8 gr",
+    "Domates 5 gr",
+    "Zeytinyağı 5 gr",
+    "Tuz 2 gr",
+    "Limon suyu 2 gr"
+   ]
+  },
+  "legacy:secmeliler/kabak-tatli": {
+   "name": "Kabak Tatlı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Kabak 250 gr",
+    "Şeker 100 gr",
+    "Ceviz 20 gr."
+   ]
+  },
+  "name:karisik-soda": {
+   "name": "Karışık Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

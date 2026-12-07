@@ -1,0 +1,193 @@
+{
+ "date": "2021-07-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/kibrit-kebabi",
+    "legacy:yardimci-yemekler/sehriyeli-pilav",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/elvankiz-corba",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/elvankiz-corba": {
+   "name": "Elvankız Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 90 gr",
+    "Pirinç 3 gr",
+    "Havuç 5 gr",
+    "Un 0.7 gr",
+    "Sıvıyağ 8 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.3 gr",
+    "Karabiber 0.3 gr",
+    "Maydanoz 0.5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr",
+    "Dana Eti 90 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15 gr",
+    "Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Soğan 6 gr",
+    "Bulgur 7 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 3 gr",
+    "Domates 2 gr",
+    "Kırmızı Kapya Biber 2 gr",
+    "Pulbiber 0.2 gr",
+    "Karabiber 0.2  gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak 30 gr",
+    "Süt 4 gr",
+    "Un 3 gr",
+    "Sıvıyağ 7 gr",
+    "Karabiber 0.01 gr",
+    "Tuz 2 gr",
+    "Dereotu 1/40 demet"
+   ]
+  },
+  "legacy:ana-yemekler/kibrit-kebabi": {
+   "name": "Kibrit Kebabı",
+   "category": "main",
+   "kcal": 498,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 100 gr",
+    "soğan 10 gr",
+    "Çarliston Biber 5 gr",
+    "Sarımsak 0.5 gr",
+    "Yoğurt 50 gr",
+    "Domates 5 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pilav": {
+   "name": "Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 334,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 304,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  }
+ }
+}

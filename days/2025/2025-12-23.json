@@ -1,0 +1,246 @@
+{
+ "date": "2025-12-23",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kis-corbasi",
+    "legacy:ana-yemekler/et-yahni",
+    "legacy:yardimci-yemekler/ic-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/sade-soda",
+    "legacy:secmeliler/hosmerim"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pirasa-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/vitamin-corba",
+    "legacy:ana-yemekler/izgara-kofte",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:yardimci-yemekler/sade-pirinc-pilavi",
+    "legacy:secmeliler/ekler",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/vitamin-corba": {
+   "name": "Vitamin Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Patates",
+    "Havuç",
+    "Çarliston Biber",
+    "Soğan",
+    "Dereotu",
+    "Sıvıyağ",
+    "Un",
+    "Pirinç",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/izgara-kofte": {
+   "name": "Izgara Köfte",
+   "category": "main",
+   "kcal": 334,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Soğan",
+    "Domates",
+    "Kimyon",
+    "Pulbiber",
+    "Karabiber",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sade-pirinc-pilavi": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ekler": {
+   "name": "Ekler",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Çikolata",
+    "Pralin",
+    "Un",
+    "Margarin"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:corbalar/kis-corbasi": {
+   "name": "Kış Çorbası",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa",
+    "Havuç",
+    "Kereviz",
+    "Ispanak",
+    "Sıvıyağ",
+    "Soğan",
+    "Un",
+    "Kırmızı Toz Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/et-yahni": {
+   "name": "Et Yahni",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Havuç",
+    "Arpacık Soğan",
+    "Sıvıyağ",
+    "Maydandoz",
+    "Sarımsak",
+    "Tuz",
+    "Karabiber",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilavi": {
+   "name": "İç Pilavı",
+   "category": "side",
+   "kcal": 413,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Soğan",
+    "Dere Otu",
+    "Kuş Üzümü",
+    "Tuz",
+    "Karabiber",
+    "Tarçın"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sade-soda": {
+   "name": "Sade Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/hosmerim": {
+   "name": "Höşmerim",
+   "category": "extra",
+   "kcal": 345
+  },
+  "legacy:vejetaryenvegan/pirasa-yemegi": {
+   "name": "Pırasa Yemeği",
+   "category": "main",
+   "kcal": 176,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Limon",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

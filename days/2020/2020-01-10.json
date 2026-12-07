@@ -1,0 +1,132 @@
+{
+ "date": "2020-01-10",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kremali-mantar-corba",
+    "legacy:ana-yemekler/kadinbudu-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/tabbule",
+    "legacy:secmeliler/hayrabolu-tatli",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kremali-mantar-corba": {
+   "name": "Kremalı Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Limon",
+    "Sıvıyağ",
+    "Krema",
+    "Un",
+    "Tuz",
+    "Sirke"
+   ]
+  },
+  "legacy:ana-yemekler/kadinbudu-kofte": {
+   "name": "Kadınbudu Köfte",
+   "category": "main",
+   "kcal": 506,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre Patates",
+    "Sıvıyağ",
+    "Pirinç",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/tabbule": {
+   "name": "Tabbule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/hayrabolu-tatli": {
+   "name": "Hayrabolu Tatlı",
+   "category": "extra",
+   "kcal": 592,
+   "ingredients": [
+    "Peynir Tatlısı 50 gr",
+    "Şeker 35 gr",
+    "Ceviz 7 gr",
+    "Tahin 7 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "date": "2026-05-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/arpa-sehriyeli-corba",
+    "legacy:ana-yemekler/isvec-kofte",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/akdeniz-salata",
+    "legacy:secmeliler/cikolatali-puding",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-bamya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/ciftlik-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/hashasli-revani",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bruksel-lahana"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/ciftlik-kebabi": {
+   "name": "Çiftlik Kebabı",
+   "category": "main",
+   "kcal": 408,
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/hashasli-revani": {
+   "name": "Haşhaşlı Revani",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bruksel-lahana": {
+   "name": "Brüksel Lahana",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahana",
+    "Havuç",
+    "Soğan",
+    "Salça",
+    "Pulbiber",
+    "Karabiber",
+    "Zeytinyağı",
+    "Domates Tuz"
+   ]
+  },
+  "legacy:corbalar/arpa-sehriyeli-corba": {
+   "name": "Arpa Şehriyeli Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Un",
+    "Domates",
+    "Çarliston Biber",
+    "Kırmızı Toz Biber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/isvec-kofte": {
+   "name": "İsveç Köfte",
+   "category": "main",
+   "kcal": 369,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Kuru Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-puding": {
+   "name": "Çikolatalı Puding",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-bamya": {
+   "name": "ZY. Bamya",
+   "category": "main",
+   "ingredients": [
+    "Bamya",
+    "Domates Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Tuz",
+    "Limon suyu"
+   ]
+  }
+ }
+}

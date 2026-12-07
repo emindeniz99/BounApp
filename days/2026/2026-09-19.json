@@ -1,0 +1,204 @@
+{
+ "date": "2026-09-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/cordon-bleu",
+    "legacy:yardimci-yemekler/zykereviz",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/visneli-tayfir",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/amerikan-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/soslu-misket-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/yesil-mercimekli-bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sekerpare",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/brokoli-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-misket-kofte": {
+   "name": "Soslu Misket Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/yesil-mercimekli-bulgur-pilavi": {
+   "name": "Yeşil Mercimekli Bulgur Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sekerpare": {
+   "name": "Şekerpare",
+   "category": "extra",
+   "kcal": 441,
+   "ingredients": [
+    "Şekerpare Kuru",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/brokoli-yemegi": {
+   "name": "Brokoli Yemeği",
+   "category": "main",
+   "kcal": 141,
+   "ingredients": [
+    "Brokoli",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/cordon-bleu": {
+   "name": "Cordon Bleu",
+   "category": "main",
+   "kcal": 391,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Kaşar",
+    "Salam",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/visneli-tayfir": {
+   "name": "Vişneli Tayfir",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/amerikan-salata": {
+   "name": "Amerikan Salata",
+   "category": "extra",
+   "kcal": 152,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Bezelye",
+    "Maydanoz",
+    "Havuç",
+    "Kornişon Turşu",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Galeta Unu",
+    "Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "date": "2026-04-29",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/tavuk-tikka",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/cikolatali-meyve-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/mantar-soslu-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:secmeliler/tahinli-muhallebi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/havuc-tarator"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/mantar-soslu-kofte": {
+   "name": "Mantar Soslu Köfte",
+   "category": "main",
+   "kcal": 470,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Mantar",
+    "Süt",
+    "Kuru Soğan",
+    "Krema",
+    "Yumurta",
+    "Maydanoz",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Çarliston",
+    "Soğan",
+    "Domates",
+    "Yeşil Mercimek",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/tahinli-muhallebi": {
+   "name": "Tahinli Muhallebi",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Tahin",
+    "Nişasta"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-graten": {
+   "name": "Mantar Graten",
+   "category": "main",
+   "ingredients": [
+    "Mantar Graten",
+    "Kapya",
+    "Çarliston",
+    "Kuru Soğan",
+    "Salça",
+    "Kaşar",
+    "Sıvıyağ",
+    "Süt",
+    "Un",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-tikka": {
+   "name": "Tavuk Tikka",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates",
+    "Göbek",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

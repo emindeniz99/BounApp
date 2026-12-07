@@ -1,0 +1,235 @@
+{
+ "date": "2025-05-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/patatesli-kol-boregi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/ice-tea-0",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/cikolatali-meyve-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohut-tava-0"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/patlican-oturtma",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-oturtma": {
+   "name": "Patlıcan Oturtma",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Patlıcan",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Kıyma Pişmiş Döner",
+    "Patates",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/patatesli-kol-boregi": {
+   "name": "Patatesli Kol Böreği",
+   "category": "side",
+   "ingredients": [
+    "Un",
+    "Patates",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Maya",
+    "Yumurta",
+    "Tuz",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/ice-tea-0": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohut-tava-0": {
+   "name": "Nohut Tava",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "İsot",
+    "Tuz",
+    "Kimyon"
+   ]
+  }
+ }
+}

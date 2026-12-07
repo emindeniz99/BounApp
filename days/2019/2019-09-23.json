@@ -1,0 +1,239 @@
+{
+ "date": "2019-09-23",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/adana-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/yogurtlu-semizotu",
+    "legacy:secmeliler/armut"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-turlu"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk-sote",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:vejetaryenvegan/zyenginar",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/adana-kofte": {
+   "name": "Adana Köfte",
+   "category": "main",
+   "kcal": 478,
+   "ingredients": [
+    "Donuk Adana Köfte",
+    "Patates",
+    "Ayçiçek Yağ",
+    "Tuz",
+    "Pul Biber",
+    "Karabiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurtlu-semizotu": {
+   "name": "Yoğurtlu Semizotu",
+   "category": "extra",
+   "kcal": 105,
+   "ingredients": [
+    "Semiz Otu",
+    "Yoğurt",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/armut": {
+   "name": "Armut",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-turlu": {
+   "name": "Sebze Türlü",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Patates",
+    "Patlıcan",
+    "Bezelye",
+    "Havuç",
+    "Kabak",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Soğan",
+    "Karabiber",
+    "Pulbiber",
+    "Kabak"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk-sote": {
+   "name": "Köri Soslu Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Patates",
+    "Sıvıyağ",
+    "Kapya",
+    "Çarliston",
+    "Tuz",
+    "Köri",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "date": "2021-01-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/kagit-kebabi",
+    "legacy:yardimci-yemekler/sehriyeli-pilav",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/tatli"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/andaloz-corba",
+    "legacy:ana-yemekler/mantarli-et-sote",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/andaloz-corba": {
+   "name": "Andaloz Çorba",
+   "category": "soup",
+   "kcal": 112,
+   "ingredients": [
+    "Pirinç 5 gr",
+    "Maydanoz 2 gr",
+    "Un 3 gr",
+    "Sıvıyağ 7 gr",
+    "Karabiber 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/mantarli-et-sote": {
+   "name": "Mantarlı Et Sote",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 140 gr",
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 1 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kagit-kebabi": {
+   "name": "Kağıt Kebabı",
+   "category": "main",
+   "kcal": 412,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Bezelye 20 gr",
+    "Patates 30 gr",
+    "Havuç 20 gr",
+    "Soğan 20 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Maydandoz 1/2 demet",
+    "Kekik 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pilav": {
+   "name": "Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 334,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tatli": {
+   "name": "Tatlı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

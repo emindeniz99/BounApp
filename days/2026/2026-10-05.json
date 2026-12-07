@@ -1,0 +1,191 @@
+{
+ "date": "2026-10-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/etli-yahni",
+    "legacy:yardimci-yemekler/gokkusagi-pilavi",
+    "legacy:yardimci-yemekler/kekik-soslu-spagetti",
+    "legacy:secmeliler/visneli-tayfir",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/sezar-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/salcali-bugday-corbasi",
+    "legacy:ana-yemekler/sebzeli-misket-kofte",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kirmizi-pancar-salata",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/salcali-bugday-corbasi": {
+   "name": "Salçalı Buğday Çorbası",
+   "category": "soup",
+   "kcal": 187,
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-misket-kofte": {
+   "name": "Sebzeli Misket Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kirmizi-pancar-salata": {
+   "name": "Kırmızı Pancar Salata",
+   "category": "extra",
+   "kcal": 123,
+   "ingredients": [
+    "Kırmızı Pancar",
+    "Havuç",
+    "Göbek",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Sirke",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-yahni": {
+   "name": "Etli Yahni",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/gokkusagi-pilavi": {
+   "name": "Gökkuşağı Pilavı",
+   "category": "side",
+   "kcal": 354,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Havuç",
+    "Bezelye",
+    "Dere Otu",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-spagetti": {
+   "name": "Kekik Soslu Spagetti",
+   "category": "side"
+  },
+  "legacy:secmeliler/visneli-tayfir": {
+   "name": "Vişneli Tayfir",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/sezar-salata": {
+   "name": "Sezar Salata",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  }
+ }
+}

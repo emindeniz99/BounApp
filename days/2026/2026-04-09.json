@@ -1,0 +1,237 @@
+{
+ "date": "2026-04-09",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/pilic-topkapi",
+    "legacy:yardimci-yemekler/zybarbunya-0",
+    "legacy:yardimci-yemekler/zykereviz",
+    "legacy:secmeliler/trilece",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/bahcivan-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/cevizli-kadayif"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-buketi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/bahcivan-kebabi": {
+   "name": "Bahçıvan Kebabı",
+   "category": "main",
+   "kcal": 399,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Çarliston",
+    "Patlıcan",
+    "Patates",
+    "Bezelye",
+    "Havuç",
+    "Kereviz",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Şeker",
+    "Kadayıf",
+    "Su",
+    "ceviz",
+    "Limon",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "main",
+   "ingredients": [
+    "Brokoli",
+    "Karnabahar",
+    "Havuç",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-topkapi": {
+   "name": "Piliç Topkapı",
+   "category": "main",
+   "kcal": 560,
+   "ingredients": [
+    "Tavuk But",
+    "Pirinç",
+    "Sıvıyağ",
+    "Kuş Üzümü",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Yenibahar",
+    "Tarçın",
+    "Dereotu"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya-0": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zykereviz": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "kcal": 150,
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon",
+    "Toz Şeker",
+    "Tuz",
+    "Un",
+    "Maydanoz",
+    "Dereotu"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimekli-kuskus-salatasi": {
+   "name": "Yeşil Mercimekli Kuskus Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Galeta Unu",
+    "Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  }
+ }
+}

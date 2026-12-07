@@ -1,0 +1,216 @@
+{
+ "date": "2024-11-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/balik-pane",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/domatesli-pirinc-pilavi",
+    "legacy:secmeliler/helva",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/misirli-roka-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/portakalli-gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 10 gr",
+    "Salça 8 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Yumurta 0",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr",
+    "Ekmek 30 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr",
+    "Soğan 10gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/balik-pane": {
+   "name": "Balık Pane",
+   "category": "main",
+   "kcal": 473,
+   "ingredients": [
+    "Mezgit Fileto Pane 100 gr",
+    "Ayçiçek Yağ 30 gr",
+    "Patates 90 gr",
+    "Limon 30 gr",
+    "Tuz 3 gr",
+    "Karabiber",
+    "Pulbiber 1 gr",
+    "Roka 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-pirinc-pilavi": {
+   "name": "Domatesli Pirinç Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/helva": {
+   "name": "Helva",
+   "category": "extra",
+   "kcal": 190
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/misirli-roka-salatasi": {
+   "name": "Mısırlı Roka Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "soğan 5 gr",
+    "Kimyon 1 gr",
+    "Karabiber  1 gr",
+    "Pul biber 1 gr",
+    "Tuz 1 gr",
+    "Galeta Unu 15 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "date": "2023-01-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/mor-dunya",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yesil-mercimek-corba",
+    "legacy:ana-yemekler/etli-mantar-sote",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/nohutlu-bulgur-pilavi",
+    "legacy:secmeliler/humus",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yesil-mercimek-corba": {
+   "name": "Yeşil Mercimek Çorba",
+   "category": "soup",
+   "kcal": 120,
+   "ingredients": [
+    "Yeşil Mercimek 20 gr",
+    "Un 7 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Kuru Soğan 3 gr",
+    "Nane 0",
+    "Pulbiber 0",
+    "1 gr Limon 1/8 adet."
+   ]
+  },
+  "legacy:ana-yemekler/etli-mantar-sote": {
+   "name": "Etli Mantar Sote",
+   "category": "main",
+   "kcal": 340,
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Havuç",
+    "Dana Kuşbaşı",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Domates",
+    "Çarliston",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-bulgur-pilavi": {
+   "name": "Nohutlu Bulgur Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Çarliston",
+    "Domates",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Nohut",
+    "Tahin",
+    "Limon",
+    "Kimyon",
+    "Tuz",
+    "Zeytinyağı"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 1 gr",
+    "Tuz 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "yumurta 4/1",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Patates 40 gr",
+    "Soğan 20 gr",
+    "maydanoz 1/8 demet",
+    "Karabiber 1"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/mor-dunya": {
+   "name": "Mor Dünya",
+   "category": "extra",
+   "kcal": 150,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Mayonez",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "soğan",
+    "Tuz."
+   ]
+  }
+ }
+}

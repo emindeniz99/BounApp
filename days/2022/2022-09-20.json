@@ -1,0 +1,119 @@
+{
+ "date": "2022-09-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kadayifli-muhallebi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Eti Kıyma 130 gr",
+    "Yumurta 0.1",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Ekmek 16 gr",
+    "Ayçiçek Yağı 12 gr",
+    "Patates 80 gr",
+    "Domates 20 gr",
+    "Çarliston 20 gr",
+    "Kimyon 1 gr",
+    "Un 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kadayifli-muhallebi": {
+   "name": "Kadayıflı Muhallebi",
+   "category": "extra",
+   "kcal": 200,
+   "ingredients": [
+    "Süt 80 gr",
+    "Şeker 30 gr",
+    "Vanilya 2 gr",
+    "Margarin 5 gr",
+    "Kadayıf 5 gr",
+    "Pirinç Unu 5 gr",
+    "Nişasta  2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Maydanoz 0.01 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

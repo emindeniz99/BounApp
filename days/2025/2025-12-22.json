@@ -1,0 +1,227 @@
+{
+ "date": "2025-12-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/terbiyeli-tavuksuyu-corba",
+    "legacy:ana-yemekler/meksika-soslu-kofte",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/kabak-tatlisi",
+    "legacy:secmeliler/limonata-1"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-misket-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/kori-soslu-tavuk",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:yardimci-yemekler/sade-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/piyaz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/kori-soslu-tavuk": {
+   "name": "Köri Soslu Tavuk",
+   "category": "main",
+   "kcal": 210,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Krema",
+    "Çarliston",
+    "Kapya",
+    "Kuru Soğan",
+    "Köri",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/sade-pirinc-pilavi": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/piyaz": {
+   "name": "Piyaz",
+   "category": "extra",
+   "kcal": 162,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Göbek",
+    "Taze Soğan",
+    "Siyah Zeytin",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  },
+  "legacy:corbalar/terbiyeli-tavuksuyu-corba": {
+   "name": "Terbiyeli Tavuksuyu Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/meksika-soslu-kofte": {
+   "name": "Meksika Soslu Köfte",
+   "category": "main",
+   "kcal": 452,
+   "ingredients": [
+    "Dana Eti",
+    "Galeta Unu",
+    "Domates",
+    "Kuru Soğan",
+    "Süt",
+    "Kırmızı Kapya Biber",
+    "Şili Biber",
+    "Un",
+    "Maydanoz",
+    "Yumurta",
+    "Karabiber",
+    "Acı Tozbiber",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kabak-tatlisi": {
+   "name": "Kabak Tatlısı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bal Kabağı",
+    "Şeker",
+    "Ceviz İçi",
+    "Tahin"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-misket-kofte": {
+   "name": "Vegan Misket Köfte",
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Kapya",
+    "Çarliston",
+    "Galeta Unu",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Göbek",
+    "Sıvıyağ",
+    "Un",
+    "Karabiber",
+    "Pul Biber",
+    "Maydanoz",
+    "Nane",
+    "Tuz"
+   ]
+  }
+ }
+}

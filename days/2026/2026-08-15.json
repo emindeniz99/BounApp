@@ -1,0 +1,187 @@
+{
+ "date": "2026-08-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mevlana-corba",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/sebzeli-misket-kofte",
+    "legacy:yardimci-yemekler/napoliten-soslu-spagetti",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/tarator",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-misket-kofte": {
+   "name": "Sebzeli Misket Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-spagetti": {
+   "name": "Napoliten Soslu Spagetti",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tarator": {
+   "name": "Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Çarliston Biber",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/mevlana-corba": {
+   "name": "Mevlana Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma",
+    "Yeşil Mercimek",
+    "Patates",
+    "Havuç",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Soğan",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek": {
+   "name": "Yeşil Mercimek",
+   "category": "main",
+   "kcal": 232,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "date": "2024-07-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/semizotu-salata",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/eristeli-yesil-mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 5 gr",
+    "Yoğurt 20 gr",
+    "Limon Suyu 0",
+    "Tuz 2 gr",
+    "Un 8 gr",
+    "Havuç 3 gr",
+    "Kırmızı Toz Biber 0.1 gr",
+    "Ayçiçek Yağı  5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Domates Salçası 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr",
+    "Domates 5 gr",
+    "Havuç 10 gr",
+    "Patates 20 gr",
+    "Çarliston 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt 120 gr",
+    "Nişasta 10 gr",
+    "Kakao 0",
+    "Pralin 10 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/eristeli-yesil-mercimek-yemegi": {
+   "name": "Erişteli Yeşil Mercimek Yemeği",
+   "category": "main"
+  },
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr",
+    "Un 3 gr",
+    "Salça 4 gr."
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Kuşbaşı 160 gr",
+    "Domates 5 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Un 15 gr",
+    "Tuz 1 gr",
+    "Süt 30 gr",
+    "Kaşar 7 gr",
+    "Kimyon 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Soğan 6 gr",
+    "Kabak 40 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 8 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus 60 gr",
+    "Ayçiçek Yağ 7 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/semizotu-salata": {
+   "name": "Semizotu Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 142,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

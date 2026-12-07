@@ -1,0 +1,218 @@
+{
+ "date": "2024-03-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/karisik-musakka",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/baklava"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/tavuk-baget-haslama",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/kus-uzumlu-pirinc-pilavi",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-buketi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-baget-haslama": {
+   "name": "Tavuk Baget Haşlama",
+   "category": "main",
+   "kcal": 382,
+   "ingredients": [
+    "Tavuk Baget",
+    "Patates",
+    "Havuç",
+    "Tuz",
+    "Karabiber",
+    "Limon suyu"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/kus-uzumlu-pirinc-pilavi": {
+   "name": "Kuş Üzümlü Pirinç Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur 40 gr",
+    "Biber Salçası 4 gr",
+    "Salça 5 gr",
+    "Soğan 3 gr",
+    "İsot 1.5 gr",
+    "Zeytinyağı 15 gr",
+    "Sarımsak 1 gr",
+    "Maydanoz 1/25 demet",
+    "Nar Ekşisi 20 gr",
+    "Limon 10 gr",
+    "Göbek Marul 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "main",
+   "ingredients": [
+    "Brokoli",
+    "Karnabahar",
+    "Havuç",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-musakka": {
+   "name": "Karışık Musakka",
+   "category": "main",
+   "kcal": 475,
+   "ingredients": [
+    "Patlıcan 100 gr",
+    "Patates 100 gr",
+    "Dana Eti 90 gr",
+    "soğan 10 gr",
+    "Domates 7 gr",
+    "Çarliston Biber 5 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Salça 8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana 150 gr",
+    "Maydanoz 1/40 demet",
+    "Sirke 4 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak": {
+   "name": "Nohutlu Kabak",
+   "category": "main",
+   "kcal": 167,
+   "ingredients": [
+    "Kabak 120 gr",
+    "Nohut 30 gr",
+    "Salça 8 gr",
+    "Domates 3 gr",
+    "Dereotu 2 gr",
+    "Soğan 2 gr",
+    "Nane 0.5 gr",
+    "Yağ 5 gr",
+    "Un 5 gr."
+   ]
+  }
+ }
+}

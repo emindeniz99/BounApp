@@ -1,0 +1,220 @@
+{
+ "date": "2025-01-25",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/arnavut-usulu-pilic",
+    "legacy:yardimci-yemekler/kori-soslu-penne-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/sahan-kofte",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyyaprak-sarma-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Taze Fasulye",
+    "Sıvıyağ",
+    "Bezelye",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Kereviz Yaprağı",
+    "Kabak",
+    "Ispanak",
+    "Pırasa",
+    "Beyaz Lahana",
+    "Un",
+    "Domates",
+    "Süt",
+    "Maydanoz",
+    "Tuz",
+    "Sarımsak",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/sahan-kofte": {
+   "name": "Sahan Köfte",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Çarliston Biber",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/zyyaprak-sarma-0": {
+   "name": "Zy.Yaprak Sarma",
+   "category": "main",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/arnavut-usulu-pilic": {
+   "name": "Arnavut Usulü Piliç",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kori-soslu-penne-makarna": {
+   "name": "Köri Soslu Penne Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Domates",
+    "Sarımsak",
+    "Soğan",
+    "Reyhan"
+   ]
+  }
+ }
+}

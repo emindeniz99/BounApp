@@ -1,0 +1,227 @@
+{
+ "date": "2024-12-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/tavuk-sandal",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/zyyaprak-sarma",
+    "legacy:secmeliler/magnolia",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/portakalli-gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Domates Salçası 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr",
+    "Domates 5 gr",
+    "Havuç 10 gr",
+    "Patates 20 gr",
+    "Çarliston 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör 80 gr",
+    "Kakao 2 gr",
+    "Ayçiçek Yağ 12 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-yemegi": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "kcal": 217,
+   "ingredients": [
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Yeşil Mercimek 50 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 5 gr",
+    "Havuç 10 gr",
+    "soğan 5 gr",
+    "Patates 20 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 5 gr"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 7 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sandal": {
+   "name": "Tavuk Sandal",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyyaprak-sarma": {
+   "name": "Zy.Yaprak Sarma",
+   "category": "side",
+   "kcal": 192,
+   "ingredients": [
+    "Pirinç %15",
+    "Salça %5",
+    "Karabiber %0.1",
+    "Pulbiber %0.1",
+    "Nane %0.1",
+    "Zeytinyağı %10",
+    "Dereotu %1/40",
+    "Maydanoz %1/40",
+    "Tuz %2",
+    "Salamura Yaprak %30"
+   ]
+  },
+  "legacy:secmeliler/magnolia": {
+   "name": "Magnolia",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Meyve",
+    "Şeker",
+    "Un",
+    "Bisküvi",
+    "Nişasta",
+    "Karamel Jöle"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan 70 gr",
+    "Çarliston 40 gr",
+    "Kabak 40 gr",
+    "Domates 40 gr",
+    "Zeytinyağı 10 gr",
+    "Soğan 20 gr",
+    "Sarımsak 1 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr",
+    "Domates Salçası 5 gr",
+    "Şeker 1 gr",
+    "Ayçiçek Yağ 12 gr"
+   ]
+  }
+ }
+}

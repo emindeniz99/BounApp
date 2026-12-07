@@ -1,0 +1,246 @@
+{
+ "date": "2026-01-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suleymaniye-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-kalye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/bodrum-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/piyaz",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/saray-sarma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates",
+    "Tavuk Eti",
+    "Sıvıyağ",
+    "Un",
+    "Havuç",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/bodrum-kofte": {
+   "name": "Bodrum Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti 130",
+    "Patates 80",
+    "Yoğurt",
+    "Ekmek",
+    "Çarliston Biber",
+    "Soğan",
+    "Salça",
+    "Tuz",
+    "Kimyon",
+    "Maydanoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/piyaz": {
+   "name": "Piyaz",
+   "category": "extra",
+   "kcal": 162,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Göbek",
+    "Taze Soğan",
+    "Siyah Zeytin",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/saray-sarma": {
+   "name": "Saray Sarma",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:corbalar/suleymaniye-corba": {
+   "name": "Süleymaniye Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Havuç",
+    "Kabak",
+    "Un",
+    "Patates",
+    "Ispanak",
+    "Soğan",
+    "Tuz",
+    "Limon suyu",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Beyaz Lahana",
+    "Mayonez",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-kalye": {
+   "name": "Nohutlu Kabak Kalye",
+   "category": "main",
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Domates",
+    "Karabiber",
+    "Pulbiber",
+    "Tuz",
+    "Nane",
+    "Sarımsak"
+   ]
+  }
+ }
+}

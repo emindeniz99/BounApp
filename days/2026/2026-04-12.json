@@ -1,0 +1,241 @@
+{
+ "date": "2026-04-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/kiymali-patates-oturtma",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/nevzine-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/yesil-mercimek-salatasi",
+    "legacy:secmeliler/profiterol"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Erişte",
+    "Domates Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Un"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimek-salatasi": {
+   "name": "Yeşil Mercimek Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Maydanoz",
+    "Taze Soğan",
+    "Zeytinyağı",
+    "Tuz",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/profiterol": {
+   "name": "Profiterol",
+   "category": "extra",
+   "kcal": 334,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Bitter Çikolata",
+    "Pralin",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/bulgurlu-pazi-yemegi": {
+   "name": "Bulgurlu Pazı Yemeği",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Pazı",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Aşurelik Buğday",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar",
+    "Brokoli",
+    "Bezelye",
+    "Kabak",
+    "Un",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-patates-oturtma": {
+   "name": "Kıymalı Patates Oturtma",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Patates",
+    "Dana Eti",
+    "Soğan",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/nevzine-tatlisi": {
+   "name": "Nevzine Tatlısı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

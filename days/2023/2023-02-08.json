@@ -1,0 +1,231 @@
+{
+ "date": "2023-02-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/firin-tavuk-sis",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/yesil-salata",
+    "legacy:secmeliler/komposto",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek  25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr",
+    "Dana Eti 90 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber  0.1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr."
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 15 gr",
+    "Nohut 5 gr",
+    "Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/firin-tavuk-sis": {
+   "name": "Fırın Tavuk Şiş",
+   "category": "main",
+   "kcal": 260,
+   "ingredients": [
+    "Tavuk Göğüs 150 gr",
+    "Patates 110 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 15 gr",
+    "Yoğurt 4 gr",
+    "Toz Biber 1 gr",
+    "Salça 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna 50",
+    "Beyaz Peynir 5 gr",
+    "Maydanoz 1/12 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side",
+   "kcal": 413,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Yenibahar 1 gr",
+    "Soğan 20 gr",
+    "Dere Otu 0.1 gr",
+    "Çam Fıstığı 5 gr",
+    "Kuş Üzümü 5 gr",
+    "Tarçın 0.01 gr. Tarçın 0.1 gr"
+   ]
+  },
+  "legacy:secmeliler/yesil-salata": {
+   "name": "Yeşil Salata",
+   "category": "extra",
+   "kcal": 190,
+   "ingredients": [
+    "Göbek 110 gr",
+    "Roka 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Sirke 3 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker",
+    "Kuru Üzüm",
+    "Kuru Kayısı"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1gr",
+    "Tuz 2 gr",
+    "Yoğurt  ( isteğe göre ) 50 gr",
+    "Nane 2 gr",
+    "Dereotu 2 gr."
+   ]
+  }
+ }
+}

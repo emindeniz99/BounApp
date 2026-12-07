@@ -1,0 +1,120 @@
+{
+ "date": "2023-09-06",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/tavuk-sote",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/makarna",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kalburabasti"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zymantar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sote": {
+   "name": "Tavuk Sote",
+   "category": "main",
+   "kcal": 300,
+   "ingredients": [
+    "Tavuk Göğüs Fleto 140 gr",
+    "Patates 60 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 0.1 gr",
+    "Salça 5 gr",
+    "Ayçiçek Yağı 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 1.5 gr",
+    "Nohut 20 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna": {
+   "name": "Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kalburabasti": {
+   "name": "Kalburabastı",
+   "category": "extra",
+   "kcal": 470,
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Margarin",
+    "Yumurta",
+    "İrmik",
+    "Yoğurt",
+    "Vanilya"
+   ]
+  },
+  "legacy:vejetaryenvegan/zymantar": {
+   "name": "Zy.Mantar",
+   "category": "main",
+   "kcal": 163,
+   "ingredients": [
+    "Mantar 220 gr",
+    "Domates 7 gr",
+    "Zeytinyağı 10 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/20 demet",
+    "Şeker 0.1 gr"
+   ]
+  }
+ }
+}

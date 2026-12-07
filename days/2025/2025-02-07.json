@@ -1,0 +1,217 @@
+{
+ "date": "2025-02-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/kuzu-incik",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/cikolatali-meyve-salatasi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-burger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/andaloz-corba",
+    "legacy:ana-yemekler/etli-mevsim-turlu",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/pancar-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-guvec"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/andaloz-corba": {
+   "name": "Andaloz Çorba",
+   "category": "soup",
+   "kcal": 112,
+   "ingredients": [
+    "Domates Salçası",
+    "Un",
+    "Soğan",
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-mevsim-turlu": {
+   "name": "Etli Mevsim Türlü",
+   "category": "main",
+   "kcal": 324,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Taze Fasulye",
+    "Patlıcan",
+    "Havuç",
+    "Kabak",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Sarımsak",
+    "Tuz",
+    "Pul Biber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka",
+    "Ispanak",
+    "Soğan",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Peynir",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt",
+    "Salatalık",
+    "Sıvıyağ",
+    "Tuz",
+    "Kuru Nane",
+    "Dere Otu"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/pancar-salatasi": {
+   "name": "Pancar Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-guvec": {
+   "name": "Sebze Güveç",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Patates",
+    "Bezelye",
+    "Patlıcan",
+    "Kabak",
+    "Havuç",
+    "Sıvıyağ",
+    "Domates",
+    "Soğan",
+    "Salça",
+    "Çarliston Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kuzu-incik": {
+   "name": "Kuzu İncik",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Kuzu Eti",
+    "Patates",
+    "Soğan",
+    "Havuç",
+    "Karabiber",
+    "Un",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-burger": {
+   "name": "Vegan Burger",
+   "category": "main"
+  }
+ }
+}

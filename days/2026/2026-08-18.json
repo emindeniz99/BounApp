@@ -1,0 +1,110 @@
+{
+ "date": "2026-08-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/ispanakli-tavuk-sarma",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/cevizli-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-kereviz"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/ispanakli-tavuk-sarma": {
+   "name": "Ispanaklı Tavuk Sarma",
+   "category": "main",
+   "kcal": 333,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Patates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-kereviz": {
+   "name": "Zy. Kereviz",
+   "category": "main",
+   "ingredients": [
+    "Kereviz",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Havuç",
+    "Maydanoz",
+    "Tuz",
+    "Dereotu",
+    "Limon suyu",
+    "Un"
+   ]
+  }
+ }
+}

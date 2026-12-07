@@ -1,0 +1,183 @@
+{
+ "date": "2023-02-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kis-corbasi",
+    "legacy:ana-yemekler/pilic-topkapi-kapama",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:yardimci-yemekler/orbit-fasulye",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/baklava"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybamya"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/sucuklu-kuru-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/tursu-0",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/sucuklu-kuru-fasulye": {
+   "name": "Sucuklu Kuru Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Kuru Fasulye",
+    "Dana Sucuk",
+    "Soğan",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye": {
+   "name": "Kuru Fasulye",
+   "category": "main"
+  },
+  "legacy:corbalar/kis-corbasi": {
+   "name": "Kış Çorbası",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa 10 gr",
+    "Havuç 10 gr",
+    "Kereviz 10 gr",
+    "soğan 5 gr",
+    "Kırmızı Biber 10 gr",
+    "Un 3 gr",
+    "Ispanak 10 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/pilic-topkapi-kapama": {
+   "name": "Piliç Topkapı Kapama",
+   "category": "main",
+   "kcal": 560,
+   "ingredients": [
+    "Tavuk But 200 gr",
+    "Pirinç 50 gr",
+    "Kuş Üzümü 5 gr",
+    "Çam Fıstığı 5 gr",
+    "Dereotu 1/25 demet",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Yenibahar 0.5 gr",
+    "Tarçın 0.5 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna 60 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/25 demet",
+    "Salça 7 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/orbit-fasulye": {
+   "name": "Orbit Fasulye",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/baklava": {
+   "name": "Baklava",
+   "category": "extra",
+   "kcal": 490
+  },
+  "legacy:vejetaryenvegan/zybamya": {
+   "name": "Zy.Bamya",
+   "category": "main",
+   "kcal": 86,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Salça 8 gr",
+    "Domates 5 gr",
+    "Zeytinyağı 5 gr",
+    "Tuz 2 gr",
+    "Limon 2 gr."
+   ]
+  }
+ }
+}

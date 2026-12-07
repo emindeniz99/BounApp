@@ -1,0 +1,211 @@
+{
+ "date": "2025-02-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sogan-corbasi",
+    "legacy:ana-yemekler/cordon-bleu-pure",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/misirli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-pirasa-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/firin-patates",
+    "legacy:yardimci-yemekler/zy-orbit-fasulye",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/trilece"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-patates": {
+   "name": "Fırın Patates",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Kapya",
+    "Tuz",
+    "Şeker",
+    "Limon"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak",
+    "Karnabahar",
+    "Brokoli",
+    "Yoğurt",
+    "Havuç",
+    "Patates",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Dereotu",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/sogan-corbasi": {
+   "name": "Soğan Çorbası",
+   "category": "soup",
+   "kcal": 117,
+   "ingredients": [
+    "Yoğurt",
+    "Soğan",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Kırmızı Toz Biber",
+    "Karabiber",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/cordon-bleu-pure": {
+   "name": "Cordon Bleu + Püre",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Püre",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Kaşar",
+    "Salam",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-salata": {
+   "name": "Mısırlı Salata",
+   "category": "extra",
+   "kcal": 94,
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-pirasa-yemegi": {
+   "name": "Zy. Pırasa Yemeği",
+   "category": "main"
+  }
+ }
+}

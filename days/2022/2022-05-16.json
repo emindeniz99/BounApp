@@ -1,0 +1,222 @@
+{
+ "date": "2022-05-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/macar-gulas",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/tavuk-gogsu",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/borulce-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yesil-orman-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/bugday-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yesil-orman-corba": {
+   "name": "Yeşil Orman Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Karnabahar 10 gr",
+    "Bezelye 7 gr",
+    "Brokoli 10 gr",
+    "Kabak 5 gr",
+    "Nane 0.01 gr",
+    "Soğan 2 gr",
+    "Un 3 gr",
+    "Tuz 2 gr",
+    "Karabiber 0.01 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Taze Fasulye 150 gr",
+    "Soğan 15 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/bugday-salata": {
+   "name": "Buğday Salata",
+   "category": "extra",
+   "kcal": 345
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye 180 gr",
+    "soğan 10 gr",
+    "Salça 5 gr",
+    "Domates 10 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Çarliston Biber 10 gr."
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Nohut 5 gr",
+    "Yeşil Mercimek 5 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1.1",
+    "Erişte 5 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "name": "Macar Gulaş",
+   "category": "main",
+   "kcal": 419,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Havuç 30 gr",
+    "Soğan 30 gr",
+    "Salça 5 gr",
+    "Sıvıyağ  10 gr",
+    "Un 10 gr",
+    "Patates 50 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek 17 gr",
+    "Şehriye 5 Gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tavuk-gogsu": {
+   "name": "Tavuk Göğsü",
+   "category": "extra",
+   "kcal": 275,
+   "ingredients": [
+    "Süt 80 gr",
+    "Su 20 gr",
+    "Şeker 13 gr",
+    "Pirinç Unu 10 gr",
+    "Mısır Nişastası 10 gr",
+    "Tavuk Göğüs Eti 1 gr",
+    "Tuz 0.2 gr",
+    "Tarçın 1 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/borulce-yemegi": {
+   "name": "Börülce Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Börülce 60 gr",
+    "Salça 6 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Kuru Soğan 5 gr",
+    "Karabiber 0.1 gr",
+    "Pulbiber 0.1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "date": "2026-06-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/mantar-soslu-kofte",
+    "legacy:yardimci-yemekler/kekik-soslu-spagetti",
+    "legacy:yardimci-yemekler/enginarli-pirinc-pilavi",
+    "legacy:secmeliler/yesil-mercimek-salatasi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/salcali-bugday-corbasi",
+    "legacy:ana-yemekler/jalapeno-soslu-tavuk",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/pembe-sultan",
+    "legacy:secmeliler/kibris-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybrokoli"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/salcali-bugday-corbasi": {
+   "name": "Salçalı Buğday Çorbası",
+   "category": "soup",
+   "kcal": 187,
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/jalapeno-soslu-tavuk": {
+   "name": "Jalapeno Soslu Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Pirinç",
+    "Tuz",
+    "Sıvıyağ",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/pembe-sultan": {
+   "name": "Pembe Sultan",
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Maydanoz",
+    "Sirke",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kibris-tatlisi": {
+   "name": "Kıbrıs Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Galeta Unu",
+    "ceviz",
+    "Hindistan Cevizi",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zybrokoli": {
+   "name": "Zy.Brokoli",
+   "category": "main",
+   "kcal": 116,
+   "ingredients": [
+    "Brokoli",
+    "Havuç",
+    "Kapya",
+    "Limon suyu",
+    "Mısır",
+    "Zeytinyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/mantar-soslu-kofte": {
+   "name": "Mantar Soslu Köfte",
+   "category": "main",
+   "kcal": 470,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Mantar",
+    "Süt",
+    "Kuru Soğan",
+    "Krema",
+    "Yumurta",
+    "Maydanoz",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Tuz",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-spagetti": {
+   "name": "Kekik Soslu Spagetti",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/enginarli-pirinc-pilavi": {
+   "name": "Enginarlı Pirinç Pilavı",
+   "category": "side"
+  },
+  "legacy:secmeliler/yesil-mercimek-salatasi": {
+   "name": "Yeşil Mercimek Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Maydanoz",
+    "Taze Soğan",
+    "Zeytinyağı",
+    "Tuz",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates",
+    "Mantar",
+    "Soğan",
+    "Çarliston Biber",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  }
+ }
+}

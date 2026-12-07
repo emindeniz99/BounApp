@@ -1,0 +1,114 @@
+{
+ "date": "2021-09-14",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/andaloz-corba",
+    "legacy:ana-yemekler/pilic-emense",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:yardimci-yemekler/gocmen-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/amerikan-salata",
+    "legacy:secmeliler/cilekli-puding-0"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/andaloz-corba": {
+   "name": "Andaloz Çorba",
+   "category": "soup",
+   "kcal": 112,
+   "ingredients": [
+    "Pirinç 5 gr",
+    "Maydanoz 2 gr",
+    "Un 3 gr",
+    "Sıvıyağ 7 gr",
+    "Karabiber 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-emense": {
+   "name": "Piliç Emense",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Tavuk Eti 150 gr",
+    "Havuç 15 gr",
+    "Patates 80 gr",
+    "Kornişon Turşu 10 gr",
+    "Krema 12 gr",
+    "Kırmızı Kapya Biber 5 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Sarımsak 0.5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/gocmen-pilavi": {
+   "name": "Göçmen Pilavı",
+   "category": "side",
+   "kcal": 365,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Nohut 3 gr",
+    "Bezelye 3 gr",
+    "Salça 4 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/amerikan-salata": {
+   "name": "Amerikan Salata",
+   "category": "extra",
+   "kcal": 255,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Bezelye",
+    "Maydanoz",
+    "Havuç",
+    "Kornişon Turşu",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cilekli-puding-0": {
+   "name": "Çilekli Puding",
+   "category": "extra",
+   "kcal": 163,
+   "ingredients": [
+    "Süt",
+    "Çilekli Puding Toz"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut 60 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Sarımsak 1 gr",
+    "Yoğurt 50 gr ( isteğe göre )",
+    "Nane 2 gr",
+    "Dereotu 2 gr"
+   ]
+  }
+ }
+}

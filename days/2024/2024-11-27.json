@@ -1,0 +1,200 @@
+{
+ "date": "2024-11-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/safak-corba",
+    "legacy:ana-yemekler/balik-pane",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/zy-barbunya",
+    "legacy:secmeliler/cheescake",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/samanyolu-kebabi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve-suyu",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 5 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 0",
+    "Un 3 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/samanyolu-kebabi": {
+   "name": "Samanyolu Kebabı",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "soğan 5 gr",
+    "Kimyon 1 gr",
+    "Karabiber  1 gr",
+    "Pul biber 1 gr",
+    "Tuz 1 gr",
+    "Galeta Unu 15 gr"
+   ]
+  },
+  "legacy:corbalar/safak-corba": {
+   "name": "Şafak Çorba",
+   "category": "soup",
+   "kcal": 161,
+   "ingredients": [
+    "Domates Salçası 10 gr",
+    "Domates 5 gr",
+    "Süt 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Sıvıyağ 10 gr",
+    "Arpa Şehriye 15 gr"
+   ]
+  },
+  "legacy:ana-yemekler/balik-pane": {
+   "name": "Balık Pane",
+   "category": "main",
+   "kcal": 473,
+   "ingredients": [
+    "Mezgit Fileto Pane 100 gr",
+    "Ayçiçek Yağ 30 gr",
+    "Patates 90 gr",
+    "Limon 30 gr",
+    "Tuz 3 gr",
+    "Karabiber",
+    "Pulbiber 1 gr",
+    "Roka 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-barbunya": {
+   "name": "Zy. Barbunya",
+   "category": "side"
+  },
+  "legacy:secmeliler/cheescake": {
+   "name": "Cheescake",
+   "category": "extra",
+   "ingredients": [
+    "Labne Peynir",
+    "Jöle",
+    "Toz Şeker",
+    "Bisküvi",
+    "Tereyağı",
+    "Krema",
+    "Yoğurt",
+    "Nişasta",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Un 5 gr",
+    "Galeta Unu 12 gr",
+    "Ayçiçek Yağı 20 gr",
+    "Tuz 1 gr",
+    "Nohut 50 gr",
+    "Karabiber 1 gr",
+    "Dereotu 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr",
+    "Göbek 20 gr"
+   ]
+  }
+ }
+}

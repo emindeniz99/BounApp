@@ -1,0 +1,207 @@
+{
+ "date": "2023-04-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/koy-corba",
+    "legacy:ana-yemekler/rosto-kofte",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-bruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domatesli-bugday-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domatesli-bugday-corba": {
+   "name": "Domatesli Buğday Çorba",
+   "category": "soup",
+   "kcal": 250,
+   "ingredients": [
+    "Buğday 10 gr",
+    "Salça 6 gr",
+    "Domates 4 gr",
+    "Un 5 gr",
+    "Maydanoz 1/20 demet",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Pulbiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 55,
+   "ingredients": [
+    "Karışık Turşu 130 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye": {
+   "name": "Kuru Fasulye",
+   "category": "main"
+  },
+  "legacy:corbalar/koy-corba": {
+   "name": "Köy Çorba",
+   "category": "soup",
+   "kcal": 76,
+   "ingredients": [
+    "Erişte 5 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Un 7 gr",
+    "Pulbiber 01 gr",
+    "Limon 1/8 adet",
+    "Nane 0.1  gr",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/rosto-kofte": {
+   "name": "Rosto Köfte",
+   "category": "main",
+   "kcal": 296,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Ekmek 16 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "Çarliston Biber 10 gr",
+    "Yumurta 1/10 gr",
+    "Patates 100 gr",
+    "Süt 1 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Petibör Biküvi 70 gr",
+    "Süt 35 gr",
+    "Şeker 20 gr",
+    "Kakao 6 gr",
+    "Margarin 8 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-bruksel-lahana": {
+   "name": "Zy. Brüksel Lahana",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahana 180 gr",
+    "Havuç 20 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Zeytinyağı 6 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

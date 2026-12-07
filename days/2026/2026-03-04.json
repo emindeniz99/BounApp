@@ -1,0 +1,237 @@
+{
+ "date": "2026-03-04",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tutmac-corba",
+    "legacy:ana-yemekler/etli-guvec",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/mor-salata",
+    "legacy:secmeliler/spoonful"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-yesil-mercimek-corbasi",
+    "legacy:ana-yemekler/kabak-begendili-kofte",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/cevizli-baklava-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-yesil-mercimek-corbasi": {
+   "name": "Erişteli Yeşil Mercimek Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Erişte",
+    "Yeşil Mercimek",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kofte": {
+   "name": "Kabak Beğendili Köfte",
+   "category": "main",
+   "kcal": 365,
+   "ingredients": [
+    "Dana Eti",
+    "Kabak",
+    "Süt",
+    "Soğan",
+    "Salça",
+    "Kaşar",
+    "Karabiber",
+    "Pulbiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates Salçası",
+    "Taze Soğan",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Nar Ekşisi",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/cevizli-baklava-0": {
+   "name": "Cevizli Baklava",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 142,
+   "ingredients": [
+    "Kabak",
+    "Limon",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Patates",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz"
+   ]
+  },
+  "legacy:corbalar/tutmac-corba": {
+   "name": "Tutmaç Çorba",
+   "category": "soup",
+   "kcal": 165,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Nohut",
+    "Kırmızı Mercimek",
+    "Erişte",
+    "Un",
+    "Pulbiber",
+    "Tuz",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/etli-guvec": {
+   "name": "Etli Güveç",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti",
+    "Taze Fasulye",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/spoonful": {
+   "name": "Spoonful",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  }
+ }
+}

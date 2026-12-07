@@ -1,0 +1,246 @@
+{
+ "date": "2020-02-13",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/izmir-kofte",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/tavuk-gogsu",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/borulce-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/barbunya-pilaki",
+    "legacy:yardimci-yemekler/zyispanak",
+    "legacy:secmeliler/portakal",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/misirli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/izmir-kofte": {
+   "name": "İzmir Köfte",
+   "category": "main",
+   "kcal": 598,
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/tavuk-gogsu": {
+   "name": "Tavuk Göğsü",
+   "category": "extra",
+   "kcal": 275,
+   "ingredients": [
+    "Süt 80 gr",
+    "Su 20 gr",
+    "Şeker 13 gr",
+    "Pirinç Unu 10 gr",
+    "Mısır Nişastası 10 gr",
+    "Tavuk Göğüs Eti 1 gr",
+    "Tuz 0.2 gr",
+    "Tarçın 1 gr."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/borulce-yemegi": {
+   "name": "Börülce Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Börülce 60 gr",
+    "Salça 6 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Kuru Soğan 5 gr",
+    "Karabiber 0.1 gr",
+    "Pulbiber 0.1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/barbunya-pilaki": {
+   "name": "Barbunya Pilaki",
+   "category": "side",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Limon",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Şeker",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyispanak": {
+   "name": "Zy.Ispanak",
+   "category": "side",
+   "kcal": 84,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Havuç 10 gr",
+    "Pirinç 5 gr",
+    "Yoğurt 40 gr"
+   ]
+  },
+  "legacy:secmeliler/portakal": {
+   "name": "Portakal",
+   "category": "extra",
+   "kcal": 94
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:secmeliler/misirli-salata": {
+   "name": "Mısırlı Salata",
+   "category": "extra",
+   "kcal": 94,
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz."
+   ]
+  }
+ }
+}

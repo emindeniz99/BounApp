@@ -1,0 +1,204 @@
+{
+ "date": "2023-02-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/kuskus-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/komposto",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-sebze-turlu"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kabak-corba",
+    "legacy:ana-yemekler/tavuklu-mantar-sote",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kabak-corba": {
+   "name": "Kabak Çorba",
+   "category": "soup",
+   "kcal": 80,
+   "ingredients": [
+    "Kabak",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Dereotu"
+   ]
+  },
+  "legacy:ana-yemekler/tavuklu-mantar-sote": {
+   "name": "Tavuklu Mantar Sote",
+   "category": "main",
+   "kcal": 169,
+   "ingredients": [
+    "Tavuk Eti 150 gr",
+    "Mantar 100 gr",
+    "Salça 8 gr",
+    "Domates 7 gr",
+    "Çarliston Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Patates 60 gr",
+    "Tuz 1 gr",
+    "Karabiber 0",
+    "Pulbiber 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna 60 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/25 demet",
+    "Salça 7 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates 30 gr",
+    "Mantar 30 gr",
+    "Soğan 20 gr",
+    "Maydanoz 1/25 demet",
+    "Çarliston Biber 20 gr",
+    "Domates 20 gr",
+    "Sarımsak 1 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Nohut 20 gr",
+    "Aşurelik Buğday 10 gr",
+    "Yoğurt 20 gr",
+    "Nane 1 gr",
+    "Tuz 2 gr",
+    "Un 3 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patates 30 gr",
+    "Havuç 20 gr",
+    "Kabak 20 gr",
+    "Domates 20 gr",
+    "Patlıcan 30 gr",
+    "Taze Fasulye 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 10 gr",
+    "Sarımsak 0.05 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus-makarna": {
+   "name": "Kuskus Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus 60 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Domates 4 gr",
+    "Çarliston Biber 3 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker",
+    "Kuru Üzüm",
+    "Kuru Kayısı"
+   ]
+  },
+  "legacy:vejetaryenvegan/nohutlu-sebze-turlu": {
+   "name": "Nohutlu Sebze Türlü",
+   "category": "main"
+  }
+ }
+}

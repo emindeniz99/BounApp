@@ -1,0 +1,216 @@
+{
+ "date": "2026-06-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/pideli-parmak-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/kuskus-salata",
+    "legacy:secmeliler/cikolatali-meyve-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/adacayli-kremali-tavuk-sote",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:yardimci-yemekler/havuclu-pirinc-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/misirli-yesil-salata-0",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/adacayli-kremali-tavuk-sote": {
+   "name": "Adaçaylı Kremalı Tavuk Sote",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/havuclu-pirinc-pilavi": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 376,
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-yesil-salata-0": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/pideli-parmak-kofte": {
+   "name": "Pideli Parmak Köfte",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Dana Eti",
+    "Yoğurt",
+    "Pide",
+    "Salça",
+    "Ekmek",
+    "Tereyağı",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Un",
+    "Karabiber",
+    "Maydanoz",
+    "Yumurta",
+    "Sarımsak",
+    "Kimyon",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kuskus-salata": {
+   "name": "Kuskus Salata",
+   "category": "extra",
+   "kcal": 195,
+   "ingredients": [
+    "Kuskus Makarna",
+    "Yeşil Soğan",
+    "Sıvıyağ",
+    "Kapya Biber",
+    "Limon",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/cikolatali-meyve-salatasi": {
+   "name": "Çikolatalı Meyve Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

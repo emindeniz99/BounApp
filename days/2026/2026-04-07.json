@@ -1,0 +1,233 @@
+{
+ "date": "2026-04-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/meyhane-pilavi",
+    "legacy:secmeliler/tursu",
+    "legacy:secmeliler/spoonful",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kuru-fasulye-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/mogol-tavuk",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/zysarma-0",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/yesil-salata",
+    "legacy:secmeliler/sobiyet"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-tantuni"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Pirinç",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/mogol-tavuk": {
+   "name": "Moğol Tavuk",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Patates",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Kırmızı Kapya Biber",
+    "Çarliston Biber",
+    "Domates",
+    "Ketçap",
+    "Soya Sosu",
+    "Yeşil Soğan",
+    "Bal",
+    "Zencefil",
+    "Acı Toz Biber",
+    "Nişasta",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/zysarma-0": {
+   "name": "Zy.Sarma",
+   "category": "side",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-salata": {
+   "name": "Yeşil Salata",
+   "category": "extra",
+   "kcal": 190,
+   "ingredients": [
+    "Göbek 110 gr",
+    "Roka 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Sirke 3 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/sobiyet": {
+   "name": "Şöbiyet",
+   "category": "extra",
+   "kcal": 492
+  },
+  "legacy:vejetaryenvegan/mantar-tantuni": {
+   "name": "Mantar Tantuni",
+   "category": "main",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Biber Salçası",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/meyhane-pilavi": {
+   "name": "Meyhane Pilavı",
+   "category": "side",
+   "kcal": 294,
+   "ingredients": [
+    "Bulgur",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/tursu": {
+   "name": "Turşu",
+   "category": "extra",
+   "kcal": 36,
+   "ingredients": [
+    "Karışık Turşu"
+   ]
+  },
+  "legacy:secmeliler/spoonful": {
+   "name": "Spoonful",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/kuru-fasulye-yemegi": {
+   "name": "Kuru Fasülye Yemeği",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz"
+   ]
+  }
+ }
+}

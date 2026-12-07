@@ -1,0 +1,246 @@
+{
+ "date": "2026-04-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/isvec-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/tabule",
+    "legacy:secmeliler/supangle"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-yesil-mercimek-corbasi",
+    "legacy:ana-yemekler/tavuk-kulbasti",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:secmeliler/kefir",
+    "legacy:secmeliler/acili-ezme",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-yesil-mercimek-corbasi": {
+   "name": "Erişteli Yeşil Mercimek Çorbası",
+   "category": "soup",
+   "ingredients": [
+    "Erişte",
+    "Yeşil Mercimek",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nane",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-kulbasti": {
+   "name": "Tavuk Külbastı",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Tavuk Göğüs",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/kefir": {
+   "name": "Kefir",
+   "category": "extra"
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Domates",
+    "Karışık Turşu",
+    "Salatalık",
+    "Domates Salçası",
+    "Çarliston",
+    "Sıvıyağ",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday",
+    "Domates Salça",
+    "Nohut",
+    "Sıvıyağ",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:ana-yemekler/isvec-kofte": {
+   "name": "İsveç Köfte",
+   "category": "main",
+   "kcal": 369,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Kuru Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/tabule": {
+   "name": "Tabule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar",
+    "Süt",
+    "Un",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

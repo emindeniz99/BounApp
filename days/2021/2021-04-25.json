@@ -1,0 +1,175 @@
+{
+ "date": "2021-04-25",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/pureli-davutpasa-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/keskul"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kapuska"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 65,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Salça 5 gr",
+    "İrmik 5 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-davutpasa-kofte": {
+   "name": "Püreli Davutpaşa Köfte",
+   "category": "main",
+   "kcal": 383,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Ekmek 25 gr",
+    "Sıvıyağ 5 gr",
+    "Pulbiber 1 gr",
+    "soğan 5 gr",
+    "Yumurta 6 gr",
+    "Süt 25 gr",
+    "Patates 10 gr",
+    "Kimyon 1 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 0.8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/keskul": {
+   "name": "Keşkül",
+   "category": "extra",
+   "kcal": 260,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Fındık İçi",
+    "Vanilya"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-kapuska": {
+   "name": "Etsiz Kapuska",
+   "category": "main",
+   "kcal": 118,
+   "ingredients": [
+    "Beyaz Lahana 200 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Pirinç 5 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 166,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Pirinç 3 gr",
+    "Bulgur 3 gr",
+    "Şehriye 2 gr",
+    "Nane 1 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 240,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr",
+    "Dana Eti 90 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Soğan 6 gr",
+    "Bulgur 7 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 3 gr",
+    "Domates 2 gr",
+    "Kırmızı Kapya Biber 2 gr",
+    "Pulbiber 0.2 gr",
+    "Karabiber 0.2  gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

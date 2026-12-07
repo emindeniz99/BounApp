@@ -1,0 +1,224 @@
+{
+ "date": "2022-06-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/yayla-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pazi-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/maydanozlu-sehriye-corbasi",
+    "legacy:ana-yemekler/tavuk-baget",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/fanta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zymantar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/maydanozlu-sehriye-corbasi": {
+   "name": "Maydanozlu Şehriye Çorbası",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 15 gr",
+    "Tel Şehriye 18 gr",
+    "Maydanoz 1/40 demet",
+    "Tuz 1 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-baget": {
+   "name": "Tavuk Baget",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Tavuk But 280 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 5 gr",
+    "Un 5 gr",
+    "soğan 10 gr",
+    "Patates 80 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/fanta": {
+   "name": "Fanta",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zymantar": {
+   "name": "Zy.Mantar",
+   "category": "main",
+   "kcal": 163,
+   "ingredients": [
+    "Mantar 220 gr",
+    "Domates 7 gr",
+    "Zeytinyağı 10 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/20 demet",
+    "Şeker 0.1 gr"
+   ]
+  },
+  "legacy:corbalar/yayla-corba": {
+   "name": "Yayla Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Yoğurt 20 gr",
+    "Sıvıyağ 10 gr",
+    "Pirinç 9 gr",
+    "Tuz 2 gr",
+    "Nane 1 gr",
+    "Yumurta 1/5",
+    "Un 3 gr",
+    "Limon 12 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 480,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Un 15 gr",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Kabak 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side",
+   "kcal": 413,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Yenibahar 1 gr",
+    "Soğan 20 gr",
+    "Dere Otu 0.1 gr",
+    "Çam Fıstığı 5 gr",
+    "Kuş Üzümü 5 gr",
+    "Tarçın 0.01 gr. Tarçın 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz %1",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Bezelye 5 gr",
+    "Havuç 5 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/pazi-yemegi": {
+   "name": "Pazı Yemeği",
+   "category": "main",
+   "kcal": 70,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Kuru Soğan 10 gr",
+    "Pirinç 7 gr",
+    "Salça 7 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 5 gr",
+    "Tuz 0",
+    "Karabiber 00"
+   ]
+  }
+ }
+}

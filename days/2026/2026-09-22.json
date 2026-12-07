@@ -1,0 +1,202 @@
+{
+ "date": "2026-09-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/findik-mantarli-tavuk",
+    "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:secmeliler/dondurma",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/havuc-tarator"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/eristeli-nohut-corba",
+    "legacy:ana-yemekler/beef-navarin",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/meyveli-soda",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/misirli-mor-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/eristeli-nohut-corba": {
+   "name": "Erişteli Nohut Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/beef-navarin": {
+   "name": "Beef Navarin",
+   "category": "main",
+   "kcal": 981,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates",
+    "Soğan",
+    "Havuç",
+    "Bezelye",
+    "Çarliston",
+    "Kapya",
+    "Un",
+    "Tuz",
+    "Kimyon",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/findik-mantarli-tavuk": {
+   "name": "Fındık Mantarlı Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi": {
+   "name": "Bezelyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 420,
+   "ingredients": [
+    "Pirinç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Çarliston",
+    "Soğan",
+    "Domates",
+    "Yeşil Mercimek",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç",
+    "Yoğurt",
+    "Mayonez",
+    "Sıvıyağ",
+    "Limon Soyu",
+    "Tuz",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-yemegi": {
+   "name": "Mantar Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Salça",
+    "Domates",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Tuz"
+   ]
+  }
+ }
+}

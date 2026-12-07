@@ -1,0 +1,184 @@
+{
+ "date": "2026-07-21",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/truflu-tavuk",
+    "legacy:yardimci-yemekler/domates-soslu-feslegenli-makarna",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/trilece"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zybruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kafkas-corba",
+    "legacy:ana-yemekler/bahcivan-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-musakka"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kafkas-corba": {
+   "name": "Kafkas Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Süt",
+    "Un",
+    "Aşurelik Buğday",
+    "Kabak",
+    "Havuç",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/bahcivan-kebabi": {
+   "name": "Bahçıvan Kebabı",
+   "category": "main",
+   "kcal": 399,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Çarliston",
+    "Patlıcan",
+    "Patates",
+    "Bezelye",
+    "Havuç",
+    "Kereviz",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar",
+    "Beyaz Peynir",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:vejetaryenvegan/sebze-musakka": {
+   "name": "Sebze Musakka",
+   "category": "main"
+  },
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/truflu-tavuk": {
+   "name": "Trüflü Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/domates-soslu-feslegenli-makarna": {
+   "name": "Domates Soslu Fesleğenli Makarna",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Salatalık",
+    "Soğan",
+    "Çarliston",
+    "Limon suyu",
+    "Zeytinyağı",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/trilece": {
+   "name": "Trileçe",
+   "category": "extra",
+   "kcal": 300,
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/zybruksel-lahana": {
+   "name": "Zy.Brüksel Lahana",
+   "category": "main"
+  }
+ }
+}

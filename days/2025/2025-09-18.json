@@ -1,0 +1,99 @@
+{
+ "date": "2025-09-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sehriye-corba",
+    "legacy:ana-yemekler/patlican-kebap",
+    "legacy:yardimci-yemekler/sehriyeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-eriste",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/ekler-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/saksuka"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sehriye-corba": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-kebap": {
+   "name": "Patlıcan Kebap",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sehriyeli-bulgur-pilavi": {
+   "name": "Şehriyeli Bulgur Pilavı",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/sebzeli-eriste": {
+   "name": "Sebzeli Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Domates",
+    "Bezelye",
+    "Havuç",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/ekler-pasta": {
+   "name": "Ekler Pasta",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/saksuka": {
+   "name": "Şakşuka",
+   "category": "main",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan",
+    "Çarliston",
+    "Kabak",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Sirke",
+    "Şeker",
+    "Sarımsak"
+   ]
+  }
+ }
+}

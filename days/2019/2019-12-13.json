@@ -1,0 +1,205 @@
+{
+ "date": "2019-12-13",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "name:kremali-tavuk-suyu-corba",
+    "legacy:ana-yemekler/granul-kaplamali-pilic",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/ayva-tatli",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/havuc-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/borulce-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/barbunya-pilaki",
+    "legacy:yardimci-yemekler/zyispanak",
+    "legacy:secmeliler/portakal",
+    "legacy:secmeliler/un-helvasi",
+    "legacy:secmeliler/misirli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "name:kremali-tavuk-suyu-corba": {
+   "name": "Kremalı Tavuk Suyu Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/granul-kaplamali-pilic": {
+   "name": "Granül Kaplamalı Piliç",
+   "category": "main",
+   "kcal": 611,
+   "ingredients": [
+    "Tavuk Göğüs 150 gr",
+    "Pane Harcı 10 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Corn Flakes 3 gr",
+    "Patates 100 gr",
+    "Yumurta 1/2"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayva-tatli": {
+   "name": "Ayva Tatlı",
+   "category": "extra",
+   "kcal": 425
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/havuc-salata": {
+   "name": "Havuç Salata",
+   "category": "extra",
+   "kcal": 67
+  },
+  "legacy:vejetaryenvegan/borulce-yemegi": {
+   "name": "Börülce Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Börülce 60 gr",
+    "Salça 6 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Kuru Soğan 5 gr",
+    "Karabiber 0.1 gr",
+    "Pulbiber 0.1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/barbunya-pilaki": {
+   "name": "Barbunya Pilaki",
+   "category": "side",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Limon",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Şeker",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyispanak": {
+   "name": "Zy.Ispanak",
+   "category": "side",
+   "kcal": 84,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr",
+    "Havuç 10 gr",
+    "Pirinç 5 gr",
+    "Yoğurt 40 gr"
+   ]
+  },
+  "legacy:secmeliler/portakal": {
+   "name": "Portakal",
+   "category": "extra",
+   "kcal": 94
+  },
+  "legacy:secmeliler/un-helvasi": {
+   "name": "Un Helvası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-salata": {
+   "name": "Mısırlı Salata",
+   "category": "extra",
+   "kcal": 94,
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Sıvıyağ",
+    "Salça",
+    "Soğan",
+    "Tuz."
+   ]
+  }
+ }
+}

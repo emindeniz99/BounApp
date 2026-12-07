@@ -1,0 +1,203 @@
+{
+ "date": "2026-07-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/jalapeno-soslu-tavuk",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/kibris-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/sehzade-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mor-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/barbunya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 141,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Nohut",
+    "Domates",
+    "Kapya Biber",
+    "Kuru Soğan",
+    "Un",
+    "Maydanoz",
+    "Nane"
+   ]
+  },
+  "legacy:ana-yemekler/sehzade-kebabi": {
+   "name": "Şehzade Kebabı",
+   "category": "main",
+   "kcal": 180,
+   "ingredients": [
+    "Dana Eti",
+    "Patlıcan",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston Biber",
+    "Soğan",
+    "Salça",
+    "Sarımsak",
+    "Karabiber",
+    "Pulbiber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mor-salata": {
+   "name": "Mor Salata",
+   "category": "extra",
+   "kcal": 54,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ]
+  },
+  "legacy:vejetaryenvegan/barbunya": {
+   "name": "Barbunya",
+   "category": "main"
+  },
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/jalapeno-soslu-tavuk": {
+   "name": "Jalapeno Soslu Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kibris-tatlisi": {
+   "name": "Kıbrıs Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Galeta Unu",
+    "ceviz",
+    "Hindistan Cevizi",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "date": "2026-01-23",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tavuk-suyu-corba",
+    "legacy:ana-yemekler/et-doner",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cevizli-salata",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/profiterol"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/fasulye-kavurmasi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yogurtlu-nane-corba",
+    "legacy:ana-yemekler/pilic-portekiz",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/bugday-salatasi",
+    "legacy:secmeliler/sobiyet"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yogurtlu-nane-corba": {
+   "name": "Yoğurtlu Nane Çorba",
+   "category": "soup",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Un",
+    "Sıvıyağ",
+    "Yumurta",
+    "Limon",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/pilic-portekiz": {
+   "name": "Piliç Portekiz",
+   "category": "main",
+   "kcal": 215,
+   "ingredients": [
+    "Tavuk Eti",
+    "Ispanak",
+    "Süt",
+    "Un",
+    "Salça",
+    "Kuru Soğan",
+    "Kaşar",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/bugday-salatasi": {
+   "name": "Buğday Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/sobiyet": {
+   "name": "Şöbiyet",
+   "category": "extra",
+   "kcal": 492
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates",
+    "Kırmızı Şerit Biber",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Biber",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/tavuk-suyu-corba": {
+   "name": "Tavuk Suyu Çorba",
+   "category": "soup",
+   "kcal": 132,
+   "ingredients": [
+    "Bütün Tavuk",
+    "Un",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/et-doner": {
+   "name": "Et Döner",
+   "category": "main",
+   "kcal": 661,
+   "ingredients": [
+    "Dana Kıyma Pişmiş Döner",
+    "Patates",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/profiterol": {
+   "name": "Profiterol",
+   "category": "extra",
+   "kcal": 334,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Un",
+    "Bitter Çikolata",
+    "Pralin",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/fasulye-kavurmasi": {
+   "name": "Fasulye Kavurması",
+   "category": "main"
+  }
+ }
+}

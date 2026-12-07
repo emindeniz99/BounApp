@@ -1,0 +1,214 @@
+{
+ "date": "2021-11-28",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-dolma",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyyaprak-sarma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/etli-patates-musakka",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/coleslaw-salata",
+    "legacy:secmeliler/lokma-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Süt 10 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patates-musakka": {
+   "name": "Etli Patates Musakka",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Pirinç 60 gr",
+    "Sıvıyağ 17 gr",
+    "Tuz 1 gr",
+    "Bezelye 10 gr",
+    "Havuç 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Beyaz Lahana",
+    "Mayonez",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/lokma-tatlisi": {
+   "name": "Lokma Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Su",
+    "Yaş Maya",
+    "Pudra Şekeri",
+    "Tuz",
+    "Yumurta",
+    "Limon suyu"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Soğan 15 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 12 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 0.1 gr",
+    "maydanoz 1/8 demet"
+   ]
+  },
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Krema 5 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Sirke 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-dolma": {
+   "name": "Etli Dolma",
+   "category": "main",
+   "kcal": 189,
+   "ingredients": [
+    "Dolmalık Biber 100 gr",
+    "Dana Eti 60 gr",
+    "Soğan 20 gr",
+    "Nane 0.1 gr",
+    "Pirinç 15 gr",
+    "Domates 10 gr",
+    "Maydanoz 1/40 demet",
+    "Salça 5 gr",
+    "Dereotu 1/40 demet",
+    "Yoğurt 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Kapya Biber 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "yumurta 4/1",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Patates 40 gr",
+    "Soğan 20 gr",
+    "maydanoz 1/8 demet",
+    "Karabiber 1"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyyaprak-sarma": {
+   "name": "Zy.Yaprak Sarma",
+   "category": "main"
+  }
+ }
+}

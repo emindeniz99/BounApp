@@ -1,0 +1,129 @@
+{
+ "date": "2025-09-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bamya-corba",
+    "legacy:ana-yemekler/tavuk-doner",
+    "legacy:yardimci-yemekler/soslu-makarna-0",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/brownie"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyorbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/bamya-corba": {
+   "name": "Bamya Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Dana Eti",
+    "Domates Salça",
+    "Bamya",
+    "Kuru Soğan",
+    "Un",
+    "Sirke",
+    "Limon",
+    "Tuz",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-doner": {
+   "name": "Tavuk Döner",
+   "category": "main",
+   "kcal": 410,
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna-0": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/brownie": {
+   "name": "Brownie",
+   "category": "extra",
+   "kcal": 466,
+   "ingredients": [
+    "Brownie",
+    "Süt",
+    "Sıvıyağ",
+    "Su",
+    "Yumurta",
+    "Şeker",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/zyorbit-fasulye": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "main",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 140 gr",
+    "Domates 10 gr",
+    "soğan 10 gr",
+    "Zeytinyağı 10 gr",
+    "Şeker 1 gr",
+    "Tuz 1 gr",
+    "Kapya 5 gr",
+    "Limon suyu 2 gr"
+   ]
+  }
+ }
+}

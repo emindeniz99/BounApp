@@ -1,0 +1,234 @@
+{
+ "date": "2024-08-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/pizza",
+    "legacy:yardimci-yemekler/firin-patates",
+    "legacy:yardimci-yemekler/sogan-halkasi",
+    "legacy:secmeliler/islak-kek",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koy-corbasi",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/keskul",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koy-corbasi": {
+   "name": "Köy Çorbası",
+   "category": "soup",
+   "kcal": 76,
+   "ingredients": [
+    "Erişte 5 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Un 7 gr",
+    "Pulbiber 0",
+    "Nane 0",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Yoğurt 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Karabiber 0",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 5 gr",
+    "Dana Kıyma 15 gr",
+    "Domates Salçası 8 gr",
+    "Havuç 7 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kaşar Peyniri 5 gr",
+    "Yumurta 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/keskul": {
+   "name": "Keşkül",
+   "category": "extra",
+   "kcal": 260,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Fındık İçi",
+    "Vanilya"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak 130 gr",
+    "soğan 10 gr",
+    "Un 10 gr",
+    "Süt 20 gr",
+    "Kaşar 7 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Karabiber 1 gr",
+    "Domates Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pizza": {
+   "name": "Pizza",
+   "category": "main",
+   "ingredients": [
+    "Pizza 2 Dilim",
+    "Mısır",
+    "Salam",
+    "Zeytin",
+    "Kaşar"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-patates": {
+   "name": "Fırın Patates",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/sogan-halkasi": {
+   "name": "Soğan Halkası",
+   "category": "side",
+   "kcal": 410,
+   "ingredients": [
+    "Kuru Soğan 100 gr",
+    "Yoğurt 40 gr",
+    "Mayonez 15 gr",
+    "Sıvıyağ 13 gr",
+    "Un 10 gr",
+    "Galeta Unu 7 gr",
+    "Yumurta 1/8 adt",
+    "Tuz 1 gr",
+    "Nane 0",
+    "Pul Biber 0"
+   ]
+  },
+  "legacy:secmeliler/islak-kek": {
+   "name": "Islak Kek",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Yumurta 1/4 adt",
+    "Şeker 20 gr",
+    "Süt 10 gr",
+    "Un 10 gr",
+    "Kakao 4 gr",
+    "Kabartma Tozu 2 gr",
+    "Vanilya 1 gr",
+    "Hindistan Cevizi 1 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  }
+ }
+}

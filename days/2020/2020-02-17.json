@@ -1,0 +1,248 @@
+{
+ "date": "2020-02-17",
+ "origin": "archive:YemekOcak",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/garniturlu-hasanpasa-kofte",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:vejetaryenvegan/zy-taze-fasulye",
+    "legacy:secmeliler/tabbule",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "name:etsiz-nohut"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/dana-haslama",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/armut",
+    "legacy:secmeliler/mercimek-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pirasa-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/garniturlu-hasanpasa-kofte": {
+   "name": "Garnitürlü Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 510,
+   "ingredients": [
+    "Dana Eti",
+    "Ekmek",
+    "Süt",
+    "Patates",
+    "Yumurta",
+    "Salça",
+    "Sıvıyağ",
+    "Soğan",
+    "Kaşar",
+    "Tuz",
+    "Maydanoz",
+    "Kimyon",
+    "Pulbiber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-taze-fasulye": {
+   "name": "Zy. Taze Fasulye",
+   "category": "side",
+   "ingredients": [
+    "Taze Fasulye",
+    "Domates",
+    "Soğan",
+    "Zeytinyağı",
+    "Toz Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tabbule": {
+   "name": "Tabbule",
+   "category": "extra",
+   "kcal": 121,
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "name:etsiz-nohut": {
+   "name": "Etsiz Nohut",
+   "category": "main",
+   "kcal": 151,
+   "ingredients": [
+    "Nohut",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Soğan",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Pirinç",
+    "Pulbiber",
+    "Nane",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/dana-haslama": {
+   "name": "Dana Haşlama",
+   "category": "main",
+   "kcal": 563,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 30 gr",
+    "Soğan 20 gr",
+    "Havuç 30 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr",
+    "Defne Yaprağı 0.1 gr",
+    "Limon 25 gr",
+    "Yoğurt 8 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/armut": {
+   "name": "Armut",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:vejetaryenvegan/pirasa-yemegi": {
+   "name": "Pırasa Yemeği",
+   "category": "main",
+   "kcal": 176,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Limon",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  }
+ }
+}

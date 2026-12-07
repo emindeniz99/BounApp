@@ -1,0 +1,222 @@
+{
+ "date": "2024-12-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/kis-corbasi",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zy-barbunya",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/coleslaw-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/pideli-kofte",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/misirli-mor-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/peynir-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-sote"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pideli-kofte": {
+   "name": "Pideli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Tırnak Pide 50 gr",
+    "Kıyma 100 gr",
+    "Köfte Harcı 15 gr",
+    "Galeta Unu 2 gr",
+    "Maydanoz 1 gr",
+    "soğan 5 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Kimyon 1 gr",
+    "Domates Salçası 5 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Yoğurt 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/peynir-tatlisi": {
+   "name": "Peynir Tatlısı",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-sote": {
+   "name": "Sebze Sote",
+   "category": "main",
+   "kcal": 110,
+   "ingredients": [
+    "Kuru Soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 40 gr",
+    "Patlıcan 40 gr",
+    "Kabak 40 gr",
+    "Patates 40 gr",
+    "Havuç 40 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:corbalar/kis-corbasi": {
+   "name": "Kış Çorbası",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa 10 gr",
+    "Havuç 10 gr",
+    "Kereviz 10 gr",
+    "soğan 5 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Un 3 gr",
+    "Ispanak 10 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Kuru Soğan 10 gr",
+    "Kıyma 50 gr",
+    "Sıvı Yağ 12 gr",
+    "Ceviz İçi 7gr",
+    "Köftelik Bulgur 50 gr",
+    "Maydanoz 1 gr",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Yumurta 1/6 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-barbunya": {
+   "name": "Zy. Barbunya",
+   "category": "side"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coleslaw-salata": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt 80 gr",
+    "Tuz 2 gr",
+    "Beyaz Lahana 60 gr",
+    "Mayonez 30 gr",
+    "Mısır 5 gr",
+    "Sarımsak 0"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Un 5 gr",
+    "Galeta Unu 12 gr",
+    "Ayçiçek Yağı 20 gr",
+    "Tuz 1 gr",
+    "Nohut 50 gr",
+    "Karabiber 1 gr",
+    "Dereotu 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr",
+    "Göbek 20 gr"
+   ]
+  }
+ }
+}

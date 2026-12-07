@@ -1,0 +1,120 @@
+{
+ "date": "2021-09-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sifa-corba",
+    "legacy:ana-yemekler/dana-haslama",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/tulumba-tatlisi",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sifa-corba": {
+   "name": "Şifa Çorba",
+   "category": "soup",
+   "kcal": 140,
+   "ingredients": [
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Kereviz 5 gr",
+    "Bezelye 5 gr",
+    "Soğan 2 gr",
+    "Pirinç 7 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 0.01 gr",
+    "Pulbiber 0.01 gr"
+   ]
+  },
+  "legacy:ana-yemekler/dana-haslama": {
+   "name": "Dana Haşlama",
+   "category": "main",
+   "kcal": 563,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Patates 30 gr",
+    "Soğan 20 gr",
+    "Havuç 30 gr",
+    "Maydanoz 1/40 demet",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Defne Yaprağı 0.1 gr",
+    "Limon 25 gr",
+    "Yoğurt 8 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tulumba-tatlisi": {
+   "name": "Tulumba Tatlısı",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul 60 gr",
+    "Havuç 20 gr",
+    "Kırmızı Lahana 20 gr",
+    "Maydanoz 1/10 demet",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 55,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

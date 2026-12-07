@@ -1,0 +1,218 @@
+{
+ "date": "2026-07-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/et-yahni",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/yogurtlu-semizotu-salatasi",
+    "legacy:secmeliler/tramisu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-tantuni"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/isvec-kofte",
+    "legacy:yardimci-yemekler/sebzeli-makarna",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kuskus-salata"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/isvec-kofte": {
+   "name": "İsveç Köfte",
+   "category": "main",
+   "kcal": 369,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Kuru Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz",
+    "Yumurta",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-makarna": {
+   "name": "Sebzeli Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Bezelye",
+    "Havuç",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kuskus-salata": {
+   "name": "Kuskus Salata",
+   "category": "extra",
+   "kcal": 195,
+   "ingredients": [
+    "Kuskus Makarna",
+    "Yeşil Soğan",
+    "Sıvıyağ",
+    "Kapya Biber",
+    "Limon",
+    "Tuz",
+    "Maydanoz"
+   ]
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Göbek",
+    "Sıvıyağ",
+    "Galeta Unu",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Dereotu",
+    "Pulbiber",
+    "Nane"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/et-yahni": {
+   "name": "Et Yahni",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Havuç",
+    "Arpacık Soğan",
+    "Sıvıyağ",
+    "Maydandoz",
+    "Sarımsak",
+    "Tuz",
+    "Karabiber",
+    "Kimyon"
+   ]
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurtlu-semizotu-salatasi": {
+   "name": "Yoğurtlu Semizotu Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tramisu": {
+   "name": "Tramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labna",
+    "Un",
+    "Şeker",
+    "Nescafe",
+    "Kakao",
+    "Ovalex",
+    "Kabartma Tozu",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-tantuni": {
+   "name": "Mantar Tantuni",
+   "category": "main",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Biber Salçası",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

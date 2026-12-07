@@ -1,0 +1,215 @@
+{
+ "date": "2026-09-26",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/romen-corba",
+    "legacy:ana-yemekler/ankara-tava",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:yardimci-yemekler/zybrokoli",
+    "legacy:secmeliler/akdeniz-salata",
+    "legacy:secmeliler/kavun",
+    "legacy:secmeliler/ice-tea"
+   ],
+   "vegetarian": [
+    "legacy:yardimci-yemekler/karisik-kizartma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/krutonlu-suzme-mercimek-corba",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:yardimci-yemekler/domates-soslu-makarna",
+    "legacy:secmeliler/kibris-tatlisi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/yogurt"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-suzme-mercimek-corba": {
+   "name": "Krutonlu Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz",
+    "Krutonlu Ekmek"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma",
+    "Yeşil Mercimek",
+    "Patates",
+    "Havuç",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Soğan",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka",
+    "Ispanak",
+    "Soğan",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Peynir",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/domates-soslu-makarna": {
+   "name": "Domates Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/kibris-tatlisi": {
+   "name": "Kıbrıs Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Galeta Unu",
+    "ceviz",
+    "Hindistan Cevizi",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-yemegi": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "kcal": 217,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Patates",
+    "Sıvıyağ",
+    "Havuç",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:corbalar/romen-corba": {
+   "name": "Romen Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/ankara-tava": {
+   "name": "Ankara Tava",
+   "category": "main",
+   "kcal": 457,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybrokoli": {
+   "name": "Zy.Brokoli",
+   "category": "side"
+  },
+  "legacy:secmeliler/akdeniz-salata": {
+   "name": "Akdeniz Salata",
+   "category": "extra",
+   "kcal": 90,
+   "ingredients": [
+    "Göbek",
+    "Akdeniz Kıvırcığı",
+    "Çeri Domates",
+    "Havuç",
+    "Roka",
+    "Limon",
+    "Kuzu Kulağı",
+    "Mısır",
+    "Reyhan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kavun": {
+   "name": "Kavun",
+   "category": "extra",
+   "kcal": 35
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "main",
+   "kcal": 360,
+   "ingredients": [
+    "Çarliston",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  }
+ }
+}

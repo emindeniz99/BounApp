@@ -1,0 +1,237 @@
+{
+ "date": "2022-02-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ascibasi-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/cig-kofte",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sogan-corbasi",
+    "legacy:ana-yemekler/etli-barbunya",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/gobek-salata",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/keskul"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-barbunya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sogan-corbasi": {
+   "name": "Soğan Çorbası",
+   "category": "soup",
+   "kcal": 117,
+   "ingredients": [
+    "Kuru Soğan 25 gr",
+    "Et suyu 10 gr",
+    "Ç. Biber 5 gr",
+    "Un 7 gr",
+    "Sıvıyağ 8 gr",
+    "Tuz 1 gr",
+    "Karabiber 0",
+    "Pulbiber 0"
+   ]
+  },
+  "legacy:ana-yemekler/etli-barbunya": {
+   "name": "Etli Barbunya",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Barbunya 60 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Sarımsak 0.05 gr",
+    "Havuç 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr",
+    "Çarliston Biber 5 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/gobek-salata": {
+   "name": "Göbek Salata",
+   "category": "extra",
+   "kcal": 79,
+   "ingredients": [
+    "Göbek 120 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Zeytinyağı 4 gr",
+    "Sirke 3 gr."
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/keskul": {
+   "name": "Keşkül",
+   "category": "extra",
+   "kcal": 260,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Fındık İçi",
+    "Vanilya"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-barbunya": {
+   "name": "Etsiz Barbunya",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya 50 gr",
+    "Zeytinyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1/40 demet"
+   ]
+  },
+  "legacy:corbalar/ascibasi-corba": {
+   "name": "Aşçıbaşı Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Tavuk Eti 20 gr",
+    "Kırmızı Mercimek 10 gr",
+    "Tel Şehriye 3 gr",
+    "Kuru Soğan 3 gr",
+    "Pul Biber 01 gr",
+    "Nane 01 gr",
+    "Un 7 gr",
+    "Sıvıyağ 8 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 480,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Un 15 gr",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Kabak 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 1 gr",
+    "Salça 5 gr"
+   ]
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur 40 gr",
+    "Biber Salçası 4 gr",
+    "Salça 5 gr",
+    "Soğan 3 gr",
+    "İsot 1.5 gr",
+    "Zeytinyağı 15 gr",
+    "Sarımsak 1 gr",
+    "Maydanoz 1/25 demet",
+    "Nar Ekşisi 20 gr",
+    "Limon 10 gr",
+    "Göbek Marul 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/mercimek-yemegi": {
+   "name": "Mercimek Yemeği",
+   "category": "main",
+   "kcal": 164,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

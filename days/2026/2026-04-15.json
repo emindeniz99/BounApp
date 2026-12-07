@@ -1,0 +1,198 @@
+{
+ "date": "2026-04-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suleymaniye-corba",
+    "legacy:ana-yemekler/kremali-mantarli-tavuk",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/misirli-mor-salata",
+    "legacy:secmeliler/supangle"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:yardimci-yemekler/sebzeli-eriste",
+    "legacy:yardimci-yemekler/sebze-buketi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/bulbul-yuvasi-0",
+    "legacy:secmeliler/rus-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kıyma",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Ceviz İçi",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-eriste": {
+   "name": "Sebzeli Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte",
+    "Domates",
+    "Bezelye",
+    "Havuç",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "side"
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/bulbul-yuvasi-0": {
+   "name": "Bülbül Yuvası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/rus-salata": {
+   "name": "Rus Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patates-graten": {
+   "name": "Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Soğan",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Kaşar Peyniri",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/suleymaniye-corba": {
+   "name": "Süleymaniye Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Havuç",
+    "Kabak",
+    "Un",
+    "Patates",
+    "Ispanak",
+    "Soğan",
+    "Tuz",
+    "Limon suyu",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/kremali-mantarli-tavuk": {
+   "name": "Kremalı Mantarlı Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/misirli-mor-salata": {
+   "name": "Mısırlı Mor Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Pralin",
+    "Nişasta",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-sote": {
+   "name": "Mantar Sote",
+   "category": "main",
+   "kcal": 188,
+   "ingredients": [
+    "Patates",
+    "Mantar",
+    "Soğan",
+    "Çarliston Biber",
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak",
+    "Maydanoz"
+   ]
+  }
+ }
+}

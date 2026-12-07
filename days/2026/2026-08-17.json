@@ -1,0 +1,91 @@
+{
+ "date": "2026-08-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/krutonlu-domates-corba",
+    "legacy:ana-yemekler/jalapeno-soslu-kofte",
+    "legacy:yardimci-yemekler/kremali-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/snickers-pasta",
+    "legacy:secmeliler/borulce-salatasi",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/semizotu-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/krutonlu-domates-corba": {
+   "name": "Krutonlu Domates Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/jalapeno-soslu-kofte": {
+   "name": "Jalapeno Soslu Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kremali-makarna": {
+   "name": "Kremalı Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Sıvıyağ",
+    "Krema",
+    "Kuru Soğan",
+    "Tuz",
+    "Maydanoz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/snickers-pasta": {
+   "name": "Snickers Pasta",
+   "category": "extra"
+  },
+  "legacy:secmeliler/borulce-salatasi": {
+   "name": "Börülce Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/semizotu-yemegi": {
+   "name": "Semizotu Yemeği",
+   "category": "main",
+   "kcal": 242,
+   "ingredients": [
+    "Semizotu",
+    "Yoğurt",
+    "Soğan",
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ]
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "date": "2022-08-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/tavuk-sinitzel",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/cevizli-kadayif",
+    "legacy:secmeliler/dondurma"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek  25 gr",
+    "Un 3 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Ayçiçek Yağı 10 gr."
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sinitzel": {
+   "name": "Tavuk Şinitzel",
+   "category": "main",
+   "kcal": 285,
+   "ingredients": [
+    "Şinitzel 100 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Patates 60 gr",
+    "Tuz 1 gr",
+    "Garnitür ( haşlanmış sebze) 50 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/cevizli-kadayif": {
+   "name": "Cevizli Kadayıf",
+   "category": "extra",
+   "kcal": 350,
+   "ingredients": [
+    "Kadayıf 35 gr",
+    "Sıvıyağ 1 gr",
+    "Şeker 70 gr",
+    "Ceviz 10 gr",
+    "Su 30 gr",
+    "Limon 0.1 gr."
+   ]
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Maydanoz 0.01 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

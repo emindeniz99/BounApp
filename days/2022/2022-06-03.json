@@ -1,0 +1,257 @@
+{
+ "date": "2022-06-03",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/pureli-tas-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/gobek-salata",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/vitamin-corba",
+    "legacy:ana-yemekler/etli-patlican-dolma",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:secmeliler/patates-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/revani"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-patlican-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/vitamin-corba": {
+   "name": "Vitamin Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Kırmızı Mercimek 20 gr",
+    "Patates 5 gr",
+    "Havuç 5 gr",
+    "Pirinç 3 gr",
+    "Çarliston Biber 5 gr",
+    "soğan 5 gr",
+    "Dereotu 5 gr",
+    "Nane 1 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patlican-dolma": {
+   "name": "etli Patlıcan Dolma",
+   "category": "main",
+   "kcal": 389,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Kuru Patlıcan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna 60 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/25 demet",
+    "Salça 7 gr"
+   ]
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates 160 gr",
+    "Göbek Marul 20 gr",
+    "Nane 1 gr",
+    "Yeşil Soğan 10 gr",
+    "Zeytinyağı 3 gr",
+    "Limon 25 gr",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/revani": {
+   "name": "Revani",
+   "category": "extra",
+   "kcal": 390,
+   "ingredients": [
+    "Un 17 gr",
+    "Yumurta 10",
+    "Yoğurt 5 gr",
+    "Şeker 15 gr",
+    "Kabartma Tozu 0.5 gr",
+    "Şeker (şerbet için) 60 gr",
+    "Limon 0.1 gr",
+    "Su 70 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-patlican-dolma": {
+   "name": "Zy. Patlıcan Dolma",
+   "category": "main",
+   "ingredients": [
+    "Pirinç",
+    "Kuru Patlıcan",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Kuru Nane"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 5 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-tas-kebabi": {
+   "name": "Püreli Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Soğan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Salça 5 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 15 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Tuz",
+    "Domates",
+    "Salça",
+    "Karabiber",
+    "maydanoz",
+    "soğan"
+   ]
+  },
+  "legacy:secmeliler/gobek-salata": {
+   "name": "Göbek Salata",
+   "category": "extra",
+   "kcal": 79,
+   "ingredients": [
+    "Göbek",
+    "maydanoz",
+    "Limon",
+    "Zeytinyağı",
+    "Sirke."
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-yemegi": {
+   "name": "Kabak Yemeği",
+   "category": "main",
+   "kcal": 250,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  }
+ }
+}

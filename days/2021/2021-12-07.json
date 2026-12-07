@@ -1,0 +1,216 @@
+{
+ "date": "2021-12-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/manisa-kirkagac-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/enginar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/zypirasa-0",
+    "legacy:yardimci-yemekler/zyorbit-fasulye-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Patates 3 gr",
+    "Kuru Soğan 2 gr",
+    "Havuç 5 gr",
+    "Kabak 5 gr",
+    "Ispanak  5 gr",
+    "Tavuk 10 gr",
+    "Tuz 1 gr",
+    "Maydonoz 1/40 demet",
+    "Sıvıyağ 8 gr",
+    "Un 7 gr",
+    "Pulbiber 0",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Mantı 100 gr",
+    "Yoğurt 90 gr",
+    "Sıvıyağ 10 gr",
+    "Toz Biber 0.300 gr",
+    "Pulbiber 0.200g r",
+    "Nane 0.300 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zypirasa-0": {
+   "name": "Zy.Pırasa",
+   "category": "side",
+   "kcal": 226,
+   "ingredients": [
+    "Pırasa 50 gr",
+    "Zeytiyağı 10 gr",
+    "Havuç 15 gr",
+    "Patates 15 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Sarımsak 0.1 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr",
+    "Maydanoz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyorbit-fasulye-0": {
+   "name": "Zy.Orbit Fasulye",
+   "category": "side",
+   "kcal": 305,
+   "ingredients": [
+    "Orbit Fasulye 130 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Zeytinyağı 10 gr",
+    "Toz Şeker 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak": {
+   "name": "Nohutlu Kabak",
+   "category": "main",
+   "kcal": 167,
+   "ingredients": [
+    "Nohut 20 gr",
+    "Kabak 150 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Sarımsak 0.1 gr"
+   ]
+  },
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli 60 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Havuç 5 gr",
+    "Patates 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "soğan 5 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/manisa-kirkagac-kofte": {
+   "name": "Manisa Kırkağaç Köfte",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Patates 80 gr",
+    "Salça 8 gr",
+    "Yumurta 1/10",
+    "soğan 10 gr",
+    "Yoğurt 50 gr",
+    "Tuz 1 gr",
+    "Kimyon 1 gr",
+    "Çarliston Biber 10 gr",
+    "Maydanoz 1/2 gr",
+    "Ekmek 16 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/enginar-yemegi": {
+   "name": "Enginar Yemeği",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar 100 gr",
+    "Havuç 20 gr",
+    "Bezelye 15 gr",
+    "Patates 15 gr",
+    "soğan 10 gr",
+    "Limon 20 gr",
+    "Dereotu 1/5 demet",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr"
+   ]
+  }
+ }
+}

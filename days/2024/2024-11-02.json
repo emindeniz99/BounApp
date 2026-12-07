@@ -1,0 +1,261 @@
+{
+ "date": "2024-11-02",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/patlican-oturtma",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/brownie",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imam-bayildi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sebze-corba",
+    "legacy:ana-yemekler/sulu-kofte",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/komposto"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyenginar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sebze-corba": {
+   "name": "Sebze Çorba",
+   "category": "soup",
+   "kcal": 159,
+   "ingredients": [
+    "Un 3 gr",
+    "Domates 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 10 gr",
+    "soğan 10 gr",
+    "Maydanoz 1/40 demet",
+    "Havuç 10 gr",
+    "Dereotu 1/40 demet",
+    "Patates 10 gr",
+    "Kereviz Yaprağı 10 gr",
+    "Kabak 10 gr",
+    "Sarımsak 0.1 gr",
+    "Taze Fasulye 50 gr",
+    "Tuz 2 gr",
+    "Ispanak 10 gr",
+    "Pırasa 10 gr",
+    "Beyaz Lahana 10 gr",
+    "Süt 2 gr."
+   ]
+  },
+  "legacy:ana-yemekler/sulu-kofte": {
+   "name": "Sulu Köfte",
+   "category": "main",
+   "kcal": 320,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Yumurta 0",
+    "Un 1 gr",
+    "Galeta Unu 16 gr",
+    "Ayçiçek Yağı12 gr",
+    "Tuz 1 gr",
+    "Kimyon 1 gr",
+    "Domates 20 gr",
+    "soğan 10 gr",
+    "Maydanoz 1 gr",
+    "Çarliston 20 gr",
+    "Domates Salçası 7 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Bulgur 55 gr",
+    "Nane 1 gr",
+    "Havuç 8 gr",
+    "Soğan 6 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 8 gr",
+    "Bezelye 8 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker 45 gr",
+    "Kuru Üzüm 20 gr",
+    "Kuru Kayısı 20 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "main",
+   "kcal": 147,
+   "ingredients": [
+    "Zeytinyağ 1",
+    "Ayçiçek Yağ 8",
+    "Şeker 1 gr",
+    "Havuç 20 gr",
+    "Dereotu 1 gr",
+    "Patates 20 gr",
+    "Bezelye 10 gr",
+    "Enginar 7-9 Kalibre 1 Adet",
+    "Limon Suyu 0"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 10 gr",
+    "Nohut 5 gr",
+    "Domates Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Limon Suyu 2"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-oturtma": {
+   "name": "Patlıcan Oturtma",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Patlıcan 220 gr",
+    "Sıvıyağ 15 gr",
+    "Dana Eti 60 gr",
+    "Tuz 1 gr",
+    "Domates 15 gr",
+    "Çarliston Biber 15 gr",
+    "Maydanoz 19 gr",
+    "Salça 8 gr",
+    "Kuru Soğan 15 gr",
+    "Karabiber 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/brownie": {
+   "name": "Brownie",
+   "category": "extra",
+   "kcal": 466,
+   "ingredients": [
+    "Brownie 35 gr",
+    "Su 11 gr",
+    "Sıvıyağ 15 gr",
+    "Yumurta 10",
+    "Süt 35 gr",
+    "Şeker 10 gr",
+    "Kakao 1 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:vejetaryenvegan/imam-bayildi": {
+   "name": "İmam Bayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt",
+    "Taze Soğan",
+    "Soğan",
+    "Limon",
+    "Sıvıyağ",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  }
+ }
+}

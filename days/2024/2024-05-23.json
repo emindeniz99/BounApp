@@ -1,0 +1,220 @@
+{
+ "date": "2024-05-23",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/etli-patlican-dolma",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:yardimci-yemekler/makarna",
+    "legacy:secmeliler/mor-lahana-salatasi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kazandibi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-patlican-dolma"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/anadolu-corbasi",
+    "legacy:ana-yemekler/kiymali-ispanak",
+    "legacy:yardimci-yemekler/kol-boregi",
+    "legacy:yardimci-yemekler/spagetti-makarna",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/anadolu-corbasi": {
+   "name": "Anadolu Çorbası",
+   "category": "soup",
+   "kcal": 204,
+   "ingredients": [
+    "Yoğurt",
+    "Sıvıyağ",
+    "Kırmızı Mercimek",
+    "Yeşil Mercimek",
+    "Pirinç",
+    "Bulgur",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Nane",
+    "Pulbiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-ispanak": {
+   "name": "Kıymalı Ispanak",
+   "category": "main",
+   "kcal": 146,
+   "ingredients": [
+    "Ispanak 120 gr",
+    "Yoğurt 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Karabiber 0",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 5 gr",
+    "Dana Kıyma 15 gr",
+    "Domates Salçası 8 gr",
+    "Havuç 7 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kol-boregi": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "kcal": 362,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Yoğurt 20 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Patates 50 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/spagetti-makarna": {
+   "name": "Spagetti Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/ispanak-yemegi": {
+   "name": "Ispanak Yemeği",
+   "category": "main",
+   "kcal": 133,
+   "ingredients": [
+    "Ispanak 180 gr",
+    "Yoğurt 60 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber  0.1 gr",
+    "soğan 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 3 gr."
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 7 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patlican-dolma": {
+   "name": "Etli Patlıcan Dolma",
+   "category": "main",
+   "kcal": 389,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Kuru Patlıcan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un 80 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Yumurta 15",
+    "Beyaz Peynir 30 gr",
+    "Maydanoz 0.2 gr",
+    "Tereyağı 3 gr",
+    "Süt 30 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna": {
+   "name": "Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:secmeliler/mor-lahana-salatasi": {
+   "name": "Mor Lahana Salatası",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kazandibi": {
+   "name": "Kazandibi",
+   "category": "extra",
+   "kcal": 250,
+   "ingredients": [
+    "Toz Kazandibi 25 gr",
+    "Süt 120 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-patlican-dolma": {
+   "name": "Zy. Patlıcan Dolma",
+   "category": "main",
+   "ingredients": [
+    "Pirinç",
+    "Kuru Patlıcan",
+    "Domates",
+    "Limon",
+    "Sıvıyağ",
+    "Soğan",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Maydanoz",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Taze Nane",
+    "Kuru Nane"
+   ]
+  }
+ }
+}

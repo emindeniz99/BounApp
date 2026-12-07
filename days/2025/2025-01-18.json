@@ -1,0 +1,215 @@
+{
+ "date": "2025-01-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/icli-kofte",
+    "legacy:yardimci-yemekler/sebze-buketi",
+    "legacy:yardimci-yemekler/zysarma-0",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/saray-muhallebisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kafkas-corba",
+    "legacy:ana-yemekler/citir-tavuk",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/portakalli-gazoz",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mercimek-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pirasa-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kafkas-corba": {
+   "name": "Kafkas Çorba",
+   "category": "soup",
+   "kcal": 172,
+   "ingredients": [
+    "Süt",
+    "Un",
+    "Aşurelik Buğday",
+    "Kabak",
+    "Havuç",
+    "Maydanoz",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/citir-tavuk": {
+   "name": "Çıtır Tavuk",
+   "category": "main",
+   "kcal": 611,
+   "ingredients": [
+    "Tavuk Fileto",
+    "Patates",
+    "Hazır Pane",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Kaşar Peyniri",
+    "Tuz",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:vejetaryenvegan/pirasa-yemegi": {
+   "name": "Pırasa Yemeği",
+   "category": "main",
+   "kcal": 176,
+   "ingredients": [
+    "Pırasa",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Limon",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/icli-kofte": {
+   "name": "İçli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kıyma",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Ceviz İçi",
+    "Maydanoz",
+    "Pulbiber",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebze-buketi": {
+   "name": "Sebze Buketi",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/zysarma-0": {
+   "name": "Zy.Sarma",
+   "category": "side",
+   "kcal": 125,
+   "ingredients": [
+    "Salamura Yaprak",
+    "Pirinç",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pulbiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/saray-muhallebisi": {
+   "name": "Saray Muhallebisi",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak",
+    "Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Dereotu",
+    "Sarımsak",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  }
+ }
+}

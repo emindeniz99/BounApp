@@ -1,0 +1,207 @@
+{
+ "date": "2024-11-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/misir-corba",
+    "legacy:ana-yemekler/tavuk-sandal",
+    "legacy:yardimci-yemekler/domates-soslu-makarna",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:secmeliler/brownie",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-hamburger"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kis-corbasi",
+    "legacy:ana-yemekler/kiymali-patates-oturtma",
+    "legacy:yardimci-yemekler/napoliten-soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kis-corbasi": {
+   "name": "Kış Çorbası",
+   "category": "soup",
+   "kcal": 124,
+   "ingredients": [
+    "Pırasa 10 gr",
+    "Havuç 10 gr",
+    "Kereviz 10 gr",
+    "soğan 5 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Un 3 gr",
+    "Ispanak 10 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-patates-oturtma": {
+   "name": "Kıymalı Patates Oturtma",
+   "category": "main",
+   "kcal": 430,
+   "ingredients": [
+    "Patates 160 gr",
+    "Dana Eti 90 gr",
+    "Soğan 15 gr",
+    "Çarliston Biber 15 gr",
+    "Maydanoz 1 gr",
+    "Sıvıyağ 12 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/napoliten-soslu-makarna": {
+   "name": "Napoliten Soslu Makarna",
+   "category": "side",
+   "kcal": 272,
+   "ingredients": [
+    "Makarna Fiyonk 60 gr",
+    "Ayçiçek Yağ 8 gr",
+    "Domates 10 gr",
+    "Tuz 3 gr",
+    "Domates Salçası 8 gr",
+    "Fesleğen 2 gr",
+    "Karabiber 1 gr",
+    "Sarımsak 0",
+    "Nane 0",
+    "Şeker 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:vejetaryenvegan/patates-yemegi": {
+   "name": "Patates Yemeği",
+   "category": "main",
+   "kcal": 386,
+   "ingredients": [
+    "Patates 160 gr",
+    "Sıvıyağ 10 gr",
+    "Kuru Soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Pulbiber 1 gr",
+    "Biber 10 gr",
+    "Tuz 1 gr",
+    "Sarımsak 0.5 gr",
+    "Kırmızı Şerit Biber 15 gr."
+   ]
+  },
+  "legacy:corbalar/misir-corba": {
+   "name": "Mısır Çorba",
+   "category": "soup",
+   "kcal": 90,
+   "ingredients": [
+    "Mısır 20 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Süt 6 gr",
+    "Tuz 1 gr",
+    "Maydanoz 1/25 demet",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/tavuk-sandal": {
+   "name": "Tavuk Sandal",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/domates-soslu-makarna": {
+   "name": "Domates Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/brownie": {
+   "name": "Brownie",
+   "category": "extra",
+   "kcal": 466,
+   "ingredients": [
+    "Brownie 35 gr",
+    "Su 11 gr",
+    "Sıvıyağ 15 gr",
+    "Yumurta 10",
+    "Süt 35 gr",
+    "Şeker 10 gr",
+    "Kakao 1 gr."
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-hamburger": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "kcal": 570,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "soğan 5 gr",
+    "Kimyon 1 gr",
+    "Karabiber  1 gr",
+    "Pul biber 1 gr",
+    "Tuz 1 gr",
+    "Galeta Unu 15 gr"
+   ]
+  }
+ }
+}

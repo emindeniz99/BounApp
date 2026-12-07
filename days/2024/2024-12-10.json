@@ -1,0 +1,226 @@
+{
+ "date": "2024-12-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/pureli-tas-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kabak-tatlisi",
+    "legacy:secmeliler/pembe-sultan"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-patates-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/dugun-corba",
+    "legacy:ana-yemekler/soslu-mitite-kofte",
+    "legacy:yardimci-yemekler/mantar-soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/zerde-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-bruksel-lahanasi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/dugun-corba": {
+   "name": "Düğün Çorba",
+   "category": "soup",
+   "kcal": 93,
+   "ingredients": [
+    "Dana Eti 20 gr",
+    "Un 5 gr",
+    "Yumurta 1/10",
+    "Süt 10 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Yoğurt 25 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kırmızı Biber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/soslu-mitite-kofte": {
+   "name": "Soslu Mitite Köfte",
+   "category": "main",
+   "kcal": 420,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Kimyon 1 gr",
+    "Salça 8 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Patates 100 gr",
+    "Sarımsak 1 gr",
+    "Ekmek 15 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/mantar-soslu-makarna": {
+   "name": "Mantar Soslu Makarna",
+   "category": "side",
+   "kcal": 145,
+   "ingredients": [
+    "Mantar 30 gr",
+    "soğan 5 gr",
+    "Ayçiçek Yağ 12 gr",
+    "Köri 0",
+    "Tuz 3 gr",
+    "Karabiber 1 gr",
+    "Un 7 gr",
+    "Makarna Kalem Kesme  60"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/zerde-tatlisi": {
+   "name": "Zerde Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Pirinç",
+    "Nişasta",
+    "Kuş Üzümü"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-bruksel-lahanasi": {
+   "name": "Zy. Brüksel Lahanası",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahanası 140 gr",
+    "Havuç 20 gr",
+    "Zeytinyağı 8 gr",
+    "Tuz 1 gr",
+    "Dereotu 3 gr"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-tas-kebabi": {
+   "name": "Püreli Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Soğan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Un 5 gr",
+    "Salça 5 gr",
+    "Domates 20 gr",
+    "Çarliston Biber 15 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kabak-tatlisi": {
+   "name": "Kabak Tatlısı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Şeker 100 gr",
+    "Bal Kabağı 250 gr",
+    "Ceviz İçi 20 gr",
+    "Tahin 5 gr"
+   ]
+  },
+  "legacy:secmeliler/pembe-sultan": {
+   "name": "Pembe Sultan",
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt 50 gr",
+    "Tuz 1 gr",
+    "Kırmızı Lahana 60 gr",
+    "Maydanoz 10 gr",
+    "Sirke 5 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-patates-yemegi": {
+   "name": "Etsiz Patates Yemeği",
+   "category": "main",
+   "ingredients": [
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 10 gr",
+    "soğan 5 gr",
+    "Patates 150 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 8 gr"
+   ]
+  }
+ }
+}

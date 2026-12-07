@@ -1,0 +1,198 @@
+{
+ "date": "2023-01-27",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/arnavut-cigeri",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/zybarbunya",
+    "legacy:secmeliler/piyaz",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tavuk-suyu-corba",
+    "legacy:ana-yemekler/kiymali-patlican-oturtma",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patlican-tava"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tavuk-suyu-corba": {
+   "name": "Tavuk Suyu Çorba",
+   "category": "soup",
+   "kcal": 132,
+   "ingredients": [
+    "Tavuk Fileto 15 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Limon 2 gr",
+    "Maydanoz 1/40 demet",
+    "Un 3 gr",
+    "Yumurta 1/30",
+    "Yoğurt 30 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-patlican-oturtma": {
+   "name": "Kıymalı Patlıcan Oturtma",
+   "category": "main",
+   "kcal": 475,
+   "ingredients": [
+    "Patlıcan 160 gr",
+    "Dana Eti 90 gr",
+    "Soğan 15 gr",
+    "Çarliston Biber 15 gr",
+    "Maydanoz 1 gr",
+    "Sıvıyağ 12 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/patlican-tava": {
+   "name": "Patlıcan Tava",
+   "category": "main"
+  },
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates 25 gr",
+    "Salça 10 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/arnavut-cigeri": {
+   "name": "Arnavut Ciğeri",
+   "category": "main",
+   "kcal": 554,
+   "ingredients": [
+    "Dana Ciğer 140 gr",
+    "Patates 110 gr",
+    "Sıvıyağ 10 gr",
+    "un 6 gr",
+    "Kimyon 1 gr",
+    "Pulbiber 1 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Zeytinyağı",
+    "Havuç",
+    "Patates",
+    "soğan",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Limon",
+    "Maydanoz."
+   ]
+  },
+  "legacy:secmeliler/piyaz": {
+   "name": "Piyaz",
+   "category": "extra",
+   "kcal": 162,
+   "ingredients": [
+    "Kuru Fasulye 30 gr",
+    "Limon 25 gr",
+    "Zeytinyağı 3 gr",
+    "soğan 10 gr",
+    "maydanoz 1/8 demet",
+    "Yumurta 10 gr",
+    "Göbek Marul 30 gr",
+    "Siyah Zeytin 5 gr",
+    "Tuz 1 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-yemegi": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "kcal": 217,
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Patates",
+    "Sıvıyağ",
+    "Havuç",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  }
+ }
+}

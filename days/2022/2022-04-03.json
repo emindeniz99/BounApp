@@ -1,0 +1,229 @@
+{
+ "date": "2022-04-03",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/arpa-sehriye-corba",
+    "legacy:ana-yemekler/bofstrogonof",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/peynirli-makarna",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "name:falafel"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-taze-fasulye",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/su-boregi",
+    "legacy:secmeliler/kisir",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/fanta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-taze-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Patates",
+    "Kuru Soğan",
+    "Havuç",
+    "Kabak",
+    "Ispanak",
+    "Tavuk",
+    "Tuz",
+    "Maydonoz",
+    "Sıvıyağ",
+    "Un",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-taze-fasulye": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "kcal": 325,
+   "ingredients": [
+    "Dana Eti",
+    "soğan",
+    "Taze Fasulye",
+    "Domates",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna",
+    "Tuz",
+    "Domates",
+    "Salça",
+    "Karabiber",
+    "maydanoz",
+    "soğan"
+   ]
+  },
+  "legacy:yardimci-yemekler/su-boregi": {
+   "name": "Su Böreği",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Un",
+    "Tuz",
+    "Sıvıyağ",
+    "yumurta",
+    "Peynir",
+    "maydanoz",
+    "Tereyağı",
+    "Süt"
+   ]
+  },
+  "legacy:secmeliler/kisir": {
+   "name": "Kısır",
+   "category": "extra",
+   "kcal": 357,
+   "ingredients": [
+    "Kısırlık Bulgur",
+    "Biber Salçası",
+    "Yeşil Soğan",
+    "maydanoz",
+    "Pul Biber",
+    "Limon suyu",
+    "Nar Ekşisi",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/fanta": {
+   "name": "Fanta",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-taze-fasulye": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "kcal": 132,
+   "ingredients": [
+    "Taze Fasulye",
+    "soğan",
+    "Salça",
+    "Domates",
+    "Pulbiber",
+    "Sıvıyağ",
+    "Tuz",
+    "Çarliston Biber"
+   ]
+  },
+  "legacy:corbalar/arpa-sehriye-corba": {
+   "name": "Arpa Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates",
+    "Arpa Şehriye",
+    "maydanoz",
+    "Tuz",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Karabiber",
+    "Limon."
+   ]
+  },
+  "legacy:ana-yemekler/bofstrogonof": {
+   "name": "Böfstrogonof",
+   "category": "main",
+   "kcal": 530,
+   "ingredients": [
+    "Dana Eti",
+    "mantar",
+    "Patates",
+    "Krema",
+    "Tuz",
+    "Turşu",
+    "Çarliston Biber",
+    "Kırmızı Kapi Biber",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Nohut."
+   ]
+  },
+  "legacy:yardimci-yemekler/peynirli-makarna": {
+   "name": "Peynirli Makarna",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Makarna",
+    "Peynir",
+    "maydanoz",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber."
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "maydanoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz."
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "name:falafel": {
+   "name": "Falafel",
+   "category": "main",
+   "kcal": 332,
+   "ingredients": [
+    "Nohut",
+    "Un",
+    "Sıvıyağ",
+    "Sarımsak",
+    "Yoğurt  ( isteğe göre )",
+    "Nane",
+    "Dereotu."
+   ]
+  }
+ }
+}

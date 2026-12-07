@@ -1,0 +1,201 @@
+{
+ "date": "2022-04-09",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/arnavut-cigeri",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/ayran"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mercimek-corba",
+    "legacy:ana-yemekler/etli-kuru-fasulye",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/irmik-tatli",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/tursu-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-kuru-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mercimek-corba": {
+   "name": "Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Patates",
+    "Kuru Soğan",
+    "Havuç",
+    "Kabak",
+    "Ispanak",
+    "Tavuk",
+    "Tuz",
+    "Maydonoz",
+    "Sıvıyağ",
+    "Un",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:ana-yemekler/etli-kuru-fasulye": {
+   "name": "Etli Kuru Fasulye",
+   "category": "main",
+   "kcal": 375,
+   "ingredients": [
+    "Dana Eti 80 gr",
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "pirinç",
+    "Tuz",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "soğan",
+    "Tuz",
+    "Salça."
+   ]
+  },
+  "legacy:secmeliler/irmik-tatli": {
+   "name": "İrmik Tatlı",
+   "category": "extra",
+   "kcal": 262
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/tursu-0": {
+   "name": "Turşu",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/etsiz-kuru-fasulye": {
+   "name": "Etsiz Kuru Fasulye",
+   "category": "main",
+   "kcal": 267,
+   "ingredients": [
+    "Kuru Fasulye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Nohut 5gr",
+    "Buğday 10 gr",
+    "Yoğurt 20 gr",
+    "Nane 00",
+    "Tuz 0",
+    "Yumurta 1/10 adet",
+    "Limon 5 gr",
+    "Sıvıyağ 7 gr",
+    "Un 8 gr."
+   ]
+  },
+  "legacy:ana-yemekler/arnavut-cigeri": {
+   "name": "Arnavut Ciğeri",
+   "category": "main",
+   "kcal": 554,
+   "ingredients": [
+    "Dana Ciğer 140 gr",
+    "Patates 110 gr",
+    "Sıvıyağ 10 gr",
+    "un 6 gr",
+    "Kimyon 1 gr",
+    "Pulbiber 1 gr",
+    "Maydanoz 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "erişte",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Pulbiber",
+    "Kırmızı Kapya Biber"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:vejetaryenvegan/karnabahar-graten": {
+   "name": "Karnabahar Graten",
+   "category": "main",
+   "kcal": 355,
+   "ingredients": [
+    "Karnabahar 160 gr",
+    "Süt 10 gr",
+    "Un 10 gr",
+    "Salça 3 gr",
+    "Tuz 1 gr",
+    "soğan 5 gr",
+    "Kaşar 5 gr",
+    "Karabiber 0.1 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "date": "2026-04-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/mercimek-corbasi",
+    "legacy:ana-yemekler/tas-kebabi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/yogurt",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/mercimek-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/patates-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tavuk-suyu-corba",
+    "legacy:ana-yemekler/salca-soslu-etli-manti",
+    "legacy:yardimci-yemekler/zeytinyagli-barbunya",
+    "legacy:yardimci-yemekler/zeytinyagli-dolma",
+    "legacy:secmeliler/limonata-1",
+    "legacy:secmeliler/yesil-mercimek-salatasi",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-manti"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tavuk-suyu-corba": {
+   "name": "Tavuk Suyu Çorba",
+   "category": "soup",
+   "kcal": 132,
+   "ingredients": [
+    "Bütün Tavuk",
+    "Un",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ]
+  },
+  "legacy:ana-yemekler/salca-soslu-etli-manti": {
+   "name": "Salça Soslu Etli Mantı",
+   "category": "main",
+   "kcal": 365,
+   "ingredients": [
+    "Donuk Mantı",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Kırmızı Toz Biber",
+    "Nane"
+   ]
+  },
+  "legacy:yardimci-yemekler/zeytinyagli-barbunya": {
+   "name": "Zeytinyağlı Barbunya",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/zeytinyagli-dolma": {
+   "name": "Zeytinyağlı Dolma",
+   "category": "side"
+  },
+  "legacy:secmeliler/limonata-1": {
+   "name": "Limonata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yesil-mercimek-salatasi": {
+   "name": "Yeşil Mercimek Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Mısır",
+    "Domates",
+    "Kırmızı Kapya Biber",
+    "Maydanoz",
+    "Taze Soğan",
+    "Zeytinyağı",
+    "Tuz",
+    "Limon suyu"
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-manti": {
+   "name": "Etsiz Mantı",
+   "category": "main",
+   "kcal": 258,
+   "ingredients": [
+    "Yoğurt",
+    "Donuk Mantı",
+    "Sıvıyağ",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/mercimek-corbasi": {
+   "name": "Mercimek Çorbası",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Soğan",
+    "Karabiber",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tas-kebabi": {
+   "name": "Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/yogurt": {
+   "name": "Yoğurt",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:vejetaryenvegan/patates-kofte": {
+   "name": "Patates Köfte",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patates",
+    "Yoğurt",
+    "Göbek",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Yufka",
+    "Çarliston",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz"
+   ]
+  }
+ }
+}

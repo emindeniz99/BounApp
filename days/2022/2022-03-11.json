@@ -1,0 +1,234 @@
+{
+ "date": "2022-03-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/adana-kebap",
+    "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/bolenez-soslu-makarna",
+    "legacy:secmeliler/mercimek-kofte",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/ekmek-kadayifi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bruksel-lahana"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/toyga-corba",
+    "legacy:ana-yemekler/etli-karisik-dolma",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:yardimci-yemekler/makarna-2",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zydolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/toyga-corba": {
+   "name": "Toyga Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Nohut 5gr",
+    "Buğday 10 gr",
+    "Yoğurt 20 gr",
+    "Nane 00",
+    "Tuz 0",
+    "Yumurta 1/10 adet",
+    "Limon 5 gr",
+    "Sıvıyağ 7 gr",
+    "Un 8 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-karisik-dolma": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Dolmalık Biber 30 gr",
+    "Kuru Patlıcan 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "yumurta 4/1",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Patates 40 gr",
+    "Soğan 20 gr",
+    "maydanoz 1/8 demet",
+    "Karabiber 1"
+   ]
+  },
+  "legacy:yardimci-yemekler/makarna-2": {
+   "name": "Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul %60",
+    "Havuç %20",
+    "Kırmızı Lahana %20",
+    "Maydandoz %1/10",
+    "Zeytinyağı %3",
+    "Limon %25",
+    "Tuz %1"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zydolma": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "kcal": 273,
+   "ingredients": [
+    "Dolmalık Biber 30 gr",
+    "Pirinç 35 gr",
+    "Zeytinyağı 10 gr",
+    "soğan 10 gr",
+    "Karabiber 1 gr",
+    "Toz Şeker 1 gr",
+    "Domates 30 gr",
+    "Limon 20 gr",
+    "Kuş Üzümü 1 gr",
+    "Çam Fıstık 1 gr",
+    "Maydanoz 1/40 demet",
+    "Nane 0.5 gr",
+    "Yenibahar 1 gr",
+    "Dereotu 1 gr",
+    "Tarçın 1 gr",
+    "Taze Nane 0.5 gr"
+   ]
+  },
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 15 gr",
+    "Kereviz 5 gr",
+    "Patates 4 gr",
+    "Maydanoz 1/40 demet",
+    "Nane 0.01 gr",
+    "Tuz 1 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/adana-kebap": {
+   "name": "Adana Kebap",
+   "category": "main",
+   "kcal": 478,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "soğan 10 gr",
+    "Yumurta 1/10 gr",
+    "Sıvıyağ 10 gr",
+    "Maydanoz 1/40 demet",
+    "Kimyon 0.1 gr",
+    "Kırmızı Toz 0.1 gr",
+    "Domates 70 gr",
+    "Sivri Biber 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zerdecalli-pirinc-pilavi": {
+   "name": "Zerdeçallı Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolenez-soslu-makarna": {
+   "name": "Bolenez Soslu Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/mercimek-kofte": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "kcal": 293,
+   "ingredients": [
+    "Köftelik Bulgur 20 gr",
+    "Kırmızı Mercimek 20 gr",
+    "Biber Salçası 5 gr",
+    "Domates Salçası 5 gr",
+    "Yeşil Soğan 7 gr",
+    "Limon 4 gr",
+    "Zeytinyağı 5 gr",
+    "Çarliston Biber 5 gr",
+    "Maydanoz 1/40 demet",
+    "Karabiber 00.1 gr",
+    "Pulbiber 00.1 gr."
+   ]
+  },
+  "legacy:secmeliler/ekmek-kadayifi": {
+   "name": "Ekmek Kadayıfı",
+   "category": "extra",
+   "kcal": 520,
+   "ingredients": [
+    "Kuru Ekmek Kadayıfı 25 gr",
+    "Su 55 gr",
+    "Şeker 70 gr",
+    "Limon 0.1."
+   ]
+  },
+  "legacy:vejetaryenvegan/bruksel-lahana": {
+   "name": "Brüksel Lahana",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Brüksel Lahana 180 gr",
+    "Havuç 20 gr",
+    "Soğan 20 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Zeytinyağı 6 gr",
+    "Domates 10 gr",
+    "Tuz 1 gr"
+   ]
+  }
+ }
+}

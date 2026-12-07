@@ -1,0 +1,195 @@
+{
+ "date": "2025-03-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/gendime-corba",
+    "legacy:ana-yemekler/etli-guvec",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/haydari",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/kola"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/firin-sebze-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/havuc-corba",
+    "legacy:ana-yemekler/cin-usulu-tavuk-kavurma",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zy-sarma",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/gazoz",
+    "legacy:secmeliler/mor-dunya"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kapuska"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/havuc-corba": {
+   "name": "Havuç Çorba",
+   "category": "soup",
+   "kcal": 151,
+   "ingredients": [
+    "Havuç",
+    "Süt",
+    "Un",
+    "Sıvı Yağ",
+    "Sarımsak",
+    "Karabiber",
+    "Tuz",
+    "Dere Otu"
+   ]
+  },
+  "legacy:ana-yemekler/cin-usulu-tavuk-kavurma": {
+   "name": "Çin Usulü Tavuk Kavurma",
+   "category": "main",
+   "kcal": 224,
+   "ingredients": [
+    "Tavuk Eti",
+    "Havuç",
+    "Soya",
+    "Çarliston Biber",
+    "Karabiber",
+    "Mısır",
+    "Köri",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-sarma": {
+   "name": "Zy. Sarma",
+   "category": "side"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/gazoz": {
+   "name": "Gazoz",
+   "category": "extra",
+   "kcal": 100
+  },
+  "legacy:secmeliler/mor-dunya": {
+   "name": "Mor Dünya",
+   "category": "extra",
+   "kcal": 150,
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Mayonez",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:vejetaryenvegan/kapuska": {
+   "name": "Kapuska",
+   "category": "main",
+   "ingredients": [
+    "Beyaz Lahana",
+    "Havuç",
+    "Salça",
+    "Kuru Soğan",
+    "Pirinç",
+    "Sıvıyağ",
+    "Domates",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/gendime-corba": {
+   "name": "Gendime Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Sıvıyağ",
+    "Kuru Fasulye",
+    "Aşurelik Buğday",
+    "Un",
+    "Karabiber",
+    "Pulbiber",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/etli-guvec": {
+   "name": "Etli Güveç",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti",
+    "Taze Fasulye",
+    "Patlıcan",
+    "Kabak",
+    "Patates",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/haydari": {
+   "name": "Haydari",
+   "category": "extra",
+   "kcal": 73,
+   "ingredients": [
+    "Süzme Yoğurt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:vejetaryenvegan/firin-sebze-graten": {
+   "name": "Fırın Sebze Graten",
+   "category": "main"
+  }
+ }
+}

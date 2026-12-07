@@ -1,0 +1,133 @@
+{
+ "date": "2025-09-12",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "name:naneli-yogurt-corba",
+    "legacy:ana-yemekler/kuzu-firin",
+    "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-spagetti",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/tiramisu",
+    "legacy:secmeliler/rus-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-graten"
+   ]
+  }
+ },
+ "dishes": {
+  "name:naneli-yogurt-corba": {
+   "name": "Naneli Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 154,
+   "ingredients": [
+    "Yoğurt",
+    "Aşurelik  Buğday",
+    "Sıvıyağ",
+    "Tuz",
+    "Nane",
+    "Limon suyu"
+   ]
+  },
+  "legacy:ana-yemekler/kuzu-firin": {
+   "name": "Kuzu Fırın",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Kuzu Eti",
+    "Patates",
+    "Soğan",
+    "Havuç",
+    "Süt",
+    "Un",
+    "Sarımsak",
+    "Karabiber",
+    "Tuz",
+    "Defne Yaprağı"
+   ]
+  },
+  "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
+   "name": "Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "şehriye",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-spagetti": {
+   "name": "Soslu Spagetti",
+   "category": "side",
+   "kcal": 236,
+   "ingredients": [
+    "Spagetti Makarna",
+    "Domates",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Çarliston",
+    "Tuz",
+    "Karabiber",
+    "Sarımsak",
+    "Şeker"
+   ]
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "legacy:secmeliler/rus-salatasi": {
+   "name": "Rus Salatası",
+   "category": "extra",
+   "ingredients": [
+    "Mayonez",
+    "Patates",
+    "Havuç",
+    "Bezelye",
+    "Kornişon Turşu",
+    "Mısır",
+    "Tuz",
+    "Sarımsak"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebze-graten": {
+   "name": "Sebze Graten",
+   "category": "main",
+   "kcal": 244,
+   "ingredients": [
+    "Patates",
+    "Havuç",
+    "Kabak",
+    "Bezelye",
+    "Soğan",
+    "Süt",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Kaşar"
+   ]
+  }
+ }
+}

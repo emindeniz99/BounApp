@@ -1,0 +1,233 @@
+{
+ "date": "2023-03-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/beef-navarin",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/havuc-tarator",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bamya-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kabak-borani",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-yemegi-0"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patates 30 gr",
+    "Havuç 20 gr",
+    "Kabak 20 gr",
+    "Domates 20 gr",
+    "Patlıcan 30 gr",
+    "Taze Fasulye 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 10 gr",
+    "Sarımsak 0.05 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Sıvıyağ 15 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Kaşar 5 gr",
+    "Yumurta 1/10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 244,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kabak-borani": {
+   "name": "Kabak Borani",
+   "category": "extra",
+   "kcal": 247,
+   "ingredients": [
+    "Kabak 100 gr",
+    "Sıvıyağ 5 gr",
+    "Yoğurt 50 gr",
+    "Mayonez 20 gr",
+    "Dereotu 1/40 demet Sarımsak 1 gr",
+    "Tuz. 0"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-yemegi-0": {
+   "name": "Sebze Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kuru Soğan 5 gr",
+    "Domates 10 gr",
+    "Patates 30 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Patlıcan 20 gr",
+    "Kabak 20 gr",
+    "Çarliston Biber 5 gr",
+    "Havuç 20 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 10 gr",
+    "Bezelye 20 gr"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 65,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/beef-navarin": {
+   "name": "Beef Navarin",
+   "category": "main",
+   "kcal": 981,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Havuç 20 gr",
+    "Bezelye 10 gr",
+    "Kuru Soğan 5  gr",
+    "Tuz 1 gr",
+    "Kimyon 0",
+    "Çarliston Biber 5 gr",
+    "Kırmızı Kapi Biber 5 gr",
+    "Karabiber 0",
+    "Pulbiber 0",
+    "Patates 100 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna 60 gr",
+    "Dana Eti 20 gr",
+    "Çarliston Biber 5 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Soğan 7 gr",
+    "Sarımsak 0.1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/havuc-tarator": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "kcal": 135,
+   "ingredients": [
+    "Havuç 100 gr",
+    "Yoğurt 50 gr",
+    "Mayonez 25 gr",
+    "Sıvıyağ 7 gr",
+    "Dereotu 1/40 dmt",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/bamya-yemegi": {
+   "name": "Bamya Yemeği",
+   "category": "main",
+   "kcal": 77,
+   "ingredients": [
+    "Bamya 120 gr",
+    "Salça 8 gr",
+    "Tuz 1 gr",
+    "Domates 5 gr",
+    "Sıvıyağ 5 gr",
+    "Limon 2 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "date": "2024-04-05",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/etli-mantar-sote",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/mutebbel"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-mantar-sote"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/lokma-tatlisi",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-orbit-fasulye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 3 gr",
+    "Sıvıyağ 5 gr",
+    "Kimyon 0.1 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Eti 160 gr",
+    "Domates 20 gr",
+    "Sıvıyağ 10 gr",
+    "Un 15 gr",
+    "Tuz 1 gr",
+    "soğan 10 gr",
+    "Kabak 100 gr",
+    "Süt 10 gr",
+    "Kaşar 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 342,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sıvıyağ 18 gr",
+    "Soğan 20 gr",
+    "Tuz 2 gr",
+    "Salça 5 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 17 gr",
+    "Tel Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/lokma-tatlisi": {
+   "name": "Lokma Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Un 25 gr",
+    "Su 25 gr",
+    "Yaş Maya 0.5 gr",
+    "Pudra Şekeri 2 gr",
+    "Tuz .2 gr",
+    "Yumurta 1/10",
+    "Şeker 50 gr",
+    "Limon Suyu 0.1 gr",
+    "Su (Şerbet için) 50 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-orbit-fasulye": {
+   "name": "Zy. Orbit Fasulye",
+   "category": "main",
+   "ingredients": [
+    "Orbit Fasulye",
+    "Domates",
+    "Soğan",
+    "Sıvıyağ",
+    "Kapya",
+    "Limon suyu",
+    "Şeker",
+    "Tuz"
+   ]
+  },
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-mantar-sote": {
+   "name": "Etli Mantar Sote",
+   "category": "main",
+   "kcal": 340,
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Havuç",
+    "Dana Kuşbaşı",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Domates",
+    "Çarliston",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 384,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/mutebbel": {
+   "name": "Mütebbel",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebzeli-mantar-sote": {
+   "name": "Sebzeli Mantar Sote",
+   "category": "main"
+  }
+ }
+}

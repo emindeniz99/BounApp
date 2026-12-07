@@ -1,0 +1,219 @@
+{
+ "date": "2024-05-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/meksika-soslu-tavuk",
+    "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/penne-makarna",
+    "legacy:secmeliler/humus",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/mor-dunya"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mantar-corba",
+    "legacy:ana-yemekler/kiymali-karnabahar",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/kadayifli-muhallebi",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mantar-corba": {
+   "name": "Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 0",
+    "Sıvıyağ 10 gr",
+    "Tuz 2 gr",
+    "Sirke 1 gr",
+    "Süt 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-karnabahar": {
+   "name": "Kıymalı Karnabahar",
+   "category": "main",
+   "kcal": 187,
+   "ingredients": [
+    "Karnabahar 150 gr",
+    "Dana Kıyma 30 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Soğan 15 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/kadayifli-muhallebi": {
+   "name": "Kadayıflı Muhallebi",
+   "category": "extra",
+   "kcal": 200,
+   "ingredients": [
+    "Süt 80 gr",
+    "Şeker 30 gr",
+    "Vanilya 2 gr",
+    "Margarin 5 gr",
+    "Kadayıf 5 gr",
+    "Pirinç Unu 5 gr",
+    "Nişasta  2 gr."
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 7 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 7 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/meksika-soslu-tavuk": {
+   "name": "Meksika Soslu Tavuk",
+   "category": "main",
+   "kcal": 465,
+   "ingredients": [
+    "Tavuk Bonfile 150 gr",
+    "Patates 70 gr",
+    "Krema 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 7 gr",
+    "Şili Biber 5 gr",
+    "Sivri Biber 5 gr",
+    "Kapya Biber 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kuru Soğan 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi": {
+   "name": "Sebzeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 310,
+   "ingredients": [
+    "Ayçiçek Yağı 10 gr",
+    "Pirinç 70 gr",
+    "Havuç 5 gr",
+    "Bezelye 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/penne-makarna": {
+   "name": "Penne Makarna",
+   "category": "side",
+   "kcal": 225,
+   "ingredients": [
+    "Penne Makarna 50 gr",
+    "Sıvıyağ 5 gr",
+    "Tuz 2 gr"
+   ]
+  },
+  "legacy:secmeliler/humus": {
+   "name": "Humus",
+   "category": "extra",
+   "kcal": 339,
+   "ingredients": [
+    "Ayçiçek Yağ 8 gr",
+    "Nohut 50 gr",
+    "Kimyon 1 gr",
+    "Maydanoz 0",
+    "Dereotu 0",
+    "Sarımsak 1 gr",
+    "Limon Soyu 5 gr",
+    "Tahin 7 gr"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/mor-dunya": {
+   "name": "Mor Dünya",
+   "category": "extra",
+   "kcal": 150,
+   "ingredients": [
+    "Kırmızı Lahana 120 gr",
+    "Yoğurt 40 gr",
+    "Mayonez 15 gr",
+    "Tuz 1 gr",
+    "Sarımsak 0.1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sarımsak 2 gr",
+    "Soğan 2 gr",
+    "Salça 8 gr",
+    "Un 5 gr",
+    "Yağ 5 gr",
+    "Reyhan 0.5 gr",
+    "Domates 3 gr."
+   ]
+  }
+ }
+}

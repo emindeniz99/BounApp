@@ -1,0 +1,237 @@
+{
+ "date": "2024-08-13",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/tel-sehriye-corba",
+    "legacy:ana-yemekler/hasanpasa-kofte",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/kekik-soslu-makarna",
+    "legacy:secmeliler/cheesecake",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve-suyu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/mahluta-corba",
+    "legacy:ana-yemekler/etli-bezelye",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/bezelye-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/mahluta-corba": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Un 5 gr",
+    "Sıvıyağ 8 gr",
+    "Kimyon 2 gr",
+    "Tuz 1 gr",
+    "Soğan 3 gr",
+    "Limon Suyu 1 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-bezelye": {
+   "name": "Etli Bezelye",
+   "category": "main",
+   "kcal": 255,
+   "ingredients": [
+    "Dana Kuşbaşı 90 gr",
+    "Bezelye 60 gr",
+    "soğan 10 gr",
+    "Domates 10 gr",
+    "Çarliston 10 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr",
+    "Havuç 20 gr",
+    "Patates 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 380,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör 80 gr",
+    "Kakao 2 gr",
+    "Ayçiçek Yağ 12 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/bezelye-yemegi": {
+   "name": "Bezelye Yemeği",
+   "category": "main",
+   "kcal": 201,
+   "ingredients": [
+    "Bezelye 100 gr",
+    "Patates 50 gr",
+    "Havuç 20 gr",
+    "Kuru Soğan 10 gr",
+    "Sıvıyağ 7 gr",
+    "Domates 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr"
+   ]
+  },
+  "legacy:corbalar/tel-sehriye-corba": {
+   "name": "Tel Şehriye Çorba",
+   "category": "soup",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 5 gr",
+    "Tel Şehriye 7 gr",
+    "Maydanoz 0",
+    "Tuz 2 gr",
+    "Sıvıyağ 10 gr",
+    "Çarliston Biber 5 gr",
+    "Karabiber 1 gr",
+    "Limon Suyu 0",
+    "Un 3 gr",
+    "Domates Salçası 4 gr"
+   ]
+  },
+  "legacy:ana-yemekler/hasanpasa-kofte": {
+   "name": "Hasanpaşa Köfte",
+   "category": "main",
+   "kcal": 637,
+   "ingredients": [
+    "Dana Kıyma 130 gr",
+    "Kaşar 10 gr",
+    "Yumurta 0",
+    "Un 3 gr",
+    "Galeta Unu 16 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Püre Patates 50 gr",
+    "Kimyon 1 gr",
+    "soğan 10 gr",
+    "Maydanoz 1 gr",
+    "Domates Salçası 7 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pirinc-pilavi": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 291,
+   "ingredients": [
+    "Arpa Şehriye 6",
+    "Pirinç 75 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 3 gr",
+    "Limon Suyu 0.05 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kekik-soslu-makarna": {
+   "name": "Kekik Soslu Makarna",
+   "category": "side",
+   "kcal": 184,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Kekik 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr"
+   ]
+  },
+  "legacy:secmeliler/cheesecake": {
+   "name": "Cheesecake",
+   "category": "extra",
+   "ingredients": [
+    "Bisküvi 15 gr",
+    "Tereyağı 10 gr",
+    "Labne Peynir 37.5 gr",
+    "Toz Şeker 18 gr",
+    "Yumurta 0.2 Adet",
+    "Krema 10 gr",
+    "Yoğurt 10 gr",
+    "Nişasta 2 gr",
+    "Jöle 20 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-kofte": {
+   "name": "Yeşil Mercimek Köfte",
+   "category": "main",
+   "kcal": 161,
+   "ingredients": [
+    "Yeşil Mercimek 60 gr",
+    "Kuru Soğan 3 gr",
+    "Maydanoz 1 gr",
+    "Un 10 gr",
+    "Karabiber 0.01 gr",
+    "Sıvıyağ 5 gr",
+    "Karbonat 0.1 gr",
+    "Göbek 30 gr",
+    "Kornişon Turşu 15 gr",
+    "Domates 10 gr"
+   ]
+  }
+ }
+}

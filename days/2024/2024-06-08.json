@@ -1,0 +1,190 @@
+{
+ "date": "2024-06-08",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/pideli-kofte",
+    "legacy:yardimci-yemekler/spagetti-makarna",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/semizotu-salata",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/meyveli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/koylu-corba",
+    "legacy:ana-yemekler/pilicli-patlican-kebap",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/zerde-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/imambayildi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/koylu-corba": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "kcal": 145,
+   "ingredients": [
+    "Yeşil Mercimek 10 gr",
+    "Erişte 10 gr",
+    "Sıvıyağ 5 gr",
+    "Domates Salça 10 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Un 1 gr",
+    "Tuz 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/pilicli-patlican-kebap": {
+   "name": "Piliçli Patlıcan Kebap",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Göğüs 50 gr",
+    "Patlıcan 140 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Çarliston 10 gr",
+    "Patates 50 gr",
+    "soğan 5 gr",
+    "Ayçiçek yağ 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus 60 gr",
+    "Ayçiçek Yağ 7 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Nane 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/zerde-tatlisi": {
+   "name": "Zerde Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Pirinç",
+    "Nişasta",
+    "Kuş Üzümü"
+   ]
+  },
+  "legacy:vejetaryenvegan/imambayildi": {
+   "name": "İmambayıldı",
+   "category": "main",
+   "kcal": 190,
+   "ingredients": [
+    "Patlıcan",
+    "Yoğurt 50 gr",
+    "Soğan 20 gr",
+    "Taze Soğan 30 gr",
+    "Dereotu 1 gr",
+    "Zeytinyağı 15 gr",
+    "Tuz 1 gr",
+    "Toz Şeker 1 gr",
+    "Limon 25 gr"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 10 gr",
+    "Nohut 5 gr",
+    "Domates Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Limon Suyu 2"
+   ]
+  },
+  "legacy:ana-yemekler/pideli-kofte": {
+   "name": "Pideli Köfte",
+   "category": "main",
+   "ingredients": [
+    "Tırnak Pide 50 gr",
+    "Kıyma 100 gr",
+    "Köfte Harcı 15 gr",
+    "Galeta Unu 2 gr",
+    "Maydanoz 1 gr",
+    "soğan 5 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Kimyon 1 gr",
+    "Domates Salçası 5 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Yoğurt 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/spagetti-makarna": {
+   "name": "Spagetti Makarna",
+   "category": "side"
+  },
+  "legacy:secmeliler/semizotu-salata": {
+   "name": "Semizotu Salata",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek": {
+   "name": "Yeşil Mercimek",
+   "category": "main",
+   "kcal": 232,
+   "ingredients": [
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı  10 gr",
+    "Salça 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr."
+   ]
+  }
+ }
+}

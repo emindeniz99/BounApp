@@ -1,0 +1,123 @@
+{
+ "date": "2025-09-10",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/bamya-corba",
+    "legacy:ana-yemekler/karisik-dolma",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:yardimci-yemekler/gul-boregi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/mozaik-pasta"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/bamya-corba": {
+   "name": "Bamya Çorba",
+   "category": "soup",
+   "ingredients": [
+    "Dana Eti",
+    "Domates Salça",
+    "Bamya",
+    "Kuru Soğan",
+    "Un",
+    "Sirke",
+    "Limon",
+    "Tuz",
+    "Pul Biber",
+    "Sarımsak"
+   ]
+  },
+  "legacy:ana-yemekler/karisik-dolma": {
+   "name": "Karışık Dolma",
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Kuru Patlıcan",
+    "Kuru Biber Dolmalık",
+    "Pirinç",
+    "Kuru Soğan",
+    "Yoğurt",
+    "Salça",
+    "Domates",
+    "Sıvıyağ",
+    "Dereotu",
+    "Maydanoz",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/gul-boregi": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "kcal": 400,
+   "ingredients": [
+    "Yufka",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Yumurta",
+    "Maydanoz",
+    "Karabiber",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör",
+    "Şeker",
+    "Sıvıyağ",
+    "Kakao"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-dolma": {
+   "name": "Zy. Dolma",
+   "category": "main"
+  }
+ }
+}

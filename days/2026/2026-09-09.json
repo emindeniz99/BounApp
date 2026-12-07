@@ -1,0 +1,83 @@
+{
+ "date": "2026-09-09",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ayranasi-corba",
+    "legacy:ana-yemekler/tavuklu-kabak-sandal",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/bolonez-soslu-makarna",
+    "legacy:secmeliler/dere-otlu-havuclu-tarator",
+    "legacy:secmeliler/ice-tea",
+    "legacy:secmeliler/dubai-magnolia"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-pendik-pilaki"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/ayranasi-corba": {
+   "name": "Ayranaşı Çorba",
+   "category": "soup",
+   "kcal": 371,
+   "ingredients": [
+    "Yoğurt",
+    "Buğday",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/tavuklu-kabak-sandal": {
+   "name": "Tavuklu Kabak Sandal",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-makarna": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "kcal": 279,
+   "ingredients": [
+    "Makarna",
+    "Dana Eti",
+    "Domates",
+    "Çarliston Biber",
+    "Salça",
+    "Tuz",
+    "Karabiber",
+    "Soğan",
+    "Sarımsak"
+   ]
+  },
+  "legacy:secmeliler/dere-otlu-havuclu-tarator": {
+   "name": "Dere Otlu Havuçlu Tarator",
+   "category": "extra"
+  },
+  "legacy:secmeliler/ice-tea": {
+   "name": "Ice Tea",
+   "category": "extra"
+  },
+  "legacy:secmeliler/dubai-magnolia": {
+   "name": "Dubai Magnolia",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-pendik-pilaki": {
+   "name": "Zy. Pendik Pilaki",
+   "category": "main"
+  }
+ }
+}

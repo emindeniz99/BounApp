@@ -1,0 +1,204 @@
+{
+ "date": "2024-12-18",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/antep-corba",
+    "legacy:ana-yemekler/balik-pane",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:yardimci-yemekler/zy-barbunya",
+    "legacy:secmeliler/helva",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/misirli-roka-salatasi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-kereviz"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/balkabagi-corbasi",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/karnabahar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/balkabagi-corbasi": {
+   "name": "Balkabağı Çorbası",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Kuşbaşı 90 gr",
+    "Patates 60 gr",
+    "Havuç 20 gr",
+    "Kabak 40 gr",
+    "Domates 8 gr",
+    "Patlıcan 80 gr",
+    "Taze Fasulye 30 gr",
+    "Ayçiçek Yağ 35 gr",
+    "soğan 5 gr",
+    "Domates Salçası 7 gr",
+    "Tuz 1 gr",
+    "Un 3 gr",
+    "Çarliston 8 gr",
+    "Maydanoz 0",
+    "Pulbiber 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/mercimekli-bulgur-pilavi": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 264,
+   "ingredients": [
+    "Yeşil Mercimek 5 gr",
+    "Bulgur 55 gr",
+    "Çarliston 5 gr",
+    "Ayçiçek Yağ 17 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "soğan 5 gr",
+    "Domates 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/karnabahar-yemegi": {
+   "name": "Karnabahar Yemeği",
+   "category": "main",
+   "kcal": 88,
+   "ingredients": [
+    "Karnabahar 200 gr",
+    "Sıvıyağ 10 gr",
+    "Soğan 15 gr",
+    "Salça 5 gr",
+    "Limon 25 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/antep-corba": {
+   "name": "Antep Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Salça 8 gr",
+    "Un 3 gr",
+    "Tuz 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Limon Suyu 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/balik-pane": {
+   "name": "Balık Pane",
+   "category": "main",
+   "kcal": 473,
+   "ingredients": [
+    "Mezgit Fileto Pane 100 gr",
+    "Ayçiçek Yağ 30 gr",
+    "Patates 90 gr",
+    "Limon 30 gr",
+    "Tuz 3 gr",
+    "Karabiber",
+    "Pulbiber 1 gr",
+    "Roka 30 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 193,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/zy-barbunya": {
+   "name": "Zy. Barbunya",
+   "category": "side"
+  },
+  "legacy:secmeliler/helva": {
+   "name": "Helva",
+   "category": "extra",
+   "kcal": 190
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/misirli-roka-salatasi": {
+   "name": "Mısırlı Roka Salatası",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-kereviz": {
+   "name": "Zy. Kereviz",
+   "category": "main",
+   "ingredients": [
+    "Un 1 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Zeytinyağ 8 gr",
+    "Tuz 1 gr",
+    "Havuç 20 gr",
+    "Maydanoz 0",
+    "Dereotu 0",
+    "Patates 20 gr",
+    "Bezelye 20 gr",
+    "Kereviz 80 gr",
+    "Limon Suyu 0"
+   ]
+  }
+ }
+}

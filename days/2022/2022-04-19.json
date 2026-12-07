@@ -1,0 +1,210 @@
+{
+ "date": "2022-04-19",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/cennet-corba",
+    "legacy:ana-yemekler/sebzeli-firin-tavuk",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/lokma-tatlisi"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/pureli-rosto-kofte",
+    "legacy:yardimci-yemekler/gocmen-pilavi",
+    "legacy:yardimci-yemekler/cevizli-eriste",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/uzum-hosafi"
+   ],
+   "vegetarian": [
+    "name:bulgur-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Salça",
+    "Sıvıyağ",
+    "Tuz",
+    "Un."
+   ]
+  },
+  "legacy:ana-yemekler/pureli-rosto-kofte": {
+   "name": "Püreli Rosto Köfte",
+   "category": "main",
+   "kcal": 460,
+   "ingredients": [
+    "Dana Kıyma",
+    "Püre",
+    "Domates",
+    "Ekmek",
+    "Soğan",
+    "Yeşil Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kimyon",
+    "Yumurta",
+    "Maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/gocmen-pilavi": {
+   "name": "Göçmen Pilavı",
+   "category": "side",
+   "kcal": 365,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Nohut 3 gr",
+    "Bezelye 3 gr",
+    "Salça 4 gr",
+    "Tuz 1 gr",
+    "Sıvıyağ 17 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/cevizli-eriste": {
+   "name": "Cevizli Erişte",
+   "category": "side",
+   "kcal": 140,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ceviz 10 gr",
+    "Sıvıyağ 8 gr",
+    "Karabiber 00.1 gr",
+    "Tuz 0.1 gr",
+    "Çarliston Biber 5 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/uzum-hosafi": {
+   "name": "üzüm Hoşafı",
+   "category": "extra"
+  },
+  "name:bulgur-kofte": {
+   "name": "Bulgur Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Maydanoz 0.01 gr",
+    "Salça 5 gr",
+    "Sıvıyağ 5 gr",
+    "soğan 5 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/cennet-corba": {
+   "name": "Cennet Çorba",
+   "category": "soup",
+   "kcal": 119,
+   "ingredients": [
+    "Patates 15 gr",
+    "Havuç 5 gr",
+    "Tavuk Eti 10 gr",
+    "Maydanoz 1/40 demet",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Un 7 gr",
+    "Sıvıyağ 10 gr"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-firin-tavuk": {
+   "name": "Sebzeli Fırın Tavuk",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Domates",
+    "Çarliston Biber",
+    "maydanoz"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "pirinç",
+    "Tuz",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/lokma-tatlisi": {
+   "name": "Lokma Tatlısı",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Su",
+    "Yaş Maya",
+    "Pudra Şekeri",
+    "Tuz",
+    "Yumurta",
+    "Limon suyu"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-yemegi": {
+   "name": "Mantar Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Mantar 150 gr",
+    "Salça 5 gr",
+    "Patates 20 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Tuz 1 gr",
+    "Kuru Soğan 5 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "date": "2026-07-20",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/havuc-corba",
+    "legacy:ana-yemekler/pureli-tas-kebabi",
+    "legacy:yardimci-yemekler/patlicanli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/barbunya",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/yesil-salata",
+    "legacy:secmeliler/firin-sutlac"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-patates-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/domates-corba",
+    "legacy:ana-yemekler/inegol-kofte-firin-patates",
+    "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/yogurtlu-semizotu",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/domates-corba": {
+   "name": "Domates Çorba",
+   "category": "soup",
+   "kcal": 110,
+   "ingredients": [
+    "Domates",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/inegol-kofte-firin-patates": {
+   "name": "İnegöl Köfte + Fırın Patates",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/bezelyeli-pirinc-pilavi": {
+   "name": "Bezelyeli Pirinç Pilavı",
+   "category": "side",
+   "kcal": 420,
+   "ingredients": [
+    "Pirinç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/yogurtlu-semizotu": {
+   "name": "Yoğurtlu Semizotu",
+   "category": "extra",
+   "kcal": 105,
+   "ingredients": [
+    "Semiz Otu",
+    "Yoğurt",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-kalye": {
+   "name": "Nohutlu Kabak Kalye",
+   "category": "main",
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Kuru Soğan",
+    "Salça",
+    "Sıvıyağ",
+    "Domates",
+    "Karabiber",
+    "Pulbiber",
+    "Tuz",
+    "Nane",
+    "Sarımsak"
+   ]
+  },
+  "legacy:corbalar/havuc-corba": {
+   "name": "Havuç Çorba",
+   "category": "soup",
+   "kcal": 151,
+   "ingredients": [
+    "Havuç",
+    "Süt",
+    "Un",
+    "Sıvı Yağ",
+    "Sarımsak",
+    "Karabiber",
+    "Tuz",
+    "Dere Otu"
+   ]
+  },
+  "legacy:ana-yemekler/pureli-tas-kebabi": {
+   "name": "Püreli Tas Kebabı",
+   "category": "main",
+   "kcal": 540,
+   "ingredients": [
+    "Dana Eti",
+    "Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Un",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/patlicanli-pirinc-pilavi": {
+   "name": "Patlıcanlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 187,
+   "ingredients": [
+    "Pirinç",
+    "Patlıcan",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/barbunya": {
+   "name": "Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Limon",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Maydanoz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/yesil-salata": {
+   "name": "Yeşil Salata",
+   "category": "extra",
+   "kcal": 190,
+   "ingredients": [
+    "Göbek 110 gr",
+    "Roka 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 4 gr",
+    "Sirke 3 gr",
+    "Zeytinyağı 4 gr."
+   ]
+  },
+  "legacy:secmeliler/firin-sutlac": {
+   "name": "Fırın Sütlaç",
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Pirinç",
+    "Vanilya",
+    "Yumurta"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebzeli-patates-yemegi": {
+   "name": "Sebzeli Patates Yemeği",
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Bezelye",
+    "Havuç",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Salça",
+    "Domates",
+    "Çarliston",
+    "Tuz",
+    "Sarımsak",
+    "Karabiber"
+   ]
+  }
+ }
+}

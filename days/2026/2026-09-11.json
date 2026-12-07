@@ -1,0 +1,103 @@
+{
+ "date": "2026-09-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corba",
+    "legacy:ana-yemekler/lazanya",
+    "legacy:yardimci-yemekler/zyenginar",
+    "legacy:yardimci-yemekler/mucver",
+    "legacy:secmeliler/kuru-cacik",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/tiramisu"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebzeli-lazanya"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/suzme-mercimek-corba": {
+   "name": "Süzme Mercimek Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/lazanya": {
+   "name": "Lazanya",
+   "category": "main",
+   "ingredients": [
+    "Kıyma",
+    "Lazanya",
+    "Süt",
+    "Kaşar",
+    "Sıvıyağ",
+    "Salça",
+    "Un",
+    "Domates",
+    "Çarliston Biber",
+    "Kapya Biber",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/zyenginar": {
+   "name": "Zy.Enginar",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Bezelye",
+    "Patates",
+    "Soğan",
+    "Limon",
+    "Dereotu",
+    "Tuz",
+    "Toz Şeker"
+   ]
+  },
+  "legacy:yardimci-yemekler/mucver": {
+   "name": "Mücver",
+   "category": "side"
+  },
+  "legacy:secmeliler/kuru-cacik": {
+   "name": "Kuru Cacık",
+   "category": "extra"
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/tiramisu": {
+   "name": "Tiramisu",
+   "category": "extra",
+   "kcal": 251,
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ]
+  },
+  "legacy:vejetaryenvegan/sebzeli-lazanya": {
+   "name": "Sebzeli Lazanya",
+   "category": "main"
+  }
+ }
+}

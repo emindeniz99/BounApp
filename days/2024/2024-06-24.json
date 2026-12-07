@@ -1,0 +1,220 @@
+{
+ "date": "2024-06-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/sefin-corbasi",
+    "legacy:ana-yemekler/etli-patates-musakka",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/supangle",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/limonata-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/etsiz-patates-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/mantarli-tavuk-sote-0",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/limonata-0",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/coban-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mantar-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/mantarli-tavuk-sote-0": {
+   "name": "Mantarlı Tavuk Sote",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Gögüs 140 gr",
+    "Ayçiçek Yağ 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 20 gr",
+    "Soğan 20 gr",
+    "Maydanoz 0",
+    "Patates 30 gr",
+    "Çarliston 20 gr",
+    "Mantar 30 gr",
+    "Domates Salçası 5 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/limonata-0": {
+   "name": "Limonata",
+   "category": "extra",
+   "kcal": 90
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 60 gr",
+    "Salatalık 30 gr",
+    "Çarliston 5 gr",
+    "Tuz 1 gr",
+    "Limon Suyu 5 gr",
+    "Zeytinyağı 3 gr",
+    "Soğan 30 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/mantar-yemegi": {
+   "name": "Mantar Yemeği",
+   "category": "main",
+   "kcal": 236,
+   "ingredients": [
+    "Mantar 150 gr",
+    "Salça 5 gr",
+    "Patates 20 gr",
+    "Domates 5 gr",
+    "Çarliston Biber 3 gr",
+    "Tuz 1 gr",
+    "Kuru Soğan 5 gr",
+    "Sıvıyağ 5 gr"
+   ]
+  },
+  "legacy:corbalar/sefin-corbasi": {
+   "name": "Şef'in Çorbası",
+   "category": "soup",
+   "kcal": 116,
+   "ingredients": [
+    "Tel Şehriye 5 gr",
+    "Yoğurt 20 gr",
+    "Limon Suyu 0",
+    "Tuz 2 gr",
+    "Un 8 gr",
+    "Havuç 3 gr",
+    "Kırmızı Toz Biber 0.1 gr",
+    "Ayçiçek Yağı  5 gr"
+   ]
+  },
+  "legacy:ana-yemekler/etli-patates-musakka": {
+   "name": "Etli Patates Musakka",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Nohut 20 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/supangle": {
+   "name": "Supangle",
+   "category": "extra",
+   "kcal": 261,
+   "ingredients": [
+    "Süt 120 gr",
+    "Nişasta 10 gr",
+    "Kakao 0",
+    "Pralin 10 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/etsiz-patates-graten": {
+   "name": "Etsiz Patates Graten",
+   "category": "main",
+   "ingredients": [
+    "Süt 30 gr",
+    "Kaşar 7 gr",
+    "Yumurta 0",
+    "Ayçiçek Yağ 35 gr",
+    "Tuz 2 gr",
+    "Çarliston 20 gr",
+    "Soğan 25 gr",
+    "Patates 200 gr",
+    "Domates Salçası 6 gr"
+   ]
+  }
+ }
+}

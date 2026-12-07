@@ -1,0 +1,106 @@
+{
+ "date": "2025-09-16",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/dugun-corba",
+    "legacy:ana-yemekler/sebzeli-misket-kofte",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:secmeliler/meyveli-icecek",
+    "legacy:secmeliler/pembe-sultan",
+    "legacy:secmeliler/nektarin"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/sebze-kofte"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/dugun-corba": {
+   "name": "Düğün Çorba",
+   "category": "soup",
+   "kcal": 93,
+   "ingredients": [
+    "Yoğurt",
+    "Dana Eti",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Biber",
+    "Yumurta"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-misket-kofte": {
+   "name": "Sebzeli Misket Köfte",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka",
+    "Ispanak",
+    "Soğan",
+    "Süt",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz",
+    "Peynir",
+    "Karabiber",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/meyveli-icecek": {
+   "name": "Meyveli İçecek",
+   "category": "extra"
+  },
+  "legacy:secmeliler/pembe-sultan": {
+   "name": "Pembe Sultan",
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Maydanoz",
+    "Sirke",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/nektarin": {
+   "name": "Nektarin",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/sebze-kofte": {
+   "name": "Sebze Köfte",
+   "category": "main",
+   "kcal": 232,
+   "ingredients": [
+    "Patates",
+    "Kabak",
+    "Havuç",
+    "Brokoli",
+    "Karnabahar",
+    "Sıvıyağ",
+    "Galeta",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ]
+  }
+ }
+}

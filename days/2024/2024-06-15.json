@@ -1,0 +1,248 @@
+{
+ "date": "2024-06-15",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/soguk-ayranasi-corba-0",
+    "legacy:ana-yemekler/islim-kofte",
+    "legacy:yardimci-yemekler/misirli-pirinc-pilavi",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/sutlac",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/harput-kofte"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/tarhana-corba",
+    "legacy:ana-yemekler/kiymali-yesil-mercimek",
+    "legacy:yardimci-yemekler/tepsi-boregi",
+    "legacy:yardimci-yemekler/eriste",
+    "legacy:secmeliler/mozaik-pasta",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/patates-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/yesil-mercimek-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/tarhana-corba": {
+   "name": "Tarhana Çorba",
+   "category": "soup",
+   "kcal": 152,
+   "ingredients": [
+    "Yoğurt 10 gr",
+    "Sıvıyağ 10 gr",
+    "Salça 8 gr",
+    "Nohut 7 gr",
+    "Domates 5 gr",
+    "Kapya Biber 5 gr",
+    "Kuru Soğan 5 gr",
+    "Un 5 gr",
+    "Maydanoz 1/40 dmt",
+    "Nane 0.1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kiymali-yesil-mercimek": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "kcal": 284,
+   "ingredients": [
+    "Dana Kıyma 80 gr",
+    "Yeşil Mercimek 50 gr",
+    "Ayçiçek Yağı 10 gr",
+    "Domates Salçası 5 gr",
+    "soğan 5 gr",
+    "Tuz 2 gr",
+    "Domates 5 gr",
+    "Havuç 10 gr",
+    "Patates 20 gr",
+    "Çarliston 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/tepsi-boregi": {
+   "name": "Tepsi Böreği",
+   "category": "side",
+   "kcal": 337,
+   "ingredients": [
+    "Yufka 100 gr",
+    "Süt 15 gr",
+    "Yoğurt 15 gr",
+    "Yumurta 1/4",
+    "Sıvıyağ 5 gr",
+    "Tuz 1 gr",
+    "Ispanak 75 gr",
+    "Peynir 3 gr",
+    "Soğan 30 gr",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/eriste": {
+   "name": "Erişte",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Erişte 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Kapya 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:secmeliler/mozaik-pasta": {
+   "name": "Mozaik Pasta",
+   "category": "extra",
+   "kcal": 367,
+   "ingredients": [
+    "Bisküvi Petibör 80 gr",
+    "Kakao 2 gr",
+    "Ayçiçek Yağ 12 gr",
+    "Şeker 30 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/patates-salata": {
+   "name": "Patates Salata",
+   "category": "extra",
+   "kcal": 214,
+   "ingredients": [
+    "Patates 100 gr",
+    "Göbek 20 gr",
+    "Nane 1 gr",
+    "Taze Soğan 10 gr",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 2",
+    "Pulbiber 1 gr",
+    "Tuz 1 gr",
+    "Maydanoz 0",
+    "Karabiber 1 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/yesil-mercimek-yemegi": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "kcal": 217,
+   "ingredients": [
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Yeşil Mercimek 50 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 5 gr",
+    "Havuç 10 gr",
+    "soğan 5 gr",
+    "Patates 20 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 5 gr"
+   ]
+  },
+  "legacy:corbalar/soguk-ayranasi-corba-0": {
+   "name": "Soğuk Ayranaşı Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/islim-kofte": {
+   "name": "İslim Köfte",
+   "category": "main",
+   "kcal": 475,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Patlıcan 150 gr",
+    "Yumurta 1/10",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Kimyon 1 gr",
+    "Domates 10 gr",
+    "Çarliston Biber 5 gr",
+    "Sıvıyağ 15 gr",
+    "Soğan 15 gr",
+    "Ekmek 16 gr",
+    "Maydanoz 1/25 demet",
+    "Salça 8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/misirli-pirinc-pilavi": {
+   "name": "Mısırlı Pirinç Pilavı",
+   "category": "side",
+   "kcal": 303,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Mısır 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/sutlac": {
+   "name": "Sütlaç",
+   "category": "extra",
+   "kcal": 223,
+   "ingredients": [
+    "Sütlaç 120 gr",
+    "Nişasta 10 gr",
+    "Şeker 35 gr",
+    "Pirinç 5 gr",
+    "Vanilya 0"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/harput-kofte": {
+   "name": "Harput Köfte",
+   "category": "main",
+   "kcal": 373,
+   "ingredients": [
+    "Bulgur 50 gr",
+    "Sarımsak 2 gr",
+    "Soğan 2 gr",
+    "Salça 8 gr",
+    "Un 5 gr",
+    "Yağ 5 gr",
+    "Reyhan 0.5 gr",
+    "Domates 3 gr."
+   ]
+  }
+ }
+}

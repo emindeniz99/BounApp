@@ -1,0 +1,214 @@
+{
+ "date": "2024-06-22",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/alaca-corba",
+    "legacy:ana-yemekler/etli-manti",
+    "legacy:yardimci-yemekler/saksuka",
+    "legacy:yardimci-yemekler/zybarbunya",
+    "legacy:secmeliler/meyve-suyu",
+    "legacy:secmeliler/dondurma",
+    "legacy:secmeliler/salata-2"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/vegan-manti"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/soguk-ayranasi-corba-0",
+    "legacy:ana-yemekler/nugget-patates",
+    "legacy:yardimci-yemekler/firin-makarna",
+    "legacy:yardimci-yemekler/arpa-sehriyeli-pilav",
+    "legacy:secmeliler/fanta",
+    "legacy:secmeliler/amerikan-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/nohutlu-kabak-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/soguk-ayranasi-corba-0": {
+   "name": "Soğuk Ayranaşı Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/nugget-patates": {
+   "name": "Nugget + Patates",
+   "category": "main",
+   "ingredients": [
+    "Nugget 150 gr",
+    "Patates 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/firin-makarna": {
+   "name": "Fırın Makarna",
+   "category": "side",
+   "kcal": 266,
+   "ingredients": [
+    "Fırın Makarna 40 gr",
+    "Un 10 gr",
+    "Süt 30 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Kaşar Peyniri 5 gr",
+    "Yumurta 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/arpa-sehriyeli-pilav": {
+   "name": "Arpa Şehriyeli Pilav",
+   "category": "side",
+   "kcal": 250,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr",
+    "Arpa Şehriye 5 gr."
+   ]
+  },
+  "legacy:secmeliler/fanta": {
+   "name": "Fanta",
+   "category": "extra"
+  },
+  "legacy:secmeliler/amerikan-salata": {
+   "name": "Amerikan Salata",
+   "category": "extra",
+   "kcal": 152,
+   "ingredients": [
+    "Patates 50 gr",
+    "Havuç 10 gr",
+    "Kornişon Turşu 3 gr",
+    "Bezelye 15 gr",
+    "Maydanoz 15 gr",
+    "Tuz 1 gr",
+    "Yoğurt 15 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": {
+   "name": "Nohutlu Kabak Yemeği",
+   "category": "main",
+   "kcal": 108,
+   "ingredients": [
+    "Kabak",
+    "Nohut",
+    "Salça",
+    "Kuru Soğan",
+    "Domates",
+    "Sıvıyağ",
+    "Pulbiber",
+    "Karabiber"
+   ]
+  },
+  "legacy:corbalar/alaca-corba": {
+   "name": "Alaca Çorba",
+   "category": "soup",
+   "kcal": 155,
+   "ingredients": [
+    "Aşurelik Buğday 10 gr",
+    "Nohut 5 gr",
+    "Domates Salça 7 gr",
+    "Un 5 gr",
+    "Tuz 2 gr",
+    "Sıvıyağ 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Limon Suyu 2"
+   ]
+  },
+  "legacy:ana-yemekler/etli-manti": {
+   "name": "Etli Mantı",
+   "category": "main",
+   "kcal": 353,
+   "ingredients": [
+    "Donuk Mantı 90 gr",
+    "Yoğurt 70 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Pulbiber 1 gr",
+    "Nane 0",
+    "Tuz 2 gr",
+    "Kırmızı Toz Biber 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/saksuka": {
+   "name": "Şakşuka",
+   "category": "side",
+   "kcal": 166,
+   "ingredients": [
+    "Patlıcan 70 gr",
+    "Biber 40 gr",
+    "Kabak 40 gr",
+    "Domates 40 gr",
+    "Zeytinyağı 10 gr",
+    "Soğan 20 gr",
+    "Sarımsak 1 gr",
+    "Tuz 1 gr",
+    "Sirke 1 gr",
+    "Salça 5 gr",
+    "Toz Şeker 1 gr",
+    "Sıvıyağ 12 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/zybarbunya": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "kcal": 255,
+   "ingredients": [
+    "Barbunya",
+    "Zeytinyağı",
+    "Havuç",
+    "Patates",
+    "soğan",
+    "Salça",
+    "Sarımsak",
+    "Tuz",
+    "Toz Şeker",
+    "Limon",
+    "Maydanoz."
+   ]
+  },
+  "legacy:secmeliler/meyve-suyu": {
+   "name": "Meyve Suyu",
+   "category": "extra"
+  },
+  "legacy:secmeliler/dondurma": {
+   "name": "Dondurma",
+   "category": "extra",
+   "kcal": 129
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/vegan-manti": {
+   "name": "Vegan Mantı",
+   "category": "main",
+   "ingredients": [
+    "Vegan Mantı (Soya Dolgulu)",
+    "Ayçiçek yağ 6 gr",
+    "Tuz 1 gr",
+    "Nane 1 gr",
+    "Pulbiber 1 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Yoğurt 70 gr"
+   ]
+  }
+ }
+}

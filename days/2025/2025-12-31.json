@@ -1,0 +1,196 @@
+{
+ "date": "2025-12-31",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/suzme-mercimek-corbasi",
+    "legacy:ana-yemekler/meksika-soslu-hindi-sote",
+    "legacy:yardimci-yemekler/ic-pilav",
+    "legacy:yardimci-yemekler/domatesli-bulgur-pilavi",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/kabak-tatlisi",
+    "legacy:secmeliler/cevizli-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-enginar"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yogurtlu-nane-corba",
+    "legacy:ana-yemekler/sebzeli-kofte",
+    "legacy:yardimci-yemekler/sade-pirinc-pilavi",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:secmeliler/visneli-brownie",
+    "legacy:secmeliler/meyveli-soda",
+    "legacy:secmeliler/cig-kofte"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/barbunya-yemegi"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yogurtlu-nane-corba": {
+   "name": "Yoğurtlu Nane Çorba",
+   "category": "soup",
+   "kcal": 153,
+   "ingredients": [
+    "Yoğurt",
+    "Un",
+    "Sıvıyağ",
+    "Yumurta",
+    "Limon",
+    "Nane",
+    "Tuz"
+   ]
+  },
+  "legacy:ana-yemekler/sebzeli-kofte": {
+   "name": "Sebzeli Köfte",
+   "category": "main",
+   "kcal": 304,
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Patlıcan",
+    "Havuç",
+    "Bezelye",
+    "Kabak",
+    "Galeta Unu",
+    "Salça",
+    "Çarliston",
+    "Domates",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz",
+    "Yumurta"
+   ]
+  },
+  "legacy:yardimci-yemekler/sade-pirinc-pilavi": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:secmeliler/visneli-brownie": {
+   "name": "Vişneli Brownie",
+   "category": "extra",
+   "ingredients": [
+    "Şeker",
+    "Un",
+    "Süt",
+    "Sıvıyağ",
+    "Sıvı Krema",
+    "Kabartma Tozu",
+    "Kakao",
+    "Yumurta"
+   ]
+  },
+  "legacy:secmeliler/meyveli-soda": {
+   "name": "Meyveli Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cig-kofte": {
+   "name": "Çiğ köfte",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bulgur",
+    "Göbek Marul",
+    "Nar Ekşisi",
+    "Sıvıyağ",
+    "Limon",
+    "Biber Salçası",
+    "Salça",
+    "Soğan",
+    "İsot",
+    "Sarımsak",
+    "Maydanoz",
+    "Tuz"
+   ]
+  },
+  "legacy:vejetaryenvegan/barbunya-yemegi": {
+   "name": "Barbunya Yemeği",
+   "category": "main",
+   "kcal": 156,
+   "ingredients": [
+    "Barbunya",
+    "Patates",
+    "Havuç",
+    "Salça",
+    "Tuz",
+    "Şeker"
+   ]
+  },
+  "legacy:corbalar/suzme-mercimek-corbasi": {
+   "name": "Süzme Mercimek Çorbası",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/meksika-soslu-hindi-sote": {
+   "name": "Meksika Soslu Hindi Sote",
+   "category": "main"
+  },
+  "legacy:yardimci-yemekler/ic-pilav": {
+   "name": "İç Pilav",
+   "category": "side"
+  },
+  "legacy:yardimci-yemekler/domatesli-bulgur-pilavi": {
+   "name": "Domatesli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 147,
+   "ingredients": [
+    "Bulgur",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Çarliston Biber",
+    "Tuz",
+    "Pulbiber"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/kabak-tatlisi": {
+   "name": "Kabak Tatlısı",
+   "category": "extra",
+   "kcal": 340,
+   "ingredients": [
+    "Bal Kabağı",
+    "Şeker",
+    "Ceviz İçi",
+    "Tahin"
+   ]
+  },
+  "legacy:secmeliler/cevizli-salata": {
+   "name": "Cevizli Salata",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zy-enginar": {
+   "name": "Zy. Enginar",
+   "category": "main"
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "date": "2024-12-07",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/patlican-kebabi",
+    "legacy:yardimci-yemekler/bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/cacik",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/portakalli-gazoz"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/dovmec"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/balkabagi-corbasi",
+    "legacy:ana-yemekler/meksika-soslu-tavuk",
+    "legacy:yardimci-yemekler/kori-soslu-makarna",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/cilekli-puding-0"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zy-mantar"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/balkabagi-corbasi": {
+   "name": "Balkabağı Çorbası",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/meksika-soslu-tavuk": {
+   "name": "Meksika Soslu Tavuk",
+   "category": "main",
+   "kcal": 465,
+   "ingredients": [
+    "Tavuk Bonfile 150 gr",
+    "Patates 70 gr",
+    "Krema 10 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 7 gr",
+    "Şili Biber 5 gr",
+    "Sivri Biber 5 gr",
+    "Kapya Biber 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 0.1 gr",
+    "Kuru Soğan 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/kori-soslu-makarna": {
+   "name": "Köri Soslu Makarna",
+   "category": "side",
+   "kcal": 344,
+   "ingredients": [
+    "Süt 15 gr",
+    "Un 10 gr",
+    "Makarna Kalem Kesme 60 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Köri 3 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cilekli-puding-0": {
+   "name": "Çilekli Puding",
+   "category": "extra",
+   "kcal": 163,
+   "ingredients": [
+    "Süt",
+    "Çilekli Puding Toz"
+   ]
+  },
+  "legacy:vejetaryenvegan/zy-mantar": {
+   "name": "Zy. Mantar",
+   "category": "main"
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Pirinç 5 gr",
+    "Nane 1 gr",
+    "un 6 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 7 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/patlican-kebabi": {
+   "name": "Patlıcan Kebabı",
+   "category": "main",
+   "kcal": 394,
+   "ingredients": [
+    "Dana Kuşbaşı 150 gr",
+    "soğan 10 gr",
+    "Patlıcan 140 gr",
+    "Çarliston 15 gr",
+    "Domates 20 gr",
+    "Sarımsak 0",
+    "Maydanoz 2 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Domates Salça 5 gr",
+    "Tuz 2 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Kekik 1 gr",
+    "Un 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bulgur-pilavi": {
+   "name": "Bulgur Pilavı",
+   "category": "side",
+   "kcal": 345,
+   "ingredients": [
+    "Bulgur 60 gr",
+    "Ayçiçek Yağ 12 gr",
+    "soğan 10 gr",
+    "Tuz 2 gr",
+    "Domates Salçası 5 gr",
+    "Zerdeçal 0"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/cacik": {
+   "name": "Cacık",
+   "category": "extra",
+   "kcal": 128,
+   "ingredients": [
+    "Yoğurt 100 gr",
+    "Salatalık 70 gr",
+    "Kuru Nane 1 gr",
+    "Dere Otu 1 gr",
+    "Zeytinyağ 2 gr",
+    "Tuz 2 gr."
+   ]
+  },
+  "legacy:secmeliler/portakalli-gazoz": {
+   "name": "Portakallı Gazoz",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/dovmec": {
+   "name": "Dövmeç",
+   "category": "main",
+   "ingredients": [
+    "Ayçiçek Yağ 10 gr",
+    "Tuz 1 gr",
+    "Domates 20 gr",
+    "Kapya 10 gr",
+    "Çarliston 5 gr",
+    "Bostan Patlıcan 140 gr",
+    "Domates Salçası 2 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}

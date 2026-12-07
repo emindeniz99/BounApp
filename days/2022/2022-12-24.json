@@ -1,0 +1,218 @@
+{
+ "date": "2022-12-24",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/saray-corba",
+    "legacy:ana-yemekler/kabak-begendili-kofte",
+    "legacy:yardimci-yemekler/pirinc-pilavi-0",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/kola",
+    "legacy:secmeliler/ayva-tatli"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/pazi-yemegi"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/yogurt-corba",
+    "legacy:ana-yemekler/etli-turlu",
+    "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi",
+    "legacy:yardimci-yemekler/kuskus",
+    "legacy:secmeliler/salata-2",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zyturlu"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/yogurt-corba": {
+   "name": "Yoğurt Çorba",
+   "category": "soup",
+   "kcal": 89,
+   "ingredients": [
+    "Yoğurt 40 gr",
+    "Nane 00.1 gr",
+    "Un 7 gr",
+    "Sıvıyağ 7 gr",
+    "Tuz 0.1 gr",
+    "Yumurta 1 adet",
+    "Limon 4 gr."
+   ]
+  },
+  "legacy:ana-yemekler/etli-turlu": {
+   "name": "Etli Türlü",
+   "category": "main",
+   "kcal": 385,
+   "ingredients": [
+    "Dana Eti 90 gr",
+    "Patates 30 gr",
+    "Havuç 20 gr",
+    "Kabak 20 gr",
+    "Domates 20 gr",
+    "Patlıcan 30 gr",
+    "Taze Fasulye 50 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 10 gr",
+    "Sarımsak 0.05 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/garniturlu-pirinc-pilavi": {
+   "name": "Garnitürlü Pirinç Pilavı",
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Bezelye",
+    "Havuç",
+    "Tuz"
+   ]
+  },
+  "legacy:yardimci-yemekler/kuskus": {
+   "name": "Kuskus",
+   "category": "side",
+   "kcal": 175,
+   "ingredients": [
+    "Kuskus",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Domates",
+    "Çarliston Biber",
+    "maydanoz"
+   ]
+  },
+  "legacy:secmeliler/salata-2": {
+   "name": "Salata",
+   "category": "extra",
+   "kcal": 65,
+   "ingredients": [
+    "Göbek Marul",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Maydandoz",
+    "Zeytinyağı",
+    "Limon",
+    "Tuz"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zyturlu": {
+   "name": "Zy.Türlü",
+   "category": "main",
+   "kcal": 104,
+   "ingredients": [
+    "Patlıcan 60 gr",
+    "Taze Fasulye 30 gr",
+    "Patates 40 gr",
+    "Havuç 25 gr",
+    "Kabak 15 gr",
+    "Domates 10 gr",
+    "Sıvıyağ 10 gr",
+    "soğan 10 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:corbalar/saray-corba": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Kereviz",
+    "Patates",
+    "maydanoz",
+    "Nane",
+    "Tuz",
+    "Un",
+    "Sıvıyağ"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kofte": {
+   "name": "Kabak Beğendili Köfte",
+   "category": "main",
+   "kcal": 365,
+   "ingredients": [
+    "Dana Eti 130 gr",
+    "Yumurta 1/10",
+    "Maydanoz 1/25 demet",
+    "Tuz 1 gr",
+    "Salça 8 gr",
+    "Süt 10 gr",
+    "Kabak 100 gr",
+    "Kaşar 5 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Kimyon 1 gr",
+    "soğan 10 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi-0": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 324,
+   "ingredients": [
+    "Pirinç 65 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağı 17 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Tuz",
+    "Bezelye",
+    "Havuç"
+   ]
+  },
+  "legacy:secmeliler/kola": {
+   "name": "Kola",
+   "category": "extra",
+   "kcal": 105
+  },
+  "legacy:secmeliler/ayva-tatli": {
+   "name": "Ayva Tatlı",
+   "category": "extra",
+   "kcal": 425
+  },
+  "legacy:vejetaryenvegan/pazi-yemegi": {
+   "name": "Pazı Yemeği",
+   "category": "main",
+   "kcal": 70,
+   "ingredients": [
+    "Pazı 180 gr",
+    "Kuru Soğan 10 gr",
+    "Pirinç 7 gr",
+    "Salça 7 gr",
+    "Sıvıyağ 5 gr",
+    "Salça 5 gr",
+    "Tuz 0",
+    "Karabiber 00"
+   ]
+  }
+ }
+}

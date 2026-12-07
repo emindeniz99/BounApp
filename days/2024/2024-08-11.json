@@ -1,0 +1,239 @@
+{
+ "date": "2024-08-11",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/brokoli-corba",
+    "legacy:ana-yemekler/cin-usulu-pilic-kavurma",
+    "legacy:yardimci-yemekler/bolonez-soslu-spagetti",
+    "legacy:yardimci-yemekler/melek-pilavi",
+    "legacy:secmeliler/soda",
+    "legacy:secmeliler/cilekli-puding-0",
+    "legacy:secmeliler/mevsim-salata"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/mucver"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/kremali-mantar-corba",
+    "legacy:ana-yemekler/kabak-begendili-kebap",
+    "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi",
+    "legacy:yardimci-yemekler/pirinc-pilavi",
+    "legacy:secmeliler/komposto",
+    "legacy:secmeliler/mevsim-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/kabak-kalye"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/kremali-mantar-corba": {
+   "name": "Kremalı Mantar Çorba",
+   "category": "soup",
+   "kcal": 107,
+   "ingredients": [
+    "Mantar 30 gr",
+    "Un 3 gr",
+    "Limon 50 gr",
+    "Krema 5 gr",
+    "Sıvıyağ 10 gr",
+    "Tuz 1 gr",
+    "Sirke 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/kabak-begendili-kebap": {
+   "name": "Kabak Beğendili Kebap",
+   "category": "main",
+   "kcal": 400,
+   "ingredients": [
+    "Dana Kuşbaşı 160 gr",
+    "Domates 5 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Un 15 gr",
+    "Tuz 1 gr",
+    "Süt 30 gr",
+    "Kaşar 7 gr",
+    "Kimyon 1 gr",
+    "Pulbiber 1 gr",
+    "Karabiber 1 gr",
+    "Soğan 6 gr",
+    "Kabak 40 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 8 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sebzeli-bulgur-pilavi": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "kcal": 254,
+   "ingredients": [
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Bulgur 55 gr",
+    "Nane 1 gr",
+    "Havuç 8 gr",
+    "Soğan 6 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 8 gr",
+    "Bezelye 8 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/pirinc-pilavi": {
+   "name": "Pirinç Pilavı",
+   "category": "side",
+   "kcal": 399,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/komposto": {
+   "name": "Komposto",
+   "category": "extra",
+   "kcal": 210,
+   "ingredients": [
+    "Şeker 45 gr",
+    "Kuru Üzüm 20 gr",
+    "Kuru Kayısı 20 gr"
+   ]
+  },
+  "legacy:secmeliler/mevsim-salata": {
+   "name": "Mevsim Salata",
+   "category": "extra",
+   "kcal": 87,
+   "ingredients": [
+    "Göbek 60 gr",
+    "Havuç 30 gr",
+    "Kırmızı Lahana 30 gr",
+    "Maydanoz 0",
+    "Zeytinyağı 3 gr",
+    "Limon Suyu 5 gr",
+    "Tuz 1 gr"
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/kabak-kalye": {
+   "name": "Kabak Kalye",
+   "category": "main",
+   "kcal": 259,
+   "ingredients": [
+    "Kabak 200 gr",
+    "Salça 5 gr",
+    "soğan 10 gr",
+    "Sıvıyağ 7 gr",
+    "Tuz 1 gr",
+    "Domates 10 gr",
+    "Dereotu 1/20 demet",
+    "Pulbiber 0.1 gr",
+    "Karabiber 0.1 gr",
+    "Sarımsak 1 gr"
+   ]
+  },
+  "legacy:corbalar/brokoli-corba": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "kcal": 135,
+   "ingredients": [
+    "Brokoli 60 gr",
+    "Un 3 gr",
+    "Sıvıyağ 10 gr",
+    "Karabiber 1 gr",
+    "Tuz 2 gr",
+    "Limon 3 gr"
+   ]
+  },
+  "legacy:ana-yemekler/cin-usulu-pilic-kavurma": {
+   "name": "Çin Usulü Piliç Kavurma",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Göğüs 120 gr",
+    "Ayçiçek yağ 6 gr",
+    "Tuz 2 gr",
+    "Kekik 0",
+    "Pulbiber 0",
+    "Domates 8 gr",
+    "Havuç 25 gr",
+    "soğan 10 gr",
+    "Patates 90 gr",
+    "Çarliston 10 gr",
+    "Mantar 40 gr",
+    "Kuş Üzümü 2 gr",
+    "Soya Sosu 0",
+    "Mısır 6 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/bolonez-soslu-spagetti": {
+   "name": "Bolonez Soslu Spagetti",
+   "category": "side",
+   "ingredients": [
+    "Ayçiçek yağı 7 gr",
+    "Dana Kıyma 10 gr",
+    "Domates 10 gr",
+    "Sarımsak 1 gr",
+    "Karabiber 1 gr",
+    "Spagetti Makarna 60 gr",
+    "Pulbiber 1 gr",
+    "Domates Salçası 8 gr",
+    "Soğan 7 gr",
+    "Tuz 5 gr",
+    "Çarliston 5 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/melek-pilavi": {
+   "name": "Melek Pilavı",
+   "category": "side",
+   "kcal": 350,
+   "ingredients": [
+    "Pirinç 70 gr",
+    "Tuz 2 gr",
+    "Ayçiçek Yağ 4 gr",
+    "Tel Şehriye 5 gr",
+    "Margarin 4 gr"
+   ]
+  },
+  "legacy:secmeliler/soda": {
+   "name": "Soda",
+   "category": "extra"
+  },
+  "legacy:secmeliler/cilekli-puding-0": {
+   "name": "Çilekli Puding",
+   "category": "extra",
+   "kcal": 163,
+   "ingredients": [
+    "Süt",
+    "Çilekli Puding Toz"
+   ]
+  },
+  "legacy:vejetaryenvegan/mucver": {
+   "name": "Mücver",
+   "category": "main",
+   "kcal": 230,
+   "ingredients": [
+    "Kabak 50 gr",
+    "Karnabahar 50 gr",
+    "Brokoli 50 gr",
+    "Havuç 20 gr",
+    "Patates 20 gr",
+    "Yoğurt 50 gr",
+    "Tuz 2 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Sıvıyağ 5 gr",
+    "Un 7 gr",
+    "Maydanoz 0.8 gr",
+    "Dereotu 1 gr"
+   ]
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "date": "2024-06-17",
+ "origin": "archive:yenibounappapiv1",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "legacy:corbalar/ezogelin-corba",
+    "legacy:ana-yemekler/izgara-tavuk",
+    "legacy:yardimci-yemekler/sark-pilavi",
+    "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi",
+    "legacy:secmeliler/ayran",
+    "legacy:secmeliler/coban-salata",
+    "legacy:secmeliler/meyve"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/ispanak-graten"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "legacy:corbalar/sultan-corba",
+    "legacy:ana-yemekler/etli-kabak-dolma",
+    "legacy:yardimci-yemekler/karisik-kizartma",
+    "legacy:yardimci-yemekler/soslu-makarna",
+    "legacy:secmeliler/meyve",
+    "legacy:secmeliler/acili-ezme",
+    "legacy:secmeliler/visneli-soda"
+   ],
+   "vegetarian": [
+    "legacy:vejetaryenvegan/zykabak-dolma"
+   ]
+  }
+ },
+ "dishes": {
+  "legacy:corbalar/sultan-corba": {
+   "name": "Sultan Çorba",
+   "category": "soup"
+  },
+  "legacy:ana-yemekler/etli-kabak-dolma": {
+   "name": "Etli Kabak Dolma",
+   "category": "main",
+   "kcal": 390,
+   "ingredients": [
+    "Dana Eti 60 gr",
+    "Kabak 30 gr",
+    "Sıvıyağ 10 gr",
+    "Domates 15 gr",
+    "Salça 5 gr",
+    "Tuz 1 gr",
+    "Pirinç 20 gr",
+    "Soğan 20 gr",
+    "Karabiber 1 gr",
+    "Nane 1 gr",
+    "Dereotu 1/40 demet",
+    "Maydanoz 1/40 demet",
+    "Taze Nane 3 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/karisik-kizartma": {
+   "name": "Karışık Kızartma",
+   "category": "side",
+   "kcal": 360,
+   "ingredients": [
+    "Biber 80 gr",
+    "Patlıcan 80 gr",
+    "Ayçiçek Yağı 15 gr",
+    "Tuz 2 gr",
+    "Yoğurt 60 gr."
+   ]
+  },
+  "legacy:yardimci-yemekler/soslu-makarna": {
+   "name": "Soslu Makarna",
+   "category": "side",
+   "kcal": 165,
+   "ingredients": [
+    "Makarna 50 gr",
+    "Tuz 3 gr",
+    "Domates 10 gr",
+    "Salça 5 gr",
+    "Karabiber 1 gr",
+    "Maydanoz 1 gr",
+    "Soğan 2 gr",
+    "Karabiber 1 gr."
+   ]
+  },
+  "legacy:secmeliler/meyve": {
+   "name": "Meyve",
+   "category": "extra"
+  },
+  "legacy:secmeliler/acili-ezme": {
+   "name": "Acılı Ezme",
+   "category": "extra",
+   "kcal": 81,
+   "ingredients": [
+    "Ayçiçek Yağ 5 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Pulbiber 1 gr",
+    "Domates 50 gr",
+    "Maydanoz 3 gr",
+    "Salatalık 10 gr",
+    "Çarliston 5 gr",
+    "Domates Salçası 10 gr",
+    "Karışık Turşu 20 gr"
+   ]
+  },
+  "legacy:secmeliler/visneli-soda": {
+   "name": "Vişneli Soda",
+   "category": "extra"
+  },
+  "legacy:vejetaryenvegan/zykabak-dolma": {
+   "name": "Zy.Kabak Dolma",
+   "category": "main",
+   "ingredients": [
+    "Kabak 200 gr",
+    "Soğan 20 gr",
+    "Domates 15 gr",
+    "Pirinç 15 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Nane 1 gr",
+    "Karabiber 1 gr",
+    "Domates Salçası 5 gr",
+    "Tuz 1 gr",
+    "Dereotu 0",
+    "Maydanoz 0",
+    "Yoğurt 50 gr"
+   ]
+  },
+  "legacy:corbalar/ezogelin-corba": {
+   "name": "Ezogelin Çorba",
+   "category": "soup",
+   "kcal": 186,
+   "ingredients": [
+    "Kırmızı Mercimek 25 gr",
+    "Pirinç 5 gr",
+    "Nane 1 gr",
+    "un 6 gr",
+    "Tuz 1 gr",
+    "Karabiber 1 gr",
+    "Sıvıyağ 7 gr",
+    "Salça 5 gr",
+    "Pulbiber 1 gr"
+   ]
+  },
+  "legacy:ana-yemekler/izgara-tavuk": {
+   "name": "Izgara Tavuk",
+   "category": "main",
+   "ingredients": [
+    "Tavuk Göğüs Fileto 200 gr",
+    "Kırmızı Toz Biber 1 gr",
+    "Karabiber 1 gr",
+    "Tuz 1 gr",
+    "Kekik 1 gr",
+    "Patates 50 gr"
+   ]
+  },
+  "legacy:yardimci-yemekler/sark-pilavi": {
+   "name": "Şark Pilavı",
+   "category": "side",
+   "kcal": 274,
+   "ingredients": [
+    "Tel Şehriye",
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Çarliston",
+    "Kapya",
+    "Salça",
+    "Tuz",
+    "Karabiber"
+   ]
+  },
+  "legacy:yardimci-yemekler/nohutlu-pirinc-pilavi": {
+   "name": "Nohutlu Pirinç Pilavı",
+   "category": "side",
+   "kcal": 339,
+   "ingredients": [
+    "Pirinç 75 gr",
+    "Ayçiçek Yağ 15 gr",
+    "Tuz 2 gr",
+    "Nohut 20 gr"
+   ]
+  },
+  "legacy:secmeliler/ayran": {
+   "name": "Ayran",
+   "category": "extra",
+   "kcal": 100,
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ]
+  },
+  "legacy:secmeliler/coban-salata": {
+   "name": "Çoban Salata",
+   "category": "extra",
+   "kcal": 95,
+   "ingredients": [
+    "Domates 60 gr",
+    "Salatalık 30 gr",
+    "Çarliston 5 gr",
+    "Tuz 1 gr",
+    "Limon Suyu 5 gr",
+    "Zeytinyağı 3 gr",
+    "Soğan 30 gr"
+   ]
+  },
+  "legacy:vejetaryenvegan/ispanak-graten": {
+   "name": "Ispanak Graten",
+   "category": "main",
+   "kcal": 356,
+   "ingredients": [
+    "Ispanak 130 gr",
+    "soğan 10 gr",
+    "Un 10 gr",
+    "Süt 20 gr",
+    "Kaşar 7 gr",
+    "Ayçiçek Yağ 10 gr",
+    "Karabiber 1 gr",
+    "Domates Salça 5 gr",
+    "Pulbiber 1 gr",
+    "Sarımsak 1 gr"
+   ]
+  }
+ }
+}
