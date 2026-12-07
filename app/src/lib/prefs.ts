@@ -9,10 +9,11 @@ export type Prefs = {
   favorites: string[]
   shuttleRoute: number | null // a mekik route id; null: the first route from the student's campus
   filters: Filters // on every meal list, Bugün and Menü alike
+  autoCampus: boolean // pick the campus from the phone's location (lib/locate.ts); a manual pick turns it off
 }
 
 const KEY = "boun.app:prefs"
-const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS }
+const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS, autoCampus: false }
 
 function read(): Prefs {
   try {
@@ -38,6 +39,11 @@ export function setPrefs(patch: Partial<Prefs>) {
 function subscribe(listener: () => void) {
   listeners.add(listener)
   return () => listeners.delete(listener)
+}
+
+/** The choices as they are now, for code outside React. */
+export function getPrefs(): Prefs {
+  return current
 }
 
 export function usePrefs(): Prefs {

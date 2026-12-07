@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Navigate, Route, Routes, useLocation } from "react-router"
+import { useAutoCampus } from "./lib/locate"
 import { useFavoriteTags } from "./lib/onesignal"
 import { usePrefs } from "./lib/prefs"
 import { useTheme } from "./lib/theme"
@@ -9,8 +10,9 @@ import { Shell } from "./ui/Shell"
 
 export function App() {
   useTheme()
-  const { lang, favorites } = usePrefs()
+  const { lang, favorites, autoCampus } = usePrefs()
   useFavoriteTags(favorites)
+  useAutoCampus(autoCampus)
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])

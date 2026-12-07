@@ -333,6 +333,13 @@ Pills (chips, the campus button, the active tab) are fully round.
   `icon-tile` (a bell), "Bildirimler" and its state (Kapalı, Açık, blocked
   by the browser), and a pill button: "Aç" on `accent`, "Kapat" on
   `surface-2`. Only on boun.app, where OneSignal loads.
+- Campus from location: in the settings card, under the campus chips, a
+  switch "Kampüsü konumdan seç" (track `faint`, `accent` when on; thumb
+  `surface`) with a caption saying the location stays on the phone. When on,
+  one status line follows ("Konuma göre: Kuzey", not on a campus, permission
+  off with how to allow it), and a "Şimdi bul" pill on `surface-2` when only
+  a tap can ask. Turning it on is the only thing that may make the browser
+  ask for location; picking a campus by hand turns it off.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.
