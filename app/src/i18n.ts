@@ -129,6 +129,9 @@ const tr = {
   sourceError: (error?: string) => (error ? `Hata: ${error}` : "Hata"),
   runLog: "Çalışma kaydı",
   statusMissing: "Veri durumu okunamadı.",
+  share: "Paylaş",
+  shareDay: (date: string) => `${date} menüsünü resim olarak paylaş`,
+  storyTagline: "Boğaziçi yemekhane menüsü",
 }
 
 type Strings = typeof tr
@@ -253,6 +256,9 @@ const en: Strings = {
   sourceError: (error) => (error ? `Error: ${error}` : "Error"),
   runLog: "Run log",
   statusMissing: "The data status could not be read.",
+  share: "Share",
+  shareDay: (date) => `Share the menu of ${date} as an image`,
+  storyTagline: "Boğaziçi cafeteria menu",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }
