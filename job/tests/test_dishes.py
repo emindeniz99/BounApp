@@ -7,7 +7,8 @@ the hints, so both directions are tested on real ingredient wording.
 
 import pytest
 
-from job import dishes
+from job import dishes, menu
+from job.tests.fakes import FEEDS, TYPES
 
 # Ingredient lists as dish pages write them (Mücver, Kol Böreği, Mahluta Çorba).
 MUCVER = ["Kabak", "Karnabahar", "Brokoli", "Yoğurt", "Havuç", "Patates", "Un", "Sıvıyağ", "Tuz", "Dereotu"]
@@ -62,7 +63,7 @@ def test_catalog_keeps_history_and_the_latest_facts():
         "2026-12-08": day("2026-12-08", "420", category="main", url="https://yemekhane.bogazici.edu.tr/x/420"),
     }
     old = {"dishes": {"420": {"name": "Mücver", "name_en": "Zucchini fritters", "category": "main"}}}
-    entry = dishes.build(days, old)["dishes"]["420"]
+    entry = dishes.build(days, old, names_en={})["dishes"]["420"]
     assert entry == {
         "name": "Mücver",
         "name_en": "Zucchini fritters",  # translated by hand; a rebuild must not lose it
@@ -138,4 +139,41 @@ def test_a_translation_kept_under_an_old_key_moves_to_the_current_one():
         "2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {})),
     }
     old = {"dishes": {"legacy:corbalar/saray-corba": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
-    assert dishes.build(days, old)["dishes"]["1"]["name_en"] == "Palace soup"
+    assert dishes.build(days, old, names_en={})["dishes"]["1"]["name_en"] == "Palace soup"
+
+
+def test_the_translation_file_names_a_dish_by_its_current_spelling():
+    # The cafeteria writes one dish several ways ("SARAY  ÇORBA"); the file is
+    # keyed by the form they share, and it wins over an older translation, so
+    # a corrected entry reaches the app on the next run.
+    days = {"2026-12-09": served("2026-12-09", ("1", "SARAY  ÇORBA", {}))}
+    old = {"dishes": {"1": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
+    doc = dishes.build(days, old, names_en={"saray çorba": "Saray Soup"})
+    assert doc["dishes"]["1"]["name_en"] == "Saray Soup"
+
+
+def test_a_dish_the_file_does_not_name_keeps_its_old_translation_or_has_none():
+    # A dish first served after the file was written must not get a wrong or
+    # empty English name: without one the app shows the Turkish name.
+    days = {"2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {}), ("2000", "Yeni Çorba", {}))}
+    old = {"dishes": {"1": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
+    doc = dishes.build(days, old, names_en={"mercimek çorba": "Lentil Soup"})
+    assert doc["dishes"]["1"]["name_en"] == "Palace soup"
+    assert "name_en" not in doc["dishes"]["2000"]
+
+
+@pytest.mark.parametrize("feeds", [{"": FEEDS[("2026-11", "")]}, TYPES], ids=["november", "december"])
+def test_every_dish_in_the_fixture_feeds_has_an_english_name(feeds):
+    # The file is meant to cover every dish served so far; the fixture feeds
+    # are real months, so a dish missing here is one the app shows in Turkish.
+    days, _ = menu.build_days({(2026, 12): feeds})
+    missing = [e["name"] for e in dishes.build(days, None)["dishes"].values() if "name_en" not in e]
+    assert missing == []
+
+
+def test_every_key_in_the_translation_file_is_a_name_key():
+    # A key in any other form ("Mercimek Çorba", a double space, "I" lowered
+    # to "i") never matches a dish, and its translation would silently go unused.
+    bad = [k for k in dishes.NAMES_EN if dishes.name_key(k) != k or not k]
+    assert bad == []
+    assert all(v and v == v.strip() and "  " not in v for v in dishes.NAMES_EN.values())

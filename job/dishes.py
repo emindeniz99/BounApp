@@ -9,13 +9,21 @@ under the one served last; "aliases" maps each other id to it. The history
 ingredients and url come from the current id alone, so the job still
 fetches a new number's own page instead of reusing an old list.
 
+English names come from names_en.json, {name_key: English name}, written
+by hand for every dish name in the catalog. A dish takes the entry for its
+current name; a dish the file does not name keeps the English name the old
+catalog gave it, if any, and a new dish has none until the file names it
+(the app then shows the Turkish name).
+
 Allergen hints come from the ingredient names by keyword. They say what the
 list mentions ("içerebilir, listeye göre"), never that a dish is free of
 anything: a dish without an ingredient list has no hints at all.
 """
 
+import json
 import re
 from collections import Counter
+from pathlib import Path
 
 ORDER = [
     "gluten",
@@ -100,8 +108,12 @@ def current_ids(days):
     return {i: best[key] for i, (*_, key) in last.items()}
 
 
-def build(days, old):
-    """The dishes.json document from {date: day}; name_en is kept from the old catalog."""
+NAMES_EN = json.loads(Path(__file__).with_name("names_en.json").read_text(encoding="utf-8"))
+
+
+def build(days, old, names_en=NAMES_EN):
+    """The dishes.json document from {date: day}; name_en from names_en by
+    the current name, else from the old catalog."""
     current = current_ids(days)
     seen = {}
     for date in sorted(days):
@@ -134,9 +146,10 @@ def build(days, old):
         e["category"] = max(cats, key=lambda c: (cats[c], last_as[c]))
         if e.get("ingredients"):
             e["allergens"] = allergens(e["ingredients"])
-        name_en = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
+        kept = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
+        name_en = names_en.get(name_key(e["name"])) or (kept[0] if kept else None)
         if name_en:
-            e["name_en"] = name_en[0]
+            e["name_en"] = name_en
         catalog[i] = e
     aliases = {i: c for i, c in sorted(current.items()) if i != c}
     return {"dishes": catalog, "aliases": aliases}

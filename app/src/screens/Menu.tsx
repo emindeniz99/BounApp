@@ -8,7 +8,7 @@ import { use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, all, catalog, day, entryOf } from "../lib/api"
+import { type Category, all, catalog, day, dishName, entryOf } from "../lib/api"
 import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
@@ -205,8 +205,10 @@ function Sheet({ id, onClose }: { id: string | null; onClose: () => void }) {
 }
 
 function DishRow({ id, detail, onOpen, children }: { id: string; detail: string; onOpen: (id: string) => void; children?: React.ReactNode }) {
+  const { lang } = usePrefs()
   const data = use(all())
-  const name = data?.dishes[id]?.name ?? id
+  const dish = data?.dishes[id]
+  const name = dish ? dishName(dish, lang) : id
   return (
     <li className={css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
       <button type="button" onClick={() => onOpen(id)} className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })}>
@@ -289,6 +291,7 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
 
 function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useStrings()
+  const { lang } = usePrefs()
   const { date: today } = useNow()
   const data = use(all())
   const years = data ? onThisDay(data, today) : []
@@ -303,7 +306,7 @@ function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
             <span className={css({ display: "flex", flexWrap: "wrap", gap: "1.5" })}>
               {y.ids.map((id) => (
                 <button key={id} type="button" onClick={() => onOpen(id)} className={css({ textStyle: "label-md", px: "2.5", minHeight: "32px", rounded: "full", bg: "surface-2", textAlign: "start" })}>
-                  {data.dishes[id]?.name}
+                  {data.dishes[id] && dishName(data.dishes[id], lang)}
                 </button>
               ))}
             </span>

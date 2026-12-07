@@ -1,5 +1,6 @@
-// Interface text in Turkish and English. Dish names stay as the university
-// writes them until the English batch lands in dishes.json.
+// Interface text in Turkish and English. Dish names come in English from
+// dishes.json (name_en, see dishName in lib/api.ts); a dish without one
+// keeps the university's Turkish name.
 import type { Category, Variant } from "./lib/api"
 import type { Meal } from "./lib/hours"
 import { atTime, hhmm } from "./lib/hours"
@@ -181,7 +182,7 @@ const en: Strings = {
   viewLabel: "View",
   pickDate: "Pick a date",
   searchLabel: "Search dishes",
-  searchHint: "E.g. mercimek, iskender",
+  searchHint: "E.g. lentil, iskender",
   noResults: "No dish by that name.",
   topTitle: "Served most",
   thisYear: "This year",

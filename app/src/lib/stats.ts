@@ -16,16 +16,22 @@ export function fold(text: string): string {
     .trim()
 }
 
-/** Dish ids whose name contains the query: matches at a word's start first, then the most served. */
+/** Where the query sits in a name: 0 at a word's start, 1 inside a word, null nowhere. */
+function rankIn(name: string, q: string): number | null {
+  const at = name.indexOf(q)
+  if (at < 0) return null
+  return at === 0 || name[at - 1] === " " || name[at - 1] === "(" ? 0 : 1
+}
+
+/** Dish ids whose Turkish or English name contains the query: matches at a word's start first, then the most served. */
 export function search(all: All, query: string, limit = 30): string[] {
   const q = fold(query)
   if (!q) return []
   const hits: { id: string; rank: number; times: number }[] = []
   for (const [id, dish] of Object.entries(all.dishes)) {
-    const name = fold(dish.name)
-    const at = name.indexOf(q)
-    if (at < 0) continue
-    hits.push({ id, rank: at === 0 || name[at - 1] === " " ? 0 : 1, times: dish.times_served ?? 0 })
+    const ranks = [dish.name, dish.name_en].flatMap((n) => (n ? [rankIn(fold(n), q)] : [])).filter((r) => r !== null)
+    if (ranks.length === 0) continue
+    hits.push({ id, rank: Math.min(...ranks), times: dish.times_served ?? 0 })
   }
   return hits
     .sort((a, b) => a.rank - b.rank || b.times - a.times)

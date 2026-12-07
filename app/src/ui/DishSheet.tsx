@@ -5,7 +5,7 @@ import { Drawer } from "@base-ui/react/drawer"
 import { ExternalLink, Heart, Search, X } from "lucide-react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import type { CatalogDish, Dish } from "../lib/api"
+import { type CatalogDish, type Dish, dishName } from "../lib/api"
 import { monthYear } from "../lib/dates"
 import { nameKey } from "../lib/favorites"
 import { setPrefs, usePrefs } from "../lib/prefs"
@@ -86,7 +86,9 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
       <div className={css({ display: "flex", alignItems: "flex-start", gap: "3" })}>
         <div className={css({ flex: "1" })}>
           <p className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })}>{t.categories[dish.category]}</p>
-          <Drawer.Title className={css({ textStyle: "title-lg" })}>{dish.name}</Drawer.Title>
+          <Drawer.Title className={css({ textStyle: "title-lg" })}>{dishName(dish, prefs.lang)}</Drawer.Title>
+          {/* The cafeteria's own boards and the university's page use the Turkish name. */}
+          {dishName(dish, prefs.lang) !== dish.name && <p lang="tr" className={css({ textStyle: "label-md", color: "muted" })}>{dish.name}</p>}
         </div>
         <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0" })}>
           <X size={18} aria-hidden />
