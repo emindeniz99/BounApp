@@ -1,0 +1,439 @@
+{
+  "about": "Shared vectors for the dish name keys: job/dishes.py name_key and dish_key, app/src/lib/favorites.ts nameKey and dishKey. Both test suites read this file, so the two languages cannot drift. sameDish: the spelling groups the published catalog had as separate entries on 2026-12-07 (each must fold to its dishKey). differentDishes: names close enough to tempt a looser rule that are different dishes.",
+  "vectors": [
+    {
+      "name": "İç Pilavı",
+      "nameKey": "iç pilavı",
+      "dishKey": "iç pilav"
+    },
+    {
+      "name": "İÇ PİLAV",
+      "nameKey": "iç pilav",
+      "dishKey": "iç pilav"
+    },
+    {
+      "name": "IZGARA KÖFTE",
+      "nameKey": "ızgara köfte",
+      "dishKey": "ızgara köfte"
+    },
+    {
+      "name": "Ispanak Graten",
+      "nameKey": "ıspanak graten",
+      "dishKey": "ıspanak graten"
+    },
+    {
+      "name": "İMAM  Bayıldı",
+      "nameKey": "imam bayıldı",
+      "dishKey": "imam bayıldı"
+    },
+    {
+      "name": "KIŞ ÇORBASI",
+      "nameKey": "kış çorbası",
+      "dishKey": "kış çorba"
+    },
+    {
+      "name": "  Mercimek   Çorba ",
+      "nameKey": "mercimek çorba",
+      "dishKey": "mercimek çorba"
+    },
+    {
+      "name": "Et\tHaşlama",
+      "nameKey": "et haşlama",
+      "dishKey": "et haşlama"
+    },
+    {
+      "name": "Et Haşlama",
+      "nameKey": "et haşlama",
+      "dishKey": "et haşlama"
+    },
+    {
+      "name": "Zy.Taze Fasulye",
+      "nameKey": "zy.taze fasulye",
+      "dishKey": "zeytinyağlı taze fasulye"
+    },
+    {
+      "name": "Zy. Taze Fasulye",
+      "nameKey": "zy. taze fasulye",
+      "dishKey": "zeytinyağlı taze fasulye"
+    },
+    {
+      "name": "ZY. Bamya",
+      "nameKey": "zy. bamya",
+      "dishKey": "zeytinyağlı bamya"
+    },
+    {
+      "name": "Zy.Bamya",
+      "nameKey": "zy.bamya",
+      "dishKey": "zeytinyağlı bamya"
+    },
+    {
+      "name": "Zeytinyağlı Barbunya",
+      "nameKey": "zeytinyağlı barbunya",
+      "dishKey": "zeytinyağlı barbunya"
+    },
+    {
+      "name": "Zy. kereviz",
+      "nameKey": "zy. kereviz",
+      "dishKey": "zeytinyağlı kereviz"
+    },
+    {
+      "name": "Zy. Taze Fasülye",
+      "nameKey": "zy. taze fasülye",
+      "dishKey": "zeytinyağlı taze fasulye"
+    },
+    {
+      "name": "Şef'in Çorbası",
+      "nameKey": "şef'in çorbası",
+      "dishKey": "şefin çorba"
+    },
+    {
+      "name": "Şef’in Çorbası",
+      "nameKey": "şef’in çorbası",
+      "dishKey": "şefin çorba"
+    },
+    {
+      "name": "Tavuk Tantuni+Lavaş",
+      "nameKey": "tavuk tantuni+lavaş",
+      "dishKey": "tavuk tantuni lavaş"
+    },
+    {
+      "name": "Tavuk Tantuni + Lavaş",
+      "nameKey": "tavuk tantuni + lavaş",
+      "dishKey": "tavuk tantuni lavaş"
+    },
+    {
+      "name": "Antep Çorbası",
+      "nameKey": "antep çorbası",
+      "dishKey": "antep çorba"
+    },
+    {
+      "name": "İzmir Köftesi",
+      "nameKey": "izmir köftesi",
+      "dishKey": "izmir köfte"
+    },
+    {
+      "name": "Köfteli Patates",
+      "nameKey": "köfteli patates",
+      "dishKey": "köfteli patates"
+    },
+    {
+      "name": "Rus Salatası",
+      "nameKey": "rus salatası",
+      "dishKey": "rus salata"
+    },
+    {
+      "name": "Salatalık",
+      "nameKey": "salatalık",
+      "dishKey": "salatalık"
+    },
+    {
+      "name": "Bulgur Pilavı. Melek Pilavı",
+      "nameKey": "bulgur pilavı. melek pilavı",
+      "dishKey": "bulgur pilav melek pilav"
+    }
+  ],
+  "sameDish": [
+    {
+      "dishKey": "antep çorba",
+      "names": [
+        "Antep Çorba",
+        "Antep Çorbası"
+      ]
+    },
+    {
+      "dishKey": "bostana salata",
+      "names": [
+        "Bostana Salata",
+        "Bostana Salatası"
+      ]
+    },
+    {
+      "dishKey": "buğday salata",
+      "names": [
+        "Buğday Salata",
+        "Buğday Salatası"
+      ]
+    },
+    {
+      "dishKey": "iç pilav",
+      "names": [
+        "İç Pilav",
+        "İç Pilavı"
+      ]
+    },
+    {
+      "dishKey": "kereviz salata",
+      "names": [
+        "Kereviz Salata",
+        "Kereviz Salatası"
+      ]
+    },
+    {
+      "dishKey": "krutonlu domates çorba",
+      "names": [
+        "Krutonlu Domates Çorba",
+        "Krutonlu Domates Çorbası"
+      ]
+    },
+    {
+      "dishKey": "köy çorba",
+      "names": [
+        "Köy Çorba",
+        "Köy Çorbası"
+      ]
+    },
+    {
+      "dishKey": "kış çorba",
+      "names": [
+        "Kış Çorba",
+        "Kış Çorbası"
+      ]
+    },
+    {
+      "dishKey": "maydonozlu şehriye çorba",
+      "names": [
+        "Maydonozlu Şehriye Çorba",
+        "Maydonozlu Şehriye Çorbası"
+      ]
+    },
+    {
+      "dishKey": "mercimek çorba",
+      "names": [
+        "Mercimek Çorba",
+        "Mercimek Çorbası"
+      ]
+    },
+    {
+      "dishKey": "mevsim salata",
+      "names": [
+        "Mevsim Salata",
+        "Mevsim Salatası"
+      ]
+    },
+    {
+      "dishKey": "mısırlı roka salata",
+      "names": [
+        "Mısırlı Roka Salata",
+        "Mısırlı Roka Salatası"
+      ]
+    },
+    {
+      "dishKey": "patates salata",
+      "names": [
+        "Patates Salata",
+        "Patates Salatası"
+      ]
+    },
+    {
+      "dishKey": "pirinç pilav",
+      "names": [
+        "Pirinç Pilav",
+        "Pirinç Pilavı"
+      ]
+    },
+    {
+      "dishKey": "roka salata",
+      "names": [
+        "Roka Salata",
+        "Roka Salatası"
+      ]
+    },
+    {
+      "dishKey": "rus salata",
+      "names": [
+        "Rus Salata",
+        "Rus Salatası"
+      ]
+    },
+    {
+      "dishKey": "süzme mercimek çorba",
+      "names": [
+        "Süzme Mercimek Çorba",
+        "Süzme Mercimek Çorbası"
+      ]
+    },
+    {
+      "dishKey": "tavuk tantuni lavaş",
+      "names": [
+        "Tavuk Tantuni + Lavaş",
+        "Tavuk Tantuni+Lavaş"
+      ]
+    },
+    {
+      "dishKey": "yeşil mercimek salata",
+      "names": [
+        "Yeşil Mercimek Salata",
+        "Yeşil Mercimek Salatası"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı bamya",
+      "names": [
+        "ZY. Bamya",
+        "Zy.Bamya"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı barbunya",
+      "names": [
+        "Zeytinyağlı Barbunya",
+        "Zy. Barbunya",
+        "Zy.Barbunya"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı brokoli",
+      "names": [
+        "Zy. Brokoli",
+        "Zy.Brokoli"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı brüksel lahana",
+      "names": [
+        "Zy. Brüksel Lahana",
+        "Zy.Brüksel Lahana"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı dolma",
+      "names": [
+        "Zeytinyağlı Dolma",
+        "Zy. Dolma",
+        "Zy.Dolma"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı enginar",
+      "names": [
+        "Zy. Enginar",
+        "Zy.Enginar"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı kereviz",
+      "names": [
+        "Zy. Kereviz",
+        "Zy.Kereviz"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı mantar",
+      "names": [
+        "Zy. Mantar",
+        "Zy.Mantar"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı orbit fasulye",
+      "names": [
+        "Zy. Orbit Fasulye",
+        "Zy.Orbit Fasulye"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı patlıcan dolma",
+      "names": [
+        "Zy. Patlıcan Dolma",
+        "Zy.Patlıcan Dolma"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı pırasa",
+      "names": [
+        "Zy. Pırasa",
+        "Zy.Pırasa"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı sarma",
+      "names": [
+        "Zy. Sarma",
+        "Zy.Sarma"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı taze fasulye",
+      "names": [
+        "Zy. Taze Fasulye",
+        "Zy.Taze Fasulye"
+      ]
+    },
+    {
+      "dishKey": "zeytinyağlı yaprak sarma",
+      "names": [
+        "Zy. Yaprak Sarma",
+        "Zy.Yaprak Sarma"
+      ]
+    },
+    {
+      "dishKey": "şefin pasta",
+      "names": [
+        "Şef'in Pasta",
+        "Şefin Pasta"
+      ]
+    },
+    {
+      "dishKey": "şefin çorba",
+      "names": [
+        "Şef'in Çorbası",
+        "Şefin Çorba",
+        "Şefin Çorbası"
+      ]
+    }
+  ],
+  "differentDishes": [
+    [
+      "Etli Bezelye",
+      "Etsiz Bezelye"
+    ],
+    [
+      "Tavuk Çorba",
+      "Tavuk Suyu Çorba"
+    ],
+    [
+      "Etli Taze Fasulye",
+      "Zy. Taze Fasulye"
+    ],
+    [
+      "Kıymalı Taze Fasulye",
+      "Kıymasız Taze Fasulye"
+    ],
+    [
+      "Mercimek Çorba",
+      "Süzme Mercimek Çorba"
+    ],
+    [
+      "Pirinç Pilavı",
+      "Bulgur Pilavı"
+    ],
+    [
+      "Barbunya",
+      "Zy. Barbunya"
+    ],
+    [
+      "Barbunya Salatası",
+      "Zy. Barbunya"
+    ],
+    [
+      "Kereviz Salatası",
+      "Zy. Kereviz"
+    ],
+    [
+      "Etli Yaprak Sarma",
+      "Zy. Yaprak Sarma"
+    ],
+    [
+      "İzmir Köfte",
+      "Püreli İzmir Köfte"
+    ],
+    [
+      "Bulgur Pilavı",
+      "Bulgur Pilavı. Melek Pilavı"
+    ],
+    [
+      "Zy. Mantar",
+      "Zy. Mantar Yemeği"
+    ]
+  ]
+}

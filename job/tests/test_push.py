@@ -152,7 +152,7 @@ def test_favorites_mode_sends_one_push_per_dish_filtered_by_its_tag():
     bodies = push.favorite_payloads(DAY, ["lunch", "dinner"], "2026-12-07")
     by_tag = {b["filters"][0]["key"]: b for b in bodies}
     ids = {i for meal in ("lunch", "dinner") for ids in DAY["meals"][meal].values() for i in ids}
-    assert len(bodies) == len({push.name_key(DAY["dishes"][i]["name"]) for i in ids})  # breakfast's Yumurta is not asked
+    assert len(bodies) == len({push.dish_key(DAY["dishes"][i]["name"]) for i in ids})  # breakfast's Yumurta is not asked
     # Turkish lower case, as the app's nameKey: "Ispanak" is "ıspanak".
     tag = push.favorite_tag("ıspanak graten")
     b = by_tag[tag]
@@ -164,6 +164,47 @@ def test_favorites_mode_sends_one_push_per_dish_filtered_by_its_tag():
     day["meals"]["dinner"]["standard"].append("75")
     [profiterol] = [x for x in push.favorite_payloads(day, ["lunch", "dinner"], "2026-12-07") if "Profiterol" in x["contents"]["en"]]
     assert profiterol["contents"]["en"] == "Profiterol: bugün öğle ve akşam yemeğinde."
+
+
+def barbunya_day(date="2026-12-08"):
+    # 2026-12-08 lunch as the cafeteria wrote it: one dish, two spellings, two ids.
+    return {"date": date, "origin": "yemekhane",
+            "meals": {"lunch": {"standard": ["354"], "vegan": ["217"]}},
+            "dishes": {"354": {"name": "Zy.Barbunya", "category": "side"},
+                       "217": {"name": "Zy. Barbunya", "category": "side"}}}
+
+
+def test_a_favorite_hears_of_its_dish_under_any_spelling():
+    # The app stores a favorite under the spelling it was shown and tags the
+    # phone with that, so a "Zeytinyağlı Barbunya" favorite set in 2024 must
+    # still hear of a "Zy.Barbunya" day, in one push, not one per spelling.
+    names = ["Zeytinyağlı Barbunya", "Zy.Barbunya", "Barbunya", "Zy. Barbunya Pilaki"]
+    [body] = push.favorite_payloads(barbunya_day(), ["lunch"], "2026-12-08", names)
+    tags = sorted(push.favorite_tag(k) for k in ("zy.barbunya", "zy. barbunya", "zeytinyağlı barbunya"))
+    assert body["filters"] == [
+        {"field": "tag", "key": tags[0], "relation": "exists"},
+        {"operator": "OR"},
+        {"field": "tag", "key": tags[1], "relation": "exists"},
+        {"operator": "OR"},
+        {"field": "tag", "key": tags[2], "relation": "exists"},
+    ]
+    # Plain Barbunya (with meat) and Barbunya Pilaki are other dishes.
+    assert push.favorite_tag("barbunya") not in str(body["filters"])
+    assert body["contents"] == {"en": "Zy.Barbunya: bugün öğle yemeğinde."}
+    # The label, and so the idempotency key, is the one a single spelling had before.
+    assert body["name"] == f"favorite 2026-12-08 {push.favorite_tag('zy.barbunya')}"
+
+
+def test_favorites_mode_reads_every_spelling_from_the_day_files(tmp_path, monkeypatch, capsys):
+    write_day(tmp_path, barbunya_day("2026-12-08"), "2026-12-08")
+    old = barbunya_day("2024-06-03")
+    old["dishes"] = {"9": {"name": "Zeytinyağlı Barbunya", "category": "side"}}
+    old["meals"] = {"lunch": {"standard": ["9"]}}
+    (tmp_path / "days/2024").mkdir()
+    (tmp_path / "days/2024/2024-06-03.json").write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.delenv("ONESIGNAL_REST_API_KEY", raising=False)
+    assert push.main(["--data", str(tmp_path), "--date", "2026-12-08", "--meals", "lunch", "--favorites"]) == 0
+    assert push.favorite_tag("zeytinyağlı barbunya") in capsys.readouterr().out
 
 
 def test_favorites_mode_cannot_post_yet(tmp_path, monkeypatch, capsys):

@@ -3,14 +3,16 @@
 One entry per dish, under its current id. The cafeteria's new site
 (2026-10) numbered every dish afresh, so a dish served since 2019 has an
 archive key ("legacy:...") as well as its new number, and the new site
-lists some dishes under two numbers. Ids that name the same dish are joined
-under the one served last; "aliases" maps each other id to it. The history
-(first and last served, times served, category) covers them all; kcal,
+lists some dishes under two numbers. It also spells one dish several ways
+("Zy.Taze Fasulye" and "Zy. Taze Fasulye", "İç Pilav" and "İç Pilavı").
+Ids that name the same dish, by dish_key, are joined under one current id
+(see current_ids); "aliases" maps each other id to it. The history (first
+and last served, times served, category) covers them all; kcal,
 ingredients and url come from the current id alone, so the job still
 fetches a new number's own page instead of reusing an old list.
 
-English names come from names_en.json, {name_key: English name}, written
-by hand for every dish name in the catalog. A dish takes the entry for its
+English names come from names_en.json, {dish_key: English name}, written
+by hand for every dish in the catalog. A dish takes the entry for its
 current name; a dish the file does not name keeps the English name the old
 catalog gave it, if any, and a new dish has none until the file names it
 (the app then shows the Turkish name).
@@ -90,14 +92,44 @@ def allergens(ingredients):
 
 
 def name_key(name):
-    """The form two spellings of one dish share: Turkish lower case, single spaces."""
+    """Turkish lower case, single spaces: the app's nameKey (app/src/lib/favorites.ts).
+    The app stores a favorite under it and push.favorite_tag hashes it, so it
+    never changes; dish_key is the looser form that says which names are one dish."""
     return " ".join(lower(name).split())
 
 
+# Words the menu spells more than one way for the same dish: "Zy.Barbunya",
+# "Zy. Barbunya" and "Zeytinyağlı Barbunya"; "Antep Çorbası" beside "Antep
+# Çorba"; "İç Pilav" beside "İç Pilavı". The app's SPELLINGS, word for word.
+SPELLINGS = {
+    "zy": "zeytinyağlı",
+    "fasülye": "fasulye",
+    "çorbası": "çorba",
+    "pilavı": "pilav",
+    "salatası": "salata",
+    "köftesi": "köfte",
+}
+
+
+def dish_key(name):
+    """One dish, whatever spelling the menu gives it: the app's dishKey. name_key,
+    then apostrophes dropped, "." and "+" read as spaces and SPELLINGS unified.
+    job/tests/fixtures/dish_keys.json holds the vectors both test suites check."""
+    plain = re.sub(r"[.+]", " ", re.sub(r"['’]", "", name))
+    return " ".join(SPELLINGS.get(w, w) for w in name_key(plain).split(" "))
+
+
 def current_ids(days):
-    """{id: the id its dish is listed under}: per name, the id served last,
-    a university number before an archive key on the same day."""
-    last = {}
+    """{id: the id its dish is listed under}.
+
+    Ids with one name_key are one dish, under the id served last (a university
+    number before an archive key on the same day). Names with one dish_key are
+    one dish too, under the id of the name served most, so most rows keep the
+    id they had; a university number comes before an archive key, because the
+    entry's kcal, ingredients and url come from that id's own page and an
+    archive key has none.
+    """
+    last, served = {}, {}
     for date in sorted(days):
         for i, dish in days[date]["dishes"].items():
             last[i] = (date, i.isdigit(), i, name_key(dish["name"]))
@@ -105,7 +137,17 @@ def current_ids(days):
     for i, (date, number, _, key) in last.items():
         if key not in best or (date, number, i) > last[best[key]][:3]:
             best[key] = i
-    return {i: best[key] for i, (*_, key) in last.items()}
+    for date, day in days.items():
+        for i in day["dishes"]:
+            served.setdefault(last[i][3], set()).add(date)
+    merged = {}
+    for key, i in best.items():
+        date, number, _, _ = last[i]
+        rank = (number, len(served[key]), date, i)
+        k = dish_key(key)
+        if k not in merged or rank > merged[k][0]:
+            merged[k] = (rank, i)
+    return {i: merged[dish_key(key)][1] for i, (*_, key) in last.items()}
 
 
 NAMES_EN = json.loads(Path(__file__).with_name("names_en.json").read_text(encoding="utf-8"))
@@ -113,7 +155,7 @@ NAMES_EN = json.loads(Path(__file__).with_name("names_en.json").read_text(encodi
 
 def build(days, old, names_en=NAMES_EN):
     """The dishes.json document from {date: day}; name_en from names_en by
-    the current name, else from the old catalog."""
+    the current name's dish_key, else from the old catalog."""
     current = current_ids(days)
     seen = {}
     for date in sorted(days):
@@ -147,7 +189,7 @@ def build(days, old, names_en=NAMES_EN):
         if e.get("ingredients"):
             e["allergens"] = allergens(e["ingredients"])
         kept = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
-        name_en = names_en.get(name_key(e["name"])) or (kept[0] if kept else None)
+        name_en = names_en.get(dish_key(e["name"])) or (kept[0] if kept else None)
         if name_en:
             e["name_en"] = name_en
         catalog[i] = e

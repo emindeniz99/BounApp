@@ -106,8 +106,8 @@ def paths(schema_files):
         "/dishes.json": json_file(
             "getDishes", "Every dish served since 2019",
             "One entry per dish (about 1,300) with its English name, kcal, ingredients, allergen hints, "
-            "first and last date served and times served; 'aliases' maps older ids used in day files to "
-            "the current one. About 470 KB. " + FRESH,
+            "first and last date served and times served; 'aliases' maps the other ids day files use for it "
+            "(older numbers, other spellings) to the current one. About 470 KB. " + FRESH,
             "Dishes"),
         "/all.json": json_file(
             "getAll", "Every menu and screening in one file",

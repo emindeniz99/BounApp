@@ -9,7 +9,7 @@ import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type CatalogDish, type Dish, dishName } from "../lib/api"
 import { monthYear } from "../lib/dates"
-import { nameKey } from "../lib/favorites"
+import { isFavorite, nameKey, withoutDish } from "../lib/favorites"
 import { photos } from "../lib/photos"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { DishPhoto } from "./DishPhoto"
@@ -44,8 +44,7 @@ export function DishSheet({ dish, history, id, onClose }: { dish: (Dish & Partia
 function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; history: CatalogDish | undefined; id?: string }) {
   const t = useStrings()
   const prefs = usePrefs()
-  const key = nameKey(dish.name)
-  const favorite = prefs.favorites.includes(key)
+  const favorite = isFavorite(prefs.favorites, dish.name)
   const allergens = dish.allergens ?? []
   const ingredients = dish.ingredients ?? []
 
@@ -118,7 +117,7 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
         <button
           type="button"
           aria-pressed={favorite}
-          onClick={() => setPrefs({ favorites: favorite ? prefs.favorites.filter((f) => f !== key) : [...prefs.favorites, key] })}
+          onClick={() => setPrefs({ favorites: favorite ? withoutDish(prefs.favorites, dish.name) : [...prefs.favorites, nameKey(dish.name)] })}
           className={css({ display: "flex", alignItems: "center", justifyContent: "center", gap: "2", minHeight: "48px", rounded: "md", textStyle: "label-md", fontWeight: "700", bg: "accent", color: "on-accent" })}
         >
           <Heart size={17} aria-hidden fill={favorite ? "currentColor" : "none"} />

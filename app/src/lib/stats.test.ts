@@ -56,6 +56,25 @@ describe("search", () => {
 
   test("an empty query finds nothing rather than everything", () => {
     expect(search(all, "  ")).toEqual([])
+    expect(search(all, " + ")).toEqual([]) // punctuation alone folds to nothing
+  })
+
+  test("finds a dish typed in a spelling the catalog merged away", () => {
+    // The day's board says "Zy.Taze Fasulye" and "İç Pilavı"; the catalog keeps one
+    // entry per dish, under another spelling, and must still answer what was read.
+    const spelled: All = {
+      dishes: {
+        "293": { name: "Zy. Taze Fasulye", category: "side", times_served: 121 },
+        "1935": { name: "İç Pilav", category: "side", times_served: 64 },
+        "77": { name: "Etli Taze Fasulye", category: "main", times_served: 90 },
+      },
+      days: {},
+      screenings: [],
+    }
+    expect(search(spelled, "zy.taze")).toEqual(["293"])
+    expect(search(spelled, "Zeytinyağlı taze")).toEqual(["293"])
+    expect(search(spelled, "iç pilavı")).toEqual(["1935"])
+    expect(search(spelled, "taze fasulye")).toEqual(["293", "77"]) // both, the more served first
   })
 })
 
