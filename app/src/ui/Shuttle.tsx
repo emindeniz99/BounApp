@@ -14,6 +14,7 @@ import { useNow } from "../lib/useNow"
 import { Fold } from "./Fold"
 import { hint } from "./Load"
 import { card } from "./Meal"
+import { tapTarget } from "./target"
 
 const caption = css({ textStyle: "caption", color: "muted" })
 
@@ -65,7 +66,7 @@ export function ShuttleSection() {
         </Fold>
       )}
       <p className={caption}>{t.shuttleNote}</p>
-      <a href={route.url[lang]} target="_blank" rel="noreferrer" className={css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })}>
+      <a href={route.url[lang]} target="_blank" rel="noreferrer" className={`${css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })} ${tapTarget}`}>
         {t.shuttleSource(dayMonthYear(data.read_on, lang))}
       </a>
     </section>

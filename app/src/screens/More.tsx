@@ -20,6 +20,7 @@ import { DishSheet } from "../ui/DishSheet"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
+import { tapTarget } from "../ui/target"
 
 const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
 const section = css({ display: "flex", flexDirection: "column", gap: "3" })
@@ -281,7 +282,7 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
         {options.map((o) => (
           <label
             key={o.value}
-            className={css({
+            className={`${css({
               display: "flex",
               alignItems: "center",
               gap: "2",
@@ -295,7 +296,7 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
               fontWeight: "500",
               cursor: "pointer",
               "&:has([data-checked])": { bg: "accent", color: "on-accent", fontWeight: "700" },
-            })}
+            })} ${tapTarget}`}
           >
             <Radio.Root
               value={o.value}

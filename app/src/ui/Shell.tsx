@@ -11,6 +11,7 @@ import { setPrefs, usePrefs } from "../lib/prefs"
 import { useTheme } from "../lib/theme"
 import { useNow } from "../lib/useNow"
 import { TABS, type TabKey } from "../routes"
+import { tapTarget } from "./target"
 
 const CampusMenu = lazy(() => import("./CampusMenu").then((m) => ({ default: m.CampusMenu })))
 
@@ -18,7 +19,7 @@ const TAB_ICONS: Record<TabKey, typeof House> = { today: House, menu: UtensilsCr
 
 const column = css({ maxWidth: "480px", mx: "auto", px: "4" })
 
-export const campusTrigger = css({
+export const campusTrigger = `${css({
   display: "flex",
   alignItems: "center",
   gap: "1",
@@ -31,7 +32,7 @@ export const campusTrigger = css({
   textStyle: "label-md",
   fontWeight: "600",
   _dark: { bg: "surface-2" },
-})
+})} ${tapTarget}`
 
 function CampusButton({ name }: { name: string }) {
   return (
@@ -60,6 +61,8 @@ export function Shell() {
   const theme = useTheme()
   const now = useNow()
   const name = campus(prefs.campus).name[prefs.lang]
+  // the name holds the visible text, so voice control finds the button by it
+  const campusName = `${t.campusLabel}: ${name}`
 
   return (
     <div className={css({ minHeight: "100dvh", pb: "calc(76px + env(safe-area-inset-bottom))" })}>
@@ -75,12 +78,12 @@ export function Shell() {
               button shows until the menu's code has loaded. */}
           <Suspense
             fallback={
-              <button type="button" aria-label={t.campusLabel} className={campusTrigger}>
+              <button type="button" aria-label={campusName} className={campusTrigger}>
                 <CampusButton name={name} />
               </button>
             }
           >
-            <CampusMenu label={t.campusLabel}>
+            <CampusMenu label={campusName}>
               <CampusButton name={name} />
             </CampusMenu>
           </Suspense>
@@ -88,7 +91,7 @@ export function Shell() {
           <button
             type="button"
             className={iconButton}
-            aria-label={t.langLabel}
+            aria-label={`${t.langButton}, ${t.langLabel}`}
             onClick={() => setPrefs({ lang: prefs.lang === "tr" ? "en" : "tr" })}
           >
             <span className={css({ fontWeight: "700" })}>{t.langButton}</span>

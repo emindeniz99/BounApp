@@ -15,6 +15,7 @@ import { usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
 import { hint } from "./Load"
+import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
 
 // The sheet (and Base UI's drawer) is not needed for the first paint; it
@@ -74,7 +75,7 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
             aria-expanded={filtering}
             aria-controls={filtering ? panelId : undefined}
             onClick={() => setFiltering(!filtering)}
-            className={css({
+            className={`${css({
               display: "flex",
               alignItems: "center",
               gap: "1",
@@ -87,14 +88,14 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
               color: "accent",
               whiteSpace: "nowrap",
               "&[data-on]": { bg: "accent-soft" },
-            })}
+            })} ${tapTarget}`}
             data-on={on > 0 ? "" : undefined}
           >
             <SlidersHorizontal size={15} aria-hidden />
             {on > 0 ? `${t.filter} · ${on}` : t.filter}
           </button>
           {link && (
-            <Link to={`/menu?date=${date}`} className={css({ textStyle: "label-md", color: "accent", fontWeight: "600", whiteSpace: "nowrap" })}>
+            <Link to={`/menu?date=${date}`} className={`${css({ textStyle: "label-md", color: "accent", fontWeight: "600", whiteSpace: "nowrap" })} ${tapTarget}`}>
               {t.fullMenu}
             </Link>
           )}
@@ -111,13 +112,13 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
               aria-label={t.variantLabel}
               value={[variant]}
               onValueChange={(v) => v[0] && setPicked(v[0] as Variant)}
-              className={css({ display: "flex", gap: "2", overflowX: "auto" })}
+              className={css({ display: "flex", gap: "2", overflowX: "auto", py: "5px", my: "-5px" })}
             >
               {offered.map((v) => (
                 <Toggle
                   key={v}
                   value={v}
-                  className={css({
+                  className={`${css({
                     height: "34px",
                     px: "4",
                     rounded: "full",
@@ -127,7 +128,7 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
                     fontWeight: "500",
                     whiteSpace: "nowrap",
                     _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
-                  })}
+                  })} ${tapTarget}`}
                 >
                   {t.variants[v]}
                 </Toggle>

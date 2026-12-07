@@ -5,6 +5,7 @@ import { WifiOff } from "lucide-react"
 import { Component, type ReactNode, Suspense, useEffect, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
+import { tapTarget } from "./target"
 
 export const hint = css({ display: "flex", gap: "2", alignItems: "flex-start", bg: "surface-2", color: "muted", rounded: "md", p: "3", textStyle: "label-sm" })
 
@@ -32,7 +33,7 @@ function Failed({ retry }: { retry: () => void }) {
     <div className={hint} role="status">
       <WifiOff size={16} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
       <span className={css({ flex: "1" })}>{t.offline}</span>
-      <button type="button" onClick={retry} className={css({ color: "accent", fontWeight: "700" })}>
+      <button type="button" onClick={retry} className={`${css({ color: "accent", fontWeight: "700" })} ${tapTarget}`}>
         {t.retry}
       </button>
     </div>

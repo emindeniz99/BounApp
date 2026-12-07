@@ -19,6 +19,7 @@ import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { ShuttleSection } from "../ui/Shuttle"
+import { tapTarget } from "../ui/target"
 
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
@@ -292,7 +293,7 @@ function Hours() {
           ))}
         </tbody>
       </table>
-      <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })}>
+      <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={`${css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })} ${tapTarget}`}>
         {t.hoursSource(dayMonthYear(HOURS_SOURCE.checked, lang))}
       </a>
     </section>

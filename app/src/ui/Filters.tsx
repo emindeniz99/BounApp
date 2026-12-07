@@ -7,8 +7,9 @@ import { type Strings, useStrings } from "../i18n"
 import { ALLERGENS, type Filters, NO_FILTERS, type Reason, active } from "../lib/filters"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { hint } from "./Load"
+import { tapTarget } from "./target"
 
-const chip = css({
+const chip = `${css({
   height: "34px",
   px: "4",
   rounded: "full",
@@ -18,8 +19,9 @@ const chip = css({
   fontWeight: "500",
   whiteSpace: "nowrap",
   _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
-})
-const chips = css({ display: "flex", flexWrap: "wrap", gap: "2" })
+})} ${tapTarget}`
+// 34px chips 10px apart: each row's 44px tap targets meet without overlapping
+const chips = css({ display: "flex", flexWrap: "wrap", columnGap: "2", rowGap: "10px" })
 
 /** The student's filters, with defaults for any a stored choice lacks. */
 export function useFilters(): Filters {
