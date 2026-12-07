@@ -1,0 +1,73 @@
+# The boun.app v2 data job (job/run.py): reads the cafeteria menus, SineBU's
+# program and the academic calendar, and commits JSON files to the data
+# branch. A source that fails, a menu with zero days or a file that breaks
+# its schema fails the run, and GitHub emails the owner. What did succeed is
+# committed first.
+name: data
+
+on:
+  schedule:
+    - cron: "31 2 * * *" # 05:31 Istanbul
+    - cron: "31 7 * * *" # 10:31 Istanbul
+  workflow_dispatch:
+  push: # to test the job from its branch
+    branches: [claude/intelligent-clarke-pcclj7]
+    paths: [job/**, .github/workflows/data.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data # two runs must not push to the data branch at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the data branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # push to the data branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # only the push step below gets the token
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the job's dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary :all: --no-deps -r job/requirements.txt
+      - name: Check out the data branch
+        id: data
+        run: |
+          set -euo pipefail
+          DATA="$RUNNER_TEMP/data"
+          found=0
+          git ls-remote --exit-code --heads origin data || found=$?
+          if [ "$found" = 0 ]; then
+            git fetch --depth=1 origin data
+            git worktree add --detach "$DATA" FETCH_HEAD
+          elif [ "$found" = 2 ]; then # no such branch yet: start it empty
+            git worktree add --orphan -b data "$DATA"
+          else
+            exit "$found"
+          fi
+      - name: Run the job
+        run: python -m job.run --data "$RUNNER_TEMP/data"
+      - name: Commit and push what changed
+        if: ${{ !cancelled() && steps.data.outcome == 'success' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DATA="$RUNNER_TEMP/data"
+          git -C "$DATA" add -A
+          if git -C "$DATA" diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git -C "$DATA" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore(data): update menus $(TZ=Europe/Istanbul date +%F)"
+          git -C "$DATA" push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data

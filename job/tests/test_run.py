@@ -1,0 +1,188 @@
+"""Whole runs against the fake site (fakes.py), today being 2026-12-07.
+
+What the job promises the data branch: history never changes, archive files
+are never touched, a broken source costs only its own files, a run with
+nothing new changes nothing, and a quiet failure is impossible.
+"""
+
+import json
+
+import pytest
+
+from job import menu, net, run
+from job.files import dump
+from job.tests.fakes import NOW, Site
+
+
+@pytest.fixture(autouse=True)
+def all_pages_in_one_run(monkeypatch):
+    monkeypatch.setattr(menu, "MAX_PAGES", 1000)
+
+
+def go(data, site=None):
+    return run.run(data, get=site or Site(), now=NOW, sleep=lambda s: None)
+
+
+def files(data):
+    return {str(p.relative_to(data)): p.read_bytes() for p in sorted(data.rglob("*")) if p.is_file()}
+
+
+def read(data, rel):
+    return json.loads((data / rel).read_text(encoding="utf-8"))
+
+
+def put(data, rel, doc):
+    (data / rel).parent.mkdir(parents=True, exist_ok=True)
+    (data / rel).write_text(dump(doc), encoding="utf-8")
+
+
+def test_first_run_writes_every_file_from_the_feeds_first_day(tmp_path):
+    status = go(tmp_path)
+    assert all(s["ok"] for s in status["sources"].values()), status
+    written = files(tmp_path)
+    assert "days/2026/2026-10-26.json" in written
+    assert "days/2026/2026-10-25.json" not in written  # the archive's last day
+    assert {"cinema/2026-11.json", "cinema/2026-12.json", "academic.json", "academic.ics"} <= written.keys()
+    assert {"dishes.json", "status.json"} <= written.keys()
+    assert read(tmp_path, "days/2026/2026-12-08.json")["dishes"]["420"]["kcal"] == 230
+
+
+def test_a_run_with_nothing_new_changes_no_byte_and_fetches_no_dish_page(tmp_path):
+    go(tmp_path)
+    first = files(tmp_path)
+    site = Site()
+    go(tmp_path, site)
+    second = files(tmp_path)
+    assert site.dish_pages() == []
+    # Only the status moves: the first run read 318 dish pages, this one none.
+    assert {rel for rel in first if first[rel] != second[rel]} == {"status.json"}
+    go(tmp_path)
+    assert files(tmp_path) == second  # status.json included: nothing to commit
+
+
+def test_two_runs_from_scratch_write_identical_bytes(tmp_path):
+    go(tmp_path / "a")
+    go(tmp_path / "b")
+    assert files(tmp_path / "a") == files(tmp_path / "b")
+
+
+def test_past_day_is_frozen_and_only_gains_missing_kcal_and_ingredients(tmp_path):
+    # The university changed 11-20's menu after the day; the file keeps what was served.
+    past = {
+        "date": "2026-11-20",
+        "origin": "yemekhane",
+        "meals": {"lunch": {"standard": ["420", "401"]}},
+        "dishes": {
+            "420": {"name": "Mücver", "category": "main"},
+            "401": {"name": "Kol Böreği", "category": "side", "kcal": 999},
+        },
+    }
+    put(tmp_path, "days/2026/2026-11-20.json", past)
+    go(tmp_path)
+    after = read(tmp_path, "days/2026/2026-11-20.json")
+    assert after["meals"] == past["meals"]
+    assert after["dishes"]["420"]["kcal"] == 230  # gained from the dish page
+    assert "Yoğurt" in after["dishes"]["420"]["ingredients"]
+    assert after["dishes"]["401"]["kcal"] == 999  # an existing value never changes
+
+
+def test_today_and_later_follow_the_source(tmp_path):
+    stale = {
+        "date": "2026-12-08",
+        "origin": "yemekhane",
+        "meals": {"lunch": {"standard": ["25"]}},
+        "dishes": {"25": {"name": "Mahluta Çorba", "category": "soup"}},
+    }
+    put(tmp_path, "days/2026/2026-12-08.json", stale)
+    go(tmp_path)
+    assert set(read(tmp_path, "days/2026/2026-12-08.json")["meals"]["lunch"]) == {"standard", "vegan", "package"}
+
+
+def test_archive_files_are_never_touched(tmp_path):
+    # Dish 420's kcal is known by the end of the run; an archive day still does not get it.
+    archive = {
+        "date": "2026-10-26",
+        "origin": "archive:yenibounappapiv1",
+        "meals": {"lunch": {"standard": ["420"], "vegetarian": ["name:mucver"]}},
+        "dishes": {
+            "420": {"name": "Mücver", "category": "main"},
+            "name:mucver": {"name": "Mücver", "category": "main"},
+        },
+    }
+    put(tmp_path, "days/2026/2026-10-26.json", archive)
+    # Written by another tool, in another layout: not even the formatting may change.
+    (tmp_path / "days/2026/2026-10-25.json").write_bytes(
+        b'{"date":"2026-10-25","origin":"archive:YemekOcak","meals":{"lunch":{"standard":["name:mercimek-corba"]}},'
+        b'"dishes":{"name:mercimek-corba":{"name":"Mercimek \xc3\x87orba","category":"soup"}}}'
+    )
+    before = files(tmp_path)
+    go(tmp_path)
+    after = files(tmp_path)
+    assert after["days/2026/2026-10-26.json"] == before["days/2026/2026-10-26.json"]
+    assert after["days/2026/2026-10-25.json"] == before["days/2026/2026-10-25.json"]
+    # The archive still counts in the catalog.
+    assert read(tmp_path, "dishes.json")["dishes"]["name:mucver"]["times_served"] == 1
+
+
+def test_zero_menu_days_fails_the_run(tmp_path, monkeypatch, capsys):
+    # The old scraper reported success with zero days for five weeks.
+    monkeypatch.setattr(net, "get", Site(feeds={}))
+    monkeypatch.setattr(run.time, "sleep", lambda s: None)
+    assert run.main(["--data", str(tmp_path)]) == 1
+    status = read(tmp_path, "status.json")
+    assert status["sources"]["menu"]["ok"] is False
+    assert "no menu days for 2026-12" in status["sources"]["menu"]["error"]
+
+
+def test_one_failing_source_costs_only_its_own_files(tmp_path):
+    site = Site(broken=["https://akademiktakvim.bogazici.edu.tr/"])
+    status = go(tmp_path, site)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"academic"}
+    assert "connection refused" in status["sources"]["academic"]["error"]
+    written = files(tmp_path)
+    assert "academic.json" not in written
+    assert {"days/2026/2026-12-08.json", "cinema/2026-12.json", "dishes.json", "status.json"} <= written.keys()
+
+
+def test_menu_failure_still_writes_cinema_and_academic_and_reports_it(tmp_path):
+    status = go(tmp_path, Site(broken=[menu.CALENDAR_URL]))
+    assert status["sources"]["menu"]["ok"] is False
+    assert status["sources"]["cinema"]["ok"]
+    assert status["sources"]["academic"]["ok"]
+    assert read(tmp_path, "status.json")["sources"]["menu"]["ok"] is False
+
+
+def test_a_recovered_source_rewrites_status_even_when_no_data_changed(tmp_path):
+    go(tmp_path)
+    go(tmp_path, Site(broken=["https://akademiktakvim.bogazici.edu.tr/"]))
+    assert read(tmp_path, "status.json")["sources"]["academic"]["ok"] is False
+    go(tmp_path)
+    assert read(tmp_path, "status.json")["sources"]["academic"]["ok"] is True
+
+
+def test_a_schema_violation_is_a_failure_and_the_file_is_not_written(tmp_path, monkeypatch):
+    real = menu.build_day
+
+    def broken(date, slots):
+        day = real(date, slots)
+        if date == "2026-12-08":
+            day["dishes"]["420"]["category"] = "dessert"
+        return day
+
+    monkeypatch.setattr(menu, "build_day", broken)
+    status = go(tmp_path)
+    assert status["sources"]["menu"]["ok"] is False
+    assert "2026-12-08.json breaks day.schema.json at dishes/420/category" in status["sources"]["menu"]["error"]
+    assert not (tmp_path / "days/2026/2026-12-08.json").exists()
+    assert (tmp_path / "days/2026/2026-12-07.json").exists()
+
+
+def test_run_url_points_at_the_github_run(tmp_path, monkeypatch):
+    for key, value in {
+        "GITHUB_SERVER_URL": "https://github.com",
+        "GITHUB_REPOSITORY": "emindeniz99/BounApp",
+        "GITHUB_RUN_ID": "42",
+    }.items():
+        monkeypatch.setenv(key, value)
+    go(tmp_path)
+    assert read(tmp_path, "status.json")["run_url"] == "https://github.com/emindeniz99/BounApp/actions/runs/42"

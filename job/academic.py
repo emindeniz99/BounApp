@@ -1,0 +1,138 @@
+"""Academic dates: academic.json and academic.ics from the official calendar.
+
+The calendar at https://akademiktakvim.bogazici.edu.tr/ loads its entries
+from /tr/json?type=4&date=<YYYY-MM-DD>&last_date=<YYYY-MM-DD>. The answer is
+a JSON list (served as text/html) of every entry that overlaps the range, so
+a period that started before `date` is included. All-day entries carry the
+time 03:00 to 23:59, and a few carry what look like edit times, so only the
+date part is kept; where an entry has a real time, the title says it.
+
+The calendar mixes student dates with office work: grade entry, reports to
+the rector, committee meetings, files sent between offices, and the
+admission of people who are not students yet. The category does not
+separate them, so the title decides; see NOT_FOR_STUDENTS.
+
+Both files hold every kept entry that ends today or later, by start date.
+"""
+
+import datetime
+import json
+import re
+import urllib.parse
+
+CALENDAR = "https://akademiktakvim.bogazici.edu.tr/"
+JSON_URL = "https://akademiktakvim.bogazici.edu.tr/tr/json"
+CALENDAR_TYPE = 4  # the site's own hidden "calendar-type" field
+# The longest gap between two entries since 2022 was 39 days; half a year
+# always reaches the next entries.
+WINDOW = datetime.timedelta(days=180)
+# Matched against the lowercased title. Checked by hand against all 269
+# entries from 2026-08 to 2027-09: it removes 111.
+NOT_FOR_STUDENTS = re.compile(
+    r"bildiril"  # reports to the rector or the registrar ("... bildirilmesi için son gün")
+    r"|gönderilmesi"  # files sent between offices
+    r"|öğretim eleman|öğretim üye"  # the instructor's side of consent, foreign staff
+    r"|danışman\w* erişim"  # advisors' access closes a day after the students'
+    r"|notu? girişi|not verme"  # grade entry by instructors
+    r"|komisyon|üyk|yönetim kurul|birimler tarafından|enstitü müdürlüklerinin"  # boards and units
+    r"|\baday|üniversiteye (?:çevrimiçi )?kayıt|yurt dışından öğrenci kabul"  # not students yet
+)
+# RFC 5545 requires DTSTAMP. A constant keeps the file byte-identical between
+# runs; subscribed calendars re-read the whole feed, so nothing needs it to move.
+DTSTAMP = "20261207T000000Z"
+
+
+def lower(text):
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
+
+def fetch(get, today):
+    query = urllib.parse.urlencode({"type": CALENDAR_TYPE, "date": today, "last_date": today + WINDOW})
+    items = json.loads(get(f"{JSON_URL}?{query}"))
+    if not isinstance(items, list):
+        raise ValueError(f"{JSON_URL} returned {type(items).__name__}, expected a list")
+    return items
+
+
+def event(item):
+    e = {
+        "title": " ".join(item["adi"].split()),  # the official wording, without stray spaces
+        "start": item["start_date"][:10],
+        "end": item["end_date"][:10],
+    }
+    if item.get("kategoriadi"):
+        e["category"] = item["kategoriadi"]
+    if item.get("link"):
+        e["url"] = item["link"]
+    return e
+
+
+def document(items, today):
+    """academic.json: kept entries that end today or later, by start, end and title."""
+    events = [event(x) for x in items if not NOT_FOR_STUDENTS.search(lower(x["adi"]))]
+    events = sorted(
+        (e for e in events if e["end"] >= today.isoformat()),
+        key=lambda e: (e["start"], e["end"], e["title"], e.get("url", "")),
+    )
+    if not events:
+        # The calendar always has something within WINDOW; an empty answer
+        # means the endpoint changed, and the files would go quiet.
+        raise RuntimeError(f"no academic calendar entries from {today} in {JSON_URL}")
+    return {"source": CALENDAR, "events": events}
+
+
+def text(value):
+    """An RFC 5545 TEXT value."""
+    return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def fold(line):
+    """Split a content line into lines of at most 75 octets, never inside a UTF-8 character."""
+    lines, current, size = [], "", 0
+    for ch in line:
+        n = len(ch.encode("utf-8"))
+        if size + n > 75:
+            lines.append(current)
+            current, size = " ", 1  # a continuation line starts with one space
+        current += ch
+        size += n
+    lines.append(current)
+    return "\r\n".join(lines)
+
+
+def uid(e):
+    # The calendar's own entry id, so an edited title stays the same event.
+    m = re.search(r"/(\d+)/?$", e.get("url", ""))
+    key = m[1] if m else re.sub(r"[^0-9a-z]+", "-", lower(f"{e['start']} {e['title']}")).strip("-")
+    return f"akademik-{key}@boun.app"
+
+
+def ics(events):
+    """The events as an iCalendar feed of all-day events, CRLF line ends, folded lines."""
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//boun.app//Akademik Takvim//TR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Boğaziçi Akademik Takvim",
+    ]
+    for e in events:
+        start = datetime.date.fromisoformat(e["start"])
+        end = datetime.date.fromisoformat(e["end"]) + datetime.timedelta(days=1)  # DTEND is exclusive
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{uid(e)}",
+            f"DTSTAMP:{DTSTAMP}",
+            f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{end:%Y%m%d}",
+            f"SUMMARY:{text(e['title'])}",
+            "TRANSP:TRANSPARENT",
+        ]
+        if "category" in e:
+            lines.append(f"CATEGORIES:{text(e['category'])}")
+        if "url" in e:
+            lines.append(f"URL:{e['url']}")
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    return "".join(fold(line) + "\r\n" for line in lines)
