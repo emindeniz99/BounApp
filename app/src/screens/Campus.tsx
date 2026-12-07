@@ -72,13 +72,17 @@ export function Campus() {
         <h2 className={h2}>{t.linksTitle}</h2>
         <Links
           items={[
+            { href: "https://bucampus.bogazici.edu.tr/", title: t.links.bucampus, detail: `${t.links.bucampusDetail} · bucampus.bogazici.edu.tr` },
             { href: "https://moodle.bogazici.edu.tr/login/login.php", title: t.links.moodle, detail: "moodle.bogazici.edu.tr" },
             { href: "https://registration.bogazici.edu.tr/", title: t.links.registration, detail: "registration.bogazici.edu.tr" },
             { href: "https://yemekhane.bogazici.edu.tr/", title: t.links.cafeteria, detail: "yemekhane.bogazici.edu.tr" },
             { href: "https://yemekhane.bogazici.edu.tr/tr/calendar", title: t.links.cafeteriaCalendar, detail: "yemekhane.bogazici.edu.tr/tr/calendar" },
+            { href: "https://yemekhane.bogazici.edu.tr/tr/pages/isteksikayet-bildirim-formu/11149", title: t.links.cafeteriaFeedback, detail: "yemekhane.bogazici.edu.tr" },
             { href: "https://sinebu.bogazici.edu.tr/", title: t.links.sinebu, detail: "sinebu.bogazici.edu.tr" },
             { href: "https://akademiktakvim.bogazici.edu.tr/", title: t.links.academic, detail: "akademiktakvim.bogazici.edu.tr" },
             { href: "https://mekik.bogazici.edu.tr/", title: t.links.shuttle, detail: "mekik.bogazici.edu.tr" },
+            { href: "https://harita.bogazici.edu.tr/", title: t.links.map, detail: "harita.bogazici.edu.tr" },
+            { href: "https://burehber.bogazici.edu.tr/", title: t.links.directory, detail: `${t.links.directoryDetail} · burehber.bogazici.edu.tr` },
             { href: "https://iett.istanbul/RouteDetail?hkod=59RK", title: t.links.bus("59RK"), detail: `${t.links.bus59RK} · iett.istanbul` },
             { href: "https://iett.istanbul/RouteDetail?hkod=59HS", title: t.links.bus("59HS"), detail: `${t.links.bus59HS} · iett.istanbul` },
             { href: "https://www.facebook.com/groups/bogazicibuddy/", title: t.links.buddy, detail: `${t.links.buddyDetail} · facebook.com/groups/bogazicibuddy` },
