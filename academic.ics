@@ -4,6 +4,20 @@ PRODID:-//boun.app//Akademik Takvim//TR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Boğaziçi Akademik Takvim
+X-WR-CALDESC:Boğaziçi Üniversitesi akademik takviminden öğrencilere d
+ önük tarihler (boun.app)
+X-WR-TIMEZONE:Europe/Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Istanbul
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0300
+TZNAME:+03
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
 UID:akademik-13095@boun.app
 DTSTAMP:20261207T000000Z
@@ -12,6 +26,8 @@ DTEND;VALUE=DATE:20261212
 SUMMARY:Ders değerlendirme dönemi (YADYOK Hazırlık Okulu dersleri hari
  ç)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/ders-degerlendirme-donemi-yadyok-hazirlik-oku/13095
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-degerlen
  dirme-donemi-yadyok-hazirlik-oku/13095
@@ -23,6 +39,8 @@ DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261226
 SUMMARY:YADYOK Hazırlık Okulu Ders Değerlendirme dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-hazirlik-okulu-ders-degerlendirme-done/13105
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-hazirl
  ik-okulu-ders-degerlendirme-done/13105
@@ -35,6 +53,8 @@ DTEND;VALUE=DATE:20261212
 SUMMARY:Ders değerlendirme dönemi son günü (23:59) (YADYOK Hazırlık O
  kulu dersleri hariç)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/ders-degerlendirme-donemi-son-gunu-2359-yadyo/13103
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-degerlen
  dirme-donemi-son-gunu-2359-yadyo/13103
@@ -46,6 +66,8 @@ DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Derslerin son günü
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/derslerin-son-gunu/13101
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/derslerin-son
  -gunu/13101
@@ -59,6 +81,8 @@ SUMMARY:Kültür ve dil dersleri (HUM dersleri dahil) yarıyıl sonu sınav
  ları (13 Aralık 2026 Pazar günü 3. ve 4. slotlar Kültür ve Dil dersl
  eri için kullanılacak.)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/kultur-ve-dil-dersleri-hum-dersleri-dahil-yar/13107
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kultur-ve-dil
  -dersleri-hum-dersleri-dahil-yar/13107
@@ -71,6 +95,8 @@ DTEND;VALUE=DATE:20261223
 SUMMARY:Yarıyıl sonu sınavları (13 Aralık 2026 Pazar günü 3. ve 4. s
  lotlar Kültür ve Dil dersleri için kullanılacak.)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/yariyil-sonu-sinavlari-13-aralik-2026-pazar-g/13111
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yariyil-sonu-
  sinavlari-13-aralik-2026-pazar-g/13111
@@ -82,6 +108,8 @@ DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261222
 SUMMARY:Bahar yarıyılı için lisansüstü programlara başvuru dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/bahar-yariyili-icin-lisansustu-programlara-ba/13117
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/bahar-yariyil
  i-icin-lisansustu-programlara-ba/13117
@@ -93,6 +121,8 @@ DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20270104
 SUMMARY:ÇAP ve yan dal programlarına başvuru dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/cap-ve-yan-dal-programlarina-basvuru-donemi/13129
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/cap-ve-yan-da
  l-programlarina-basvuru-donemi/13129
@@ -104,6 +134,8 @@ DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:YADYOK Program II\, III\, IV derslerinin son günü
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-program-ii-iii-iv-derslerinin-son-gunu/13123
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-progra
  m-ii-iii-iv-derslerinin-son-gunu/13123
@@ -115,6 +147,8 @@ DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261226
 SUMMARY:E ve Mazeret Sınavları
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/e-ve-mazeret-sinavlari/13133
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/e-ve-mazeret-
  sinavlari/13133
@@ -127,6 +161,8 @@ DTEND;VALUE=DATE:20261225
 SUMMARY:YADYOK Düzey Belirleme Sınavı (DBS) sonuçlarının açıklanmas
  ı
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-duzey-belirleme-sinavi-dbs-sonuclarini/13139
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-duzey-
  belirleme-sinavi-dbs-sonuclarini/13139
@@ -138,6 +174,8 @@ DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:YADYOK İngilizce Yeterlik Sınavı (BUEPT)
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-ingilizce-yeterlik-sinavi-buept/13131
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-ingili
  zce-yeterlik-sinavi-buept/13131
@@ -150,6 +188,8 @@ DTEND;VALUE=DATE:20261226
 SUMMARY:YADYOK Hazırlık Okulu Ders Değerlendirme dönemi son günü (23:
  59)
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-hazirlik-okulu-ders-degerlendirme-done/13125
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-hazirl
  ik-okulu-ders-degerlendirme-done/13125
@@ -161,6 +201,8 @@ DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261231
 SUMMARY:Kurum içi yatay geçiş için başvuru dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kurum-ici-yatay-gecis-icin-basvuru-donemi/13149
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kurum-ici-yat
  ay-gecis-icin-basvuru-donemi/13149
@@ -172,6 +214,8 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:YADYOK Program I derslerinin son günü
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-program-i-derslerinin-son-gunu/13143
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-progra
  m-i-derslerinin-son-gunu/13143
@@ -183,6 +227,8 @@ DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Yılbaşı (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yilbasi-tatil/13119
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yilbasi-tatil
  /13119
@@ -194,6 +240,8 @@ DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:ÇAP ve yan dal programlarına başvuru için son gün
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/cap-ve-yan-dal-programlarina-basvuru-icin-son/13161
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/cap-ve-yan-da
  l-programlarina-basvuru-icin-son/13161
@@ -206,6 +254,8 @@ DTEND;VALUE=DATE:20270109
 SUMMARY:Fakültelerin ÇAP ve yan dal kabul kararlarını çevrim içi baş
  vuru sistemi üzerinden ilan etmesi için son gün
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/fakultelerin-cap-ve-yan-dal-kabul-kararlarini/14209
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/fakultelerin-
  cap-ve-yan-dal-kabul-kararlarini/14209
@@ -217,6 +267,8 @@ DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Kayıt ödeme sisteminin açılışı (10:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kayit-odeme-sisteminin-acilisi-1000/13169
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kayit-odeme-s
  isteminin-acilisi-1000/13169
@@ -229,6 +281,8 @@ DTEND;VALUE=DATE:20270110
 SUMMARY:Asıl listeden ÇAP ve yan dal kabulü alan öğrencilerin ilgili p
  rogramlara çevrim içi kayıt günü (10:00 – 23:59)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/asil-listeden-cap-ve-yan-dal-kabulu-alan-ogre/13177
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/asil-listeden
  -cap-ve-yan-dal-kabulu-alan-ogre/13177
@@ -241,6 +295,8 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:Yedek listeden ÇAP ve yan dal kabulü alan öğrencilerin ilgili p
  rogramlara çevrim içi kayıt günü (10:00 – 23:59)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yedek-listeden-cap-ve-yan-dal-kabulu-alan-ogr/13183
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yedek-listede
  n-cap-ve-yan-dal-kabulu-alan-ogr/13183
@@ -253,6 +309,8 @@ DTEND;VALUE=DATE:20270112
 SUMMARY:Kurum içi yatay geçiş kabulü alan öğrencilerin bölüm deği
  şikliği için Fakülte Öğrenci İşleri sorumlularına başvuru günü
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kurum-ici-yatay-gecis-kabulu-alan-ogrencileri/13173
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kurum-ici-yat
  ay-gecis-kabulu-alan-ogrencileri/13173
@@ -265,6 +323,8 @@ DTEND;VALUE=DATE:20270112
 SUMMARY:Yurtiçi misafir öğrenci ve YÖK özel öğrenci başvurusu için
   son gün
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/yurtici-misafir-ogrenci-ve-yok-ozel-ogrenci-b/13175
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yurtici-misaf
  ir-ogrenci-ve-yok-ozel-ogrenci-b/13175
@@ -277,6 +337,8 @@ DTEND;VALUE=DATE:20270113
 SUMMARY:Misafir öğrencilerin ve değişim öğrencilerinin Üniversiteyi 
  Tanıma Programı/Çevrimiçi Üniversiteyi Tanıma Programı
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/misafir-ogrencilerin-ve-degisim-ogrencilerini/13187
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/misafir-ogren
  cilerin-ve-degisim-ogrencilerini/13187
@@ -290,6 +352,8 @@ SUMMARY:Yedek listeden kurum içi yatay geçiş kabulü alan öğrencilerin
   bölüm değişikliği için Fakülte Öğrenci İşleri sorumlularına b
  aşvuru günü
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yedek-listeden-kurum-ici-yatay-gecis-kabulu-a/14211
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yedek-listede
  n-kurum-ici-yatay-gecis-kabulu-a/14211
@@ -301,6 +365,8 @@ DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Akademik kayıt sisteminin açılışı (10:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/akademik-kayit-sisteminin-acilisi-1000/13191
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/akademik-kayi
  t-sisteminin-acilisi-1000/13191
@@ -314,6 +380,8 @@ SUMMARY:Lisans programlarına yeni başlayan öğrenciler için Kimya\, Mol
  eküler Biyoloji ve Genetik\, Fizik\, Bilgisayar Mühendisliği muafiyet s
  ınavları
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/lisans-programlarina-yeni-baslayan-ogrenciler/13193
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/lisans-progra
  mlarina-yeni-baslayan-ogrenciler/13193
@@ -325,6 +393,8 @@ DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270116
 SUMMARY:Çevrimiçi kayıt dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/cevrimici-kayit-donemi/13189
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/cevrimici-kay
  it-donemi/13189
@@ -336,6 +406,8 @@ DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Akademik kayıt danışmanı ile görüşme günü
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/akademik-kayit-danismani-ile-gorusme-gunu/13195
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/akademik-kayi
  t-danismani-ile-gorusme-gunu/13195
@@ -347,6 +419,8 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Akademik kayıt sisteminin öğrenci erişimine kapanışı (23:59)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/akademik-kayit-sisteminin-ogrenci-erisimine-k/13201
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/akademik-kayi
  t-sisteminin-ogrenci-erisimine-k/13201
@@ -358,6 +432,8 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Ders onayı (consent) sisteminin öğrenciye kapanışı (14:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-onayi-consent-sisteminin-ogrenciye-kapan/13211
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-onayi-co
  nsent-sisteminin-ogrenciye-kapan/13211
@@ -369,6 +445,8 @@ DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Derslerin başlaması (YADYOK dersleri dahil)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/derslerin-baslamasi-yadyok-dersleri-dahil/13205
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/derslerin-bas
  lamasi-yadyok-dersleri-dahil/13205
@@ -381,6 +459,8 @@ DTEND;VALUE=DATE:20270126
 SUMMARY:Ders ekleme/bırakma dönemi için akademik kayıt sisteminin açı
  lışı (10:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-eklemebirakma-donemi-icin-akademik-kayit/13209
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-eklemebi
  rakma-donemi-icin-akademik-kayit/13209
@@ -392,6 +472,8 @@ DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270128
 SUMMARY:Ders ekleme/bırakma dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-eklemebirakma-donemi/13207
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-eklemebi
  rakma-donemi/13207
@@ -404,6 +486,8 @@ DTEND;VALUE=DATE:20270128
 SUMMARY:Ders ekleme/bırakma dönemi için akademik kayıt sisteminin öğr
  enci erişimine kapanışı (23:59)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-eklemebirakma-donemi-icin-akademik-kayit/13215
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-eklemebi
  rakma-donemi-icin-akademik-kayit/13215
@@ -416,6 +500,8 @@ DTEND;VALUE=DATE:20270128
 SUMMARY:Ders onayı (consent) sisteminin öğrenciye kapanışı Add/Drop (
  14:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-onayi-consent-sisteminin-ogrenciye-kapan/14213
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-onayi-co
  nsent-sisteminin-ogrenciye-kapan/14213
@@ -427,6 +513,8 @@ DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Kayıt ödeme sisteminin kapanışı (17:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kayit-odeme-sisteminin-kapanisi-1700/13602
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kayit-odeme-s
  isteminin-kapanisi-1700/13602
@@ -438,6 +526,8 @@ DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270313
 SUMMARY:Bahar Tatili / Ramazan Bayramı (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/bahar-tatili-ramazan-bayrami-tatil/13219
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/bahar-tatili-
  ramazan-bayrami-tatil/13219
@@ -449,6 +539,8 @@ DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Yaz Öğretimi ön kayıt ödeme sisteminin açılışı (10:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yaz-ogretimi-on-kayit-odeme-sisteminin-acilis/13237
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yaz-ogretimi-
  on-kayit-odeme-sisteminin-acilis/13237
@@ -460,6 +552,8 @@ DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Yaz Öğretiminde açılacak derslerin ilan edilmesi
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yaz-ogretiminde-acilacak-derslerin-ilan-edilm/13235
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yaz-ogretimin
  de-acilacak-derslerin-ilan-edilm/13235
@@ -472,6 +566,8 @@ DTEND;VALUE=DATE:20270323
 SUMMARY:Dersten çekilme için akademik kayıt sisteminin açılışı (10:
  00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/dersten-cekilme-icin-akademik-kayit-sistemini/13231
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/dersten-cekil
  me-icin-akademik-kayit-sistemini/13231
@@ -483,6 +579,8 @@ DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270327
 SUMMARY:Dersten çekilme dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/dersten-cekilme-donemi/13229
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/dersten-cekil
  me-donemi/13229
@@ -494,6 +592,8 @@ DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 SUMMARY:Akademik kayıt danışmanı ile görüşme günü
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/akademik-kayit-danismani-ile-gorusme-gunu/13239
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/akademik-kayi
  t-danismani-ile-gorusme-gunu/13239
@@ -506,6 +606,8 @@ DTEND;VALUE=DATE:20270326
 SUMMARY:Dersten çekilme için akademik kayıt sisteminin öğrenci erişim
  ine kapanışı (23:59)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/dersten-cekilme-icin-akademik-kayit-sistemini/13243
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/dersten-cekil
  me-icin-akademik-kayit-sistemini/13243
@@ -518,6 +620,8 @@ DTEND;VALUE=DATE:20270611
 SUMMARY:2027 Güz yarıyılı için II. Öğretim Yüksek Lisans Programlar
  ına başvuru dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/2027-guz-yariyili-icin-ii-ogretim-yuksek-lisa/13225
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/2027-guz-yari
  yili-icin-ii-ogretim-yuksek-lisa/13225
@@ -530,6 +634,8 @@ DTEND;VALUE=DATE:20270408
 SUMMARY:Yaz Öğretimi kayıtları için akademik kayıt sisteminin öğren
  ci erişimine açılışı (10:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yaz-ogretimi-kayitlari-icin-akademik-kayit-si/13264
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yaz-ogretimi-
  kayitlari-icin-akademik-kayit-si/13264
@@ -541,6 +647,8 @@ DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270410
 SUMMARY:Yaz Öğretimi ön kayıtları
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yaz-ogretimi-on-kayitlari/13262
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yaz-ogretimi-
  on-kayitlari/13262
@@ -552,6 +660,8 @@ DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Ders onayı (consent) sisteminin öğrenciye kapanışı (16:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ders-onayi-consent-sisteminin-ogrenciye-kapan/13270
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-onayi-co
  nsent-sisteminin-ogrenciye-kapan/13270
@@ -563,6 +673,8 @@ DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Kayıt sisteminin öğrenci erişimine kapanışı (19:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kayit-sisteminin-ogrenci-erisimine-kapanisi-1/13604
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kayit-sistemi
  nin-ogrenci-erisimine-kapanisi-1/13604
@@ -574,6 +686,8 @@ DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Yaz Öğretimi ön kayıt ödeme sisteminin kapanışı (16:00)
 TRANSP:TRANSPARENT
+DESCRIPTION:Kayıt\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yaz-ogretimi-on-kayit-odeme-sisteminin-kapani/13268
 CATEGORIES:Kayıt
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yaz-ogretimi-
  on-kayit-odeme-sisteminin-kapani/13268
@@ -586,6 +700,8 @@ DTEND;VALUE=DATE:20270424
 SUMMARY:Ders değerlendirme dönemi (YADYOK Hazırlık Okulu dersleri hari
  ç)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/ders-degerlendirme-donemi-yadyok-hazirlik-oku/13254
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-degerlen
  dirme-donemi-yadyok-hazirlik-oku/13254
@@ -598,6 +714,8 @@ DTEND;VALUE=DATE:20270611
 SUMMARY:2027 Güz yarıyılı için I. öğretim lisansüstü programların
  a başvuru dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:Başvuru\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akad
+ emik/2027-guz-yariyili-icin-i-ogretim-lisansustu-p/13241
 CATEGORIES:Başvuru
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/2027-guz-yari
  yili-icin-i-ogretim-lisansustu-p/13241
@@ -609,6 +727,8 @@ DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Yarıyıl izni başvurusu için son gün
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/yariyil-izni-basvurusu-icin-son-gun/13275
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yariyil-izni-
  basvurusu-icin-son-gun/13275
@@ -620,6 +740,8 @@ DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270508
 SUMMARY:YADYOK Hazırlık Okulu Ders değerlendirme dönemi
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-hazirlik-okulu-ders-degerlendirme-done/13260
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-hazirl
  ik-okulu-ders-degerlendirme-done/13260
@@ -631,6 +753,8 @@ DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 SUMMARY:Derslerin son günü
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/derslerin-son-gunu/13277
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/derslerin-son
  -gunu/13277
@@ -643,6 +767,8 @@ DTEND;VALUE=DATE:20270424
 SUMMARY:Ders değerlendirme dönemi son günü (23:59) (YADYOK Hazırlık O
  kulu dersleri hariç)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/ders-degerlendirme-donemi-son-gunu-2359-yadyo/13279
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ders-degerlen
  dirme-donemi-son-gunu-2359-yadyo/13279
@@ -654,6 +780,8 @@ DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Ulusal Egemenlik ve Çocuk Bayramı (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/ulusal-egemenlik-ve-cocuk-bayrami-tatil/13252
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/ulusal-egemen
  lik-ve-cocuk-bayrami-tatil/13252
@@ -666,6 +794,8 @@ DTEND;VALUE=DATE:20270426
 SUMMARY:Kültür ve Dil dersleri (HUM dahil) sınavları (25 Nisan 2027 Paz
  ar günü 3. ve 4. slotlar Kültür ve Dil dersleri için kullanılacak.)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/kultur-ve-dil-dersleri-hum-dahil-sinavlari-25/13287
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kultur-ve-dil
  -dersleri-hum-dahil-sinavlari-25/13287
@@ -678,6 +808,8 @@ DTEND;VALUE=DATE:20270505
 SUMMARY:Yarıyıl sonu sınavları (25 Nisan 2027 Pazar günü 3. ve 4. slo
  tlar Kültür ve Dil dersleri için kullanılacak.)
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/yariyil-sonu-sinavlari-25-nisan-2027-pazar-gu/13291
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yariyil-sonu-
  sinavlari-25-nisan-2027-pazar-gu/13291
@@ -689,6 +821,8 @@ DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Emek ve Dayanışma günü (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/emek-ve-dayanisma-gunu-tatil/13256
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/emek-ve-dayan
  isma-gunu-tatil/13256
@@ -700,6 +834,8 @@ DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270508
 SUMMARY:E ve Mazeret Sınavları
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/e-ve-mazeret-sinavlari/13307
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/e-ve-mazeret-
  sinavlari/13307
@@ -712,6 +848,8 @@ DTEND;VALUE=DATE:20270508
 SUMMARY:YADYOK Hazırlık Okulu Ders Değerlendirme dönemi son günü (23:
  59)
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-hazirlik-okulu-ders-degerlendirme-done/13295
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-hazirl
  ik-okulu-ders-degerlendirme-done/13295
@@ -723,6 +861,8 @@ DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:YADYOK derslerinin son günü (tüm programlar için)
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-derslerinin-son-gunu-tum-programlar-ic/13293
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-dersle
  rinin-son-gunu-tum-programlar-ic/13293
@@ -734,6 +874,8 @@ DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
 SUMMARY:YADYOK İngilizce Yeterlik Sınavı (BUEPT)
 TRANSP:TRANSPARENT
+DESCRIPTION:YADYOK\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/yadyok-ingilizce-yeterlik-sinavi-buept/13297
 CATEGORIES:YADYOK
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/yadyok-ingili
  zce-yeterlik-sinavi-buept/13297
@@ -745,6 +887,8 @@ DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Arife (Saat 13:00' dan sonra tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/arife-saat-1300-dan-sonra-tatil/13281
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/arife-saat-13
  00-dan-sonra-tatil/13281
@@ -756,6 +900,8 @@ DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270520
 SUMMARY:Kurban Bayramı (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/kurban-bayrami-tatil/13283
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/kurban-bayram
  i-tatil/13283
@@ -767,6 +913,8 @@ DTSTART;VALUE=DATE:20270519
 DTEND;VALUE=DATE:20270520
 SUMMARY:Gençlik ve Spor Bayramı (Tatil)
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/genclik-ve-spor-bayrami-tatil/13285
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/genclik-ve-sp
  or-bayrami-tatil/13285
@@ -778,6 +926,8 @@ DTSTART;VALUE=DATE:20270524
 DTEND;VALUE=DATE:20270529
 SUMMARY:Mezuniyet Töreni
 TRANSP:TRANSPARENT
+DESCRIPTION:Eğitim-Öğretim\nhttps://akademiktakvim.bogazici.edu.tr/tr/ev
+ ents/akademik/mezuniyet-toreni/13320
 CATEGORIES:Eğitim-Öğretim
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/mezuniyet-tor
  eni/13320
@@ -790,6 +940,8 @@ DTEND;VALUE=DATE:20270605
 SUMMARY:Uluslararası Misafir öğrencilerin ve Uluslararası Değişim ö
  ğrencilerinin Güz yarıyılı için son başvuru günü
 TRANSP:TRANSPARENT
+DESCRIPTION:İdari\nhttps://akademiktakvim.bogazici.edu.tr/tr/events/akadem
+ ik/uluslararasi-misafir-ogrencilerin-ve-uluslara/13299
 CATEGORIES:İdari
 URL:https://akademiktakvim.bogazici.edu.tr/tr/events/akademik/uluslararasi-
  misafir-ogrencilerin-ve-uluslara/13299
