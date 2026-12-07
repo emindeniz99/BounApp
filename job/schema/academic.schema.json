@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/academic.schema.json",
   "title": "Academic dates",
-  "description": "File academic.json. Each run merges what the university's calendar lists into it and removes nothing, so past dates stay; academic.ics carries the same events.",
+  "description": "File academic.json, and academic/<year>.json with the entries of one academic year (September to August, by end date), made from it at deploy. Each run merges what the university's calendar lists into it and removes nothing, so past dates stay; academic.ics carries the same events.",
   "type": "object",
   "additionalProperties": false,
   "required": [

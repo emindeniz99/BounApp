@@ -17,7 +17,7 @@ import pytest
 
 from job import bundle, feeds, openapi
 from job.files import Store
-from job.tests.test_feeds import ANNOUNCEMENTS, CATALOG, EVENTS, FILMS, cinema_month, menu_day
+from job.tests.test_feeds import ACADEMIC, ANNOUNCEMENTS, CATALOG, EVENTS, FILMS, cinema_month, menu_day
 
 ISTANBUL = feeds.ISTANBUL
 LAST_DAY = datetime.datetime(2026, 12, 31, 12, 0, tzinfo=ISTANBUL)
@@ -52,6 +52,7 @@ def published(root):
     store.write("announcements.json", ANNOUNCEMENTS, "announcements.schema.json")
     store.write("cinema/2026-12.json", cinema_month("2026-12", ("2026-12-02", "19:00", "KEFARET / ATONEMENT")), "cinema.schema.json")
     store.write("films.json", {"films": FILMS}, "films.schema.json")
+    store.write("academic.json", ACADEMIC, "academic.schema.json")
 
 
 def deploy(monkeypatch, root, moment):
@@ -76,7 +77,8 @@ def test_a_deploy_days_after_the_data_writes_the_same_files(monkeypatch, tmp_pat
     shutil.copytree(tmp_path / "data", tmp_path / "late")
     on_time = deploy(monkeypatch, tmp_path / "on_time", LAST_DAY)
     late = deploy(monkeypatch, tmp_path / "late", LAST_DAY + datetime.timedelta(days=later))
-    assert {"menu.rss", "events.rss", "announcements.rss", "films.rss", "sinebu.ics", "events.ics", "all.json", "openapi.json", "csv/2026.csv"} <= set(on_time)
+    assert {"menu.rss", "events.rss", "announcements.rss", "films.rss", "sinebu.ics", "events.ics", "all.json", "openapi.json", "csv/2026.csv",
+            "academic-all.ics", "academic/index.json", "academic/2026-2027.json"} <= set(on_time)
     assert "today.txt" not in on_time
     assert [name for name in on_time if on_time[name] != late.get(name)] == []
 

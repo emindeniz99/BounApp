@@ -11,11 +11,12 @@ import csv
 import datetime
 import email.utils
 import io
+import json
 import xml.etree.ElementTree as ET
 
 import pytest
 
-from job import feeds
+from job import academic, feeds
 from job.files import Store
 
 
@@ -315,6 +316,7 @@ def test_main_writes_every_file_into_the_published_folder(tmp_path):
     store.write("announcements.json", ANNOUNCEMENTS, "announcements.schema.json")
     store.write("cinema/2026-12.json", cinema_month("2026-12", ("2026-12-04", "19:00", "AKIRA")), "cinema.schema.json")
     store.write("films.json", {"films": FILMS}, "films.schema.json")
+    store.write("academic.json", ACADEMIC, "academic.schema.json")
     assert feeds.main(tmp_path) == 0
     assert len(items((tmp_path / "menu.rss").read_text(encoding="utf-8"))) == 2
     assert not (tmp_path / "today.txt").exists()
@@ -322,6 +324,47 @@ def test_main_writes_every_file_into_the_published_folder(tmp_path):
     for name, count in (("events.rss", 2), ("announcements.rss", 2), ("films.rss", 1)):
         assert len(rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))) == count
     assert len(calendar_events((tmp_path / "events.ics").read_text(encoding="utf-8", newline=""))) == 2
+    # academic-all.ics: every year, for those who want the history the 2-year academic.ics leaves out.
+    assert len(calendar_events((tmp_path / "academic-all.ics").read_text(encoding="utf-8", newline=""))) == 5
+    assert sorted(p.name for p in (tmp_path / "academic").iterdir()) == ["2014-2015.json", "2025-2026.json", "2026-2027.json", "index.json"]
+
+
+def academic_entry(id, start, end=None, **more):
+    return {"title": f"Tarih {id}", "start": start, "end": end or start, "url": f"https://x/a/{id}", "first_seen": "2026-12-07", **more}
+
+
+ACADEMIC = {
+    "source": "https://akademiktakvim.bogazici.edu.tr/",
+    "events": [
+        academic_entry("1", "2014-09-22", origin="import"),
+        academic_entry("2", "2025-08-25", "2025-09-05", origin="import"),  # ends in September: the next year's
+        academic_entry("3", "2026-02-16", origin="import"),
+        academic_entry("4", "2026-12-11"),
+        academic_entry("5", "2026-12-14", gone_since="2026-12-09"),
+    ],
+}
+
+
+def test_academic_json_is_split_by_academic_year_for_the_app(tmp_path):
+    # The app loads this year's file, not the history since 2014 (about 50 KB gzipped).
+    files = feeds.academic_files(ACADEMIC)
+    docs = {name: json.loads(data) for name, data in files.items()}
+    assert docs["academic/index.json"]["years"] == [{"year": "2014-2015", "events": 1}, {"year": "2025-2026", "events": 2},
+                                                    {"year": "2026-2027", "events": 2}]
+    assert [e["url"][-1] for e in docs["academic/2025-2026.json"]["events"]] == ["2", "3"]
+    assert docs["academic/2026-2027.json"]["events"] == ACADEMIC["events"][3:]
+    # Every entry lands in exactly one year file, shaped as academic.json and valid against its schema.
+    assert sum(len(d["events"]) for n, d in docs.items() if n != "academic/index.json") == len(ACADEMIC["events"])
+    store = Store(tmp_path)
+    for name, doc in docs.items():
+        store.check(name, doc, "academic-index.schema.json" if name.endswith("index.json") else "academic.schema.json")
+
+
+def test_academic_ics_holds_the_latest_two_academic_years_of_the_data():
+    # The data's latest year, not the build's date, sets the window: 2026-2027 and 2025-2026 here.
+    window = calendar_events(academic.ics(academic.feed_events(ACADEMIC["events"])))
+    assert sorted(window) == ["akademik-2@boun.app", "akademik-3@boun.app", "akademik-4@boun.app", "akademik-5@boun.app"]
+    assert str(window["akademik-5@boun.app"]["STATUS"]) == "CANCELLED"
 
 
 def calendar_events(text):

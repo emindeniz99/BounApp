@@ -17,6 +17,12 @@ writes into <dir>:
                   to subscribe to
 - csv/<year>.csv  one row per date, meal, variant and dish; UTF-8 with a BOM
                   so Excel shows Turkish letters
+- academic/<YYYY-YYYY>.json  academic.json's entries of one academic year
+                  (September to August, by end date), so the app loads a
+                  year, not the history since 2014; academic/index.json
+                  lists the years and their counts
+- academic-all.ics  iCalendar: every entry of academic.json (academic.ics,
+                  which the data job writes, holds the latest two years)
 
 Dishes go by their display names from dishes.json ("Zeytinyağlı Taze
 Fasulye" for the menu's "Zy.Taze Fasulye"), as the app and the Telegram
@@ -451,12 +457,43 @@ def csv_files(days, catalog):
     return out
 
 
+def academic_files(doc):
+    """{path: bytes} for academic/<YYYY-YYYY>.json, each shaped as academic.json, and academic/index.json."""
+    years = {}
+    for e in doc["events"]:  # academic.json is sorted, so each year's file is too
+        years.setdefault(academic.academic_year(e), []).append(e)
+
+    def compact(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8") + b"\n"
+
+    files = {f"academic/{academic.year_name(y)}.json": compact({"source": doc["source"], "events": years[y]}) for y in sorted(years)}
+    files["academic/index.json"] = compact({
+        "source": doc["source"],
+        "years": [{"year": academic.year_name(y), "events": len(years[y])} for y in sorted(years)],
+    })
+    return files
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def main(root):
     root = Path(root)
+    # First, so the app's academic year files never wait on the menu files below.
+    missing = []
+    try:
+        doc = read(root / "academic.json")
+    except FileNotFoundError:
+        missing.append("academic/ and academic-all.ics (academic.json is missing)")
+    else:
+        files = academic_files(doc)
+        (root / "academic").mkdir(exist_ok=True)
+        for rel, data in files.items():
+            (root / rel).write_bytes(data)
+        text = academic.ics(doc["events"], f"{academic.CALENDAR_NAME} (tüm yıllar)")
+        (root / "academic-all.ics").write_text(text, encoding="utf-8", newline="")
+        print(f"academic: {len(files) - 1} year files, academic-all.ics: {text.count('BEGIN:VEVENT')} items")
     days = {p.stem: read(p) for p in sorted(root.glob("days/*/*-*-*.json"))}
     if not days:
         raise SystemExit(f"no day files under {root}/days")
@@ -469,7 +506,6 @@ def main(root):
     print(f"menu.rss, csv: {', '.join(sorted(files))} ({sum(len(d) for d in files.values()) // 1024} KB)")
     # Each of the other feeds needs its own file; one that is missing costs
     # that feed only, and the run still fails so the deploy shows a warning.
-    missing = []
     for name, make in (
         ("events.rss", lambda: events_rss(read(root / "events.json"))),
         ("events.ics", lambda: events_ics(read(root / "events.json"))),

@@ -145,11 +145,6 @@ def test_a_second_import_changes_nothing(data_now):
     assert ((data_now / "academic.json").read_bytes(), (data_now / "academic.ics").read_bytes()) == first
 
 
-def test_imported_dates_are_counted_by_academic_year_from_september():
-    assert academic_backfill.academic_year({"start": "2014-09-22"}) == 2014
-    assert academic_backfill.academic_year({"start": "2015-08-31"}) == 2014
-
-
 def test_the_import_waits_for_a_file_that_has_first_seen(data):
     # The import keeps a known entry's first_seen; a file from before it was recorded has none to keep.
     with pytest.raises(SystemExit, match="without first_seen"):

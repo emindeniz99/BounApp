@@ -22,9 +22,14 @@ entry. The job asks for entries that end today or later, so an entry that
 ended is simply no longer listed; one missing before its end was removed
 from the calendar (or given a new id: then the old and the new entry both
 stay), and gets gone_since, the day of the first run that missed it. A run
-that finds the same dates leaves the file as it was. academic.ics carries
-every entry, a removed one as cancelled. Entries brought in by
+that finds the same dates leaves the file as it was. Entries brought in by
 job/academic_backfill.py from the source's past ranges carry origin "import".
+
+academic.ics carries the entries of the latest academic year in the file and
+the year before it (feed_events), a removed one as cancelled: the whole
+history since 2014 would be a feed of a megabyte for every subscriber. The
+deploy (job/feeds.py) writes academic-all.ics with every entry, and one file
+per academic year for the app.
 """
 
 import datetime
@@ -168,7 +173,31 @@ def uid(e):
     return f"akademik-{key}@boun.app"
 
 
-def ics(events):
+def academic_year(e):
+    """2025 for an entry that ends from 2025-09-01 to 2026-08-31: the academic
+    year runs from September. By the end, so an entry not over yet is always
+    in the current academic year or a later one."""
+    year, month = int(e["end"][:4]), int(e["end"][5:7])
+    return year if month >= 9 else year - 1
+
+
+def year_name(year):
+    """2025 -> '2025-2026'."""
+    return f"{year}-{year + 1}"
+
+
+def feed_events(events):
+    """academic.ics's entries: the latest academic year in the data and the one
+    before it. The data sets the window, not the clock, so the feed is the same
+    whenever it is written."""
+    latest = max(map(academic_year, events), default=0)
+    return [e for e in events if academic_year(e) >= latest - 1]
+
+
+CALENDAR_NAME = "Boğaziçi Akademik Takvim"
+
+
+def ics(events, name=CALENDAR_NAME):
     """The events as an iCalendar feed of all-day events, CRLF line ends, folded lines.
 
     The header matches sinebu.ics: Istanbul as the calendar's zone (Google
@@ -183,7 +212,7 @@ def ics(events):
         "PRODID:-//boun.app//Akademik Takvim//TR",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        "X-WR-CALNAME:Boğaziçi Akademik Takvim",
+        f"X-WR-CALNAME:{name}",
         "X-WR-CALDESC:Boğaziçi Üniversitesi akademik takviminden öğrencilere dönük tarihler (boun.app)",
         "X-WR-TIMEZONE:Europe/Istanbul",
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",

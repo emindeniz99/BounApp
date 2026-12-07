@@ -254,3 +254,10 @@ def test_ics_reads_in_a_real_calendar_parser_as_istanbul_all_day_dates(doc):
     assert str(last_day["DESCRIPTION"]) == f"Eğitim-Öğretim\n{doc['events'][3]['url']}"
     # DTSTAMP is the constant, never the run's clock, so an unchanged calendar is an unchanged file.
     assert {e.decoded("DTSTAMP") for e in found.values()} == {datetime.datetime(2026, 12, 7, tzinfo=datetime.UTC)}
+
+
+def test_the_academic_year_runs_from_september_by_the_end_date():
+    # By the end, so a date not over yet is in the current academic year's file or a later one.
+    assert academic.academic_year({"start": "2014-09-22", "end": "2014-09-22"}) == 2014
+    assert academic.academic_year({"start": "2015-08-31", "end": "2015-08-31"}) == 2014
+    assert academic.academic_year({"start": "2026-08-25", "end": "2026-09-05"}) == 2026

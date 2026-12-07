@@ -141,7 +141,7 @@ def run_academic(store, get, today):
     confirmed = datetime.datetime.fromisoformat(status["run_at"]).astimezone(TURKEY).date() if status else None
     doc = academic.document(academic.fetch(get, today), store.read("academic.json"), today, confirmed)
     store.write("academic.json", doc, "academic.schema.json")  # validated before the feed is written
-    store.write_bytes("academic.ics", academic.ics(doc["events"]).encode("utf-8"))
+    store.write_bytes("academic.ics", academic.ics(academic.feed_events(doc["events"])).encode("utf-8"))
     return len(doc["events"])
 
 

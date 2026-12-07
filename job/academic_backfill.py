@@ -90,12 +90,6 @@ def from_source(events, get, today, sleep):
     return academic.merge(events, academic.for_students(past_items(get, today, sleep)), today, origin="import")
 
 
-def academic_year(e):
-    """2025 for a date starting from 2025-09-01 to 2026-08-31: the year runs from September."""
-    year, month = int(e["start"][:4]), int(e["start"][5:7])
-    return year if month >= 9 else year - 1
-
-
 def backfill(root, source=False, get=net.get, today=None, sleep=time.sleep):
     """Write academic.json and academic.ics with the entries brought back; returns (before, after) as event lists."""
     store = Store(root)
@@ -110,7 +104,7 @@ def backfill(root, source=False, get=net.get, today=None, sleep=time.sleep):
     else:
         events = from_history(root, current["events"])
     store.write("academic.json", {**current, "events": events}, "academic.schema.json")
-    store.write_bytes("academic.ics", academic.ics(events).encode("utf-8"))
+    store.write_bytes("academic.ics", academic.ics(academic.feed_events(events)).encode("utf-8"))
     return current["events"], events
 
 
@@ -123,7 +117,7 @@ def main(argv=None):
     had = {academic.uid(e) for e in before}
     back = [e for e in after if academic.uid(e) not in had]
     print(f"academic.json: {len(before)} entries before, {len(after)} after, {len(back)} brought back")
-    for year, n in sorted(collections.Counter(map(academic_year, back)).items()):
+    for year, n in sorted(collections.Counter(map(academic.academic_year, back)).items()):
         print(f"  {year}-{year + 1}: {n}")
     if back:
         print(f"  earliest: {min(e['start'] for e in back)}")

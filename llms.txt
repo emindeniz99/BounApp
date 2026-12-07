@@ -30,8 +30,10 @@ Answering questions:
 - [Events calendar](https://boun.app/api/v2/events.ics): the same events as iCalendar, Istanbul time; subscribe with `webcal://boun.app/api/v2/events.ics`
 - [Cafeteria announcements](https://boun.app/api/v2/announcements.json): the newest 50 announcements (closures, prices, services), in Turkish, and which of them has the newest prices for students and for staff
 - [Announcements RSS](https://boun.app/api/v2/announcements.rss): the same announcements, one item each
-- [Academic calendar](https://boun.app/api/v2/academic.json): academic dates, past ones kept
-- [Academic calendar feed](https://boun.app/api/v2/academic.ics): the same dates as iCalendar, all-day events, Istanbul time; subscribe with `webcal://boun.app/api/v2/academic.ics`
+- [Academic calendar](https://boun.app/api/v2/academic.json): academic dates, past ones kept, back to 2014
+- [Academic calendar by year](https://boun.app/api/v2/academic/index.json): the academic years (September to August), each in its own file, `academic/2026-2027.json`
+- [Academic calendar feed](https://boun.app/api/v2/academic.ics): the latest two academic years as iCalendar, all-day events, Istanbul time; subscribe with `webcal://boun.app/api/v2/academic.ics`
+- [Academic calendar feed, every year](https://boun.app/api/v2/academic-all.ics): every academic date as iCalendar, about 1 MB
 - [Shuttle (mekik)](https://boun.app/api/v2/shuttle.json): routes and departure times of the inter-campus ring shuttles
 - [İETT 59RK and 59HS](https://boun.app/api/v2/iett.json): planned departures from both ends for weekdays, Saturday and Sunday, and the day's notices; planned times only, no cancellations
 

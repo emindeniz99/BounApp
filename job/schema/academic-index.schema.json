@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/academic-index.schema.json",
+  "title": "Academic years",
+  "description": "File academic/index.json, made at deploy from academic.json: each academic year that has a file academic/<year>.json, oldest first, with its number of entries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "years"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "years": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "events"
+        ],
+        "properties": {
+          "year": {
+            "description": "The academic year, September to August, as in the file name: 2025-2026.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{4}$"
+          },
+          "events": {
+            "description": "Entries in academic/<year>.json.",
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}
