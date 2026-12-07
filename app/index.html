@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070B14" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Boğaziçi yemekhane menüsü, SineBU programı ve akademik takvim." />
+    <title>boun.app</title>
+    <script>
+      // Set the theme before the first paint so a dark phone never flashes white.
+      try {
+        var saved = JSON.parse(localStorage.getItem("boun.app:prefs") || "{}")
+        document.documentElement.dataset.theme =
+          saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        if (saved.lang === "en") document.documentElement.lang = "en"
+      } catch (e) {
+        document.documentElement.dataset.theme = "light"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>boun.app needs JavaScript. The classic page works without it: <a href="/">boun.app</a></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

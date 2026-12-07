@@ -2,11 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/dishes.schema.json",
   "title": "Catalog of every dish served since 2019",
-  "description": "File dishes.json, rebuilt from all day files on each run.",
+  "description": "File dishes.json, rebuilt from all day files on each run. One entry per dish under its current id; 'aliases' maps the other ids a day file may use for it.",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "dishes"
+    "dishes",
+    "aliases"
   ],
   "properties": {
     "dishes": {
@@ -46,14 +47,14 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 3000,
-            "description": "From the latest day that states it."
+            "description": "From the latest day that states it under the current id."
           },
           "ingredients": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "From the latest day that lists them."
+            "description": "From the latest day that lists them under the current id."
           },
           "allergens": {
             "type": "array",
@@ -84,17 +85,30 @@
           },
           "first_served": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Under any of its ids."
           },
           "last_served": {
             "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Under any of its ids."
           },
           "times_served": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "Days it was served, under any of its ids."
           }
         }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "description": "Other ids of a listed dish -> the id it is listed under: archive keys of dishes the new site renumbered, and second numbers the new site gives one dish. Look a day file's id up here first.",
+      "propertyNames": {
+        "$ref": "day.schema.json#/$defs/dish_id"
+      },
+      "additionalProperties": {
+        "$ref": "day.schema.json#/$defs/dish_id"
       }
     }
   }

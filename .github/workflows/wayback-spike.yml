@@ -1,0 +1,49 @@
+# One-off search for boun.app v2: which SineBU programs (2023-07 to 2026-10)
+# and breakfast menus (before 2026-10) did the Wayback Machine save? The
+# session that builds v2 cannot reach archive.org or read Actions results,
+# so the listing, and the captures it pointed at, go to the wayback-spike
+# branch. Nothing is imported.
+name: wayback spike
+
+on:
+  push:
+    branches: [claude/intelligent-clarke-pcclj7]
+    paths: [.github/workflows/wayback-spike.yml, .github/spike/wayback.py, .github/spike/wayback_fetch.py]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # push the listing to the wayback-spike branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # only the push step below gets the token
+      - name: Ask archive.org what it saved
+        run: python3 -I .github/spike/wayback.py "$RUNNER_TEMP"
+      - name: Download the captures that may hold the missing data
+        if: ${{ !cancelled() }}
+        run: python3 -I .github/spike/wayback_fetch.py "$RUNNER_TEMP"
+      - name: Save the listing to the wayback-spike branch
+        if: ${{ !cancelled() }}
+        env:
+          TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/wayback.json" || echo '{"error": "the search wrote nothing"}' > "$RUNNER_TEMP/wayback.json"
+          out="$RUNNER_TEMP/branch"
+          git worktree add --orphan -b wayback-spike "$out"
+          cp "$RUNNER_TEMP/wayback.json" "$out/wayback.json"
+          if [ -d "$RUNNER_TEMP/captures" ]; then cp -R "$RUNNER_TEMP/captures" "$out/captures"; fi
+          echo "$RUN_URL" > "$out/run.txt"
+          git -C "$out" add -A
+          git -C "$out" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore(spike): wayback listing of run $GITHUB_RUN_ID"
+          git -C "$out" push --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/wayback-spike

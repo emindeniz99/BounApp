@@ -1,5 +1,14 @@
 """dishes.json: the catalog of every dish, rebuilt from all day files on each run.
 
+One entry per dish, under its current id. The cafeteria's new site
+(2026-10) numbered every dish afresh, so a dish served since 2019 has an
+archive key ("legacy:...") as well as its new number, and the new site
+lists some dishes under two numbers. Ids that name the same dish are joined
+under the one served last; "aliases" maps each other id to it. The history
+(first and last served, times served, category) covers them all; kcal,
+ingredients and url come from the current id alone, so the job still
+fetches a new number's own page instead of reusing an old list.
+
 Allergen hints come from the ingredient names by keyword. They say what the
 list mentions ("içerebilir, listeye göre"), never that a dish is free of
 anything: a dish without an ingredient list has no hints at all.
@@ -72,23 +81,52 @@ def allergens(ingredients):
     return [key for key in ORDER if key in PATTERNS and PATTERNS[key].search(text)]
 
 
+def name_key(name):
+    """The form two spellings of one dish share: Turkish lower case, single spaces."""
+    return " ".join(lower(name).split())
+
+
+def current_ids(days):
+    """{id: the id its dish is listed under}: per name, the id served last,
+    a university number before an archive key on the same day."""
+    last = {}
+    for date in sorted(days):
+        for i, dish in days[date]["dishes"].items():
+            last[i] = (date, i.isdigit(), i, name_key(dish["name"]))
+    best = {}
+    for i, (date, number, _, key) in last.items():
+        if key not in best or (date, number, i) > last[best[key]][:3]:
+            best[key] = i
+    return {i: best[key] for i, (*_, key) in last.items()}
+
+
 def build(days, old):
     """The dishes.json document from {date: day}; name_en is kept from the old catalog."""
+    current = current_ids(days)
     seen = {}
     for date in sorted(days):
         for i, dish in days[date]["dishes"].items():
-            e = seen.setdefault(i, {"first_served": date, "times_served": 0, "categories": Counter(), "last_as": {}})
-            e["times_served"] += 1
+            c = current[i]
+            e = seen.setdefault(c, {"first_served": date, "times_served": 0, "categories": Counter(), "last_as": {}})
+            if e.get("last_served") != date:  # two of its ids on one day are one serving
+                e["times_served"] += 1
             e["last_served"] = date
-            e["name"] = dish["name"]
             e["categories"][dish["category"]] += 1
             e["last_as"][dish["category"]] = date
+            if i != c and "name" in e:
+                continue
+            e["name"] = dish["name"]
+            if i != c:
+                continue
             for key in ("kcal", "url"):
                 if key in dish:
                     e[key] = dish[key]
             if dish.get("ingredients") or ("ingredients" in dish and "ingredients" not in e):
                 e["ingredients"] = dish["ingredients"]
     old_dishes = (old or {}).get("dishes", {})
+    members = {}
+    for i, c in current.items():
+        members.setdefault(c, []).append(i)
     catalog = {}
     for i, e in seen.items():
         cats, last_as = e.pop("categories"), e.pop("last_as")
@@ -96,7 +134,9 @@ def build(days, old):
         e["category"] = max(cats, key=lambda c: (cats[c], last_as[c]))
         if e.get("ingredients"):
             e["allergens"] = allergens(e["ingredients"])
-        if "name_en" in old_dishes.get(i, {}):
-            e["name_en"] = old_dishes[i]["name_en"]
+        name_en = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
+        if name_en:
+            e["name_en"] = name_en[0]
         catalog[i] = e
-    return {"dishes": catalog}
+    aliases = {i: c for i, c in sorted(current.items()) if i != c}
+    return {"dishes": catalog, "aliases": aliases}

@@ -1,0 +1,5 @@
+# pnpm 12 stops an install while a dependency's build script waits for a
+# decision. @parcel/watcher (from Panda) ships prebuilt binaries and builds
+# from source only when none fits; Panda needs it for watch mode alone.
+allowBuilds:
+  "@parcel/watcher": false

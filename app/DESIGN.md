@@ -1,0 +1,332 @@
+---
+version: alpha
+name: boun.app
+description: Modern, refined. A calm campus helper on a phone; one deep blue card says what is served now, and white cards list the rest.
+colors:
+  primary: "{colors.accent}"
+  bg: "#F5F6FA"
+  bg-dark: "#070B14"
+  surface: "#FFFFFF"
+  surface-dark: "#0F1522"
+  surface-2: "#EDF0F6"
+  surface-2-dark: "#182033"
+  fg: "#0B1426"
+  fg-dark: "#EAF0FA"
+  muted: "#4A5568"
+  muted-dark: "#A3AFC2"
+  faint: "#8A94A6"
+  faint-dark: "#6E7A90"
+  accent: "#1346B0"
+  accent-dark: "#8DB0FF"
+  accent-soft: "#E4EBFA"
+  accent-soft-dark: "#1A2A4D"
+  on-accent: "#FFFFFF"
+  on-accent-dark: "#071022"
+  line: "#E4E8F0"
+  line-dark: "#1E2838"
+  hero: "#0F2E73"
+  hero-dark: "#13265A"
+  hero-fg: "#FFFFFF"
+  hero-muted: "#C6D2EE"
+  hero-muted-dark: "#BBC8E6"
+  hero-ok: "#5EE9B5"
+typography:
+  wordmark:
+    fontFamily: Inter
+    fontSize: 19px
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: -0.03em
+  display:
+    fontFamily: Inter
+    fontSize: 34px
+    fontWeight: 750
+    lineHeight: 1
+    letterSpacing: -0.04em
+  headline-lg:
+    fontFamily: Inter
+    fontSize: 30px
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: -0.035em
+  headline-md:
+    fontFamily: Inter
+    fontSize: 28px
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: -0.035em
+  stat:
+    fontFamily: Inter
+    fontSize: 32px
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: -0.05em
+  stat-sm:
+    fontFamily: Inter
+    fontSize: 22px
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: -0.03em
+  title-lg:
+    fontFamily: Inter
+    fontSize: 24px
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: -0.03em
+  title-md:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: 750
+    lineHeight: 1.25
+    letterSpacing: -0.025em
+  body-lg:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: -0.015em
+  body-md:
+    fontFamily: Inter
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: -0.011em
+  label-md:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: -0.011em
+  label-sm:
+    fontFamily: Inter
+    fontSize: 13px
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: -0.011em
+  caption:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 650
+    lineHeight: 1.35
+    letterSpacing: 0em
+  overline:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: 0.07em
+  badge:
+    fontFamily: Inter
+    fontSize: 11px
+    fontWeight: 750
+    lineHeight: 1.2
+    letterSpacing: 0.02em
+rounded:
+  xs: 3px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  2xl: 24px
+  sheet: 28px
+  full: 9999px
+spacing:
+  "0.5": 2px
+  "1": 4px
+  "1.5": 6px
+  "2": 8px
+  "3": 12px
+  "4": 16px
+  "5": 20px
+  "6": 24px
+  "8": 32px
+components:
+  page:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.fg}"
+  page-dark:
+    backgroundColor: "{colors.bg-dark}"
+    textColor: "{colors.fg-dark}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.xl}"
+  card-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.fg-dark}"
+  card-secondary-text:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.muted}"
+  card-secondary-text-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.muted-dark}"
+  hero:
+    backgroundColor: "{colors.hero}"
+    textColor: "{colors.hero-fg}"
+    rounded: "{rounded.2xl}"
+  hero-dark:
+    backgroundColor: "{colors.hero-dark}"
+    textColor: "{colors.hero-fg}"
+  hero-secondary-text:
+    backgroundColor: "{colors.hero}"
+    textColor: "{colors.hero-muted}"
+  hero-secondary-text-dark:
+    backgroundColor: "{colors.hero-dark}"
+    textColor: "{colors.hero-muted-dark}"
+  chip-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.full}"
+    height: 34px
+  chip-selected-dark:
+    backgroundColor: "{colors.accent-dark}"
+    textColor: "{colors.on-accent-dark}"
+  chip:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.full}"
+    height: 34px
+  chip-dark:
+    backgroundColor: "{colors.surface-2-dark}"
+    textColor: "{colors.fg-dark}"
+  badge:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
+    typography: "{typography.badge}"
+    rounded: "{rounded.sm}"
+  badge-dark:
+    backgroundColor: "{colors.accent-soft-dark}"
+    textColor: "{colors.accent-dark}"
+  hint:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.md}"
+  hint-dark:
+    backgroundColor: "{colors.surface-2-dark}"
+    textColor: "{colors.muted-dark}"
+  icon-tile:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.md}"
+    size: 38px
+  icon-tile-dark:
+    backgroundColor: "{colors.accent-soft-dark}"
+    textColor: "{colors.accent-dark}"
+  sheet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.sheet}"
+  sheet-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.fg-dark}"
+  chevron:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.faint}"
+  chevron-dark:
+    backgroundColor: "{colors.surface-dark}"
+    textColor: "{colors.faint-dark}"
+  divider:
+    backgroundColor: "{colors.line}"
+  divider-dark:
+    backgroundColor: "{colors.line-dark}"
+  open-dot:
+    backgroundColor: "{colors.hero-ok}"
+    size: 8px
+---
+
+## Overview
+
+boun.app v2, direction B+ of the design canvas ("Modern, refined"). A
+student opens it between classes and wants one answer: what is served now,
+here. The deep blue hero card gives it: the meal, its window, the time left
+and a progress bar. Everything else sits on white cards on a pale grey page,
+so the hero stays the only loud thing on the screen.
+
+The look follows the phone's light or dark setting unless the student picks
+one; the choice stays on the phone.
+
+## Colors
+
+Each colour has a light value and, where it differs, a `-dark` value. The
+app uses them as semantic tokens: code names `bg`, never a hex value.
+
+- `accent` is the single brand colour: links, the selected chip, badges and
+  icon tiles. Nothing else is blue except the hero.
+- `hero` is darker than `accent` so white text on it reads at a glance
+  (12.7:1 light, 14.5:1 dark).
+- `muted` is for secondary text; it keeps at least 6.6:1 on `surface`,
+  `surface-2` and `bg` in both modes. `faint` is for icons only (chevrons),
+  never text: 3.1:1 on white is enough for a non-text mark, not for words.
+- `hero-ok` is the "open now" dot. It is the same in both modes.
+- Two colours have no hex form, so they live only in the token module
+  (`src/design/tokens.ts`): `hero-track`, white at 18% (16% dark) behind the
+  progress bar, and `scrim`, behind the dish sheet (ink at 42%, black at 60%
+  dark).
+
+## Typography
+
+Inter, served from boun.app (variable font, Latin and Latin Extended for
+Turkish), with `cv11` (single-storey a) on. Headings use tight negative
+tracking; small labels open up. Numbers that change in place (time left,
+countdowns, times) use tabular figures.
+
+`overline` is set in capitals by the component, not in the text.
+
+## Layout
+
+A single column, 16px from the screen edges, on a 4px grid (`spacing`). The
+bottom tab bar holds four tabs: Bugün, Menü, Kampüs, Daha. Touch targets are
+at least 44px; list rows are at least 54px.
+
+On a wide screen the column stays phone-wide (480px max) and centred.
+
+## Elevation & Depth
+
+Light mode lifts cards with one soft shadow (a 1px contact shadow plus a
+16px blur, both ink at 5-6%); it lives in the token module. Dark mode drops
+shadows: the surface colours separate the layers. The dish sheet slides up
+over a scrim.
+
+## Shapes
+
+Large radii, growing with the element: badges 8px, chips and icon tiles
+12px, tiles 16px, cards 20px, the hero 24px, the sheet's top corners 28px.
+Pills (chips, the campus button, the active tab) are fully round.
+
+## Components
+
+- `hero`: the serving-now card. Overline "Şimdi" or "Sonra" with the open
+  dot, the window on the right, the meal name in `headline-lg`, the time
+  left in `display`, a 6px progress bar.
+- `card`: a white list card. Rows are buttons that open the dish sheet.
+- `icon-tile`: the 38px category icon at the start of a dish row.
+- `badge`: "Yeni" on a dish first served today.
+- `chip` / `chip-selected`: menu type (Standart, Vegan, Paket).
+- `hint`: a quiet note in a tinted box (offline, the vegan label note).
+- `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
+  ingredient chips, and three actions.
+
+## Do's and Don'ts
+
+- Do write the university's label "Vegan" as theirs: the note under the
+  chips says to check the ingredients.
+- Do show allergens as "İçerebilir (listeye göre)": they come from the
+  ingredient list by keyword, not from the kitchen.
+- Don't use colour alone for state: the selected chip also changes weight,
+  and the open dot sits next to the word "Şimdi".
+- Don't animate when the phone asks for reduced motion.
+- Don't put a hex value in a component: add a token here and in the module.
+
+## Tokens in code
+
+`src/design/tokens.ts` transcribes the front matter, and `panda.config.ts`
+builds Panda's semantic tokens from it. `src/design/tokens.test.ts` compares
+the two in both directions and checks the contrast of each text pair the
+components use.
+
+## Linter
+
+`pnpm run lint:design` runs `@google/design.md` (pinned). Accepted warnings
+(0.4.0, 2026-12-07): `contrast-ratio` on `chevron` (3.06:1) and
+`chevron-dark` (4.21:1). The linter treats every pair as text; the chevron
+is an icon, which WCAG asks 3:1 of, and `tokens.test.ts` checks it at that.
