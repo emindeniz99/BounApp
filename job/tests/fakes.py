@@ -6,6 +6,8 @@ pages: the four trimmed live pages; any other id gets a page that lists
 neither kcal nor ingredients, like most drinks and fruit. Mekik: the index
 and all 13 route pages in Turkish and English, trimmed to <main>, as served
 on 2026-12-07.
+Announcements: the sitemap of 2026-12-07 cut to the three announcements
+saved as pages.
 """
 
 import datetime
@@ -14,7 +16,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, cinema, menu, shuttle
+from job import academic, announcements, cinema, menu, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -33,6 +35,17 @@ FEEDS = {
     **{("2026-12", kind): items for kind, items in TYPES.items()},
 }
 PAGES = {i: fixture(f"dish_{i}.html") for i in ("384", "401", "420", "72")}
+ANNOUNCEMENTS = {i: fixture(f"announcement_{i}.html") for i in ("8981", "6973", "6742")}
+
+
+def announcement_sitemap(ids=tuple(ANNOUNCEMENTS)):
+    """The saved sitemap with only the <url> entries of these ids."""
+    xml = fixture("announcements_sitemap_2026-12-07.xml").decode()
+
+    def entry(m):
+        return m[0] if re.search(r"/(\d+)</loc>", m[0])[1] in ids else ""
+
+    return re.sub(r"<url>.*?</url>", entry, xml, flags=re.S).encode()
 
 
 def empty_page(dish_id):
@@ -71,4 +84,8 @@ class Site:
         if url.startswith(shuttle.INDEX + "route.php?"):
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
             return fixture(f"mekik/route_{q['id']}_{q['lang']}.html")
+        if url == announcements.SITEMAP:
+            return announcement_sitemap()
+        if url.startswith(announcements.SITE + "/tr/announcements/"):
+            return ANNOUNCEMENTS[url.rsplit("/", 1)[1]]
         raise AssertionError(f"unexpected URL {url}")

@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from job import menu, net, run
+from job import announcements, menu, net, run
 from job.files import dump
 from job.tests.fakes import NOW, Site
 
@@ -43,7 +43,7 @@ def test_first_run_writes_every_file_from_the_feeds_first_day(tmp_path):
     assert "days/2026/2026-10-26.json" in written
     assert "days/2026/2026-10-25.json" not in written  # the archive's last day
     assert {"cinema/2026-11.json", "cinema/2026-12.json", "academic.json", "academic.ics"} <= written.keys()
-    assert {"dishes.json", "status.json"} <= written.keys()
+    assert {"dishes.json", "status.json", "announcements.json"} <= written.keys()
     assert read(tmp_path, "days/2026/2026-12-08.json")["dishes"]["420"]["kcal"] == 230
 
 
@@ -54,6 +54,7 @@ def test_a_run_with_nothing_new_changes_no_byte_and_fetches_no_dish_page(tmp_pat
     go(tmp_path, site)
     second = files(tmp_path)
     assert site.dish_pages() == []
+    assert [u for u in site.calls if "/tr/announcements/" in u] == []  # known announcements are not read again
     # Only the status moves: the first run read 318 dish pages, this one none.
     assert {rel for rel in first if first[rel] != second[rel]} == {"status.json"}
     go(tmp_path)
@@ -144,6 +145,22 @@ def test_one_failing_source_costs_only_its_own_files(tmp_path):
     written = files(tmp_path)
     assert "academic.json" not in written
     assert {"days/2026/2026-12-08.json", "cinema/2026-12.json", "dishes.json", "status.json"} <= written.keys()
+
+
+def test_announcements_are_a_source_of_their_own(tmp_path):
+    status = go(tmp_path)
+    assert status["sources"]["announcements"] == {"ok": True, "url": announcements.SITEMAP, "items": 3}
+    doc = read(tmp_path, "announcements.json")
+    assert [(a["id"], a["first_seen"]) for a in doc["announcements"]] == [
+        ("8981", "2026-12-07"),
+        ("6973", "2026-12-07"),
+        ("6742", "2026-12-07"),
+    ]
+    # A broken cafeteria site fails this source only, and the file stays as it was.
+    before = files(tmp_path)["announcements.json"]
+    status = go(tmp_path, Site(broken=[announcements.SITEMAP]))
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"announcements"}
+    assert files(tmp_path)["announcements.json"] == before
 
 
 def test_status_shows_one_short_line_per_error_without_the_runner_path(tmp_path, monkeypatch, capsys):
