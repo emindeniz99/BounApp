@@ -48,7 +48,7 @@ def turkish_date(date, year=True):
 
 
 def day_link(date):
-    return f"{SITE}/beta/menu/?date={date.isoformat()}"
+    return f"{SITE}/menu/?date={date.isoformat()}"
 
 
 def meal_groups(day, meal):
@@ -68,7 +68,7 @@ def rss(days, now):
     channel = ET.SubElement(root, "channel")
     for tag, text in (
         ("title", "boun.app yemek menüsü"),
-        ("link", f"{SITE}/beta/menu/"),
+        ("link", f"{SITE}/menu/"),
         ("description", "Boğaziçi Üniversitesi yemekhanesinin öğle ve akşam menüsü: son 14 gün ve önümüzdeki 7 gün."),
         ("language", "tr"),
         ("lastBuildDate", email.utils.format_datetime(now.astimezone(datetime.UTC))),

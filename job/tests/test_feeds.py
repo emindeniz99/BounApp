@@ -54,8 +54,8 @@ def items(text):
 def test_feed_covers_the_last_14_and_next_7_days_of_istanbul_newest_first():
     data = days(*(menu_day(f"2026-11-{d:02d}") for d in range(20, 31)), *(menu_day(f"2026-12-{d:02d}") for d in range(1, 20)))
     links = [i.findtext("link") for i in items(feeds.rss(data, NOW))]
-    assert links[0] == "https://boun.app/beta/menu/?date=2026-12-15"  # 8 Dec + 7
-    assert links[-1] == "https://boun.app/beta/menu/?date=2026-11-24"  # 8 Dec - 14
+    assert links[0] == "https://boun.app/menu/?date=2026-12-15"  # 8 Dec + 7
+    assert links[-1] == "https://boun.app/menu/?date=2026-11-24"  # 8 Dec - 14
     assert len(links) == 22
 
 
