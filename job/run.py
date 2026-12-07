@@ -7,6 +7,7 @@ the 2019-2026 archive. The job writes there:
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
 - academic.json, academic.ics upcoming academic dates (academic.py)
 - shuttle.json                mekik routes and departures (shuttle.py)
+- announcements.json          cafeteria announcements (announcements.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source
 
@@ -26,7 +27,7 @@ import os
 import sys
 import time
 
-from job import academic, cinema, dishes, menu, net, shuttle
+from job import academic, announcements, cinema, dishes, menu, net, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -106,6 +107,13 @@ def run_shuttle(store, get, today):
     return len(doc["routes"])
 
 
+def run_announcements(store, get, today, sleep):
+    """A page that fails is reported, and the others are still written."""
+    doc, errors = announcements.document(get, store.read("announcements.json"), today, sleep)
+    store.write("announcements.json", doc, "announcements.schema.json")
+    return outcome(announcements.SITEMAP, len(doc["announcements"]), [failure(e) for e in errors])
+
+
 def run(data, get=None, now=None, sleep=time.sleep):
     """Write every file into data; returns the status document."""
     get = get or net.get
@@ -129,6 +137,10 @@ def run(data, get=None, now=None, sleep=time.sleep):
             sources[name] = outcome(url, step(store, get, today))
         except Exception as e:  # each source is independent
             sources[name] = outcome(url, errors=[failure(e)])
+    try:
+        sources["announcements"] = run_announcements(store, get, today, sleep)
+    except Exception as e:
+        sources["announcements"] = outcome(announcements.SITEMAP, errors=[failure(e)])
     try:
         if days is None:
             raise RuntimeError("the day files could not be read")

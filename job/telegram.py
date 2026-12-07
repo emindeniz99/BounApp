@@ -1,6 +1,7 @@
 """Post today's menu to the boun.app Telegram channel (t.me/BounApp).
 
 python -m job.telegram --data <dir> --meals lunch,dinner [--post]
+python -m job.telegram --data <dir> --announcements [--post]
 
 Reads today's day file (Istanbul date) from the data branch and posts the
 meals asked for, in the format the channel has used since 2019:
@@ -14,6 +15,14 @@ meals asked for, in the format the channel has used since 2019:
 The alternative is the vegan menu's main dish when the standard menu has
 another one. A day or meal the data does not have posts nothing, as the
 old poster did.
+
+--announcements posts, instead of the menu, each cafeteria announcement in
+announcements.json whose first_seen is today (Istanbul date), one message
+each, oldest first. Nothing records what was posted: each announcement has
+one first_seen date, so one run a day after the day's last data run (the
+data job runs at 05:31 and 10:31; the 16:45 post) posts each once. A day that run is skipped
+loses that day's announcements; a second run on the same day posts them
+again. A first data run's backlog is never posted (announcements.fresh).
 
 Without --post it prints the message and checks that the bot can post to
 the channel, and sends nothing. The token comes from the environment
@@ -31,6 +40,8 @@ import urllib.parse
 import urllib.request
 import zoneinfo
 from pathlib import Path
+
+from job.announcements import fresh
 
 CHAT = "@BounApp"
 ISTANBUL = zoneinfo.ZoneInfo("Europe/Istanbul")
@@ -62,6 +73,19 @@ def meal_text(day, meal):
 def message(day, meals):
     parts = [text for meal in meals if (text := meal_text(day, meal))]
     return "\n\n".join(parts) or None
+
+
+def announcement_text(a):
+    lines = ["DUYURU", a["title"]]
+    if a["body"]:
+        lines += ["", a["body"]]
+    return "\n".join([*lines, "", a["url"]])
+
+
+def announcements_to_post(doc, date):
+    """The announcements first seen on date (YYYY-MM-DD), oldest first, without a first run's backlog."""
+    items = (doc or {}).get("announcements", [])
+    return [a for a in reversed(items) if a["first_seen"] == date and fresh(a)]
 
 
 def call(token, method, params):
@@ -96,6 +120,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--meals", default="lunch,dinner")
+    parser.add_argument("--announcements", action="store_true", help="post today's new announcements, not the menu")
     parser.add_argument("--date", help="YYYY-MM-DD; default: today in Istanbul")
     parser.add_argument("--post", action="store_true", help="send; without it, check and print only")
     args = parser.parse_args(argv)
@@ -104,11 +129,19 @@ def main(argv=None):
     if unknown := set(meals) - set(HEADINGS):
         parser.error(f"unknown meals: {', '.join(sorted(unknown))}")
     date = args.date or datetime.datetime.now(ISTANBUL).date().isoformat()
-    path = args.data / "days" / date[:4] / f"{date}.json"
-    day = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    text = message(day, meals) if day else None
-    print(f"{date}, {', '.join(meals)}:")
-    print(text or "(nothing to post: no menu for these meals)")
+    if args.announcements:
+        path = args.data / "announcements.json"
+        doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        texts = [announcement_text(a) for a in announcements_to_post(doc, date)]
+        print(f"{date}, announcements first seen today: {len(texts)}")
+        print("\n\n".join(texts) or "(nothing to post)")
+    else:
+        path = args.data / "days" / date[:4] / f"{date}.json"
+        day = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        text = message(day, meals) if day else None
+        texts = [text] if text else []
+        print(f"{date}, {', '.join(meals)}:")
+        print(text or "(nothing to post: no menu for these meals)")
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat = os.environ.get("TELEGRAM_CHAT") or CHAT
@@ -117,11 +150,12 @@ def main(argv=None):
         return 1
     try:
         check(token, chat)
-        if text and args.post:
-            call(token, "sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": "true"})
-            print("Posted.")
-        elif text:
-            print("Dry run: not posted.")
+        for text in texts:
+            if args.post:
+                call(token, "sendMessage", {"chat_id": chat, "text": text, "disable_web_page_preview": "true"})
+                print("Posted.")
+            else:
+                print("Dry run: not posted.")
     except RuntimeError as e:
         print(e, file=sys.stderr)
         return 1

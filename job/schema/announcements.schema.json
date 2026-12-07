@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/announcements.schema.json",
+  "title": "Cafeteria announcements",
+  "description": "File announcements.json: the newest announcements of yemekhane.bogazici.edu.tr, newest first, rewritten each run. An announcement keeps what was read the first time the job saw it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "announcements"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "announcements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "title",
+          "date",
+          "body",
+          "first_seen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The site's announcement number, the last part of its URL.",
+            "pattern": "^\\d+$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "description": "The date the site gives the announcement.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "body": {
+            "type": "string",
+            "description": "The start of its text as plain lines (at most 400 characters, cut with an ellipsis); empty when it is only a picture.",
+            "maxLength": 400
+          },
+          "first_seen": {
+            "type": "string",
+            "description": "The Istanbul date the job first read it. Never changes. On the job's first run it is that day for the whole backlog, so an announcement counts as new only when its date is at most 7 days before this.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    "prices": {
+      "type": "object",
+      "description": "The id of the newest price update for each audience, where the list has one. The prices themselves are in that announcement's text.",
+      "additionalProperties": false,
+      "properties": {
+        "student": {
+          "type": "string",
+          "pattern": "^\\d+$"
+        },
+        "staff": {
+          "type": "string",
+          "pattern": "^\\d+$"
+        }
+      }
+    }
+  }
+}

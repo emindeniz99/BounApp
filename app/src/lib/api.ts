@@ -34,6 +34,10 @@ export type ShuttleRoute = {
   rings?: ShuttleRing[]
 }
 export type Shuttle = { source: string; read_on: string; routes: ShuttleRoute[] }
+/** A cafeteria announcement; first_seen is the day the data job first read it. */
+export type Announcement = { id: string; url: string; title: string; date: string; body: string; first_seen: string }
+/** announcements.json: newest first; prices names the newest price announcement per audience. */
+export type Announcements = { announcements: Announcement[]; prices?: { student?: string; staff?: string } }
 /** status.json: the last data run, and for each source whether it worked. */
 export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
 
@@ -66,6 +70,7 @@ export const catalog = () => load<Catalog>("dishes.json")
 export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")
+export const announcements = () => load<Announcements>("announcements.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]

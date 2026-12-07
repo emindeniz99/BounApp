@@ -1,11 +1,12 @@
 // Kampüs: the academic calendar with countdowns, the SineBU program by day,
-// the cafeteria hours of the student's campus, the next shuttles on their
-// route, and the university's sites.
+// the cafeteria hours of the student's campus with the price announcements,
+// the next shuttles on their route, and the university's sites.
 import { CalendarPlus } from "lucide-react"
 import { use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { API, type AcademicEvent, academic, cinema } from "../lib/api"
+import { priceLinks } from "../lib/announcements"
+import { API, type AcademicEvent, academic, announcements, cinema } from "../lib/api"
 import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
@@ -58,6 +59,10 @@ export function Campus() {
       </section>
 
       <Hours />
+
+      <Load skeleton={null}>
+        <Prices />
+      </Load>
 
       <Load skeleton={null}>
         <ShuttleSection />
@@ -272,6 +277,29 @@ function Hours() {
       <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })}>
         {t.hoursSource(dayMonthYear(HOURS_SOURCE.checked, lang))}
       </a>
+    </section>
+  )
+}
+
+/** The prices are written in announcement text (a sentence, or a table by
+ * salary band), so this links the newest price announcements rather than
+ * copying numbers out of them. */
+function Prices() {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const links = priceLinks(use(announcements()))
+  if (links.length === 0) return null
+  return (
+    <section className={section}>
+      <h2 className={h2}>{t.pricesTitle}</h2>
+      <Links
+        items={links.map(({ audience, announcement: a }) => ({
+          href: a.url,
+          title: t.priceAudiences[audience],
+          detail: t.priceAnnouncement(dayMonthYear(a.date, lang)),
+        }))}
+      />
+      <p className={caption}>{t.pricesNote}</p>
     </section>
   )
 }
