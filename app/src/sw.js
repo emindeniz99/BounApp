@@ -12,8 +12,10 @@
 // Every other request (/2019/, /api/, the old root files, other hosts) is
 // left to the browser and never cached.
 //
-// A new build installs, takes over at once (skipWaiting, clients.claim) and
-// drops the old precache, so the next page load runs the new version.
+// A new build installs, copying the hashed files it shares with the old
+// precache instead of downloading them again, takes over at once
+// (skipWaiting, clients.claim) and drops the old precache, so the next page
+// load runs the new version.
 //
 // The same file is also served as /OneSignalSDKUpdaterWorker.js, /pr-sw.js
 // and /pwabuilder-sw.js: the classic page's other workers at the scope /. A
@@ -53,20 +55,42 @@ const PAGES = new Set(
 // answers "Vary: Origin" (vite preview does) must not turn a hit into a miss.
 const MATCH = { ignoreVary: true }
 
+// Vite names the files it builds assets/<name>-<hash>.<ext>, the hash taken
+// from the content: under the same URL, the same bytes. public/ has no
+// assets/ folder (vite.config.ts checks), so nothing else matches.
+const HASHED = /\/assets\/[^/]+-[\w-]{8}\.\w+$/
+
 // The same build can install twice: the page registers this file, and on
 // boun.app OneSignal registers it again with its own query. The precache of
 // a version never changes, so the second install fetches only what is missing.
+// A new build copies the hashed files it shares with the previous build from
+// that build's precache, so an update downloads only the files that changed
+// and the unhashed ones (index.html, manifest.json, icons, photos.json),
+// which are fetched every time because their URL says nothing of their content.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL)
-      .then(async (cache) => {
-        const have = new Set((await cache.keys()).map((r) => r.url))
-        const missing = [...FILES].filter((f) => !have.has(f))
-        // "reload" skips the HTTP cache, so index.html cannot be an older one
-        await cache.addAll(missing.map((f) => new Request(f, { cache: "reload" })))
-      })
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const cache = await caches.open(SHELL)
+      const have = new Set((await cache.keys()).map((r) => r.url))
+      const missing = [...FILES].filter((f) => !have.has(f))
+      const names = await caches.keys()
+      const old = await Promise.all(names.filter((k) => k.startsWith(SHELL_PREFIX) && k !== SHELL).map((k) => caches.open(k)))
+      const fetched = []
+      await Promise.all(
+        missing.map(async (f) => {
+          if (HASHED.test(f)) {
+            for (const c of old) {
+              const hit = await c.match(f, MATCH)
+              if (hit) return cache.put(f, hit)
+            }
+          }
+          fetched.push(f)
+        }),
+      )
+      // "reload" skips the HTTP cache, so index.html cannot be an older one
+      await cache.addAll(fetched.map((f) => new Request(f, { cache: "reload" })))
+      await self.skipWaiting()
+    })(),
   )
 })
 

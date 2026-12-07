@@ -5,6 +5,7 @@ import pandacss from "@pandacss/vite"
 import react from "@vitejs/plugin-react"
 import type { Plugin, Rolldown } from "vite"
 import { defineConfig } from "vitest/config"
+import { PRECACHED_FONTS, fontSubset, leftOutFont } from "./src/fonts.ts"
 import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
 import { TAB_PATHS } from "./src/routes.ts"
@@ -74,8 +75,9 @@ const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.
 // makes or copies from public/ (the lazy-loaded tabs' chunks included, so
 // each tab opens offline), except the tab copies of index.html (the worker
 // serves index.html for every page), /beta/, the worker itself, og.png,
-// which only link previews read, and the dish photos, which the worker
-// keeps one by one as they are seen.
+// which only link previews read, the dish photos, which the worker
+// keeps one by one as they are seen, and the Inter subsets a Turkish or an
+// English page never loads (src/fonts.ts).
 // Its version is a hash of those files, so any change installs a new worker.
 function serviceWorker(): Plugin {
   let root = ""
@@ -91,15 +93,20 @@ function serviceWorker(): Plugin {
     generateBundle(_, bundle) {
       const files = new Map<string, string | Uint8Array>()
       for (const [name, out] of Object.entries(bundle)) {
-        if (name.endsWith(".map") || name.startsWith("beta/") || (name.endsWith(".html") && name !== "index.html")) continue
+        if (name.endsWith(".map") || name.startsWith("beta/") || (name.endsWith(".html") && name !== "index.html") || leftOutFont(name)) continue
         files.set(name, out.type === "chunk" ? out.code : out.source)
       }
       for (const name of readdirSync(publicDir, { recursive: true, encoding: "utf8" })) {
         const path = join(publicDir, name)
+        // the worker takes every assets/ URL for a content-hashed one (sw.js)
+        if (name.startsWith("assets/")) throw new Error(`public/${name}: public/assets/ would be taken for Vite's hashed files`)
         if (name.startsWith("photos/") && name.endsWith(".webp")) continue // cached one by one as seen (sw.js)
         if (statSync(path).isFile() && name !== "og.png") files.set(name, readFileSync(path))
       }
       const names = [...files.keys()].sort()
+      for (const subset of PRECACHED_FONTS) {
+        if (!names.some((name) => fontSubset(name) === subset)) throw new Error(`no Inter ${subset} file to precache: did @fontsource-variable/inter rename its files?`)
+      }
       const hash = createHash("sha256")
       for (const name of names) hash.update(name).update(files.get(name)!)
       const build = { version: hash.digest("hex").slice(0, 12), files: names, pages: TAB_PATHS }
