@@ -1016,6 +1016,19 @@
 					"akssalata"
 				]
 
+				// Empty the cards; with a message, show it in place of the menu
+				function kartlariBosalt(mesaj) {
+					yemekAlanlari.forEach(function(alan) {
+						document.getElementById(alan).textContent = ""
+					})
+					document.getElementById("ozlu-1").textContent = "Afiyet Olsun"
+					document.getElementById("ozlu-2").textContent = "Afiyet Olsun"
+					if (mesaj) {
+						document.getElementById("oglecorba").textContent = mesaj
+						document.getElementById("akscorba").textContent = mesaj
+					}
+				}
+
 				function isle(date) {
 					db.collection("YemekOcak")
 						.doc(date)
@@ -1023,16 +1036,11 @@
 						.then(function(doc) {
 							// Tapping fast: only the last chosen day may fill the cards
 							if (date != gunAnahtari(gosterilen)) return
-							yemekAlanlari.forEach(function(alan) {
-								document.getElementById(alan).textContent = ""
-							})
 							if (!doc.exists) {
-								document.getElementById("oglecorba").textContent =
-									"Menü yok"
-								document.getElementById("akscorba").textContent =
-									"Menü yok"
+								kartlariBosalt("Menü yok")
 								return
 							}
+							kartlariBosalt()
 							for (i in doc.data()) {
 								// if(i=="akssalata" || i=="oglesalata"){
 								document.getElementById(i).innerHTML = ""
@@ -1077,6 +1085,11 @@
 							// if(doc.data()["ozlu-1"]=="1"){document.getElementById("ozlu-1").style.display="none";
 							// document.getElementById("ozlu-2").style.display="none";}
 							// ozlu
+						}, function() {
+							// Offline: the date label has moved, so the old menu must go
+							if (date == gunAnahtari(gosterilen)) {
+								kartlariBosalt("Menü yüklenemedi")
+							}
 						})
 				}
 				isle(date)
@@ -1138,16 +1151,18 @@
 					gunGit(-1)
 				}
 
-				// The installed app stays open for days; back on screen after
-				// midnight, it would still show yesterday's menu and votes
-				document.addEventListener("visibilitychange", function() {
+				// The installed app stays open for days; on screen after midnight,
+				// it would still show yesterday's menu and count votes for it
+				function yeniGunMu() {
 					if (
 						document.visibilityState == "visible" &&
 						gunAnahtari(new Date()) != originaldate
 					) {
 						location.reload()
 					}
-				})
+				}
+				document.addEventListener("visibilitychange", yeniGunMu)
+				setInterval(yeniGunMu, 60000)
 
 				function oygizle() {
 					document.getElementById("olumlu").style.visibility =
