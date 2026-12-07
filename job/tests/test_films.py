@@ -290,3 +290,239 @@ def test_one_film_tmdb_cannot_answer_is_reported_and_the_others_still_get_theirs
     assert "tmdb" not in doc["films"]["GÜNEŞİN ALTINDA YENİ BİR ŞEY YOK"]
     assert doc["films"]["KEFARET / ATONEMENT"]["tmdb"]["id"] == 1484085
     assert TOKEN not in " ".join(errors)
+
+
+# The archive (2019-2024): titles with no credits. ARCHIVE is Wikidata's real
+# answer of 2026-12-07 to archive_query for the titles below.
+ARCHIVE = json.loads(fixture("wikidata_archive_2026-12-07.json"))
+FOUND = films.archive_candidates(ARCHIVE)
+
+
+class ArchiveNet(Net):
+    """Wikidata answers every archive query with ARCHIVE (the batches' rows are all in it)."""
+
+    def __init__(self, answer=ARCHIVE, fail=(), flaky=0):
+        super().__init__(answer, fail)
+        self.flaky = flaky  # this many SPARQL requests fail before the others answer
+
+    def __call__(self, url, form=None, headers=None):
+        if url == films.SPARQL and self.flaky:
+            self.flaky -= 1
+            self.calls.append((url, headers, form))
+            raise OSError("HTTP Error 502: Bad Gateway")
+        return super().__call__(url, form, headers)
+
+
+def archive_match(title, year, minutes=()):
+    return films.archive_match(title, year, list(minutes), FOUND)
+
+
+def test_an_archive_title_loses_what_the_program_adds_and_splits_at_any_slash():
+    assert films.parts("BAŞKA ÇARŞAMBA - LA BELLE ÉPOQUE / YENİ BAŞTAN") == ["LA BELLE ÉPOQUE", "YENİ BAŞTAN"]
+    assert films.parts("YUVA Seans Sonrası Yönetmen Katılımlı Söyleşi") == ["YUVA"]
+    assert films.parts("FINAL CUT/KESTİK") == ["FINAL CUT", "KESTİK"]
+    assert films.parts("8 1/2") == ["8 1/2"]  # Fellini's, not two titles
+
+
+def test_names_compare_without_case_accents_articles_or_wikidatas_qualifier():
+    assert films.key("Balina (film, 2022)") == films.key("BALİNA")
+    assert films.key("The Killing of Two Lovers") == films.key("KILLING OF TWO LOVERS")
+    assert films.key("L’immensità") == films.key("L’IMMENSITA")
+    assert films.key("An") == "an"  # a title that is only an article keeps it
+    # Wikidata's search needs the apostrophe and reads İ as i.
+    assert films.search_text("JACOB’S LADDER") == "jacob's ladder"
+    assert films.search_text("TİTANE") == "titane" and films.search_text("KAÇIŞ") == "kacis"
+
+
+def test_the_sparql_prefilter_folds_accented_consonants_as_key_does():
+    # Wikidata's labels keep their accents; key() drops them. The query maps
+    # each accented consonant to its letter so a Czech "ř" still fits "R".
+    accented = films._accented()
+    assert "ř" in accented["r"] and "ł" not in accented.get("l", "")  # ł has no decomposition, key() keeps it
+    assert films.skeleton("THE WHALE") == "whl" and films.skeleton("Balina (film, 2022)") == "bl"
+    assert 'mwapi:srsearch ?search' in films.archive_query(["kacis"])
+
+
+def test_a_title_another_film_also_had_takes_the_one_the_runtime_confirms():
+    # "EMA": Larraín's Ema (2019, 102 min) and Kõusaar's Estonian "Ema" (2016, 89 min).
+    entry, why = archive_match("EMA", 2019, [102])
+    assert why is None
+    assert entry == {
+        "id": "Q56276462",
+        "match": "title+year+runtime",
+        "year": 2019,
+        "directors": ["Pablo Larraín"],
+        "imdb": "tt8800266",
+        "tmdb": 540709,
+        "letterboxd": "ema",
+    }
+    # The same film in a series screening the program gives no runtime for: both fit.
+    entry, why = archive_match("BAŞKA ÇARŞAMBA - EMA", 2019)
+    assert entry is None and why == "2 Wikidata films of 2016-2020 have this title: Q26912964, Q56276462"
+
+
+def test_a_name_in_an_unrelated_language_is_not_the_films_name():
+    # Sorogoyen's "Madre" is "Ema" in Estonian and Neil Jordan's "Greta" is
+    # "Stalker" in Danish; SineBU would not call either film that.
+    madre = next(f for f in FOUND["ema"] if f["id"] == "Q71307273")
+    assert not any(films.plausible(k, lang, madre) for k, lang, name in madre["names"] if name == "Ema")
+    greta = next(f for f in FOUND["stalker"] if f["id"] == "Q55392278")
+    assert not any(films.plausible(k, lang, greta) for k, lang, _ in greta["names"])
+    entry, why = archive_match("STALKER", 2019, [98])  # Greta's runtime
+    assert entry is None and "Q55392278" not in why
+
+
+def test_both_titles_naming_one_film_match_through_a_qualified_turkish_label():
+    entry, why = archive_match("CLOSE / YAKIN", 2023, [105])
+    assert why is None and entry["id"] == "Q107920304" and entry["match"] == "titles+year+runtime"
+
+
+def test_halves_naming_two_films_match_only_when_the_runtime_rules_one_out():
+    # "SYSTEM CRASHER" is Fingscheidt's 2019 film; "OYUNBOZAN" alone is a
+    # Turkish film of 2000 (105 min). The program's 118 minutes rule that out.
+    entry, why = archive_match("SYSTEM CRASHER / OYUNBOZAN", 2019, [118])
+    assert why is None and entry["id"] == "Q56296349" and entry["match"] == "title+year+runtime"
+    # Without a runtime the older film could be meant: no match.
+    entry, why = archive_match("SYSTEM CRASHER / OYUNBOZAN", 2019)
+    assert entry is None and why.startswith("films of other or unknown years have this title too")
+
+
+def test_halves_naming_two_recent_films_leave_the_title_unmatched():
+    def lit(value):
+        return {"type": "literal", "value": value}
+
+    def film(item, name, year):
+        return {
+            "s": lit(films.search_text(name)),
+            "item": {"type": "uri", "value": f"http://www.wikidata.org/entity/{item}"},
+            "names": lit(f"label@en|{name}"),
+            "years": lit(str(year)),
+            "imdbId": lit("tt0000001"),
+        }
+
+    found = films.archive_candidates({"results": {"bindings": [film("Q1", "Dawn", 2018), film("Q2", "Şafak", 2019)]}})
+    entry, why = films.archive_match("DAWN / ŞAFAK", 2019, [], found)
+    assert entry is None and why == "2 Wikidata films of 2016-2020 have this title: Q1, Q2"
+
+
+def test_a_remake_is_not_taken_for_a_classic_without_a_runtime_to_tell_them_apart():
+    # The 2019 remake is the only Jacob's Ladder of 2017-2021, but the series
+    # also shows classics, and Lyne's 1990 film has the same title.
+    entry, why = archive_match("BAŞKA ÇARŞAMBA - JACOB'S LADDER", 2020)
+    assert entry is None and why.startswith("films of other or unknown years")
+    # With the original's 108 minutes the remake (89) is ruled out, and the original is too old to take.
+    entry, why = archive_match("BAŞKA ÇARŞAMBA - JACOB'S LADDER", 2020, [108])
+    assert entry is None and why == "the Wikidata films with this title are from 1990, an unknown year"
+    # The same holds for Kusturica's Underground (1995) and Dupuis's (2020).
+    entry, why = archive_match("BAŞKA ÇARŞAMBA - UNDERGROUND", 2022)
+    assert entry is None and why.startswith("films of other or unknown years")
+
+
+def test_an_older_film_without_a_runtime_blocks_a_recent_one_whose_runtime_is_off():
+    # Flee (2021) is 83 minutes on Wikidata, the program says 89; a 2016 film is also "Kaçış".
+    entry, why = archive_match("KAÇIŞ", 2022, [89])
+    assert entry is None and why.startswith("films of other or unknown years")
+
+
+def test_a_bare_wikidata_item_with_no_id_to_check_it_by_is_not_taken():
+    entry, why = archive_match("YARAMAZ ÇOCUKLAR", 2022)
+    assert entry is None and why == "the one Wikidata film that fits (Q118212784) has no IMDb or TMDB id to check it by"
+
+
+def test_titles_of_two_letters_are_not_searched():
+    assert archive_match("PABLO LARRAIN: NO", 2019, [118]) == (None, "the title is too short to search for")
+
+
+def test_archive_titles_take_the_first_screenings_year_and_every_runtime():
+    docs = [
+        {"origin": "archive:cati", "screenings": [{"date": "2019-10-19", "title": "CLIMAX", "minutes": 97}]},
+        {"origin": "archive:cati", "screenings": [{"date": "2019-10-26", "title": "CLIMAX", "minutes": 95}]},
+        {"origin": "archive:cati", "screenings": [{"date": "2020-01-02", "title": "CLIMAX", "minutes": 97}]},
+        {"origin": "sinebu", "screenings": [{"date": "2026-12-01", "title": "AKIRA"}]},
+    ]
+    assert films.archive_titles(docs) == {"CLIMAX": {"year": 2019, "minutes": [95, 97]}}
+
+
+ARCHIVE_TITLES = {
+    "EMA": {"year": 2019, "minutes": [102]},
+    "CLOSE / YAKIN": {"year": 2023, "minutes": [105]},
+    "KAÇIŞ": {"year": 2022, "minutes": [89]},
+    "STALKER": {"year": 2019, "minutes": [162]},
+    "BAŞKA ÇARŞAMBA - UNDERGROUND": {"year": 2022, "minutes": []},
+    "AN": {"year": 2024, "minutes": []},
+}
+
+
+def test_archive_films_are_searched_in_batches_and_unmatched_ones_asked_again_after_90_days(credits):
+    net = ArchiveNet()
+    doc, errors = films.update(net, None, [], credits, TODAY, archive=ARCHIVE_TITLES)
+    assert errors == []
+    check(doc)
+    assert {t: e.get("wikidata", {}).get("id") for t, e in doc["films"].items()} == {
+        "AN": None,
+        "BAŞKA ÇARŞAMBA - UNDERGROUND": None,
+        "CLOSE / YAKIN": "Q107920304",
+        "EMA": "Q56276462",
+        "KAÇIŞ": None,
+        "STALKER": None,
+    }
+    # Six search texts ("an" is not searched): one query.
+    queries = [form["query"] for url, _, form in net.calls if url == films.SPARQL]
+    assert len(queries) == 1 and '("yakin" "k")' in queries[0]
+    assert net.calls[0][1]["User-Agent"] == films.USER_AGENT
+
+    quiet = Net(fail=("https://",))
+    later = TODAY + datetime.timedelta(days=89)
+    assert films.update(quiet, doc, [], credits, later, archive=ARCHIVE_TITLES) == (doc, [])
+    net = ArchiveNet()
+    films.update(net, doc, [], credits, TODAY + datetime.timedelta(days=90), archive=ARCHIVE_TITLES)
+    (query,) = [form["query"] for url, _, form in net.calls if url == films.SPARQL]
+    assert '"kacis"' in query and '"yakin"' not in query  # only the unmatched are asked
+
+
+def test_more_titles_than_a_batch_take_one_query_per_batch(credits, monkeypatch):
+    monkeypatch.setattr(films, "BATCH", 2)
+    net = ArchiveNet()
+    films.update(net, None, [], credits, TODAY, archive=ARCHIVE_TITLES)
+    assert len(net.asked(films.SPARQL)) == 3  # 6 search texts, 2 per query
+
+
+def test_wikidata_failing_twice_stops_the_archive_lookup_until_the_next_run(credits, monkeypatch):
+    monkeypatch.setattr(films, "BATCH", 2)
+    net = ArchiveNet(flaky=1)  # one 502 is asked again
+    doc, errors = films.update(net, None, [], credits, TODAY, archive=ARCHIVE_TITLES)
+    assert errors == [] and len(net.asked(films.SPARQL)) == 4
+    net = ArchiveNet(fail=(films.SPARQL,))
+    doc, errors = films.update(net, None, [], credits, TODAY, archive=ARCHIVE_TITLES)
+    assert errors == ["Wikidata (archive): OSError: connection refused: https://query.wikidata.org/sparql"]
+    assert len(net.asked(films.SPARQL)) == 2  # the first batch twice, then no more
+    assert set(doc["films"]) == {"AN"}  # not searched at all, so nothing waited on Wikidata
+
+
+def test_a_title_in_the_program_is_left_to_sinebus_credits(credits):
+    net = ArchiveNet()
+    archive = {"AKIRA": {"year": 2019, "minutes": [124]}}
+    films.update(net, None, [], credits, TODAY, archive=archive)
+    assert len(net.asked(films.SPARQL)) == 1
+    net = Net()
+    doc, _ = films.update(net, None, ["AKIRA"], credits, TODAY, archive=archive)
+    assert doc["films"]["AKIRA"]["wikidata"]["match"] == "title+director+year"
+    assert "mwapi" not in net.calls[0][2]["query"]
+
+
+def test_an_archive_film_gets_tmdb_facts_by_wikidatas_id_and_never_by_a_search(credits):
+    # Larraín's Ema, with Wikidata's TMDB id pointed at the TMDB fixture film;
+    # the other films lose theirs, as the fixtures have no TMDB page for them.
+    answer = copy.deepcopy(ARCHIVE)
+    for b in answer["results"]["bindings"]:
+        if b["item"]["value"].endswith("/Q56276462"):
+            b["tmdbId"]["value"] = "1484085"
+        else:
+            b.pop("tmdbId", None)
+    net = ArchiveNet(answer)
+    doc, errors = films.update(net, None, [], credits, TODAY, TOKEN, ARCHIVE_TITLES)
+    assert errors == []
+    check(doc)
+    assert doc["films"]["EMA"]["tmdb"]["match"] == "wikidata" and doc["films"]["EMA"]["tmdb"]["id"] == 1484085
+    assert all("tmdb" not in e for t, e in doc["films"].items() if t != "EMA")  # unmatched: no TMDB at all
+    assert net.asked(films.TMDB_API + "/search") == []

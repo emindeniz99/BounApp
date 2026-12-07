@@ -125,9 +125,12 @@ def run_films(store, get, today):
         for s in (store.read(f"cinema/{month:%Y-%m}.json") or {}).get("screenings", []):
             if s["title"] not in shown:
                 shown.append(s["title"])
-    doc, errors = films.update(get, store.read("films.json"), shown, films.fetch_credits(get), today, films.token())
+    archive = films.archive_titles(store.read(f"cinema/{p.name}") for p in sorted(store.root.glob("cinema/*.json")))
+    credits = films.fetch_credits(get)
+    doc, errors = films.update(get, store.read("films.json"), shown, credits, today, films.token(), archive)
     store.write("films.json", doc, "films.schema.json")
     matched = sum("wikidata" in doc["films"][t] for t in shown)
+    print(f"films: {sum('wikidata' in doc['films'].get(t, {}) for t in archive)} of {len(archive)} archive titles matched")
     return outcome(films.SPARQL, matched, errors)
 
 

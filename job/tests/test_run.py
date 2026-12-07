@@ -204,6 +204,24 @@ def test_films_cover_the_months_the_app_shows_and_a_broken_lookup_costs_only_fil
     assert files(tmp_path)["films.json"] == before
 
 
+def test_an_archive_film_is_matched_once_and_its_cinema_file_left_as_it_was(tmp_path):
+    archive = {
+        "month": "2019-12",
+        "origin": "archive:cati",
+        "screenings": [{"date": "2019-12-27", "time": "16:15", "title": "EMA", "minutes": 102}],
+    }
+    put(tmp_path, "cinema/2019-12.json", archive)
+    before = files(tmp_path)["cinema/2019-12.json"]
+    status = go(tmp_path)
+    assert status["sources"]["films"]["ok"]
+    assert status["sources"]["films"]["items"] == 5  # counts the program's films, as before
+    assert read(tmp_path, "films.json")["films"]["EMA"]["wikidata"]["id"] == "Q56276462"
+    assert files(tmp_path)["cinema/2019-12.json"] == before
+    site = Site()
+    go(tmp_path, site)
+    assert films.SPARQL not in site.calls  # matched, and the program's films checked today: Wikidata is not asked
+
+
 def test_menu_failure_still_writes_cinema_and_academic_and_reports_it(tmp_path):
     status = go(tmp_path, Site(broken=[menu.CALENDAR_URL]))
     assert status["sources"]["menu"]["ok"] is False

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/films.schema.json",
   "title": "Facts and links for each SineBU film",
-  "description": "File films.json, written by job/films.py. Keyed by the title exactly as the cinema files write it. Each film is looked up once; a film no source could match keeps the reason.",
+  "description": "File films.json, written by job/films.py. Keyed by the title exactly as the cinema files write it. Each film is looked up once; a film no source could match keeps the reason. Films of the archived cinema files (2019-2024) have no sinebu credits and are matched by title only when nothing else can be meant.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -67,7 +67,7 @@
         },
         "checked": {
           "$ref": "#/$defs/date",
-          "description": "When Wikidata was last asked."
+          "description": "When Wikidata was last asked: again after 7 days for a film of the program, 90 for an archive film."
         },
         "unmatched": {
           "type": "string",
@@ -88,7 +88,7 @@
             },
             "match": {
               "type": "string",
-              "description": "What agreed with SineBU's credits: title+director, title+director+year."
+              "description": "What agreed with SineBU's credits: title+director, title+director+year. For an archive film, what agreed with the program: titles (both parts of a TÜRKÇE / ORIGINAL title) or title, +year (from up to 3 years before the first screening), +runtime (within 3 minutes)."
             },
             "year": {
               "$ref": "#/$defs/year",

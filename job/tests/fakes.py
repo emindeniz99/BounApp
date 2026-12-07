@@ -75,6 +75,8 @@ class Site:
         if any(url.startswith(prefix) for prefix in self.broken):
             raise OSError(f"connection refused: {url}")
         if form is not None:
+            if url == films.SPARQL and "mwapi" in form["query"]:  # archive titles, searched by name
+                return fixture("wikidata_archive_2026-12-07.json")
             if url == films.SPARQL:
                 return fixture("wikidata_films_2026-12-07.json")
             if url != iett.TIMES:
