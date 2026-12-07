@@ -1,7 +1,8 @@
 # The boun.app v2 data job (job/run.py): reads the cafeteria menus, SineBU's
-# program, the academic calendar and the mekik timetable, and commits JSON
-# files to the data branch. A source that fails, a menu with zero days or a
-# file that breaks its schema fails the run, and GitHub emails the owner.
+# program, the academic calendar, the mekik timetable and İETT's 59RK and
+# 59HS timetables, and commits JSON files to the data branch. A source that
+# fails, a menu with zero days or a file that breaks its schema fails the
+# run, and GitHub emails the owner.
 # What did succeed is committed first. A source that has failed three runs in
 # a row, or a menu with no day in the coming week, also gets one open issue
 # labelled data-health (job/health.py), closed when the source recovers.

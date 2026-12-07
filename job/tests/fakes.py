@@ -6,6 +6,8 @@ pages: the four trimmed live pages; any other id gets a page that lists
 neither kcal nor ingredients, like most drinks and fruit. Mekik: the index
 and all 13 route pages in Turkish and English, trimmed to <main>, as served
 on 2026-12-07.
+İETT: 59RK's and 59HS's route pages (trimmed to the hidden inputs and the
+notes), timetables and notices as served on 2026-12-07 around 19:00.
 Announcements: the sitemap of 2026-12-07 cut to the three announcements
 saved as pages. Events: the four event lists as served on 2026-12-07 for the
 job's window (2025-12-07 to 2027-06-05).
@@ -17,7 +19,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, announcements, cinema, events, menu, shuttle
+from job import academic, announcements, cinema, events, iett, menu, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -65,10 +67,14 @@ class Site:
     def dish_pages(self):
         return [u for u in self.calls if u.startswith(menu.DISH_PAGES + "/")]
 
-    def __call__(self, url):
+    def __call__(self, url, form=None):
         self.calls.append(url)
         if any(url.startswith(prefix) for prefix in self.broken):
             raise OSError(f"connection refused: {url}")
+        if form is not None:
+            if url != iett.TIMES:
+                raise AssertionError(f"unexpected POST to {url}")
+            return fixture(f"iett/times_{form['hCode']}.html")
         if url.startswith(menu.CALENDAR_URL + "?"):
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query, keep_blank_values=True))
             return json.dumps(self.feeds.get((q["date"][:7], q["type"]), [])).encode()
@@ -90,6 +96,10 @@ class Site:
             lang = url.split("/")[3]
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
             return json.dumps(EVENTS[f"{lang}-{q['type']}"]).encode()
+        if url.startswith(iett.SITE + "/RouteDetail?"):
+            return fixture(f"iett/route_{url.rsplit('=', 1)[1]}.html")
+        if url.startswith(iett.SITE + "/tr/RouteStation/GetLineStatus?"):
+            return fixture(f"iett/status_{url.rsplit('=', 1)[1]}.json")
         if url == announcements.SITEMAP:
             return announcement_sitemap()
         if url.startswith(announcements.SITE + "/tr/announcements/"):

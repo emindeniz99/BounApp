@@ -34,6 +34,19 @@ export type ShuttleRoute = {
   rings?: ShuttleRing[]
 }
 export type Shuttle = { source: string; read_on: string; routes: ShuttleRoute[] }
+/** iett.json: İETT lines 59RK and 59HS, planned departures from each end by day type, in İETT's
+ * capitals; Istanbul time. A notice carries the day the data job last saw it. */
+export type IettDeparture = { time: string; mark?: string }
+export type IettDirection = { from: string; departures: Record<"weekday" | "saturday" | "sunday", IettDeparture[]> }
+export type IettLine = {
+  code: string
+  url: string
+  terminals: string[]
+  directions: IettDirection[]
+  marks?: Record<string, string>
+  notices: { text: string; seen_on: string }[]
+}
+export type Iett = { source: string; read_on: string; lines: IettLine[] }
 /** A cafeteria announcement; first_seen is the day the data job first read it. */
 export type Announcement = { id: string; url: string; title: string; date: string; body: string; first_seen: string }
 /** announcements.json: newest first; prices names the newest price announcement per audience. */
@@ -76,6 +89,7 @@ export const catalog = () => load<Catalog>("dishes.json")
 export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")
+export const iett = () => load<Iett>("iett.json")
 export const announcements = () => load<Announcements>("announcements.json")
 export const events = () => load<Events>("events.json")
 

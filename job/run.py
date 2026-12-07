@@ -7,6 +7,7 @@ the 2019-2026 archive. The job writes there:
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
 - academic.json, academic.ics upcoming academic dates (academic.py)
 - shuttle.json                mekik routes and departures (shuttle.py)
+- iett.json                   İETT 59RK and 59HS planned departures (iett.py)
 - events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
@@ -31,7 +32,7 @@ import os
 import sys
 import time
 
-from job import academic, announcements, cinema, dishes, events, menu, net, shuttle
+from job import academic, announcements, cinema, dishes, events, iett, menu, net, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -135,6 +136,16 @@ def run_events(store, get, today):
     return len(doc["events"])
 
 
+def run_iett(store, get, today):
+    """A failing notice request is reported, and the timetables are still written."""
+    existing = store.read("iett.json")
+    lines, errors = iett.fetch(get, existing, today)
+    doc = iett.document(lines, existing, today)
+    store.write("iett.json", doc, "iett.schema.json")
+    count = sum(len(ds) for line in lines for d in line["directions"] for ds in d["departures"].values())
+    return outcome(iett.TIMES, count, [failure(e) for e in errors])
+
+
 def run_announcements(store, get, today, sleep):
     """A page that fails is reported, and the others are still written."""
     doc, errors = announcements.document(get, store.read("announcements.json"), today, sleep)
@@ -166,6 +177,10 @@ def run(data, get=None, now=None, sleep=time.sleep):
             sources[name] = outcome(url, step(store, get, today))
         except Exception as e:  # each source is independent
             sources[name] = outcome(url, errors=[failure(e)])
+    try:
+        sources["iett"] = run_iett(store, get, today)
+    except Exception as e:
+        sources["iett"] = outcome(iett.TIMES, errors=[failure(e)])
     try:
         sources["announcements"] = run_announcements(store, get, today, sleep)
     except Exception as e:

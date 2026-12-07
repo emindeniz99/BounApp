@@ -28,12 +28,12 @@ def get_with(**pages):
     """The fake site, with some route pages replaced: get_with(r5_tr="<html>...")."""
     site = Site()
 
-    def get(url):
+    def get(url, form=None):
         if url.startswith(shuttle.INDEX + "route.php?"):
             q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
             if (key := f"r{q['id']}_{q['lang']}") in pages:
                 return pages[key].encode("utf-8")
-        return site(url)
+        return site(url, form)
 
     return get
 
