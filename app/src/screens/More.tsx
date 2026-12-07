@@ -1,8 +1,9 @@
 // Daha: favorite dishes and when each comes back, the settings in full,
-// whether the data is fresh, and boun.app's other pages.
+// adding the app to the home screen, whether the data is fresh, boun.app's
+// other pages, and who makes it (the classic page's contact and thanks).
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { ChevronRight, CircleAlert, CircleCheck, Heart, HeartOff, X } from "lucide-react"
+import { ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
 import { use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -10,6 +11,7 @@ import { all, catalog, entryOf, status } from "../lib/api"
 import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
 import { favoriteDishes } from "../lib/favorites"
 import { CAMPUSES, hhmm } from "../lib/hours"
+import { install, platform, standalone, useCanInstall } from "../lib/install"
 import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
@@ -22,6 +24,7 @@ const section = css({ display: "flex", flexDirection: "column", gap: "3" })
 const h2 = css({ textStyle: "title-md" })
 const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
 const caption = css({ textStyle: "caption", color: "muted" })
+const PLAY = "https://play.google.com/store/apps/details?id=com.boun.app"
 
 export function More() {
   const t = useStrings()
@@ -46,6 +49,8 @@ export function More() {
 
       <Settings />
 
+      <Install />
+
       <section className={section}>
         <h2 className={h2}>{t.statusTitle}</h2>
         <Load skeleton={<Skeleton height="240px" />}>
@@ -65,7 +70,58 @@ export function More() {
           ]}
         />
       </section>
+
+      <section className={section}>
+        <h2 className={h2}>{t.aboutTitle}</h2>
+        <p className={css({ textStyle: "body-md" })}>{t.aboutText}</p>
+        <Links
+          items={[
+            { href: "mailto:emin@boun.app", title: t.links.email, detail: "emin@boun.app" },
+            { href: "https://www.linkedin.com/in/emindeniz99/", title: t.links.linkedin, detail: "linkedin.com/in/emindeniz99" },
+          ]}
+        />
+        <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "2", textStyle: "body-md" })}`}>
+          <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.thanksTitle}</h3>
+          <p>{t.thanksFeedback}</p>
+          <p>{t.thanksSupport}</p>
+          <p className={css({ textStyle: "label-md", color: "muted" })}>Emin Deniz</p>
+        </div>
+      </section>
     </div>
+  )
+}
+
+/** Hidden once boun.app runs from the home screen. */
+function Install() {
+  const t = useStrings()
+  const canInstall = useCanInstall()
+  if (standalone()) return null
+  const os = platform(navigator.userAgent, navigator.maxTouchPoints)
+
+  return (
+    <section className={section}>
+      <h2 className={h2}>{t.installTitle}</h2>
+      <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "3" })}`}>
+        <p className={css({ textStyle: "body-md" })}>{t.installText}</p>
+        {os === "ios" && (
+          <p className={css({ display: "flex", alignItems: "flex-start", gap: "2", textStyle: "body-md", fontWeight: "600" })}>
+            <Share size={18} aria-hidden className={css({ flexShrink: "0", mt: "0.5", color: "accent" })} />
+            {t.installIos}
+          </p>
+        )}
+        {canInstall && (
+          <button
+            type="button"
+            onClick={() => void install()}
+            className={css({ display: "flex", alignItems: "center", gap: "2", alignSelf: "flex-start", minHeight: "44px", px: "5", rounded: "full", bg: "accent", color: "on-accent", textStyle: "label-md", fontWeight: "700" })}
+          >
+            <Download size={17} aria-hidden />
+            {t.installButton}
+          </button>
+        )}
+      </div>
+      {os !== "ios" && <Links items={[{ href: PLAY, title: t.links.play, detail: "Google Play · com.boun.app" }]} />}
+    </section>
   )
 }
 
