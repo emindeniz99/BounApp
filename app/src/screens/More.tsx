@@ -59,7 +59,7 @@ export function More() {
           items={[
             { href: "/", title: t.links.classic, detail: "boun.app" },
             { href: "/2019/", title: t.links.page2019, detail: "boun.app/2019" },
-            { href: "https://github.com/emindeniz99/BounApp/tree/master/job/schema", title: t.links.api, detail: `boun.app/api/v2 · ${t.links.apiDetail}` },
+            { href: "/api/", title: t.links.api, detail: `boun.app/api · ${t.links.apiDetail}` },
             { href: "https://t.me/BounApp", title: t.links.telegram, detail: "t.me/BounApp" },
             { href: "https://github.com/emindeniz99/BounApp", title: t.links.github, detail: `github.com/emindeniz99/BounApp · ${t.links.githubDetail}` },
           ]}
