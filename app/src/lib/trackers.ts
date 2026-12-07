@@ -1,4 +1,4 @@
-// Sentry (script errors) and Hotjar (its survey), with the classic page's
+// Sentry (script errors) and Hotjar (its survey is hidden: index.css), with the classic page's
 // IDs, so the app reports to the same projects as that page did.
 // Both load after the page has, from their own hosts: the service worker
 // leaves other hosts to the browser, so offline they simply fail to load.
