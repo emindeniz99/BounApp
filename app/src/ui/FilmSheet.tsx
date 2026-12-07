@@ -4,18 +4,22 @@
 // beside the title, and links out. The sheet opens at once with what the
 // program says and fills in when films.json arrives. The archive (Kampüs,
 // ?view=sinebu) opens it for a film of any year, with every spelling of its
-// title.
+// title; a screening still to come can be added to a calendar.
 import { Drawer } from "@base-ui/react/drawer"
-import { ExternalLink, Search, X } from "lucide-react"
+import { CalendarPlus, ExternalLink, Search, X } from "lucide-react"
 import { Suspense, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import type { Screening } from "../lib/api"
+import { download, eventIcs, googleEventUrl, icsName, type ScreeningEvent } from "../lib/calendar"
 import { dayMonthYear, longDate } from "../lib/dates"
 import { type FilmFacts, type LinkKey, film, films, screeningsOf } from "../lib/films"
 import { usePrefs } from "../lib/prefs"
 import { stripMarker } from "../lib/sinebu"
+import { useNow } from "../lib/useNow"
+import { CalendarMenu } from "./CalendarMenu"
 import { Sheet } from "./Sheet"
+import { tapTarget } from "./target"
 
 const action = css({
   display: "flex",
@@ -56,8 +60,12 @@ function WithFacts(props: Props) {
 function Body({ title, titles, screenings, today, facts }: Props & { facts: FilmFacts | undefined }) {
   const t = useStrings()
   const { lang } = usePrefs()
+  const now = useNow()
   const f = film(title, facts, lang)
   const days = screeningsOf(titles ?? title, screenings)
+  const hhmm = `${String(Math.floor(now.minute / 60)).padStart(2, "0")}:${String(now.minute % 60).padStart(2, "0")}`
+  // A screening can be added until it starts; one without a time cannot.
+  const coming = (s: Screening) => Boolean(s.time) && (s.date > now.date || (s.date === now.date && s.time! >= hhmm))
   const line = [f.year, f.directors.length > 0 && t.directedBy(f.directors), f.minutes && t.minutes(f.minutes)].filter(Boolean).join(" · ")
   const label: Record<LinkKey, string> = { google: t.google, imdb: "IMDb", letterboxd: "Letterboxd", tmdb: "TMDB" }
 
@@ -117,10 +125,18 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
                     </span>
                   ))}
                 </span>
-                <span className={css({ fontVariantNumeric: "tabular-nums" })}>
-                  {d.shows
-                    .flatMap((s) => s.time ?? [])
-                    .join(" · ")}
+                <span className={css({ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", gap: "1.5", fontVariantNumeric: "tabular-nums" })}>
+                  {d.shows.some((s) => s.time && !coming(s)) && (
+                    <span>
+                      {d.shows
+                        .filter((s) => s.time && !coming(s))
+                        .map((s) => s.time)
+                        .join(" · ")}
+                    </span>
+                  )}
+                  {d.shows.filter(coming).map((s, i) => (
+                    <AddScreening key={`${s.time}${i}`} event={{ title: s.title, date: s.date, time: s.time!, minutes: s.minutes ?? f.minutes }} label={t.addScreening(`${longDate(s.date, lang)} ${s.time}`)} />
+                  ))}
                 </span>
               </li>
             ))}
@@ -139,6 +155,28 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
 
       {f.sources.length > 0 && <p className={css({ textStyle: "caption", color: "muted" })}>{t.filmSources(f.sources)}</p>}
     </Drawer.Content>
+  )
+}
+
+/** A screening's time as a button: Google Calendar, or an .ics file made here (offline too). */
+function AddScreening({ event, label }: { event: ScreeningEvent; label: string }) {
+  const t = useStrings()
+  return (
+    <CalendarMenu
+      label={label}
+      heading={t.calThisScreening}
+      choices={[
+        { key: "google", label: t.calGoogle, href: googleEventUrl(event) },
+        { key: "ics", label: t.calFile, icon: "download", onSelect: () => download(eventIcs(event, new Date()), icsName(event)) },
+      ]}
+      trigger={
+        <>
+          <CalendarPlus size={14} aria-hidden />
+          {event.time}
+        </>
+      }
+      className={`${css({ display: "flex", alignItems: "center", gap: "1", height: "30px", px: "2.5", rounded: "full", bg: "surface", color: "accent", textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums" })} ${tapTarget}`}
+    />
   )
 }
 

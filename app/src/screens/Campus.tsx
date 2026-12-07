@@ -12,9 +12,11 @@ import { priceLinks } from "../lib/announcements"
 import { API, type AcademicEvent, academic, announcements, cinema } from "../lib/api"
 import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { feedLinks } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
+import { CalendarMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
 import { Fold } from "../ui/Fold"
 import { IettSection } from "../ui/Iett"
@@ -39,6 +41,7 @@ const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { 
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
 const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
+const calendarLink = css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })
 
 export function Campus() {
   const t = useStrings()
@@ -58,10 +61,7 @@ export function Campus() {
       <section className={section}>
         <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
           <h2 className={h2}>{t.academicTitle}</h2>
-          <a
-            href={`webcal://${location.host}${API}academic.ics`}
-            className={css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })}
-          >
+          <a href={`webcal://${location.host}${API}academic.ics`} className={calendarLink}>
             <CalendarPlus size={17} aria-hidden />
             {t.addToCalendar}
           </a>
@@ -74,7 +74,10 @@ export function Campus() {
       </section>
 
       <section className={section}>
-        <h2 className={h2}>SineBU</h2>
+        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+          <h2 className={h2}>SineBU</h2>
+          <SinebuCalendar />
+        </div>
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
@@ -130,6 +133,32 @@ export function Campus() {
         />
       </section>
     </div>
+  )
+}
+
+/** "Takvime ekle" for SineBU: subscribe to sinebu.ics in the calendar app of one's choice. */
+function SinebuCalendar() {
+  const t = useStrings()
+  const links = feedLinks(location.host)
+  return (
+    <CalendarMenu
+      label={`SineBU: ${t.addToCalendar}`}
+      heading={t.calSubscribe}
+      className={calendarLink}
+      trigger={
+        <>
+          <CalendarPlus size={17} aria-hidden />
+          {t.addToCalendar}
+        </>
+      }
+      choices={[
+        { key: "google", label: t.calGoogle, href: links.google },
+        { key: "apple", label: t.calApple, href: links.webcal },
+        { key: "outlook", label: t.calOutlook, href: links.outlook },
+        { key: "download", label: t.calDownload, href: links.https, download: "sinebu.ics" },
+        { key: "copy", label: t.calCopy, copy: links.https },
+      ]}
+    />
   )
 }
 

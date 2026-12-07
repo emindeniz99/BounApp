@@ -264,6 +264,16 @@ const tr = {
   archiveSearchHint: "Film ara, örn. parazit",
   archiveSearchLabel: "SineBU filmlerinde ara",
   noFilms: "Bu adla bir film yok.",
+  calSubscribe: "Tüm gösterimlere abone ol",
+  calThisScreening: "Bu gösterimi ekle",
+  calGoogle: "Google Takvim",
+  calApple: "Apple Takvim (iPhone, Mac)",
+  calOutlook: "Outlook.com",
+  calDownload: ".ics dosyasını indir",
+  calCopy: "Bağlantıyı kopyala",
+  calCopied: "Bağlantı kopyalandı",
+  calFile: "Apple Takvim, Outlook (.ics)",
+  addScreening: (when: string) => `${when} gösterimini takvime ekle`,
 }
 
 type Strings = typeof tr
@@ -520,6 +530,16 @@ const en: Strings = {
   archiveSearchHint: "Search films, e.g. parasite",
   archiveSearchLabel: "Search SineBU films",
   noFilms: "No film by that name.",
+  calSubscribe: "Subscribe to every screening",
+  calThisScreening: "Add this screening",
+  calGoogle: "Google Calendar",
+  calApple: "Apple Calendar (iPhone, Mac)",
+  calOutlook: "Outlook.com",
+  calDownload: "Download the .ics file",
+  calCopy: "Copy link",
+  calCopied: "Link copied",
+  calFile: "Apple Calendar, Outlook (.ics)",
+  addScreening: (when) => `Add the ${when} screening to a calendar`,
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }

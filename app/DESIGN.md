@@ -377,7 +377,14 @@ Pills (chips, the campus button, the active tab) are fully round.
   Daha credits TMDB, as its terms ask, once any TMDB data is shown.
   A day in another year shows its year. A screening the program marks (a
   "Başka Çarşamba" slot, a talk) carries the program's words under the
-  date in `label-sm` `muted`.
+  date in `label-sm` `muted`. A screening still to come shows its time as
+  a 30px pill on `surface`, `accent` text with a calendar-plus icon (a 44px
+  tap target), opening the calendar menu for that one screening.
+- Calendar menu: the campus picker's popup (`surface`, radius 12px, a
+  `caption` `muted` heading), above the sheet. On Kampüs, SineBU's
+  "Takvime ekle" subscribes to every screening: Google Calendar, Apple
+  (webcal), Outlook.com, the .ics file, copy the link. For one screening:
+  Google Calendar, or an .ics file made on the phone (works offline).
 - SineBU archive: Kampüs's view `?view=sinebu`, opened from a `surface-2`
   pill under the program ("Arşiv"). A back link in `accent`, the title in
   `headline-md`, a search field as Menü's, a `caption` with the counts.
