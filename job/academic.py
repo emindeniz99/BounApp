@@ -12,7 +12,17 @@ the rector, committee meetings, files sent between offices, and the
 admission of people who are not students yet. The category does not
 separate them, so the title decides; see NOT_FOR_STUDENTS.
 
-Both files hold every kept entry that ends today or later, by start date.
+academic.json keeps every entry the job has written, past dates included,
+by start date, so the app and calendar subscribers keep them and the data
+branch holds the calendar's history. Each run merges what the source lists
+now into the file by the entry's id (uid()) and drops nothing: a listed entry
+takes the source's latest wording and dates, an entry the source no longer
+lists stays as it was. first_seen and last_seen are the days of the first
+and the latest run that found an entry in the source. The job asks for
+entries that end today or later, so a date's last_seen normally stops at its
+end; a last_seen before the end means the calendar removed the entry, or
+gave it a new id (then the old and the new entry both stay). academic.ics
+carries every entry of academic.json.
 """
 
 import datetime
@@ -81,18 +91,36 @@ def event(item):
     return e
 
 
-def document(items, today):
-    """academic.json: kept entries that end today or later, by start, end and title."""
-    events = [event(x) for x in items if not NOT_FOR_STUDENTS.search(lower(x["adi"]))]
-    events = sorted(
-        (e for e in events if e["end"] >= today.isoformat()),
-        key=lambda e: (e["start"], e["end"], e["title"], e.get("url", "")),
-    )
-    if not events:
+def seen(events, day):
+    """The events, with first_seen and last_seen set to day where they have none."""
+    return [{"first_seen": day.isoformat(), "last_seen": day.isoformat(), **e} for e in events]
+
+
+def merge(older, newer):
+    """Two lists of entries as one, by uid(): the newer wording and dates, the
+    earlier first_seen and the later last_seen. Nothing is dropped."""
+    merged = {uid(e): e for e in older}
+    for e in newer:
+        if (o := merged.get(uid(e))) is not None:
+            e = {**e, "first_seen": min(o["first_seen"], e["first_seen"]), "last_seen": max(o["last_seen"], e["last_seen"])}
+        merged[uid(e)] = e
+    return sorted(merged.values(), key=lambda e: (e["start"], e["end"], e["title"], e.get("url", "")))
+
+
+def document(items, old, today, confirmed=None):
+    """academic.json: the entries of old (the file as the last run left it, or
+    None) with the entries the source lists today merged in.
+
+    confirmed is the day of the run that last wrote old: an entry of a file
+    from before first_seen and last_seen were recorded was in the source then.
+    """
+    listed = [event(x) for x in items if not NOT_FOR_STUDENTS.search(lower(x["adi"]))]
+    if not listed:
         # The calendar always has something within WINDOW; an empty answer
         # means the endpoint changed, and the files would go quiet.
         raise RuntimeError(f"no academic calendar entries from {today} in {JSON_URL}")
-    return {"source": CALENDAR, "events": events}
+    kept = seen(old["events"] if old else [], confirmed or today)
+    return {"source": CALENDAR, "events": merge(kept, seen(listed, today))}
 
 
 def text(value):

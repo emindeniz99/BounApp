@@ -128,8 +128,9 @@ def paths(schema_files):
             "Wikidata, IMDb, TMDB and Letterboxd ids where they match, and TMDB's overview and genres.",
             "Films"),
         "/academic.json": json_file(
-            "getAcademic", "Upcoming academic dates",
-            "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr). " + FRESH,
+            "getAcademic", "Academic dates, past ones kept",
+            "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr), past dates "
+            "included: a date the calendar no longer lists stays, with the days it was first and last seen there. " + FRESH,
             "Academic"),
         "/academic.ics": text_file(
             "getAcademicCalendar", "Academic dates as iCalendar",

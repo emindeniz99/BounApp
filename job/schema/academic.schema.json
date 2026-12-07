@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/academic.schema.json",
-  "title": "Upcoming academic dates",
-  "description": "File academic.json, replaced on each run; academic.ics carries the same events.",
+  "title": "Academic dates",
+  "description": "File academic.json. Each run merges what the university's calendar lists into it and removes nothing, so past dates stay; academic.ics carries the same events.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,7 +22,9 @@
         "required": [
           "title",
           "start",
-          "end"
+          "end",
+          "first_seen",
+          "last_seen"
         ],
         "properties": {
           "title": {
@@ -43,6 +45,16 @@
           "url": {
             "type": "string",
             "format": "uri"
+          },
+          "first_seen": {
+            "description": "Istanbul day of the first data job run that found the entry in the calendar.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "last_seen": {
+            "description": "Istanbul day of the latest run that found the entry in the calendar. The job asks for entries that end that day or later, so it normally stops at the end; earlier means the calendar removed the entry or gave it a new id.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         }
       }
