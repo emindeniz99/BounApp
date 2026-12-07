@@ -2,7 +2,8 @@
 // hammer a free service. So a malformed answer shows nothing, and an
 // answer under 30 minutes old is reused instead of fetched again.
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
-import { COORDS, forecastUrl, parse, sky, weather } from "./weather"
+import { COORDS } from "./coords"
+import { forecastUrl, parse, sky, weather } from "./weather"
 
 // The shape and values of a real answer for Güney (2026-12-07 15:15), trimmed.
 const ANSWER = {

@@ -29,12 +29,15 @@ export function CampusMenu({ label, children }: { label: string; children: React
               outline: "none",
             })}
           >
-            <Menu.RadioGroup value={prefs.campus} onValueChange={(campus: string) => setPrefs({ campus })}>
+            {/* a campus picked by hand turns off picking it from the location,
+                even when it is the one already shown */}
+            <Menu.RadioGroup value={prefs.campus} onValueChange={(campus: string) => setPrefs({ campus, autoCampus: false })}>
               {CAMPUSES.map((c) => (
                 <Menu.RadioItem
                   key={c.id}
                   value={c.id}
                   closeOnClick
+                  onClick={() => prefs.autoCampus && setPrefs({ autoCampus: false })}
                   className={css({
                     display: "grid",
                     gridTemplateColumns: "20px 1fr",

@@ -4,6 +4,7 @@
 // and thanks).
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
+import { Switch } from "@base-ui/react/switch"
 import { Bell, BellOff, ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
 import { use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
@@ -11,8 +12,9 @@ import { useStrings } from "../i18n"
 import { all, catalog, entryOf, status } from "../lib/api"
 import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
 import { favoriteDishes } from "../lib/favorites"
-import { CAMPUSES, hhmm } from "../lib/hours"
+import { CAMPUSES, campus as campusOf, hhmm } from "../lib/hours"
 import { install, platform, standalone, useCanInstall } from "../lib/install"
+import { pickFromLocation, stopAutoCampus, useLocateStatus } from "../lib/locate"
 import { togglePush, usePushState } from "../lib/onesignal"
 import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
@@ -201,7 +203,11 @@ function Settings() {
     <section className={section}>
       <h2 className={h2}>{t.settingsTitle}</h2>
       <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "5" })}`}>
-        <Choice label={t.campusLabel} value={prefs.campus} options={CAMPUSES.map((c) => ({ value: c.id, label: c.name[prefs.lang] }))} onChange={(campus) => setPrefs({ campus })} />
+        <div className={css({ display: "flex", flexDirection: "column", gap: "4" })}>
+          {/* a campus picked by hand is never overridden by the location */}
+          <Choice label={t.campusLabel} value={prefs.campus} options={CAMPUSES.map((c) => ({ value: c.id, label: c.name[prefs.lang] }))} onChange={(campus) => setPrefs({ campus, autoCampus: false })} />
+          <AutoCampus />
+        </div>
         <Choice
           label={t.language}
           value={prefs.lang}
@@ -220,6 +226,88 @@ function Settings() {
       </div>
       <Notifications />
     </section>
+  )
+}
+
+/** The "pick campus from my location" switch (lib/locate.ts) and what it found. */
+function AutoCampus() {
+  const t = useStrings()
+  const prefs = usePrefs()
+  const status = useLocateStatus()
+  const id = useId()
+  const a = t.autoCampus
+  const on = prefs.autoCampus
+  const line: Record<typeof status.kind, string | null> = {
+    idle: null,
+    locating: a.locating,
+    found: status.kind === "found" ? a.found(campusOf(status.campus).name[prefs.lang]) : null,
+    away: a.away,
+    denied: a.denied,
+    unsupported: a.unsupported,
+    tap: a.tap,
+    failed: a.failed,
+  }
+  const text = on ? line[status.kind] : null
+  const retry = on && (status.kind === "tap" || status.kind === "failed" || status.kind === "denied")
+
+  return (
+    <div className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+      <div className={css({ display: "flex", alignItems: "center", gap: "3" })}>
+        <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+          <span id={id} className={css({ textStyle: "label-md", fontWeight: "700" })}>
+            {a.title}
+          </span>
+          <span className={caption}>{a.help}</span>
+        </span>
+        <Switch.Root
+          aria-labelledby={id}
+          checked={on}
+          onCheckedChange={(checked) => (checked ? void pickFromLocation() : stopAutoCampus())}
+          className={`${css({
+            position: "relative",
+            flexShrink: "0",
+            width: "51px",
+            height: "31px",
+            p: "2px",
+            rounded: "full",
+            bg: "faint",
+            cursor: "pointer",
+            transition: "background-color 150ms",
+            _checked: { bg: "accent" },
+          })} ${tapTarget}`}
+        >
+          <Switch.Thumb
+            className={css({
+              display: "block",
+              width: "27px",
+              height: "27px",
+              rounded: "full",
+              bg: "surface",
+              transition: "transform 150ms",
+              _checked: { transform: "translateX(20px)" },
+            })}
+          />
+        </Switch.Root>
+      </div>
+      {/* a live region, so a screen reader hears what the phone found */}
+      <div role="status" className={css({ display: "flex", alignItems: "center", gap: "3", _empty: { display: "none" } })}>
+        {text && (
+          <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+            <span className={css({ textStyle: "label-sm", fontWeight: "600", color: status.kind === "found" ? "accent" : "fg" })}>{text}</span>
+            {status.kind === "denied" && <span className={caption}>{platform(navigator.userAgent, navigator.maxTouchPoints) === "ios" ? a.deniedIos : a.deniedOther}</span>}
+          </span>
+        )}
+        {retry && (
+          <button
+            type="button"
+            onClick={() => void pickFromLocation()}
+            className={css({ flexShrink: "0", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", color: "fg", textStyle: "label-md", fontWeight: "700" })}
+          >
+            {a.locateNow}
+          </button>
+        )}
+      </div>
+    </div>
   )
 }
 
