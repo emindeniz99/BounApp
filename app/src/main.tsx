@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router"
 import { App } from "./App"
 import { API } from "./lib/api"
 import "./lib/install" // listens for the browser's install prompt from the first moment
+import { loadOneSignal, pushEnabled } from "./lib/onesignal"
 import { loadTrackers } from "./lib/trackers"
 
 createRoot(document.getElementById("root")!).render(
@@ -21,8 +22,19 @@ createRoot(document.getElementById("root")!).render(
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   const sw = navigator.serviceWorker
   const firstVisit = !sw.controller
+  const script = new URL(`${import.meta.env.BASE_URL}OneSignalSDKWorker.js`, location.href)
   addEventListener("load", () => {
-    sw.register(`${import.meta.env.BASE_URL}sw.js`).catch((err: unknown) => console.warn("service worker not registered:", err))
+    sw.getRegistration(import.meta.env.BASE_URL)
+      .then((reg) => {
+        // OneSignal registers the same file with ?appId=...&sdkVersion=...
+        // (lib/onesignal.ts). Registering it again without that query would
+        // install the worker anew on every visit, so any query will do. A
+        // classic-page worker at another URL (/pr-sw.js) is replaced.
+        const worker = reg?.installing ?? reg?.waiting ?? reg?.active
+        if (worker && new URL(worker.scriptURL).pathname === script.pathname) return
+        return sw.register(script)
+      })
+      .catch((err: unknown) => console.warn("service worker not registered:", err))
   })
   // On the first visit the data came before the worker; hand it the URLs so
   // the menu just read also opens offline.
@@ -38,3 +50,5 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 // Sentry and Hotjar (src/lib/trackers.ts) on the real site only, so a local
 // preview or a test run sends nothing.
 if (import.meta.env.PROD && location.hostname === "boun.app") addEventListener("load", loadTrackers)
+// OneSignal (src/lib/onesignal.ts) on the same terms.
+if (pushEnabled) addEventListener("load", loadOneSignal)

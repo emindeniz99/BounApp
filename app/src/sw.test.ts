@@ -1,7 +1,9 @@
 // src/sw.js runs here against fake caches and a fake network, to pin the
-// promises the beta makes: the last menu opens offline, every tab opens
-// offline, and nothing outside /beta/ and /api/v2/ is ever answered from a
-// cache (the classic site at / keeps its own behaviour).
+// promises the app makes: the last menu opens offline, every tab opens
+// offline, and nothing but the app's own files and pages and /api/v2/ is
+// ever answered from a cache (/2019/, /api/ and the old root files keep
+// their own behaviour). The worker also stands in for the classic page's
+// workers and carries OneSignal's push code.
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
@@ -9,12 +11,17 @@ type Req = { url: string; method?: string; mode?: string }
 type Handler = (event: unknown) => void
 
 const ORIGIN = "https://boun.app"
-const SCOPE = `${ORIGIN}/beta/`
-const FILES = ["index.html", "assets/index-abc.js", "manifest.webmanifest"]
+const SCOPE = `${ORIGIN}/`
+const FILES = ["index.html", "assets/index-abc.js", "manifest.json"]
+const PAGES = ["", "menu", "kampus", "daha"]
+const ONESIGNAL = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"
 
-function worker() {
+type Options = { script?: string; importScripts?: (url: string) => void }
+
+function worker({ script = `${ORIGIN}/OneSignalSDKWorker.js`, importScripts = () => {} }: Options = {}) {
   const listeners = new Map<string, Handler>()
   const stores = new Map<string, Map<string, Response>>()
+  const precached: string[] = []
   const key = (r: string | URL | Req) => (typeof r === "string" ? r : r instanceof URL ? r.href : r.url)
   const caches = {
     async open(name: string) {
@@ -22,7 +29,13 @@ function worker() {
       stores.set(name, store)
       return {
         async addAll(reqs: Req[]) {
-          for (const r of reqs) store.set(key(r), new Response(`file ${key(r)}`))
+          for (const r of reqs) {
+            precached.push(key(r))
+            store.set(key(r), new Response(`file ${key(r)}`))
+          }
+        },
+        async keys() {
+          return [...store.keys()].map((url) => ({ url }))
         },
         async put(r: Req, res: Response) {
           store.set(key(r), res)
@@ -46,6 +59,7 @@ function worker() {
     return new Response(body ?? "", { status: body === undefined ? 404 : 200 })
   }
   const self = {
+    location: new URL(script),
     registration: { scope: SCOPE },
     addEventListener: (type: string, fn: Handler) => listeners.set(type, fn),
     skipWaiting: async () => {},
@@ -53,9 +67,9 @@ function worker() {
   }
   const source = readFileSync(new URL("./sw.js", import.meta.url), "utf8").replace(
     "const BUILD = __BUILD__",
-    `const BUILD = ${JSON.stringify({ version: "v1", files: FILES })}`,
+    `const BUILD = ${JSON.stringify({ version: "v1", files: FILES, pages: PAGES })}`,
   )
-  new Function("self", "caches", "fetch", source)(self, caches, fetch)
+  new Function("self", "caches", "fetch", "importScripts", source)(self, caches, fetch, importScripts)
 
   async function lifecycle(type: string, data?: unknown) {
     const pending: Promise<unknown>[] = []
@@ -77,14 +91,24 @@ function worker() {
     await Promise.all(pending)
     return res instanceof Error ? res : res.text()
   }
-  return { net, stores, lifecycle, request }
+  return { net, stores, precached, lifecycle, request }
 }
 
 describe("service worker", () => {
-  it("precaches every built file under /beta/", async () => {
+  it("precaches every built file at the root", async () => {
     const w = worker()
     await w.lifecycle("install")
     expect([...w.stores.get("boun-app-shell-v1")!.keys()]).toEqual(FILES.map((f) => SCOPE + f))
+  })
+
+  // On boun.app the page and OneSignal each register the worker, with and
+  // without OneSignal's query: the second install must not download the app again.
+  it("downloads a build's files once, however often it installs", async () => {
+    const w = worker()
+    await w.lifecycle("install")
+    w.stores.get("boun-app-shell-v1")!.delete(`${SCOPE}index.html`)
+    await w.lifecycle("install")
+    expect(w.precached).toEqual([...FILES.map((f) => SCOPE + f), `${SCOPE}index.html`])
   })
 
   it("opens the last menu offline", async () => {
@@ -127,20 +151,66 @@ describe("service worker", () => {
     const w = worker()
     await w.lifecycle("install")
     w.net.online = false
-    for (const page of ["/beta/", "/beta/menu/", "/beta/kampus/?day=2026-12-08"]) {
+    for (const page of ["/", "/index.html", "/menu/", "/menu", "/kampus/?date=2026-12-08", "/daha/index.html"]) {
       expect(await w.request(page, { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
     }
-    expect(await w.request("/beta/assets/index-abc.js")).toBe(`file ${SCOPE}assets/index-abc.js`)
+    expect(await w.request("/assets/index-abc.js")).toBe(`file ${SCOPE}assets/index-abc.js`)
   })
 
-  it("leaves the classic site, other hosts and writes to the browser", async () => {
+  it("prefers a fresh page while online, so a new build shows at once", async () => {
     const w = worker()
-    expect(await w.request("/", { mode: "navigate" })).toBe("browser")
+    await w.lifecycle("install")
+    w.net.served.set(`${ORIGIN}/menu/`, "new page")
+    expect(await w.request("/menu/", { mode: "navigate" })).toBe("new page")
+  })
+
+  // The worker's scope is the whole site: the pages that are not the app's
+  // must behave as if there were no worker, online and offline.
+  it("leaves the old pages, other files, other hosts and writes to the browser", async () => {
+    const w = worker()
+    await w.lifecycle("install")
+    w.net.online = false
+    for (const page of ["/2019/", "/api/", "/mnc.html", "/menux/", "/beta/menu/", "/of.html"]) {
+      expect(await w.request(page, { mode: "navigate" })).toBe("browser")
+    }
     expect(await w.request("/images/960.png")).toBe("browser")
+    expect(await w.request("/favicon.ico")).toBe("browser")
     expect(await w.request("/api/v1/menu.json")).toBe("browser")
-    expect(await w.request("/betax/")).toBe("browser")
-    expect(await w.request("https://cdn.example.com/beta/x.js")).toBe("browser")
+    expect(await w.request("/assets/index-other.js")).toBe("browser")
+    expect(await w.request("https://cdn.example.com/assets/index-abc.js")).toBe("browser")
     expect(await w.request("/api/v2/dishes.json", { method: "POST" })).toBe("browser")
+  })
+
+  // A browser that has the classic page's worker (scope /) fetches its URL
+  // to check for an update and gets this file: it must work from there too.
+  it("works the same when served as one of the classic page's workers", async () => {
+    for (const old of ["OneSignalSDKWorker.js?appId=16a94c8d&sdkVersion=151607", "OneSignalSDKUpdaterWorker.js", "pr-sw.js"]) {
+      const w = worker({ script: `${ORIGIN}/${old}` })
+      await w.lifecycle("install")
+      expect([...w.stores.get("boun-app-shell-v1")!.keys()]).toEqual(FILES.map((f) => SCOPE + f))
+      w.net.online = false
+      expect(await w.request("/menu/", { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
+    }
+  })
+
+  // OneSignal's push code must live in the one worker of the scope /, or
+  // the classic page's subscribers stop getting notifications.
+  it("loads OneSignal's worker on boun.app only", () => {
+    const imported: string[] = []
+    worker({ importScripts: (url) => imported.push(url) })
+    worker({ script: "http://localhost:4173/OneSignalSDKWorker.js", importScripts: (url) => imported.push(url) })
+    expect(imported).toEqual([ONESIGNAL])
+  })
+
+  it("still works offline when OneSignal's worker cannot load", async () => {
+    const w = worker({
+      importScripts: () => {
+        throw new TypeError("NetworkError")
+      },
+    })
+    await w.lifecycle("install")
+    w.net.online = false
+    expect(await w.request("/", { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
   })
 
   it("drops the previous build's precache when it takes over", async () => {
@@ -149,5 +219,34 @@ describe("service worker", () => {
     w.stores.set("boun-app-api", new Map())
     await w.lifecycle("activate")
     expect([...w.stores.keys()].sort()).toEqual(["boun-app-api"])
+  })
+})
+
+// /beta/sw.js: a phone that opened the app at /beta/ keeps the beta's worker
+// for that scope until this file replaces it.
+describe("the beta's retired worker", () => {
+  it("removes itself, handles no request, and reloads the beta's pages", async () => {
+    const listeners = new Map<string, Handler>()
+    const navigated: string[] = []
+    let unregistered = false
+    const page = `${ORIGIN}/beta/menu/?date=2026-12-08`
+    const self = {
+      addEventListener: (type: string, fn: Handler) => listeners.set(type, fn),
+      skipWaiting: async () => {},
+      registration: {
+        unregister: async () => {
+          unregistered = true
+          return true
+        },
+      },
+      clients: { matchAll: async () => [{ url: page, navigate: async (url: string) => void navigated.push(url) }] },
+    }
+    new Function("self", readFileSync(new URL("./beta-sw.js", import.meta.url), "utf8"))(self)
+    expect([...listeners.keys()].sort()).toEqual(["activate", "install"])
+    const pending: Promise<unknown>[] = []
+    listeners.get("activate")!({ waitUntil: (p: Promise<unknown>) => pending.push(p) })
+    await Promise.all(pending)
+    expect(unregistered).toBe(true)
+    expect(navigated).toEqual([page])
   })
 })

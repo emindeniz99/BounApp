@@ -36,7 +36,7 @@ describe("storyOf", () => {
     // the vegan menu's own main course is worth a line; its shared soup is not
     expect(story.meals[0]!.note).toBe("Vegan: Zeytinyağlı Taze Fasulye")
     expect(story.meals[1]!.note).toBeUndefined()
-    expect(story.link).toBe("boun.app/beta/menu/?date=2026-12-08")
+    expect(story.link).toBe("boun.app/menu/?date=2026-12-08")
   })
 
   test("speaks English with the catalog's English names, whatever id the day uses", () => {
@@ -101,7 +101,7 @@ describe("drawStory", () => {
     const { ctx, texts } = fakeCanvas()
     drawStory(ctx, story)
     const drawn = texts.map((t) => t.text)
-    expect(drawn).toEqual(expect.arrayContaining(["boun.app", "Salı, 8 Aralık", "ÖĞLE", "AKŞAM", "Mahluta Çorba", "Tavuk Tikka", "Vegan: Zeytinyağlı Taze Fasulye", "boun.app/beta/menu/?date=2026-12-08"]))
+    expect(drawn).toEqual(expect.arrayContaining(["boun.app", "Salı, 8 Aralık", "ÖĞLE", "AKŞAM", "Mahluta Çorba", "Tavuk Tikka", "Vegan: Zeytinyağlı Taze Fasulye", "boun.app/menu/?date=2026-12-08"]))
     insideTheImage(texts)
   })
 
@@ -121,7 +121,7 @@ describe("drawStory", () => {
     expect(nameSize).toBeLessThan(46)
     const last = cards[cards.length - 1]!
     expect(last.y + last.h).toBeLessThanOrEqual(STORY.height - 250)
-    const link = texts.find((t) => t.text.startsWith("boun.app/beta"))!
+    const link = texts.find((t) => t.text.startsWith("boun.app/menu"))!
     expect(link.y - link.size).toBeGreaterThan(last.y + last.h)
     insideTheImage(texts)
     // what did not fit is counted, not silently lost

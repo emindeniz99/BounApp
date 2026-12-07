@@ -1,4 +1,4 @@
-# Checks the new app (app/, served at /beta): unit tests, the DESIGN.md lint
+# Checks the new app (app/, served at the site root): unit tests, the DESIGN.md lint
 # and a production build. Publishing is pages.yml's job.
 name: beta app
 

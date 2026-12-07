@@ -1,7 +1,9 @@
 # Publishes boun.app: the site files of master, the v2 data branch served
-# at /api/v2 (plus all.json, made from it here), and the new app (app/)
-# built into /beta. Needs the repository's Pages source set to
-# "GitHub Actions" (Settings > Pages); until then the deploy job fails.
+# at /api/v2 (plus all.json, made from it here), and the app (app/) built
+# over the root, where it replaces the classic index.html (still in git)
+# and its service workers, and adds /beta/ redirects. Needs the
+# repository's Pages source set to "GitHub Actions" (Settings > Pages);
+# until then the deploy job fails.
 name: Deploy site
 
 on:
@@ -61,16 +63,17 @@ jobs:
       - name: Note missing feeds
         if: ${{ steps.feeds.outcome != 'success' }}
         run: echo "::warning::menu.rss, today.txt or the CSV files were not made; the site is published without them"
-      # The beta must never hold back the data: if it fails to build, the
-      # site goes out without /beta and the run shows a warning.
+      # The app must never hold back the data: if it fails to build, the
+      # site goes out with master's root files as they are (the classic
+      # page) and the run shows a warning.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         id: node
         continue-on-error: true
         with:
           node-version-file: app/.tool-versions
           package-manager-cache: false # no cache in a publishing job
-      - name: Build the beta app
-        id: beta
+      - name: Build the app over the root
+        id: app
         if: ${{ steps.node.outcome == 'success' }}
         continue-on-error: true
         working-directory: app
@@ -79,10 +82,15 @@ jobs:
           npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
           pnpm install --frozen-lockfile
           pnpm run build
-          cp -R dist "$RUNNER_TEMP/site/beta"
-      - name: Note a missing beta
-        if: ${{ steps.beta.outcome != 'success' }}
-        run: echo "::warning::the beta app did not build; the site is published without /beta"
+          # the files the app replaces: index.html, manifest.json and the
+          # classic page's service workers (vite.config.ts says why)
+          find dist -type f | while read -r f; do
+            if [ -e "$RUNNER_TEMP/site/${f#dist/}" ]; then echo "replaced: ${f#dist/}"; fi
+          done
+          cp -R dist/. "$RUNNER_TEMP/site/"
+      - name: Note a missing app
+        if: ${{ steps.app.outcome != 'success' }}
+        run: echo "::warning::the app did not build; the site is published with the classic page at the root"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site

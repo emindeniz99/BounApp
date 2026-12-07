@@ -1,31 +1,70 @@
-// The beta's service worker, served as /beta/sw.js and so scoped to /beta/.
-// vite.config.ts fills in BUILD below with { version, files }: the build's
-// files to precache and a hash that changes whenever one of them does.
+// boun.app's service worker, served as /OneSignalSDKWorker.js (vite.config.ts
+// says why) and scoped to the whole site.
+// vite.config.ts fills in BUILD below with { version, files, pages }: the
+// build's files to precache, a hash that changes whenever one of them does,
+// and the app's pages (routes.ts).
 //
-// - files under /beta/: from the precache (their names are hashed)
-// - pages under /beta/: the network first, the cached index.html offline
+// - the app's files: from the precache (their names are hashed)
+// - the app's pages (/, /menu/, ...): the network first, the cached
+//   index.html offline
 // - /api/v2/: the network first, the last good answer offline
-// Every other request is left to the browser and never cached.
+// Every other request (/2019/, /api/, the old root files, other hosts) is
+// left to the browser and never cached.
 //
 // A new build installs, takes over at once (skipWaiting, clients.claim) and
 // drops the old precache, so the next page load runs the new version.
+//
+// The same file is also served as /OneSignalSDKUpdaterWorker.js, /pr-sw.js
+// and /pwabuilder-sw.js: the classic page's other workers at the scope /. A
+// browser that still has one of them checks that URL for updates and so
+// installs this worker in its place.
+
+// One worker per scope, so OneSignal's push handling lives in this one, as
+// OneSignal documents for a site with its own worker: "add the OneSignal
+// importScripts line to your existing service worker file" (lib/onesignal.ts).
+// https://documentation.onesignal.com/docs/en/onesignal-service-worker
+// Only on boun.app, like the page's SDK; a blocked CDN costs push, not the
+// worker.
+if (self.location.hostname === "boun.app") {
+  try {
+    importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
+  } catch (err) {
+    console.warn("OneSignal's worker did not load:", err)
+  }
+}
 
 const BUILD = __BUILD__
 const SHELL_PREFIX = "boun-app-shell-"
 const SHELL = SHELL_PREFIX + BUILD.version
 const API_CACHE = "boun-app-api"
-const scope = new URL(self.registration.scope)
+// The app's root: the folder this file is served from, whatever the
+// registration's scope.
+const ROOT = new URL("./", self.location.href)
 const API_PATH = "/api/v2/"
+const FILES = new Set(BUILD.files.map((f) => new URL(f, ROOT).href))
+const PAGES = new Set(
+  BUILD.pages.flatMap((p) => {
+    const page = new URL(p ? `${p}/` : "", ROOT).pathname
+    return [page, `${page}index.html`, page.length > 1 ? page.slice(0, -1) : page]
+  }),
+)
 // The same file whatever the request's Origin or encoding: a server that
 // answers "Vary: Origin" (vite preview does) must not turn a hit into a miss.
 const MATCH = { ignoreVary: true }
 
+// The same build can install twice: the page registers this file, and on
+// boun.app OneSignal registers it again with its own query. The precache of
+// a version never changes, so the second install fetches only what is missing.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL)
-      // "reload" skips the HTTP cache, so index.html cannot be an older one
-      .then((cache) => cache.addAll(BUILD.files.map((f) => new Request(new URL(f, scope), { cache: "reload" }))))
+      .then(async (cache) => {
+        const have = new Set((await cache.keys()).map((r) => r.url))
+        const missing = [...FILES].filter((f) => !have.has(f))
+        // "reload" skips the HTTP cache, so index.html cannot be an older one
+        await cache.addAll(missing.map((f) => new Request(f, { cache: "reload" })))
+      })
       .then(() => self.skipWaiting()),
   )
 })
@@ -43,11 +82,11 @@ self.addEventListener("fetch", (event) => {
   const req = event.request
   if (req.method !== "GET") return
   const url = new URL(req.url)
-  if (url.origin !== scope.origin) return
+  if (url.origin !== ROOT.origin) return
   if (url.pathname.startsWith(API_PATH)) event.respondWith(networkFirst(event))
-  else if (!url.pathname.startsWith(scope.pathname)) return
-  else if (req.mode === "navigate") event.respondWith(page(req))
-  else event.respondWith(fromShell(req))
+  else if (req.mode === "navigate") {
+    if (PAGES.has(url.pathname)) event.respondWith(page(req))
+  } else if (FILES.has(url.origin + url.pathname)) event.respondWith(fromShell(req))
 })
 
 // The first visit reads its data before this worker controls the page, so
@@ -55,7 +94,7 @@ self.addEventListener("fetch", (event) => {
 // that cannot be fetched now is simply not kept.
 self.addEventListener("message", (event) => {
   if (event.data?.type !== "keep-api") return
-  const urls = event.data.urls.map((u) => new URL(u)).filter((u) => u.origin === scope.origin && u.pathname.startsWith(API_PATH))
+  const urls = event.data.urls.map((u) => new URL(u)).filter((u) => u.origin === ROOT.origin && u.pathname.startsWith(API_PATH))
   event.waitUntil(
     caches.open(API_CACHE).then((cache) =>
       Promise.all(urls.map((u) => fetch(u.href).then((res) => (res.ok ? cache.put(u.href, res) : undefined), () => undefined))),
@@ -81,7 +120,7 @@ async function page(req) {
   try {
     return await fetch(req)
   } catch (err) {
-    const hit = await caches.open(SHELL).then((cache) => cache.match(new URL("index.html", scope).href, MATCH))
+    const hit = await caches.open(SHELL).then((cache) => cache.match(new URL("index.html", ROOT).href, MATCH))
     if (hit) return hit
     throw err
   }
