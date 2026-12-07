@@ -2,6 +2,9 @@
 // page (yemekhane.bogazici.edu.tr/tr/pages/yemek-servis-saatleri/10950),
 // checked 2026-12-06. Times are minutes after midnight, Istanbul time.
 
+/** Where the hours come from and when they were last read, shown beside them. */
+export const HOURS_SOURCE = { url: "https://yemekhane.bogazici.edu.tr/tr/pages/yemek-servis-saatleri/10950", checked: "2026-12-06" } as const
+
 export type Meal = "breakfast" | "lunch" | "dinner"
 export const MEALS: readonly Meal[] = ["breakfast", "lunch", "dinner"]
 
