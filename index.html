@@ -1300,7 +1300,10 @@
 
 			// var db = firebase.firestore()
 
-			var dayy = new Date().toLocaleDateString()
+			// "2026-12-07" on every phone; toLocaleDateString() gave "7.12.2026"
+			// on Turkish phones and "12/7/2026" on English ones, so each language
+			// counted its own votes
+			var dayy = originaldate
 
 			dailyVoteRef = db
 				.collection("Votes")
@@ -1519,22 +1522,19 @@
 
 			// EXPER.
 
-			var dk = new Date()
-			// document.getElementById("tarih").innerHTML = "Bugün: "+dk.toLocaleString();
-
-			dk = dk.getDate()
+			// A new day clears the user's "already voted" marks
 			function experi() {
 				db.collection("Votes")
 					.doc(firebase.auth().currentUser.uid)
 					.get()
 					.then(function(doc) {
 						if (doc.exists) {
-							if (doc.data().tar == dk.toLocaleString()) {
+							if (doc.data().tar == originaldate) {
 							} else {
 								db.collection("Votes")
 									.doc(firebase.auth().currentUser.uid)
 									.set(
-										{ tar: dk.toLocaleString() },
+										{ tar: originaldate },
 										{ merge: true }
 									)
 								db.collection("Votes")
@@ -1574,6 +1574,7 @@
 						},
 						{ merge: true }
 					)
+					return // the write above brings this listener back with the zeros
 				}
 
 				document.getElementById("iyi").textContent = doc.data().up1
