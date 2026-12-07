@@ -71,6 +71,26 @@ jobs:
             commit -q -m "chore(data): update menus $(TZ=Europe/Istanbul date +%F)"
           git -C "$DATA" push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data
 
+  keepalive:
+    name: Keep the schedules enabled
+    # GitHub turns off scheduled workflows in a public repo after 60 days
+    # without repository activity, and commits by the Actions bot may not
+    # count. Enabling an enabled workflow through the API is harmless and,
+    # as the keepalive-workflow action relies on, counts as activity.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # enable this repo's workflows, nothing else
+    steps:
+      - name: Re-enable the data and Telegram schedules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for workflow in data.yml telegram.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
+          done
+
   deploy:
     name: Publish the data at /api/v2
     needs: update
