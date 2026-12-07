@@ -32,7 +32,14 @@ TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
 
 
 def failure(e):
-    return f"{type(e).__name__}: {e}"
+    """An error as status.json shows it: its type and the first line of its message.
+    The whole message goes to the run log."""
+    print(f"{type(e).__name__}: {e}", file=sys.stderr)
+    return first_line(f"{type(e).__name__}: {e}")
+
+
+def first_line(text):
+    return text.strip().split("\n", 1)[0][:300]
 
 
 def outcome(url, items=None, errors=()):
@@ -40,7 +47,7 @@ def outcome(url, items=None, errors=()):
     if items is not None:
         out["items"] = items
     if errors:
-        out["error"] = "; ".join(errors)[:1000]
+        out["error"] = "; ".join(first_line(x) for x in errors)[:1000]
     return out
 
 
@@ -122,6 +129,11 @@ def run(data, get=None, now=None, sleep=time.sleep):
         sources["dishes"] = {"ok": True, "items": len(doc["dishes"])}
     except Exception as e:
         sources["dishes"] = {"ok": False, "error": failure(e)}
+
+    root = os.path.abspath(data)  # where the runner keeps the files says nothing to a reader
+    for source in sources.values():
+        if "error" in source:
+            source["error"] = source["error"].replace(root, "<data>")
 
     status = {"run_at": now.astimezone(datetime.UTC).isoformat(timespec="seconds"), "sources": sources}
     env = [os.environ.get(k) for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]

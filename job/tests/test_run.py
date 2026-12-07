@@ -144,6 +144,18 @@ def test_one_failing_source_costs_only_its_own_files(tmp_path):
     assert {"days/2026/2026-12-08.json", "cinema/2026-12.json", "dishes.json", "status.json"} <= written.keys()
 
 
+def test_status_shows_one_short_line_per_error_without_the_runner_path(tmp_path, monkeypatch, capsys):
+    # status.json is public: a traceback-sized message or the runner's
+    # folder layout would be published with it. The run log keeps the rest.
+    def broken(get, today):
+        raise OSError(f"cannot read {tmp_path / 'academic.json'}\n" + "detail " * 500)
+
+    monkeypatch.setattr(run.academic, "fetch", broken)
+    error = go(tmp_path)["sources"]["academic"]["error"]
+    assert error == "OSError: cannot read <data>/academic.json"
+    assert "detail detail" in capsys.readouterr().err
+
+
 def test_menu_failure_still_writes_cinema_and_academic_and_reports_it(tmp_path):
     status = go(tmp_path, Site(broken=[menu.CALENDAR_URL]))
     assert status["sources"]["menu"]["ok"] is False
