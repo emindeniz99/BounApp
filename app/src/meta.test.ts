@@ -35,7 +35,7 @@ describe("headFor", () => {
   })
 
   it("preloads data in the mode fetch() uses, or the browser downloads it twice", () => {
-    const html = headFor(INDEX, "kampus", { data: ["/api/v2/academic.json"] })
+    const html = headFor(INDEX, "campus", { data: ["/api/v2/academic.json"] })
     expect(html).toContain('<link rel="preload" as="fetch" crossorigin href="/api/v2/academic.json" />')
   })
 
@@ -51,8 +51,8 @@ describe("tabOf", () => {
     expect(tabOf("/")).toBe("today")
     expect(tabOf("/menu")).toBe("menu")
     expect(tabOf("/menu/")).toBe("menu")
-    expect(tabOf("/kampus/")).toBe("campus")
-    expect(tabOf("/daha")).toBe("more")
+    expect(tabOf("/campus/")).toBe("campus")
+    expect(tabOf("/more")).toBe("more")
     expect(tabOf("/nope/")).toBe("today")
   })
 

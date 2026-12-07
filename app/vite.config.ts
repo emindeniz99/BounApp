@@ -7,12 +7,12 @@ import type { Plugin, Rolldown } from "vite"
 import { defineConfig } from "vitest/config"
 import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
-import { TAB_PATHS } from "./src/routes.ts"
+import { OLD_PATHS, TAB_PATHS } from "./src/routes.ts"
 
 // The screen each tab loads on first use (src/tabs.tsx).
-const SCREENS: Record<string, string> = { menu: "Menu", kampus: "Campus", daha: "More" }
+const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More" }
 // The file a tab's largest text comes from, fetched while the code loads.
-const DATA: Record<string, string[]> = { kampus: ["academic.json"] }
+const DATA: Record<string, string[]> = { campus: ["academic.json"] }
 
 /** The files a tab's screen needs beyond the main bundle, so its page can
  * preload them instead of waiting for the main bundle to ask. */
@@ -106,10 +106,10 @@ function serviceWorker(): Plugin {
   }
 }
 
-// The app was at /beta/ before it moved to the root, and people and installed
-// apps still open /beta/ URLs. Each tab's page there sends the browser to the
-// same page and query at the root, and /beta/sw.js (src/beta-sw.js) retires
-// the beta's service worker.
+// Old URLs people and installed apps still open: the app was at /beta/ before
+// it moved to the root, and two tabs had Turkish paths (OLD_PATHS). Each old
+// page sends the browser to the same tab and query at its current URL, and
+// /beta/sw.js (src/beta-sw.js) retires the beta's service worker.
 function betaRedirects(): Plugin {
   let root = ""
   return {
@@ -120,7 +120,12 @@ function betaRedirects(): Plugin {
       root = config.root
     },
     generateBundle() {
-      for (const path of TAB_PATHS) {
+      // old folder -> current path; "" is the root
+      const moves: [string, string][] = [
+        ...TAB_PATHS.map((path): [string, string] => [path ? `beta/${path}` : "beta", path]),
+        ...Object.entries(OLD_PATHS).flatMap(([old, path]): [string, string][] => [[old, path], [`beta/${old}`, path]]),
+      ]
+      for (const [from, path] of moves) {
         const target = path ? `/${path}/` : "/"
         const html = [
           "<!doctype html>",
@@ -128,13 +133,12 @@ function betaRedirects(): Plugin {
           '<meta charset="utf-8" />',
           "<title>boun.app</title>",
           `<link rel="canonical" href="https://boun.app${target}" />`,
-          // "/beta/menu/" less its first five characters is "/menu/"
-          `<script>location.replace(location.pathname.slice(5) + location.search + location.hash)</script>`,
+          `<script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>`,
           `<meta http-equiv="refresh" content="0; url=${target}" />`,
           `<p><a href="${target}">boun.app${target}</a></p>`,
           "",
         ].join("\n")
-        this.emitFile({ type: "asset", fileName: path ? `beta/${path}/index.html` : "beta/index.html", source: html })
+        this.emitFile({ type: "asset", fileName: `${from}/index.html`, source: html })
       }
       this.emitFile({ type: "asset", fileName: "beta/sw.js", source: readFileSync(join(root, "src/beta-sw.js"), "utf8") })
     },
