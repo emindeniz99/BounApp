@@ -79,7 +79,9 @@ function DayView() {
       return p
     }, { replace: true })
 
-  const days = Array.from({ length: 14 }, (_, i) => addDays(now.date, i - 3))
+  // The strip shows the days around today, or around a date picked outside them.
+  const near = date >= addDays(now.date, -3) && date <= addDays(now.date, 10)
+  const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
   const strip = useRef<HTMLDivElement>(null)
   useEffect(() => {
     strip.current?.querySelector("[data-pressed]")?.scrollIntoView({ block: "nearest", inline: "center" })
