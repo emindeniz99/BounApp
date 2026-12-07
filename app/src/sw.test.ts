@@ -257,13 +257,43 @@ describe("service worker", () => {
     expect(w.stores.get("boun-app-photos")!.size).toBe(0)
   })
 
+  it("keeps a film poster from TMDB once seen, so the film sheet shows it offline", async () => {
+    const w = worker()
+    const poster = "https://image.tmdb.org/t/p/w342/abc.jpg"
+    w.net.served.set(poster, "poster v1")
+    expect(await w.request(poster)).toBe("poster v1")
+    w.net.online = false
+    expect(await w.request(poster)).toBe("poster v1")
+    expect([...w.stores.get("boun-app-posters")!.keys()]).toEqual([poster])
+  })
+
+  it("keeps only the latest 30 posters, apart from the dish photos", async () => {
+    const w = worker()
+    for (let i = 0; i < 33; i++) {
+      w.net.served.set(`https://image.tmdb.org/t/p/w342/p${i}.jpg`, `poster ${i}`)
+      await w.request(`https://image.tmdb.org/t/p/w342/p${i}.jpg`)
+    }
+    const kept = [...w.stores.get("boun-app-posters")!.keys()]
+    expect(kept).toHaveLength(30)
+    expect(kept[0]).toBe("https://image.tmdb.org/t/p/w342/p3.jpg")
+    expect(w.stores.has("boun-app-photos")).toBe(false)
+  })
+
+  it("leaves a poster asked for without CORS, and TMDB's other pages, to the browser", async () => {
+    // An opaque answer cannot be checked and costs megabytes of quota per file.
+    const w = worker()
+    expect(await w.request("https://image.tmdb.org/t/p/w342/abc.jpg", { mode: "no-cors" })).toBe("browser")
+    expect(await w.request("https://www.themoviedb.org/movie/1484085")).toBe("browser")
+  })
+
   it("drops the previous build's precache when it takes over", async () => {
     const w = worker()
     w.stores.set("boun-app-shell-v0", new Map())
     w.stores.set("boun-app-api", new Map())
     w.stores.set("boun-app-photos", new Map())
+    w.stores.set("boun-app-posters", new Map())
     await w.lifecycle("activate")
-    expect([...w.stores.keys()].sort()).toEqual(["boun-app-api", "boun-app-photos"])
+    expect([...w.stores.keys()].sort()).toEqual(["boun-app-api", "boun-app-photos", "boun-app-posters"])
   })
 })
 

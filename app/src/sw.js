@@ -10,6 +10,8 @@
 //   index.html offline
 // - /api/v2/: the network first, the last good answer offline
 // - dish photos (photos/*.webp): the cache first, the latest 60 kept
+// - film posters from TMDB (image.tmdb.org/t/p/...), asked for with CORS by
+//   the film sheet: the cache first, the latest 30 kept
 // Every other request (/2019/, /api/, the old root files, other hosts) is
 // left to the browser and never cached.
 //
@@ -125,9 +127,13 @@ self.addEventListener("fetch", (event) => {
   const req = event.request
   if (req.method !== "GET") return
   const url = new URL(req.url)
+  if (isPoster(url, req)) {
+    event.respondWith(cacheFirst(event, POSTER_CACHE, POSTER_LIMIT))
+    return
+  }
   if (url.origin !== ROOT.origin) return
   if (url.pathname.startsWith(API_PATH)) event.respondWith(networkFirst(event))
-  else if (isPhoto(url)) event.respondWith(photo(event))
+  else if (isPhoto(url)) event.respondWith(cacheFirst(event, PHOTO_CACHE, PHOTO_LIMIT))
   else if (req.mode === "navigate") {
     if (PAGES.has(url.pathname)) event.respondWith(page(req))
   } else if (FILES.has(url.origin + url.pathname)) event.respondWith(fromShell(req))
@@ -177,8 +183,15 @@ const PHOTO_CACHE = "boun-app-photos"
 const PHOTO_LIMIT = 60
 const isPhoto = (url) => url.pathname.startsWith(`${ROOT.pathname}photos/`) && url.pathname.endsWith(".webp")
 
-async function photo(event) {
-  const cache = await caches.open(PHOTO_CACHE)
+// Film posters the same way, in a cache of their own. TMDB names a poster by
+// its content too. Only a CORS request: an opaque answer could not be checked
+// and would cost the phone megabytes of storage quota each.
+const POSTER_CACHE = "boun-app-posters"
+const POSTER_LIMIT = 30
+const isPoster = (url, req) => url.origin === "https://image.tmdb.org" && url.pathname.startsWith("/t/p/") && req.mode === "cors"
+
+async function cacheFirst(event, name, limit) {
+  const cache = await caches.open(name)
   const hit = await cache.match(event.request, MATCH)
   if (hit) return hit
   const res = await fetch(event.request)
@@ -187,7 +200,7 @@ async function photo(event) {
       cache
         .put(event.request, res.clone())
         .then(() => cache.keys())
-        .then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT)).map((k) => cache.delete(k)))),
+        .then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map((k) => cache.delete(k)))),
     )
   }
   return res
