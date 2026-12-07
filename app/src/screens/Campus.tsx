@@ -2,18 +2,21 @@
 // the next university events,
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
-// buses, and the university's sites.
-import { CalendarPlus, ChevronRight } from "lucide-react"
+// buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
+import { CalendarPlus, ChevronRight, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
+import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
 import { API, type AcademicEvent, academic, announcements, cinema } from "../lib/api"
 import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { feedLinks } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
+import { CalendarMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
 import { Fold } from "../ui/Fold"
 import { IettSection } from "../ui/Iett"
@@ -25,6 +28,8 @@ import { tapTarget } from "../ui/target"
 
 // The sheet (and Base UI's drawer) is not needed for the first paint.
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
+// The archive reads all.json (150 KB compressed), so it loads only when opened.
+const SinebuArchive = lazy(() => import("../ui/SinebuArchive").then((m) => ({ default: m.SinebuArchive })))
 
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
@@ -36,10 +41,19 @@ const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { 
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
 const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
+const calendarLink = css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })
 
 export function Campus() {
   const t = useStrings()
   const { date: today } = useNow()
+  const [params] = useSearchParams()
+  if (params.get("view") === "sinebu") {
+    return (
+      <Suspense fallback={<Skeleton height="640px" />}>
+        <SinebuArchive />
+      </Suspense>
+    )
+  }
   return (
     <div className={stack}>
       <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.campus}</h1>
@@ -47,10 +61,7 @@ export function Campus() {
       <section className={section}>
         <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
           <h2 className={h2}>{t.academicTitle}</h2>
-          <a
-            href={`webcal://${location.host}${API}academic.ics`}
-            className={css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })}
-          >
+          <a href={`webcal://${location.host}${API}academic.ics`} className={calendarLink}>
             <CalendarPlus size={17} aria-hidden />
             {t.addToCalendar}
           </a>
@@ -63,10 +74,22 @@ export function Campus() {
       </section>
 
       <section className={section}>
-        <h2 className={h2}>SineBU</h2>
+        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+          <h2 className={h2}>SineBU</h2>
+          <SinebuCalendar />
+        </div>
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
+        <Link
+          to="?view=sinebu"
+          state={{ fromCampus: true }}
+          className={css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })}
+        >
+          <History size={17} aria-hidden />
+          <span className={css({ flex: "1" })}>{t.sinebuArchive}</span>
+          <ChevronRight size={18} aria-hidden />
+        </Link>
       </section>
 
       <Load skeleton={null}>
@@ -110,6 +133,32 @@ export function Campus() {
         />
       </section>
     </div>
+  )
+}
+
+/** "Takvime ekle" for SineBU: subscribe to sinebu.ics in the calendar app of one's choice. */
+function SinebuCalendar() {
+  const t = useStrings()
+  const links = feedLinks(location.host)
+  return (
+    <CalendarMenu
+      label={`SineBU: ${t.addToCalendar}`}
+      heading={t.calSubscribe}
+      className={calendarLink}
+      trigger={
+        <>
+          <CalendarPlus size={17} aria-hidden />
+          {t.addToCalendar}
+        </>
+      }
+      choices={[
+        { key: "google", label: t.calGoogle, href: links.google },
+        { key: "apple", label: t.calApple, href: links.webcal },
+        { key: "outlook", label: t.calOutlook, href: links.outlook },
+        { key: "download", label: t.calDownload, href: links.https, download: "sinebu.ics" },
+        { key: "copy", label: t.calCopy, copy: links.https },
+      ]}
+    />
   )
 }
 

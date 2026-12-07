@@ -375,6 +375,23 @@ Pills (chips, the campus button, the active tab) are fully round.
   always, IMDb, Letterboxd and TMDB when their ids are known. A `caption`
   `muted` line names where the facts come from (SineBU, Wikidata, TMDB).
   Daha credits TMDB, as its terms ask, once any TMDB data is shown.
+  A day in another year shows its year. A screening the program marks (a
+  "Başka Çarşamba" slot, a talk) carries the program's words under the
+  date in `label-sm` `muted`. A screening still to come shows its time as
+  a 30px pill on `surface`, `accent` text with a calendar-plus icon (a 44px
+  tap target), opening the calendar menu for that one screening.
+- Calendar menu: the campus picker's popup (`surface`, radius 12px, a
+  `caption` `muted` heading), above the sheet. On Kampüs, SineBU's
+  "Takvime ekle" subscribes to every screening: Google Calendar, Apple
+  (webcal), Outlook.com, the .ics file, copy the link. For one screening:
+  Google Calendar, or an .ics file made on the phone (works offline).
+- SineBU archive: Kampüs's view `?view=sinebu`, opened from a `surface-2`
+  pill under the program ("Arşiv"). A back link in `accent`, the title in
+  `headline-md`, a search field as Menü's, a `caption` with the counts.
+  Months newest first: the month in `title-md` with its counts in
+  `caption`, then a `card` of films (title, screenings and days). Months
+  between two programs with no file are one `hint` with a question mark:
+  not known, never "no films".
 - Filters: a "Filtre" button beside a meal's heading opens a card of chips
   (Etsiz, 600 kcal altı, allergens). A dish that fails a filter stays in the
   list, dimmed: its icon tile turns `surface-2`, its name `muted`, and the

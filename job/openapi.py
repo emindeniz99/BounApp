@@ -134,6 +134,11 @@ def paths(schema_files):
         "/academic.ics": text_file(
             "getAcademicCalendar", "Academic dates as iCalendar",
             "The same dates as academic.json, as a calendar feed to subscribe to.", "text/calendar"),
+        "/sinebu.ics": text_file(
+            "getSinebuCalendar", "SineBU screenings as iCalendar",
+            "Every screening in the cinema files as a calendar feed to subscribe to: Europe/Istanbul times, "
+            "the film's runtime (two hours when unknown), all-day events for days the program gives no time.",
+            "text/calendar"),
         "/events.json": json_file(
             "getEvents", "Upcoming university events",
             "Events from takvim.bogazici.edu.tr that end on the day of the last data run or later, by start time, "

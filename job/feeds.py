@@ -11,6 +11,8 @@ writes into <dir>:
                   announcements.json, one item per announcement
 - films.rss       RSS 2.0: SineBU films of the latest two months in the
                   data, one item per film of a month's program
+- sinebu.ics      iCalendar: every SineBU screening in the data, for a
+                  calendar app to subscribe to
 - csv/<year>.csv  one row per date, meal, variant and dish; UTF-8 with a BOM
                   so Excel shows Turkish letters
 
@@ -28,12 +30,13 @@ import email.utils
 import html
 import io
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 import zoneinfo
 from pathlib import Path
 
-from job import telegram
+from job import academic, telegram
 
 ISTANBUL = zoneinfo.ZoneInfo("Europe/Istanbul")
 SITE = "https://boun.app"
@@ -237,6 +240,110 @@ def films_rss(months, films):
     return document(root)
 
 
+# sinebu.ics. SineBU's own address, from its "Ulaşım" and "İletişim" pages
+# (sinebu.bogazici.edu.tr/tr/pages/ulasim/7976, read 2026-12-07). The program
+# files name no hall; SineBU has had this one hall since it opened in 2015.
+SINEBU_LOCATION = "SineBU, Boğaziçi Üniversitesi Sinema Salonu, Kuzey Kampüs İdari Bina Kat 1, 34342 Bebek/İstanbul"
+# A screening's length when neither the program nor films.json gives the runtime.
+DEFAULT_MINUTES = 120
+# Turkey has kept UTC+3 all year since 2016-09-07, so one fixed offset is
+# right for every screening on or after that day; an earlier one stops the run.
+FIXED_OFFSET_SINCE = datetime.date(2016, 9, 7)
+VTIMEZONE = (
+    "BEGIN:VTIMEZONE",
+    "TZID:Europe/Istanbul",
+    "BEGIN:STANDARD",
+    "DTSTART:19700101T000000",
+    "TZOFFSETFROM:+0300",
+    "TZOFFSETTO:+0300",
+    "TZNAME:+03",
+    "END:STANDARD",
+    "END:VTIMEZONE",
+)
+ASCII = str.maketrans("çğıöşüâîû", "cgiosuaiu")
+
+
+def slug(title):
+    """'KEFARET / ATONEMENT' -> 'kefaret-atonement'; the app's lib/calendar.ts makes the same."""
+    return re.sub(r"[^0-9a-z]+", "-", academic.lower(title).translate(ASCII)).strip("-")
+
+
+def screening_minutes(screening, film):
+    """The program's runtime, else films.json's (SineBU's credits, then TMDB), else two hours."""
+    return (screening.get("minutes") or film.get("sinebu", {}).get("minutes")
+            or film.get("tmdb", {}).get("minutes") or DEFAULT_MINUTES)
+
+
+def sinebu_ics(months, films):
+    """Every screening as an iCalendar feed (str, CRLF line ends, folded lines).
+
+    A screening with a time is an event at Istanbul time, as long as its
+    runtime. The oldest programs (2019) give days without times: those become
+    one all-day event per film and day, saying how many screenings it had.
+    The UID is made of the date, the time and the title, which a new run does
+    not change, so a calendar updates an event instead of adding it again.
+    DTSTAMP is a constant, as in academic.ics: the file follows from the data.
+    """
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//boun.app//SineBU//TR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:SineBU",
+        "X-WR-CALDESC:Boğaziçi Üniversitesi SineBU gösterimleri (boun.app)",
+        "X-WR-TIMEZONE:Europe/Istanbul",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+        "X-PUBLISHED-TTL:PT12H",
+        *VTIMEZONE,
+    ]
+    timed, untimed = [], {}
+    for month in months:
+        for s in month["screenings"]:
+            date = datetime.date.fromisoformat(s["date"])
+            if date < FIXED_OFFSET_SINCE:
+                raise ValueError(f"{s['date']} {s['title']}: before {FIXED_OFFSET_SINCE}, when Istanbul's offset still changed")
+            if "time" in s:
+                timed.append(s)
+            else:
+                untimed.setdefault((s["date"], s["title"]), []).append(s)
+    events = [(s["date"], s["time"], s["title"], [s]) for s in timed]
+    events += [(date, "", title, group) for (date, title), group in untimed.items()]
+    for date, time, title, group in sorted(events, key=lambda e: e[:3]):
+        film = films.get(title, {})
+        day = datetime.date.fromisoformat(date)
+        details = [facts] if (facts := film_facts(film)) else []
+        lines += ["BEGIN:VEVENT"]
+        if time:
+            start = datetime.datetime.combine(day, datetime.time.fromisoformat(time))
+            end = start + datetime.timedelta(minutes=screening_minutes(group[0], film))
+            lines += [
+                f"UID:sinebu-{start:%Y%m%d-%H%M}-{slug(title)}@boun.app",
+                f"DTSTAMP:{academic.DTSTAMP}",
+                f"DTSTART;TZID=Europe/Istanbul:{start:%Y%m%dT%H%M%S}",
+                f"DTEND;TZID=Europe/Istanbul:{end:%Y%m%dT%H%M%S}",
+            ]
+        else:
+            details.insert(0, "Saati programda yok." if len(group) == 1 else f"{len(group)} gösterim; saatleri programda yok.")
+            lines += [
+                f"UID:sinebu-{day:%Y%m%d}-{slug(title)}@boun.app",
+                f"DTSTAMP:{academic.DTSTAMP}",
+                f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
+                f"DTEND;VALUE=DATE:{day + datetime.timedelta(days=1):%Y%m%d}",
+                "TRANSP:TRANSPARENT",
+            ]
+        details.append(f"{SITE}/campus/")
+        lines += [
+            f"SUMMARY:{academic.text(f'SineBU: {title}')}",
+            f"LOCATION:{academic.text(SINEBU_LOCATION)}",
+            f"DESCRIPTION:{academic.text(chr(10).join(details))}",
+            f"URL:{SITE}/campus/",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    return "".join(academic.fold(line) + "\r\n" for line in lines)
+
+
 def csv_rows(days, catalog):
     """Rows for every dish of every meal and variant, in date, meal, variant and menu order.
     dish_id is the dish's current id in dishes.json, so one dish counts as one id
@@ -292,14 +399,17 @@ def main(root):
         ("announcements.rss", lambda: announcements_rss(read(root / "announcements.json"))),
         ("films.rss", lambda: films_rss([read(p) for p in sorted(root.glob("cinema/*.json"))],
                                         read(root / "films.json")["films"])),
+        ("sinebu.ics", lambda: sinebu_ics([read(p) for p in sorted(root.glob("cinema/*.json"))],
+                                          read(root / "films.json")["films"])),
     ):
         try:
             text = make()
         except FileNotFoundError as err:
             missing.append(f"{name} ({Path(err.filename).name} is missing)")
             continue
-        (root / name).write_text(text, encoding="utf-8")
-        print(f"{name}: {text.count('<item>')} items")
+        # newline="" keeps the iCalendar file's CRLF line ends as they are
+        (root / name).write_text(text, encoding="utf-8", newline="")
+        print(f"{name}: {text.count('<item>') or text.count('BEGIN:VEVENT')} items")
     if missing:
         raise SystemExit(f"not made: {', '.join(missing)}")
     return 0

@@ -92,16 +92,16 @@ export function film(title: string, facts: FilmFacts | undefined, lang: Lang): F
   }
 }
 
-/** A film's screenings by day, in order: [{ date, times }]. */
-export function screeningsOf(title: string, screenings: readonly Screening[]): { date: string; times: string[] }[] {
-  const days = new Map<string, string[]>()
+/** A film's screenings by day, in order. titles: every program spelling of the film
+ * (lib/sinebu.ts groups them); the Kampüs program passes the one it shows. */
+export function screeningsOf(titles: string | readonly string[], screenings: readonly Screening[]): { date: string; shows: Screening[] }[] {
+  const wanted = new Set(typeof titles === "string" ? [titles] : titles)
+  const days = new Map<string, Screening[]>()
   for (const s of [...screenings].sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""))) {
-    if (s.title !== title) continue
-    const times = days.get(s.date) ?? []
-    if (s.time) times.push(s.time)
-    days.set(s.date, times)
+    if (!wanted.has(s.title)) continue
+    days.set(s.date, [...(days.get(s.date) ?? []), s])
   }
-  return [...days].map(([date, times]) => ({ date, times }))
+  return [...days].map(([date, shows]) => ({ date, shows }))
 }
 
 /** Whether films.json holds anything from TMDB, which TMDB's terms ask to credit. */
