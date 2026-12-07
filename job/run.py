@@ -1,0 +1,148 @@
+"""Run the boun.app data job: python -m job.run --data <dir>
+
+<dir> is a checkout of the data branch; it may be empty (first run) or hold
+the 2019-2026 archive. The job writes there:
+
+- days/YYYY/YYYY-MM-DD.json   menus from the cafeteria feed (menu.py)
+- cinema/YYYY-MM.json         SineBU screenings (cinema.py)
+- academic.json, academic.ics upcoming academic dates (academic.py)
+- dishes.json                 catalog rebuilt from every day file (dishes.py)
+- status.json                 this run, per source
+
+Each source runs even when another fails. The exit status is 1 when any
+source failed, or when the menu feed has no day in this month or the next
+(the old scraper reported success with zero days for five weeks), so a
+scheduled GitHub run that goes wrong emails the owner.
+
+status.json is rewritten when another file changed or a source's state
+changed; a run that finds nothing new leaves every file as it was.
+"""
+
+import argparse
+import datetime
+import json
+import os
+import sys
+import time
+
+from job import academic, cinema, dishes, menu, net
+from job.files import Store
+
+TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
+
+
+def failure(e):
+    return f"{type(e).__name__}: {e}"
+
+
+def outcome(url, items=None, errors=()):
+    out = {"ok": not errors, "url": url}
+    if items is not None:
+        out["items"] = items
+    if errors:
+        out["error"] = "; ".join(errors)[:1000]
+    return out
+
+
+def run_menu(store, get, today, days, catalog, sleep):
+    """Menu feeds, dish pages and day files. Returns (days on disk, status entries)."""
+    fresh, errors, upcoming = {}, [], 0
+    try:
+        months = menu.months_to_fetch(today, days)
+        feeds, errors = menu.fetch(get, months)
+        fresh, label_errors = menu.build_days(feeds)
+        errors += label_errors
+        # The status counts this and next month's days, which stay the same
+        # from run to run; backfilled months only show in the log.
+        upcoming = len(menu.regular_days(feeds, today))
+        if not upcoming:
+            errors.append(f"no menu days for {today:%Y-%m} or the next month")
+        print(f"menu: {len(fresh)} days from {', '.join(f'{y}-{m:02d}' for y, m in months)}")
+    except Exception as e:  # a broken feed must not stop the files below
+        errors.append(failure(e))
+
+    facts = menu.known_facts(days, catalog)
+    # The days as write_days will leave them: a past day that has a file keeps its dishes.
+    own = {d: day for d, day in days.items() if day.get("origin") == "yemekhane"}
+    replaced = {d: day for d, day in fresh.items() if d not in days or (d in own and d >= today.isoformat())}
+    target = {**own, **replaced}
+    todo = menu.missing_dishes(target, facts, today)
+    found, fetched, unknown, error = menu.fetch_pages(get, todo, sleep)
+    facts.update(found)
+    print(f"dish pages: {fetched} fetched, {len(found)} with data, {unknown} unknown, {len(todo) - fetched} left")
+    pages = outcome(menu.DISH_PAGES, fetched, [failure(error)] if error else ())
+
+    days, write_errors = menu.write_days(store, days, fresh, facts, today)
+    return days, {"menu": outcome(menu.CALENDAR_URL, upcoming, errors + write_errors), "dish_pages": pages}
+
+
+def run_cinema(store, get, today):
+    program = cinema.fetch_program(get, today)
+    months = {d.strftime("%Y-%m") for d in program}
+    existing = {m: doc for m in months if (doc := store.read(f"cinema/{m}.json")) is not None}
+    for month, doc in cinema.month_files(program, existing, today).items():
+        store.write(f"cinema/{month}.json", doc, "cinema.schema.json")
+    return sum(f != "-" for _, shows in program.values() for f in shows.values())
+
+
+def run_academic(store, get, today):
+    doc = academic.document(academic.fetch(get, today), today)
+    store.write("academic.json", doc, "academic.schema.json")  # validated before the feed is written
+    store.write_bytes("academic.ics", academic.ics(doc["events"]).encode("utf-8"))
+    return len(doc["events"])
+
+
+def run(data, get=None, now=None, sleep=time.sleep):
+    """Write every file into data; returns the status document."""
+    get = get or net.get
+    now = now or datetime.datetime.now(datetime.UTC)
+    today = now.astimezone(TURKEY).date()
+    store = Store(data)
+    sources, days, catalog = {}, None, None
+    try:
+        catalog = store.read("dishes.json")
+        days = store.day_files()
+        days, menu_sources = run_menu(store, get, today, days, catalog, sleep)
+        sources.update(menu_sources)
+    except Exception as e:  # an unreadable data file must not stop the other sources
+        sources["menu"] = outcome(menu.CALENDAR_URL, errors=[failure(e)])
+    for name, url, step in (
+        ("cinema", cinema.PROGRAM_PAGE, run_cinema),
+        ("academic", academic.CALENDAR, run_academic),
+    ):
+        try:
+            sources[name] = outcome(url, step(store, get, today))
+        except Exception as e:  # each source is independent
+            sources[name] = outcome(url, errors=[failure(e)])
+    try:
+        if days is None:
+            raise RuntimeError("the day files could not be read")
+        doc = dishes.build(days, catalog)
+        store.write("dishes.json", doc, "dishes.schema.json")
+        sources["dishes"] = {"ok": True, "items": len(doc["dishes"])}
+    except Exception as e:
+        sources["dishes"] = {"ok": False, "error": failure(e)}
+
+    status = {"run_at": now.astimezone(datetime.UTC).isoformat(timespec="seconds"), "sources": sources}
+    env = [os.environ.get(k) for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]
+    if all(env):
+        status["run_url"] = "{}/{}/actions/runs/{}".format(*env)
+    old = store.read("status.json")
+    if store.changed or old is None or old.get("sources") != sources:
+        store.write("status.json", status, "status.schema.json")
+    return status
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data", required=True, help="the data directory (a checkout of the data branch)")
+    args = ap.parse_args(argv)
+    started = time.monotonic()
+    status = run(args.data)
+    json.dump(status, sys.stdout, ensure_ascii=False, indent=1)
+    print(f"\n{time.monotonic() - started:.0f} s")
+    return 0 if all(s["ok"] for s in status["sources"].values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

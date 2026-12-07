@@ -1,0 +1,67 @@
+"""A fake university site served from the fixtures, for whole-run tests.
+
+Menus: October and November 2026 lunch and dinner as served on 2026-12-06,
+and 2026-12-05 to 12-08 of all three feeds as served on 2026-12-07. Dish
+pages: the four trimmed live pages; any other id gets a page that lists
+neither kcal nor ingredients, like most drinks and fruit.
+"""
+
+import datetime
+import json
+import re
+import urllib.parse
+from pathlib import Path
+
+from job import academic, cinema, menu
+
+FIXTURES = Path(__file__).with_name("fixtures")
+NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
+TODAY = datetime.date(2026, 12, 7)
+PROGRAM_FILE = "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/Program_Kasim_Aralik_2026_SineBU_v2.xlsx"
+
+
+def fixture(name):
+    return (FIXTURES / name).read_bytes()
+
+
+TYPES = json.loads(fixture("json_calendar_types_2026-12-05_08.json"))
+FEEDS = {
+    ("2026-10", ""): json.loads(fixture("json_calendar_2026-10.json")),
+    ("2026-11", ""): json.loads(fixture("json_calendar_2026-11.json")),
+    **{("2026-12", kind): items for kind, items in TYPES.items()},
+}
+PAGES = {i: fixture(f"dish_{i}.html") for i in ("384", "401", "420", "72")}
+
+
+def empty_page(dish_id):
+    return re.sub(rb"/meyve/72\"", f'/x/{dish_id}"'.encode(), fixture("dish_72.html"))
+
+
+class Site:
+    """get(url) for the job; records every URL and can be told to fail a source."""
+
+    def __init__(self, feeds=None, broken=()):
+        self.feeds = FEEDS if feeds is None else feeds
+        self.broken = broken  # URL prefixes that raise
+        self.calls = []
+
+    def dish_pages(self):
+        return [u for u in self.calls if u.startswith(menu.DISH_PAGES + "/")]
+
+    def __call__(self, url):
+        self.calls.append(url)
+        if any(url.startswith(prefix) for prefix in self.broken):
+            raise OSError(f"connection refused: {url}")
+        if url.startswith(menu.CALENDAR_URL + "?"):
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query, keep_blank_values=True))
+            return json.dumps(self.feeds.get((q["date"][:7], q["type"]), [])).encode()
+        if url.startswith(menu.DISH_PAGES + "/"):
+            dish_id = url.rsplit("/", 1)[1]
+            return PAGES.get(dish_id) or empty_page(dish_id)
+        if url == cinema.PROGRAM_PAGE:
+            return f'<a href="{PROGRAM_FILE}">Program</a>'.encode()
+        if url == PROGRAM_FILE:
+            return fixture("sinebu_program_2026-11_12.xlsx")
+        if url.startswith(academic.JSON_URL + "?"):
+            return fixture("akademiktakvim_2026-12-07.json")
+        raise AssertionError(f"unexpected URL {url}")
