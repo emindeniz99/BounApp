@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/films.schema.json",
+  "title": "Facts and links for each SineBU film",
+  "description": "File films.json, written by job/films.py. Keyed by the title exactly as the cinema files write it. Each film is looked up once; a film no source could match keeps the reason.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "films"
+  ],
+  "properties": {
+    "films": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/film"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1880,
+      "maximum": 2100
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "imdb": {
+      "type": "string",
+      "pattern": "^tt\\d+$"
+    },
+    "film": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sinebu": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The credits on SineBU's editor page.",
+          "required": [
+            "year"
+          ],
+          "properties": {
+            "year": {
+              "$ref": "#/$defs/year"
+            },
+            "directors": {
+              "$ref": "#/$defs/names"
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            }
+          }
+        },
+        "checked": {
+          "$ref": "#/$defs/date",
+          "description": "When Wikidata was last asked."
+        },
+        "unmatched": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why no Wikidata film was taken."
+        },
+        "wikidata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "match"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q\\d+$"
+            },
+            "match": {
+              "type": "string",
+              "description": "What agreed with SineBU's credits: title+director, title+director+year."
+            },
+            "year": {
+              "$ref": "#/$defs/year",
+              "description": "The year of the earliest publication date."
+            },
+            "directors": {
+              "$ref": "#/$defs/names"
+            },
+            "imdb": {
+              "$ref": "#/$defs/imdb"
+            },
+            "tmdb": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "letterboxd": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          }
+        },
+        "tmdb": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Only when the job ran with a TMDB token. Without id, TMDB had no film that fits.",
+          "required": [
+            "checked"
+          ],
+          "properties": {
+            "checked": {
+              "$ref": "#/$defs/date"
+            },
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "match": {
+              "enum": [
+                "wikidata",
+                "search"
+              ],
+              "description": "wikidata: the TMDB id Wikidata gives. search: the one TMDB film with SineBU's title and year."
+            },
+            "poster": {
+              "type": "string",
+              "pattern": "^/\\w+\\.(jpg|jpeg|png|webp)$",
+              "description": "Poster path; the image is https://image.tmdb.org/t/p/w342<poster>."
+            },
+            "overview": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "tr": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "genres": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tr": {
+                  "$ref": "#/$defs/names"
+                },
+                "en": {
+                  "$ref": "#/$defs/names"
+                }
+              }
+            },
+            "imdb": {
+              "$ref": "#/$defs/imdb"
+            }
+          }
+        }
+      }
+    }
+  }
+}

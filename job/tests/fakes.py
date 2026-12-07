@@ -10,7 +10,10 @@ on 2026-12-07.
 notes), timetables and notices as served on 2026-12-07 around 19:00.
 Announcements: the sitemap of 2026-12-07 cut to the three announcements
 saved as pages. Events: the four event lists as served on 2026-12-07 for the
-job's window (2025-12-07 to 2027-06-05).
+job's window (2025-12-07 to 2027-06-05). Films: SineBU's editor page of
+2026-12-07 trimmed to the article, and Wikidata's answer of the same day to
+the films query, cut to the program's films and two other films by their
+directors. TMDB is never called here: the whole-run tests run without a token.
 """
 
 import datetime
@@ -19,7 +22,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, announcements, cinema, events, iett, menu, shuttle
+from job import academic, announcements, cinema, events, films, iett, menu, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -67,11 +70,13 @@ class Site:
     def dish_pages(self):
         return [u for u in self.calls if u.startswith(menu.DISH_PAGES + "/")]
 
-    def __call__(self, url, form=None):
+    def __call__(self, url, form=None, headers=None):
         self.calls.append(url)
         if any(url.startswith(prefix) for prefix in self.broken):
             raise OSError(f"connection refused: {url}")
         if form is not None:
+            if url == films.SPARQL:
+                return fixture("wikidata_films_2026-12-07.json")
             if url != iett.TIMES:
                 raise AssertionError(f"unexpected POST to {url}")
             return fixture(f"iett/times_{form['hCode']}.html")
@@ -100,6 +105,8 @@ class Site:
             return fixture(f"iett/route_{url.rsplit('=', 1)[1]}.html")
         if url.startswith(iett.SITE + "/tr/RouteStation/GetLineStatus?"):
             return fixture(f"iett/status_{url.rsplit('=', 1)[1]}.json")
+        if url == films.EDITOR_PAGE:
+            return fixture("sinebu_editor_2026-12-07.html")
         if url == announcements.SITEMAP:
             return announcement_sitemap()
         if url.startswith(announcements.SITE + "/tr/announcements/"):

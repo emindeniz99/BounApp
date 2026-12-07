@@ -1,0 +1,324 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "foundBy",
+   "names",
+   "years",
+   "directors",
+   "imdbId",
+   "tmdbId",
+   "letterboxdId"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q564403"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Katsuhiro Otomo\u001fKatsuhiro Ōtomo"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Memories\u001fMemories"
+    },
+    "years": {
+     "type": "literal",
+     "value": "1997 1995"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Katsuhiro Otomo\u001fTensai Okamura\u001fKōji Morimoto"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt0113799"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "42994"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "memories"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q134839394"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Pedro Almodóvar\u001fPedro Almodovar"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Bitter Christmas"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2026"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Pedro Almodóvar"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt28088049"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1088548"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "bitter-christmas"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1905968"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Katsuhiro Otomo\u001fKatsuhiro Ōtomo"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Akira\u001fAkira"
+    },
+    "years": {
+     "type": "literal",
+     "value": "1991 1989 1988"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Katsuhiro Otomo"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt0094625"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "149"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "akira"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q111293909"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Romain Gavras"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Athena"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2022"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Romain Gavras"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt15445056"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "852046"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "athena-2022-1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q125757803"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Romain Gavras"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Sacrifice"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2026 2025"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Romain Gavras"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt32268992"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1284186"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "sacrifice-5"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q132240260"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Rodrigo Sorogoyen"
+    },
+    "names": {
+     "type": "literal",
+     "value": "The Beloved"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2026 2027"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Rodrigo Sorogoyen"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt33451014"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1074074"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "the-beloved-2026"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q137836706"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Lance Hammer"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Queen at Sea\u001fQueen at Sea\u001fQueen at Sea"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2027 2026"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Lance Hammer"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt27541205"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1021848"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "queen-at-sea"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q139078156"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Emmanuel Marre"
+    },
+    "names": {
+     "type": "literal",
+     "value": "A Man of His Time\u001fNotre Salut"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2026"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Emmanuel Marre"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt41593304"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1318864"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "a-man-of-his-time"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q139374446"
+    },
+    "foundBy": {
+     "type": "literal",
+     "value": "Reed Van Dyk"
+    },
+    "names": {
+     "type": "literal",
+     "value": "Atonement"
+    },
+    "years": {
+     "type": "literal",
+     "value": "2026"
+    },
+    "directors": {
+     "type": "literal",
+     "value": "Reed Van Dyk"
+    },
+    "imdbId": {
+     "type": "literal",
+     "value": "tt36789083"
+    },
+    "tmdbId": {
+     "type": "literal",
+     "value": "1484085"
+    },
+    "letterboxdId": {
+     "type": "literal",
+     "value": "atonement-1"
+    }
+   }
+  ]
+ }
+}

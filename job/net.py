@@ -21,11 +21,13 @@ def tls_context():
     return ctx
 
 
-def get(url, form=None):
-    """The body at url; with form (a dict), a POST of it url-encoded, as a web page's script sends one."""
+def get(url, form=None, headers=None):
+    """The body at url; with form (a dict), a POST of it url-encoded, as a web page's script sends one.
+    headers are added to the request and never logged (films.py sends a TMDB token in one)."""
     if not url.startswith("https://"):
         raise ValueError(f"refusing non-https URL {url}")
     data = urllib.parse.urlencode(form).encode() if form is not None else None
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": "boun.app data job"})  # noqa: S310 (https only)
+    headers = {"User-Agent": "boun.app data job", **(headers or {})}
+    req = urllib.request.Request(url, data=data, headers=headers)  # noqa: S310 (https only)
     with urllib.request.urlopen(req, timeout=30, context=tls_context()) as resp:  # noqa: S310
         return resp.read()
