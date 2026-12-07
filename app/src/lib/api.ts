@@ -1,0 +1,50 @@
+// Reading /api/v2 (the data branch, published with the site). Each file is
+// fetched once per visit; React's use() reads the cached promise, so a
+// screen suspends until its file arrives and the skeleton shows meanwhile.
+
+export type Category = "soup" | "main" | "side" | "extra"
+export type Variant = "standard" | "vegan" | "package" | "vegetarian"
+
+export type Dish = { name: string; category: Category; kcal?: number; ingredients?: string[]; url?: string }
+export type Day = {
+  date: string
+  origin: string
+  meals: Partial<Record<"breakfast" | "lunch" | "dinner", Partial<Record<Variant, string[]>>>>
+  dishes: Record<string, Dish>
+}
+export type CatalogDish = Dish & { allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
+export type Catalog = { dishes: Record<string, CatalogDish> }
+export type AcademicEvent = { title: string; start: string; end: string; category?: string; url?: string }
+export type Academic = { events: AcademicEvent[] }
+export type Screening = { date: string; time?: string; title: string; minutes?: number }
+export type Cinema = { month: string; screenings: Screening[] }
+
+export const API = "/api/v2/" // beside the app on boun.app; `pnpm dev` proxies it
+
+const cache = new Map<string, Promise<unknown>>()
+
+/** The parsed file, or null when it does not exist (a day without a menu). */
+export function load<T>(path: string): Promise<T | null> {
+  let p = cache.get(path) as Promise<T | null> | undefined
+  if (!p) {
+    p = fetch(API + path).then((r) => {
+      if (r.status === 404) return null
+      if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
+      return r.json() as Promise<T>
+    })
+    p.catch(() => cache.delete(path)) // a failed read may work on the next try
+    cache.set(path, p)
+  }
+  return p
+}
+
+export const day = (date: string) => load<Day>(`days/${date.slice(0, 4)}/${date}.json`)
+export const cinema = (month: string) => load<Cinema>(`cinema/${month}.json`)
+export const academic = () => load<Academic>("academic.json")
+export const catalog = () => load<Catalog>("dishes.json")
+
+/** A meal's dish ids for a variant. Breakfast has only the standard list. */
+export function dishIds(d: Day, meal: keyof Day["meals"], variant: Variant): string[] {
+  const m = d.meals[meal]
+  return m?.[variant] ?? m?.standard ?? []
+}

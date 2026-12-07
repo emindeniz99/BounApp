@@ -1,0 +1,54 @@
+import { defineConfig } from "@pandacss/dev"
+import { colors, fontFamily, rounded, shadow, spacing, translucent, typography } from "./src/design/tokens"
+
+type Pair = { light: string; dark: string }
+const semantic = (group: Record<string, Pair>) =>
+  Object.fromEntries(Object.entries(group).map(([name, v]) => [name, { value: { base: v.light, _dark: v.dark } }]))
+const plain = (group: Record<string, string>) => Object.fromEntries(Object.entries(group).map(([k, v]) => [k, { value: v }]))
+
+export default defineConfig({
+  // preset-base gives the utilities and conditions. preset-panda's palette
+  // and scales are left out, so the only tokens are DESIGN.md's.
+  presets: ["@pandacss/preset-base"],
+  preflight: true,
+  include: ["./src/**/*.{ts,tsx}"],
+  exclude: [],
+  jsxFramework: "react",
+  outdir: "styled-system",
+  // index.html sets data-theme on <html> before the first paint: the saved
+  // choice, or the phone's setting (src/lib/theme.ts keeps it in step).
+  conditions: { extend: { dark: '[data-theme="dark"] &' } },
+  theme: {
+    keyframes: { pulse: { "50%": { opacity: "0.55" } } },
+    tokens: {
+      spacing: plain(spacing),
+      radii: plain(rounded),
+      fonts: { body: { value: fontFamily } },
+    },
+    semanticTokens: {
+      colors: semantic({ ...colors, ...translucent }),
+      shadows: semantic(shadow),
+    },
+    textStyles: Object.fromEntries(Object.entries(typography).map(([name, value]) => [name, { value }])),
+  },
+  globalCss: {
+    html: {
+      bg: "bg",
+      color: "fg",
+      fontFamily: "body",
+      fontFeatureSettings: '"cv11"',
+      letterSpacing: "-0.011em",
+      WebkitTapHighlightColor: "transparent",
+      colorScheme: "light",
+    },
+    // not _dark: that condition matches inside the themed element, and this
+    // is the element itself
+    'html[data-theme="dark"]': { colorScheme: "dark" },
+    body: { minHeight: "100dvh" },
+    "button, a": { cursor: "pointer" },
+    ":focus-visible": { outline: "2px solid token(colors.accent)", outlineOffset: "2px" },
+    "@media (prefers-reduced-motion: reduce)": {
+      "*, *::before, *::after": { animationDuration: "0.01ms !important", transitionDuration: "0.01ms !important" },
+    },
+  },
+})
