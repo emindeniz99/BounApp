@@ -103,6 +103,8 @@ def backfill(root, source=False, get=net.get, today=None, sleep=time.sleep):
     if current is None:
         raise SystemExit(f"{root} has no academic.json")
     if source:
+        if any("first_seen" not in e for e in current["events"]):
+            raise SystemExit(f"{root}/academic.json has entries without first_seen; run the job or the history backfill first")
         today = today or datetime.datetime.now(TURKEY).date()
         events = from_source(current["events"], get, today, sleep)
     else:
