@@ -87,8 +87,14 @@ function DayView() {
   const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
   const title = date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)
   const strip = useRef<HTMLDivElement>(null)
+  // Centre the picked day by scrolling the strip alone: scrollIntoView also
+  // scrolls the page, and iOS Safari then shifted the whole page sideways.
   useEffect(() => {
-    strip.current?.querySelector("[data-pressed]")?.scrollIntoView({ block: "nearest", inline: "center" })
+    const row = strip.current
+    const day = row?.querySelector<HTMLElement>("[data-pressed]")
+    if (!row || !day) return
+    const [r, d] = [row.getBoundingClientRect(), day.getBoundingClientRect()]
+    row.scrollLeft += d.left - r.left - (r.width - d.width) / 2
   }, [date])
 
   return (

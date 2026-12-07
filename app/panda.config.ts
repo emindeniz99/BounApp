@@ -40,11 +40,14 @@ export default defineConfig({
       letterSpacing: "-0.011em",
       WebkitTapHighlightColor: "transparent",
       colorScheme: "light",
+      // the page never scrolls sideways; rows that scroll do so inside
+      // themselves (clip, unlike hidden, makes no scroll container)
+      overflowX: "clip",
     },
     // not _dark: that condition matches inside the themed element, and this
     // is the element itself
     'html[data-theme="dark"]': { colorScheme: "dark" },
-    body: { minHeight: "100dvh" },
+    body: { minHeight: "100dvh", overflowX: "clip" },
     "button, a": { cursor: "pointer" },
     ":focus-visible": { outline: "2px solid token(colors.accent)", outlineOffset: "2px" },
     "@media (prefers-reduced-motion: reduce)": {
