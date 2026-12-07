@@ -7,7 +7,7 @@ import type { Plugin, Rolldown } from "vite"
 import { defineConfig } from "vitest/config"
 import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
-import { OLD_PATHS, TAB_PATHS } from "./src/routes.ts"
+import { TAB_PATHS } from "./src/routes.ts"
 
 // The screen each tab loads on first use (src/tabs.tsx).
 const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More" }
@@ -51,6 +51,10 @@ function tabPages(): Plugin {
         this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path, { modules: screenFiles(bundle, path), data }) })
       }
       html.source = headFor(source, "")
+      // GitHub Pages answers any path it has no file for with /404.html. As
+      // the app itself, it lets the router take every URL: an unknown one
+      // lands on Bugün (App.tsx) instead of a separate error page.
+      this.emitFile({ type: "asset", fileName: "404.html", source: html.source })
     },
   }
 }
@@ -106,40 +110,19 @@ function serviceWorker(): Plugin {
   }
 }
 
-// Old URLs people and installed apps still open: the app was at /beta/ before
-// it moved to the root, and two tabs had Turkish paths (OLD_PATHS). Each old
-// page sends the browser to the same tab and query at its current URL, and
-// /beta/sw.js (src/beta-sw.js) retires the beta's service worker.
-function betaRedirects(): Plugin {
+// The app was at /beta/ before it moved to the root. /beta/sw.js
+// (src/beta-sw.js) retires the beta's service worker in browsers that still
+// have it; /beta/ pages themselves fall through to 404.html, the app.
+function betaWorker(): Plugin {
   let root = ""
   return {
-    name: "boun-app-beta-redirects",
+    name: "boun-app-beta-worker",
     apply: "build",
     enforce: "post",
     configResolved(config) {
       root = config.root
     },
     generateBundle() {
-      // old folder -> current path; "" is the root
-      const moves: [string, string][] = [
-        ...TAB_PATHS.map((path): [string, string] => [path ? `beta/${path}` : "beta", path]),
-        ...Object.entries(OLD_PATHS).flatMap(([old, path]): [string, string][] => [[old, path], [`beta/${old}`, path]]),
-      ]
-      for (const [from, path] of moves) {
-        const target = path ? `/${path}/` : "/"
-        const html = [
-          "<!doctype html>",
-          '<html lang="tr">',
-          '<meta charset="utf-8" />',
-          "<title>boun.app</title>",
-          `<link rel="canonical" href="https://boun.app${target}" />`,
-          `<script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>`,
-          `<meta http-equiv="refresh" content="0; url=${target}" />`,
-          `<p><a href="${target}">boun.app${target}</a></p>`,
-          "",
-        ].join("\n")
-        this.emitFile({ type: "asset", fileName: `${from}/index.html`, source: html })
-      }
       this.emitFile({ type: "asset", fileName: "beta/sw.js", source: readFileSync(join(root, "src/beta-sw.js"), "utf8") })
     },
   }
@@ -147,7 +130,7 @@ function betaRedirects(): Plugin {
 
 export default defineConfig({
   base: "/",
-  plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaRedirects()],
+  plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaWorker()],
   server: {
     // the live data, so `pnpm dev` shows today's menu
     proxy: { "/api": { target: "https://boun.app", changeOrigin: true } },
