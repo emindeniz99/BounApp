@@ -10,7 +10,3 @@ export const TABS = [
 
 export type TabKey = (typeof TABS)[number]["key"]
 export const TAB_PATHS: readonly string[] = TABS.map((t) => t.path)
-
-/** Turkish paths the tabs had until 2026-12-07, kept as redirects for links
- * and bookmarks: old path -> current path. */
-export const OLD_PATHS: Readonly<Record<string, string>> = { kampus: "campus", daha: "more" }
