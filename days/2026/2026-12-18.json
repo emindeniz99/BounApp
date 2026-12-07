@@ -1,6 +1,30 @@
 {
  "date": "2026-12-18",
  "dishes": {
+  "1690": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Sivri Biber",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sivri-biber/1690"
+  },
+  "1743": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısır Gevreği+Süt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1770": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soslu Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-zeytin/1770"
+  },
+  "1793": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Misket Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
+  },
   "20": {
    "category": "main",
    "ingredients": [
@@ -18,6 +42,19 @@
    "kcal": 408,
    "name": "Çiftlik Kebabı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ciftlik-kebabi/20"
+  },
+  "207": {
+   "category": "extra",
+   "ingredients": [
+    "Biber",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 360,
+   "name": "Karışık Kızartma",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karisik-kizartma/207"
   },
   "22": {
    "category": "side",
@@ -104,9 +141,69 @@
    "ingredients": [],
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "867": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Bal",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bal/867"
+  },
+  "870": {
+   "category": "extra",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "name": "Yumurta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "871": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Domates",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates/871"
+  },
+  "873": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Siyah Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "875": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Pişi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pisi/875"
+  },
+  "879": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Tereyağı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tereyagi/879"
+  },
+  "919": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/corba/919"
   }
  },
  "meals": {
+  "breakfast": {
+   "standard": [
+    "870",
+    "207",
+    "919",
+    "875",
+    "1770",
+    "873",
+    "1690",
+    "871",
+    "1793",
+    "867",
+    "879",
+    "1743"
+   ]
+  },
   "dinner": {
    "standard": [
     "472",
