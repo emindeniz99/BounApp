@@ -1,0 +1,47 @@
+// The meal view is a choice the student makes once: the photo view costs
+// data and shows placeholders where no photo exists yet, so the list stays
+// the default, and a student who picks photos must find them again on the
+// next visit, on Bugün and Menü alike.
+import { afterEach, beforeEach, expect, test, vi } from "vitest"
+
+const store = new Map<string, string>()
+
+beforeEach(() => {
+  store.clear()
+  vi.resetModules() // prefs.ts reads localStorage once, when it loads: a fresh import is a fresh visit
+  vi.stubGlobal("localStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) })
+})
+afterEach(() => vi.unstubAllGlobals())
+
+const visit = () => import("./prefs")
+
+test("a first visit shows the list", async () => {
+  expect((await visit()).getPrefs().mealView).toBe("list")
+})
+
+test("a phone that saved its prefs before the photo view existed still shows the list", async () => {
+  store.set("boun.app:prefs", JSON.stringify({ lang: "en", vegan: true }))
+  const prefs = (await visit()).getPrefs()
+  expect(prefs.mealView).toBe("list")
+  expect(prefs.vegan).toBe(true)
+})
+
+test("the photo view, once chosen, is there on the next visit, and so is a switch back", async () => {
+  ;(await visit()).setPrefs({ mealView: "photos" })
+  vi.resetModules()
+  const next = await visit()
+  expect(next.getPrefs().mealView).toBe("photos")
+  next.setPrefs({ mealView: "list" })
+  vi.resetModules()
+  expect((await visit()).getPrefs().mealView).toBe("list")
+})
+
+test("choosing the view keeps the other choices", async () => {
+  const first = await visit()
+  first.setPrefs({ favorites: ["ezogelin çorba"], vegan: true })
+  first.setPrefs({ mealView: "photos" })
+  vi.resetModules()
+  const prefs = (await visit()).getPrefs()
+  expect(prefs.favorites).toEqual(["ezogelin çorba"])
+  expect(prefs.vegan).toBe(true)
+})

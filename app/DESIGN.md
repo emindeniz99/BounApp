@@ -348,6 +348,30 @@ Pills (chips, the campus button, the active tab) are fully round.
 - Take-away: always shown under the meal's card, an overline heading
   ("Paket menü") over a second card with the same rows. Not folded: people
   pick from it, so it must be seen.
+- Photo view: an open meal shows its dishes as a list (the default) or as
+  photo tiles, by a toggle in the meal's heading row after "Filtre": a 32px
+  circle with an image icon in `accent`, on `accent-soft` when on, a 44px
+  tap target. One choice for every meal on Bugün and Menü, kept on the
+  phone. The list stays the default: it shows a meal on one screen, and the
+  tiles cost data and show placeholders where no photo exists yet. The
+  tiles sit two to a row, 12px apart, each a `card` with tile radius 16px:
+  a 3:2 frame (fixed, so nothing moves when a photo arrives) with the
+  dish's photo cropped to fill it, then the name in `label-md` and the
+  category and kcal (or the filter's reason) as in the list. Leaf and a
+  filled heart for a favorite follow the name's last word, never alone on
+  a line; "Yeni" sits under the name. The tray's "+" sits on the frame's
+  corner, its 30px circle on `surface` so it reads on any photo. The dish
+  the other menu serves in its place is the tile's last row, as the
+  list's sub row: the leaf (or the category icon) and "Vegan: " in the
+  text, in `label-sm`, with its own "+". A dish without a photo gets an
+  `accent-soft` frame with its category icon (30px, `accent`); a dimmed dish
+  a `surface-2` frame with a `muted` icon, or its photo in grey. Photos
+  load lazily as 480px copies (`public/photos/thumb/`, made by
+  `scripts/thumbs.py`), sharp at half a 390px screen on a 2.75x display at
+  about 40% of the full photo's bytes. Over the tiles, a `caption` `muted`
+  line says the photos are examples and that a tap shows the
+  photographer and licence. Take-away and closed meals work as in the
+  list.
 - Closed meal: a `card` button, at least 54px tall: the meal's name in
   `body-lg`, its hours on the right in `label-sm` `muted` with tabular
   figures (on Bugün, where hours are shown), a `chevron` pointing down, and
@@ -461,6 +485,8 @@ Pills (chips, the campus button, the active tab) are fully round.
   and the open dot sits next to the word "Şimdi".
 - Do label every dish photo as an example: the university publishes no
   photos, so a photo shows the dish in general, never the cafeteria's plate.
+  The sheet labels its photo; the photo view labels its tiles once, over
+  them.
   An empty slot beats a photo of the wrong dish.
 - Don't animate when the phone asks for reduced motion.
 - Don't put a hex value in a component: add a token here and in the module.
