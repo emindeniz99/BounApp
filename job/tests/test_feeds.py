@@ -276,9 +276,11 @@ def test_main_makes_every_feed_it_has_data_for_and_then_fails_loudly(tmp_path):
         feeds.main(tmp_path)
     except SystemExit as exit:
         assert "events.rss (events.json is missing)" in str(exit)
+        assert "events.ics (events.json is missing)" in str(exit)
     else:
         raise AssertionError("main() should fail when a feed's file is missing")
     assert not (tmp_path / "events.rss").exists()
+    assert not (tmp_path / "events.ics").exists()
     for name in ("menu.rss", "announcements.rss", "films.rss"):
         rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))
     assert list(calendar_events((tmp_path / "sinebu.ics").read_text(encoding="utf-8", newline=""))) == [
@@ -300,10 +302,11 @@ def test_main_writes_every_file_into_the_published_folder(tmp_path):
     assert sorted(p.name for p in (tmp_path / "csv").iterdir()) == ["2019.csv", "2026.csv"]
     for name, count in (("events.rss", 2), ("announcements.rss", 2), ("films.rss", 1)):
         assert len(rss_items_checked((tmp_path / name).read_text(encoding="utf-8"))) == count
+    assert len(calendar_events((tmp_path / "events.ics").read_text(encoding="utf-8", newline=""))) == 2
 
 
 def calendar_events(text):
-    """sinebu.ics read by a real iCalendar parser, as calendar apps would: {UID: event}."""
+    """A calendar feed read by a real iCalendar parser, as calendar apps would: {UID: event}."""
     import icalendar
 
     raw = text.encode("utf-8")
@@ -373,3 +376,85 @@ def test_sinebu_slug_matches_the_apps_for_turkish_titles():
     assert feeds.slug("KEFARET / ATONEMENT") == "kefaret-atonement"
     assert feeds.slug("GÜNEŞİN ALTINDA YENİ BİR ŞEY YOK") == "gunesin-altinda-yeni-bir-sey-yok"
     assert feeds.slug("L’IMMENSITA / UÇSUZ BUCAKSIZ") == "l-immensita-ucsuz-bucaksiz"
+
+
+def test_events_calendar_puts_each_event_at_istanbul_time_named_by_its_official_page():
+    events = calendar_events(feeds.events_ics(EVENTS))
+    assert list(events) == ["etkinlik-16873@boun.app", "etkinlik-16900@boun.app"]
+    concert = events["etkinlik-16873@boun.app"]
+    # 19:30 in Istanbul is 16:30 UTC whatever zone the reader's phone is in.
+    assert concert.decoded("DTSTART").astimezone(datetime.UTC) == datetime.datetime(2026, 12, 9, 16, 30, tzinfo=datetime.UTC)
+    assert concert["DTSTART"].params["TZID"] == "Europe/Istanbul"
+    assert concert.decoded("DTEND") - concert.decoded("DTSTART") == datetime.timedelta(minutes=90)
+    # The calendar's Turkish title first; the English one, where it has one, in the description.
+    assert str(concert["SUMMARY"]) == "Romantik İzler"
+    assert str(concert["LOCATION"]) == "Albert Long Hall"
+    assert str(concert["DESCRIPTION"]) == f"Romantic Traces\n{EVENTS['events'][0]['url']['tr']}"
+    assert str(concert["URL"]) == EVENTS["events"][0]["url"]["tr"]
+    # A timed event over three days keeps its hours: from 10:00 on the first day to 17:00 on the last.
+    festival = events["etkinlik-16900@boun.app"]
+    assert (festival.decoded("DTSTART").isoformat(), festival.decoded("DTEND").isoformat()) == (
+        "2026-12-10T10:00:00+03:00", "2026-12-12T17:00:00+03:00")
+    assert str(festival["SUMMARY"]) == "Spring Festival"
+    assert "LOCATION" not in festival
+
+
+def calendar_event(**fields):
+    return {"title": {"tr": "Bahar Şenliği"}, "url": {"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/bahar-senligi/17001"}, **fields}
+
+
+def test_events_calendar_makes_a_day_long_entry_an_all_day_event_with_an_exclusive_end():
+    doc = {**EVENTS, "events": [
+        # The CMS's day-long entry: midnight to 23:59, here over three days.
+        calendar_event(start="2027-05-04T00:00:00+03:00", end="2027-05-06T23:59:59+03:00"),
+        # The same with the start at 03:00, the academic calendar's UTC midnight, on one day.
+        calendar_event(start="2027-05-10T03:00:00+03:00", end="2027-05-10T23:59:00+03:00",
+                       url={"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/kariyer/17002"}),
+        # Midnight to the evening is a time, not a whole day.
+        calendar_event(start="2027-05-11T00:00:00+03:00", end="2027-05-11T18:00:00+03:00",
+                       url={"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/gece/17003"}),
+        # No end (the calendar's end came before the start): an event at its start time.
+        calendar_event(start="2027-05-12T19:00:00+03:00", url={"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/konser/17004"}),
+    ]}
+    events = calendar_events(feeds.events_ics(doc))
+    festival, career, night, concert = (events[f"etkinlik-{n}@boun.app"] for n in (17001, 17002, 17003, 17004))
+    assert (festival.decoded("DTSTART"), festival.decoded("DTEND")) == (datetime.date(2027, 5, 4), datetime.date(2027, 5, 7))
+    assert (career.decoded("DTSTART"), career.decoded("DTEND")) == (datetime.date(2027, 5, 10), datetime.date(2027, 5, 11))
+    # Shown beside the day's other plans, as academic.ics's dates, rather than as busy.
+    assert str(festival["TRANSP"]) == "TRANSPARENT" and "TRANSP" not in night
+    assert isinstance(night.decoded("DTSTART"), datetime.datetime)
+    assert night.decoded("DTEND") - night.decoded("DTSTART") == datetime.timedelta(hours=18)
+    assert concert.decoded("DTSTART").hour == 19 and "DTEND" not in concert
+    assert feeds.event_all_day(doc["events"][0]) and not feeds.event_all_day(doc["events"][2])
+
+
+def test_events_calendar_keeps_an_events_uid_when_its_title_changes_or_the_list_grows():
+    # A subscribed calendar matches events by UID: a changed UID would show an event twice.
+    first = calendar_event(start="2027-05-04T19:00:00+03:00")
+    renamed = {**first, "title": {"tr": "Bahar Şenliği 2027", "en": "Spring Festival 2027"}}
+    grown = [calendar_event(start="2027-05-01T10:00:00+03:00", url={"tr": "https://takvim.bogazici.edu.tr/tr/events/bu/a/16990"}), renamed]
+    assert set(calendar_events(feeds.events_ics({**EVENTS, "events": [first]}))) < set(
+        calendar_events(feeds.events_ics({**EVENTS, "events": grown})))
+    # The Turkish page names an event the calendar has in both languages; a page without an id, its path.
+    assert feeds.event_uid(EVENTS["events"][0]) == "etkinlik-16873@boun.app"
+    assert feeds.event_uid(calendar_event(url={"en": "https://takvim.bogazici.edu.tr/en/events/bu/Open-Day"})) == "etkinlik-bu-open-day@boun.app"
+
+
+def test_events_calendar_escapes_text_and_folds_long_turkish_lines():
+    title = "Söyleşi: Şehir, deniz; ve İstanbul'un ağaçları üzerine uzun bir başlık ğğğğğğğğğğğğğğğğ"
+    doc = {**EVENTS, "events": [calendar_event(start="2027-05-04T19:00:00+03:00", title={"tr": title}, place="Kuzey Kampüs, Albert Long Hall")]}
+    feed = feeds.events_ics(doc)
+    assert "SUMMARY:Söyleşi: Şehir\\, deniz\\; ve" in feed.replace("\r\n ", "")
+    (event,) = calendar_events(feed).values()
+    assert str(event["SUMMARY"]) == title
+    assert str(event["LOCATION"]) == "Kuzey Kampüs, Albert Long Hall"
+
+
+def test_events_calendar_without_events_is_still_a_valid_calendar():
+    import icalendar
+
+    feed = feeds.events_ics({**EVENTS, "events": []})
+    assert calendar_events(feed) == {}
+    cal = icalendar.Calendar.from_ical(feed.encode())
+    assert str(cal["X-WR-TIMEZONE"]) == "Europe/Istanbul"
+    assert [str(z["TZID"]) for z in cal.walk("VTIMEZONE")] == ["Europe/Istanbul"]
