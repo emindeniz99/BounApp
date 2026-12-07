@@ -7,7 +7,7 @@ Reads today's day file (Istanbul date) from the data branch and posts the
 meals asked for, in the format the channel has used since 2019:
 
     ÖĞLE
-    Süzme Mercimek Çorba
+    Süzme Mercimek Çorbası
     Et Haşlama (Alternatif: Ispanak Graten)
     Nohutlu Pirinç Pilavı, Domates Soslu Makarna
     Profiterol, Portakallı Gazoz, Mercimekli Kuskus Salatası
@@ -15,6 +15,11 @@ meals asked for, in the format the channel has used since 2019:
 The alternative is the vegan menu's main dish when the standard menu has
 another one. A day or meal the data does not have posts nothing, as the
 old poster did.
+
+Each dish is named by its display name in dishes.json ("Süzme Mercimek
+Çorbası" for the menu's "Süzme Mercimek Çorba"), as the app shows it; the
+day file keeps the menu's own spelling. Without dishes.json, or for a dish
+it does not list, the post uses the menu's name.
 
 --announcements posts, instead of the menu, each cafeteria announcement in
 announcements.json whose first_seen is today (Istanbul date), one message
@@ -48,9 +53,28 @@ ISTANBUL = zoneinfo.ZoneInfo("Europe/Istanbul")
 HEADINGS = {"lunch": "ÖĞLE", "dinner": "AKŞAM"}
 
 
-def meal_groups(day, meal):
+def catalog_of(data):
+    """dishes.json under data, or None (and a note) when the data has none."""
+    path = data / "dishes.json"
+    if not path.exists():
+        print("dishes.json is missing: dishes keep the menu's own names.", file=sys.stderr)
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def display_name(dish_id, dish, catalog):
+    """The name to show for a dish of a day file: its dishes.json entry's
+    display_name, found through "aliases" as the app's entryOf finds it, else
+    the menu's own name. catalog: dishes.json, or None."""
+    entry = catalog["dishes"].get(catalog.get("aliases", {}).get(dish_id, dish_id), {}) if catalog else {}
+    return entry.get("display_name") or dish["name"]
+
+
+def meal_groups(day, meal, catalog=None):
     """[(category, names)] for one meal, soup to extra, non-empty groups only;
-    None when the day has no standard menu for it. job/push.py shares it."""
+    None when the day has no standard menu for it. Names are display names
+    from catalog (dishes.json), the menu's own without it. job/push.py and
+    job/feeds.py share it."""
     variants = day["meals"].get(meal) or {}
     standard = variants.get("standard") or []
     if not standard:
@@ -58,7 +82,7 @@ def meal_groups(day, meal):
     dishes = day["dishes"]
 
     def names(ids, category):
-        return [dishes[i]["name"] for i in ids if dishes.get(i, {}).get("category") == category]
+        return [display_name(i, dishes[i], catalog) for i in ids if dishes.get(i, {}).get("category") == category]
 
     mains = names(standard, "main")
     alternatives = [n for n in names(variants.get("vegan") or [], "main") if n not in mains]
@@ -69,16 +93,16 @@ def meal_groups(day, meal):
     return [(category, group) for category, group in groups if group]
 
 
-def meal_text(day, meal):
+def meal_text(day, meal, catalog=None):
     """The lines for one meal, or None when the day has no standard menu for it."""
-    groups = meal_groups(day, meal)
+    groups = meal_groups(day, meal, catalog)
     if groups is None:
         return None
     return "\n".join([HEADINGS[meal], *(", ".join(group) for _, group in groups)])
 
 
-def message(day, meals):
-    parts = [text for meal in meals if (text := meal_text(day, meal))]
+def message(day, meals, catalog=None):
+    parts = [text for meal in meals if (text := meal_text(day, meal, catalog))]
     return "\n\n".join(parts) or None
 
 
@@ -145,7 +169,7 @@ def main(argv=None):
     else:
         path = args.data / "days" / date[:4] / f"{date}.json"
         day = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        text = message(day, meals) if day else None
+        text = message(day, meals, catalog_of(args.data)) if day else None
         texts = [text] if text else []
         print(f"{date}, {', '.join(meals)}:")
         print(text or "(nothing to post: no menu for these meals)")
