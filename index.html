@@ -179,7 +179,7 @@
 				>
 					<a
 						class="dropdown-item"
-						href="http://registration.boun.edu.tr/"
+						href="https://registration.bogazici.edu.tr/"
 						target="_blank"
 						>Registration
 					</a>
@@ -191,12 +191,12 @@
 					>
 					<a
 						class="dropdown-item"
-						href="https://moodle.boun.edu.tr/login/login.php"
+						href="https://moodle.bogazici.edu.tr/login/login.php"
 						>Moodle</a
 					>
 					<a
 						class="dropdown-item"
-						href="https://akademiktakvim.boun.edu.tr/"
+						href="https://akademiktakvim.bogazici.edu.tr/"
 						>Akademik Takvim</a
 					>
 					<!-- <a class="dropdown-item" href="#">Something else here</a> -->
@@ -216,9 +216,9 @@
 					</a>
 					<a
 						class="dropdown-item"
-						href="http://www.boun.edu.tr/Assets/Documents/Content/Public/kampus_hayati/yemek_listesi.pdf"
+						href="https://yemekhane.bogazici.edu.tr/tr/calendar"
 						target="_blank"
-						>AylıkYemek.pdf</a
+						>Aylık Yemek</a
 					>
 					<a
 						class="dropdown-item bg-primary text-warning"
@@ -261,19 +261,13 @@
 				>
 					<a
 						class="dropdown-item"
-						href="https://www.iett.istanbul/tr/main/hatlar/59RK/"
+						href="https://iett.istanbul/RouteDetail?hkod=59RK"
 						target="_blank"
 						>59RK</a
 					>
 					<a
 						class="dropdown-item"
-						href="https://www.iett.istanbul/tr/main/hatlar/AVR3A/"
-						target="_blank"
-						>AVR3A</a
-					>
-					<a
-						class="dropdown-item"
-						href="https://www.iett.istanbul/tr/main/hatlar/59HS/"
+						href="https://iett.istanbul/RouteDetail?hkod=59HS"
 						target="_blank"
 						>59HS</a
 					>
@@ -1185,9 +1179,20 @@
 					document.getElementById(
 						"sinesaat" + x
 					).textContent = Object.keys(doc.data()["" + x])[0]
-					document.getElementById("sine" + x).textContent = doc.data()[
-						"" + x
-					][Object.keys(doc.data()["" + x])[0]]
+					var film = doc.data()["" + x][Object.keys(doc.data()["" + x])[0]]
+					var cell = document.getElementById("sine" + x)
+					cell.textContent = ""
+					if (film == "-") {
+						cell.textContent = film
+					} else {
+						var link = document.createElement("a")
+						link.href =
+							"https://www.google.com/search?q=" +
+							encodeURIComponent(film + " film")
+						link.textContent = film
+						link.style.color = "black"
+						cell.appendChild(link)
+					}
 				}
 
 				// mart 2019
@@ -1601,12 +1606,7 @@ Sitesinden Yemeklere Sinemaya ve Kısayollara ulaşabilirsin, Bildirim de alabil
 				style="margin: 1vw; "
 				href="https://www.linkedin.com/in/emindeniz99/"
 			>
-				<img
-					class="img-responsive"
-					style="max-height: 4vh; max-width: 75%;"
-					src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
-					alt=""
-				/>
+				LinkedIn
 			</a>
 		</div>
 		<!-- Copyright -->
