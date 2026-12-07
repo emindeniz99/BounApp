@@ -13,7 +13,7 @@ type Handler = (event: unknown) => void
 const ORIGIN = "https://boun.app"
 const SCOPE = `${ORIGIN}/`
 const FILES = ["index.html", "assets/index-abc.js", "manifest.json"]
-const PAGES = ["", "menu", "kampus", "daha"]
+const PAGES = ["", "menu", "campus", "more"]
 const ONESIGNAL = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"
 
 type Options = { script?: string; importScripts?: (url: string) => void }
@@ -151,7 +151,7 @@ describe("service worker", () => {
     const w = worker()
     await w.lifecycle("install")
     w.net.online = false
-    for (const page of ["/", "/index.html", "/menu/", "/menu", "/kampus/?date=2026-12-08", "/daha/index.html"]) {
+    for (const page of ["/", "/index.html", "/menu/", "/menu", "/campus/?date=2026-12-08", "/more/index.html"]) {
       expect(await w.request(page, { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
     }
     expect(await w.request("/assets/index-abc.js")).toBe(`file ${SCOPE}assets/index-abc.js`)
