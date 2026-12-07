@@ -368,13 +368,6 @@
    ]
   },
   {
-   "tr": "Balkabağı Tatlısı",
-   "en": "Pumpkin Dessert",
-   "names": [
-    "Balkabağı Tatlısı"
-   ]
-  },
-  {
    "tr": "Balkabağı Çorbası",
    "en": "Pumpkin Soup",
    "names": [
@@ -800,8 +793,10 @@
    "tr": "Buğday Çorbası",
    "en": "Wheat Soup",
    "names": [
-    "Buğday Çorba"
-   ]
+    "Buğday Çorba",
+    "Yağlı Buğday Çorba"
+   ],
+   "why": "Yağlı Buğday Çorba's lists are Buğday Çorba's gram for gram (wheat 15, chickpeas 5, tomato paste 7, flour 5); only the stated kcal differs (220 against 250). Never on one day."
   },
   {
    "tr": "Buğdaylı Nohutlu Ispanak",
@@ -986,13 +981,6 @@
    "en": "Cordon Bleu with Mashed Potatoes",
    "names": [
     "Cordon Bleu + Püre"
-   ]
-  },
-  {
-   "tr": "Damla Sakızlı Muhallebi",
-   "en": "Mastic Milk Pudding",
-   "names": [
-    "Damla Sakızlı Muhallebi"
    ]
   },
   {
@@ -1274,7 +1262,7 @@
   },
   {
    "tr": "Erişte Makarna",
-   "en": "Noodles",
+   "en": "Noodle-Cut Pasta",
    "names": [
     "Erişte Makarna"
    ]
@@ -1763,9 +1751,10 @@
    "names": [
     "Etsiz Türlü",
     "Sebze Türlü",
-    "Sebzeli Türlü"
+    "Sebzeli Türlü",
+    "Sebze Yemeği"
    ],
-   "why": "Etsiz Türlü and Sebze Türlü list the same vegetables and 108 kcal; a türlü without meat is a vegetable türlü."
+   "why": "Etsiz Türlü, Sebze Türlü and Sebze Yemeği list the same vegetables gram for gram and 108 kcal, all on the vegetarian menu from 2019 to 2025 and never two on one day; a türlü without meat is a vegetable türlü."
   },
   {
    "tr": "Ezogelin Çorbası",
@@ -1918,18 +1907,13 @@
    "why": "Identical ingredient lists (tavuk but 280 gr, ...)."
   },
   {
-   "tr": "Fırın Baget ve Ay Dilim Patates",
-   "en": "Baked Drumsticks with Potato Wedges",
-   "names": [
-    "Fırın Baget + Ay Dilim Patates"
-   ]
-  },
-  {
    "tr": "Fırın Baget ve Elma Dilim Patates",
    "en": "Baked Drumsticks with Potato Wedges",
    "names": [
-    "Fırın Baget + Elma Dilim Patates"
-   ]
+    "Fırın Baget + Elma Dilim Patates",
+    "Fırın Baget + Ay Dilim Patates"
+   ],
+   "why": "Ay dilim and elma dilim both name potato wedges. One standard main, five times in 2022 and 2023 and once in 2025; neither has a list."
   },
   {
    "tr": "Fırın Baget ve Püre",
@@ -1994,14 +1978,6 @@
    "en": "Baked Potato Moussaka",
    "names": [
     "Fırın Patates Musakka"
-   ]
-  },
-  {
-   "tr": "Fırın Patates Oturtma",
-   "en": "Potato Bake",
-   "names": [
-    "Fırın Patates Oturtma",
-    "Fırın Patates Oturma"
    ]
   },
   {
@@ -2734,8 +2710,10 @@
    "en": "Pumpkin Dessert",
    "names": [
     "Kabak Tatlı",
-    "Kabak Tatlısı"
-   ]
+    "Kabak Tatlısı",
+    "Balkabağı Tatlısı"
+   ],
+   "why": "Kabak Tatlısı's kabak is balkabağı: its list of 2019 to 2024 (Kabak 250 gr, Şeker 100 gr, Ceviz 20 gr) became Bal Kabağı 250 gr, Şeker 100 gr, Ceviz İçi 20 gr and Tahin 5 gr in 2024-11, and the new site's page 127 lists bal kabağı too. Balkabağı Tatlısı is page 1949, one of the pages the new site opened in late 2026 without a list, most of them a dish it already had under another spelling (İç Pilav 1935 for 49, Karışık Kızartma 1940 for 207). It was served on 2026-12-21, between 127's 11-25 and 12-31, in the winter months this dessert always is, and like 127 on the standard and the vegan lunch."
   },
   {
    "tr": "Kabak Yemeği",
@@ -2871,8 +2849,10 @@
    "tr": "Karışık Kızartma",
    "en": "Mixed Fried Vegetables",
    "names": [
-    "Karışık Kızartma"
-   ]
+    "Karışık Kızartma",
+    "Karışık Sebze Kızartma"
+   ],
+   "why": "The university's page 207 is both the breakfast item and the 2026-12-27 lunch side, with the archive lunch dish's list (pepper, aubergine, yogurt, 360 kcal): fried vegetables. Karışık Sebze Kızartma was the vegetarian main once (2022-04-12), a place Karışık Kızartma filled 18 times, five of them in 2022."
   },
   {
    "tr": "Karışık Musakka",
@@ -2893,13 +2873,6 @@
    "en": "Mixed Salad",
    "names": [
     "Karışık Salata"
-   ]
-  },
-  {
-   "tr": "Karışık Sebze Kızartması",
-   "en": "Mixed Fried Vegetables",
-   "names": [
-    "Karışık Sebze Kızartma"
    ]
   },
   {
@@ -4591,13 +4564,6 @@
    ]
   },
   {
-   "tr": "Nohut Türlüsü",
-   "en": "Vegetable Stew with Chickpeas",
-   "names": [
-    "Nohut Türlü"
-   ]
-  },
-  {
    "tr": "Nohutlu Akdeniz Salatası",
    "en": "Mediterranean Salad with Chickpeas",
    "names": [
@@ -4696,9 +4662,10 @@
    "en": "Vegetable Stew with Chickpeas",
    "names": [
     "Nohutlu Türlü",
-    "Nohutlu Sebze Türlü"
+    "Nohutlu Sebze Türlü",
+    "Nohut Türlü"
    ],
-   "why": "A türlü is a vegetable stew; 'sebze' adds nothing."
+   "why": "A türlü is a vegetable stew, so 'sebze' adds nothing, and Nohut Türlü is the same stew in another word form; all three on the vegetarian menu, 2023 to 2025."
   },
   {
    "tr": "Nohutlu Yoğurt Çorbası",
@@ -4725,8 +4692,10 @@
    "tr": "Nugget ve Patates",
    "en": "Chicken Nuggets with Potatoes",
    "names": [
-    "Nugget + Patates"
-   ]
+    "Nugget + Patates",
+    "Piliç Nugget + Patates"
+   ],
+   "why": "The menu names no nugget but chicken, so 'piliç' adds nothing. Both are the standard main; Piliç Nugget + Patates once in 2024, between servings of Nugget + Patates (Nugget 150 gr, Patates 50 gr)."
   },
   {
    "tr": "Nugget ve Sebze Garnitürü",
@@ -4823,15 +4792,20 @@
    "tr": "Patates Oturtma",
    "en": "Potato Bake",
    "names": [
-    "Patates Oturtma"
-   ]
+    "Patates Oturtma",
+    "Fırın Patates Oturtma",
+    "Fırın Patates Oturma"
+   ],
+   "why": "An oturtma is baked: 'fırın' adds nothing. Both names are used the same way: the standard menu's main beside a meatless one (Etsiz Fırın Patates on three of Fırın Patates Oturtma's four days, Etsiz Patates Oturtma beside Patates Oturtma on 2021-06-17), and the vegetarian menu's dish (Patates Oturtma's own list; Fırın Patates Oturma in 2023)."
   },
   {
    "tr": "Patates Püreli Şinitzel",
    "en": "Schnitzel with Mashed Potatoes",
    "names": [
-    "Patates Püreli Schnitsel"
-   ]
+    "Patates Püreli Schnitsel",
+    "Şinitsel+Püre"
+   ],
+   "why": "Schnitzel with mashed potatoes written two ways: Patates Püreli Schnitsel in 2023, Şinitsel+Püre in 2025, both the standard main. Neither has a list."
   },
   {
    "tr": "Patates Püresi",
@@ -5133,13 +5107,6 @@
    ]
   },
   {
-   "tr": "Piliç Nugget ve Patates",
-   "en": "Chicken Nuggets with Potatoes",
-   "names": [
-    "Piliç Nugget + Patates"
-   ]
-  },
-  {
    "tr": "Piliç Pane",
    "en": "Breaded Chicken",
    "names": [
@@ -5175,11 +5142,13 @@
    ]
   },
   {
-   "tr": "Piliç Sultan Kebabı",
+   "tr": "Tavuklu Sultan Kebabı",
    "en": "Sultan Chicken Kebab",
    "names": [
-    "Piliç Sultan Kebabı"
-   ]
+    "Piliç Sultan Kebabı",
+    "Tavuklu Sultan Kebabı"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu (Piliç Sote and Piliç Kavurma list tavuk göğüs and tavuk bonfile). Each was served once as the standard main with Soslu Makarna beside it (2025-07-16 dinner, 2026-09-15 lunch), and no other Sultan Kebabı was ever on the menu. Neither has a list."
   },
   {
    "tr": "Piliç Tava",
@@ -5523,8 +5492,10 @@
    "tr": "Sakızlı Muhallebi",
    "en": "Mastic Milk Pudding",
    "names": [
-    "Sakızlı Muhallebi"
-   ]
+    "Sakızlı Muhallebi",
+    "Damla Sakızlı Muhallebi"
+   ],
+   "why": "Damla sakızı is the mastic that sakız names in a muhallebi. Both are a lunch or dinner dessert, in turn from 2023 to 2026 and never on one day; neither has a list."
   },
   {
    "tr": "Salata",
@@ -5681,13 +5652,6 @@
    "en": "Vegetable Sauté",
    "names": [
     "Sebze Sote"
-   ]
-  },
-  {
-   "tr": "Sebze Yemeği",
-   "en": "Vegetable Stew",
-   "names": [
-    "Sebze Yemeği"
    ]
   },
   {
@@ -6099,13 +6063,6 @@
    "en": "Dressed Olives",
    "names": [
     "Soslu Zeytin"
-   ]
-  },
-  {
-   "tr": "Soslu Şakşuka",
-   "en": "Şakşuka (fried vegetables in tomato)",
-   "names": [
-    "Soslu Şakşuka"
    ]
   },
   {
@@ -6560,11 +6517,13 @@
    ]
   },
   {
-   "tr": "Tavuk Sandal",
+   "tr": "Tavuklu Kabak Sandal",
    "en": "Chicken Courgette Boats",
    "names": [
-    "Tavuk Sandal"
-   ]
+    "Tavuk Sandal",
+    "Tavuklu Kabak Sandal"
+   ],
+   "why": "The menu's one sandal with a list, Sandal Sefası, is a courgette boat, and no aubergine sandal was ever on it, so 'kabak' adds nothing. Tavuk Sandal (2024) and Tavuklu Kabak Sandal (2026) are the standard main, twice each; neither has a list."
   },
   {
    "tr": "Tavuk Sarması",
@@ -6711,13 +6670,6 @@
    ]
   },
   {
-   "tr": "Tavuklu Kabak Sandal",
-   "en": "Chicken Courgette Boats",
-   "names": [
-    "Tavuklu Kabak Sandal"
-   ]
-  },
-  {
    "tr": "Tavuklu Mantar Sote",
    "en": "Mushroom Sauté with Chicken",
    "names": [
@@ -6736,13 +6688,6 @@
    "en": "Chicken Caesar Salad",
    "names": [
     "Tavuklu Sezar Salata"
-   ]
-  },
-  {
-   "tr": "Tavuklu Sultan Kebabı",
-   "en": "Sultan Chicken Kebab",
-   "names": [
-    "Tavuklu Sultan Kebabı"
    ]
   },
   {
@@ -6767,18 +6712,13 @@
    ]
   },
   {
-   "tr": "Tel Şehriye Çorbası",
-   "en": "Vermicelli Soup",
-   "names": [
-    "Tel Şehriye Çorba"
-   ]
-  },
-  {
-   "tr": "Tel Şehriyeli Bulgur Pilavı",
+   "tr": "Şehriyeli Bulgur Pilavı",
    "en": "Bulgur Pilaf with Vermicelli",
    "names": [
-    "Tel Şehriyeli Bulgur Pilavı"
-   ]
+    "Tel Şehriyeli Bulgur Pilavı",
+    "Şehriyeli Bulgur Pilavı"
+   ],
+   "why": "The menu's şehriye is tel şehriye unless it says arpa: Şehriyeli Pilav lists Tel Şehriye 5 gr, and every orzo pilaf is named Arpa. Tel Şehriyeli Bulgur Pilavı (2023, 2024) gave way to Şehriyeli Bulgur Pilavı (2025), a side on the standard menu each time."
   },
   {
    "tr": "Tepsi Böreği",
@@ -7093,13 +7033,6 @@
    "en": "Summer Soup",
    "names": [
     "Yaz Çorba"
-   ]
-  },
-  {
-   "tr": "Yağlı Buğday Çorbası",
-   "en": "Wheat Soup",
-   "names": [
-    "Yağlı Buğday Çorba"
    ]
   },
   {
@@ -7986,8 +7919,10 @@
    "tr": "Şakşuka",
    "en": "Şakşuka (fried vegetables in tomato)",
    "names": [
-    "Şakşuka"
-   ]
+    "Şakşuka",
+    "Soslu Şakşuka"
+   ],
+   "why": "Şakşuka's lists have its tomato sauce (tomato, tomato paste, vinegar). Soslu Şakşuka was the vegetarian main once (2022-05-19), a place Şakşuka filled 75 times."
   },
   {
    "tr": "Şark Pilavı",
@@ -8043,15 +7978,10 @@
    "tr": "Şehriye Çorbası",
    "en": "Vermicelli Soup",
    "names": [
-    "Şehriye Çorba"
-   ]
-  },
-  {
-   "tr": "Şehriyeli Bulgur Pilavı",
-   "en": "Bulgur Pilaf with Vermicelli",
-   "names": [
-    "Şehriyeli Bulgur Pilavı"
-   ]
+    "Şehriye Çorba",
+    "Tel Şehriye Çorba"
+   ],
+   "why": "Both lists name tel şehriye in the same tomato base, gram for gram, and 95 kcal, in the archive and on the new site's pages 31 and 332; both on the menu from 2019 to 2026 and never on one day."
   },
   {
    "tr": "Şehriyeli Domates Çorbası",
@@ -8119,13 +8049,6 @@
    "en": "Schnitzel with Potato Wedges",
    "names": [
     "Şinitsel + Ay Dilim Patates"
-   ]
-  },
-  {
-   "tr": "Şinitzel ve Püre",
-   "en": "Schnitzel with Mashed Potatoes",
-   "names": [
-    "Şinitsel+Püre"
    ]
   },
   {
@@ -8247,7 +8170,7 @@
     "Erişte",
     "Erişte Makarna"
    ],
-   "why": "Probably the same noodles, but no list proves it."
+   "why": "Erişte's list names its noodle 'Erişte Makarna 60 gr', but Erişte Makarna has no list, ran beside Erişte from 2022 to 2024 under its own page, and on 2023-02-22 was dinner's side after Erişte at lunch, while Erişte itself was never at both meals of a day in 240 days."
   },
   {
    "names": [
@@ -8320,118 +8243,5 @@
    "why": "Probably one dish, both in 2025-2026; no list proves it."
   }
  ],
- "same_en": [
-  {
-   "groups": [
-    "Balkabağı Tatlısı",
-    "Kabak Tatlısı"
-   ],
-   "why": "Kabak tatlısı is made of balkabağı (pumpkin): two names for one dessert. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Buğday Çorbası",
-    "Yağlı Buğday Çorbası"
-   ],
-   "why": "The lists agree (wheat, chickpeas, tomato paste) and Yağlı has the lower kcal, so 'yağlı' names no difference an English name could say. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Damla Sakızlı Muhallebi",
-    "Sakızlı Muhallebi"
-   ],
-   "why": "Damla sakızı is the mastic that sakız names here. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Erişte",
-    "Erişte Makarna"
-   ],
-   "why": "Erişte Makarna only adds 'makarna' (pasta) to the same noodle; see 'apart'. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Sebze Türlüsü",
-    "Sebze Yemeği"
-   ],
-   "why": "Sebze Yemeği's list (aubergine, courgette, potato, peas and carrot in tomato paste) is a türlü's; both were on the menu from 2019 to 2024. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Fırın Baget ve Ay Dilim Patates",
-    "Fırın Baget ve Elma Dilim Patates"
-   ],
-   "why": "Ay dilim and elma dilim are both potato wedges. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Fırın Patates Oturtma",
-    "Patates Oturtma"
-   ],
-   "why": "An oturtma is baked: 'fırın' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Karışık Kızartma",
-    "Karışık Sebze Kızartması"
-   ],
-   "why": "A karışık kızartma is fried vegetables: 'sebze' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Nohut Türlüsü",
-    "Nohutlu Türlü"
-   ],
-   "why": "Nohut and nohutlu türlü are one stew in two word forms. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Nugget ve Patates",
-    "Piliç Nugget ve Patates"
-   ],
-   "why": "The nuggets are chicken either way. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Patates Püreli Şinitzel",
-    "Şinitzel ve Püre"
-   ],
-   "why": "Schnitzel with mashed potatoes, written two ways. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Piliç Sultan Kebabı",
-    "Tavuklu Sultan Kebabı"
-   ],
-   "why": "Piliç and tavuk both name chicken. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Soslu Şakşuka",
-    "Şakşuka"
-   ],
-   "why": "Şakşuka is served in its tomato sauce: 'soslu' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Tavuk Sandal",
-    "Tavuklu Kabak Sandal"
-   ],
-   "why": "A sandal is a courgette boat: 'kabak' adds nothing. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Tel Şehriye Çorbası",
-    "Şehriye Çorbası"
-   ],
-   "why": "Both lists name tel şehriye (angel-hair vermicelli) with the same tomato base and 95 kcal. Probably one dish; a candidate to join on the next judgment pass."
-  },
-  {
-   "groups": [
-    "Tel Şehriyeli Bulgur Pilavı",
-    "Şehriyeli Bulgur Pilavı"
-   ],
-   "why": "The cafeteria's şehriye is tel şehriye (see the two vermicelli soups). Probably one dish; a candidate to join on the next judgment pass."
-  }
- ]
+ "same_en": []
 }
