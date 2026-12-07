@@ -53,16 +53,25 @@ jobs:
       - name: Note a missing all.json
         if: ${{ steps.bundle.outcome != 'success' }}
         run: echo "::warning::all.json was not made; the site is published without it"
-      # The RSS feed, today.txt and the yearly CSV files repeat the data as
-      # well, so they are made here the same way (job/feeds.py). today.txt
-      # holds the Istanbul date of this run.
-      - name: Make menu.rss, today.txt and the yearly CSV files
+      # The RSS feeds and the yearly CSV files repeat the data as well, so
+      # they are made here the same way (job/feeds.py). Like everything made
+      # here, they follow from the data alone, not from the date of this run.
+      - name: Make the RSS feeds and the yearly CSV files
         id: feeds
         continue-on-error: true
         run: python3 -m job.feeds "$RUNNER_TEMP/site/api/v2"
       - name: Note missing feeds
         if: ${{ steps.feeds.outcome != 'success' }}
-        run: echo "::warning::menu.rss, today.txt or the CSV files were not made; the site is published without them"
+        run: echo "::warning::an RSS feed or the CSV files were not made; the site is published without them"
+      # openapi.json describes every file under /api/v2 with the schemas
+      # copied above, so it is made from them here rather than kept in git.
+      - name: Describe /api/v2 in openapi.json
+        id: openapi
+        continue-on-error: true
+        run: python3 -m job.openapi "$RUNNER_TEMP/site/api/v2"
+      - name: Note a missing openapi.json
+        if: ${{ steps.openapi.outcome != 'success' }}
+        run: echo "::warning::openapi.json was not made; the site is published without it"
       # The app must never hold back the data: if it fails to build, the
       # site goes out with master's root files as they are (the classic
       # page) and the run shows a warning.
