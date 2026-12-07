@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-18",
+ "dishes": {
+  "20": {
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Dana Kuşbaşı",
+    "Kabak",
+    "Havuç",
+    "Taze Fasulye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ],
+   "kcal": 408,
+   "name": "Çiftlik Kebabı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ciftlik-kebabi/20"
+  },
+  "22": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ],
+   "kcal": 345,
+   "name": "Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
+  },
+  "315": {
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Sıvıyağ",
+    "Salça",
+    "Tuz",
+    "Pulbiber"
+   ],
+   "kcal": 132,
+   "name": "Taze Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/taze-fasulye/315"
+  },
+  "384": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 90,
+   "name": "Limonata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/limonata/384"
+  },
+  "472": {
+   "category": "soup",
+   "ingredients": [
+    "Mantar",
+    "Limon",
+    "Sıvıyağ",
+    "Krema",
+    "Un",
+    "Tuz",
+    "Sirke"
+   ],
+   "kcal": 107,
+   "name": "Kremalı Mantar Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-mantar-corba/472"
+  },
+  "49": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Soğan",
+    "Dere Otu",
+    "Kuş Üzümü",
+    "Tuz",
+    "Karabiber",
+    "Tarçın"
+   ],
+   "kcal": 413,
+   "name": "İç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
+  },
+  "697": {
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Yoğurt",
+    "Maydanoz",
+    "Sirke",
+    "Tuz"
+   ],
+   "name": "Pembe Sultan",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pembe-sultan/697"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "472",
+    "20",
+    "49",
+    "22",
+    "72",
+    "697",
+    "384"
+   ],
+   "vegan": [
+    "315",
+    "49",
+    "22",
+    "72",
+    "384"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

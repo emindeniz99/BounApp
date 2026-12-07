@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-25",
+ "dishes": {
+  "1670": {
+   "category": "main",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Çarliston Biber",
+    "Kırmızı Kapya Biber",
+    "Biber Salçası",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ],
+   "name": "Mantar Tantuni",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-tantuni/1670"
+  },
+  "1935": {
+   "category": "side",
+   "ingredients": [],
+   "name": "İç Pilav",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilav/1935"
+  },
+  "31": {
+   "category": "soup",
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ],
+   "kcal": 95,
+   "name": "Şehriye Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sehriye-corba/31"
+  },
+  "314": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 540,
+   "name": "Tas Kebabı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tas-kebabi/314"
+  },
+  "355": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ],
+   "kcal": 254,
+   "name": "Sebzeli Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-bulgur-pilavi/355"
+  },
+  "448": {
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ],
+   "kcal": 54,
+   "name": "Mor Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mor-salata/448"
+  },
+  "49": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Soğan",
+    "Dere Otu",
+    "Kuş Üzümü",
+    "Tuz",
+    "Karabiber",
+    "Tarçın"
+   ],
+   "kcal": 413,
+   "name": "İç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "69": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soda",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "31",
+    "314",
+    "1935",
+    "355",
+    "65",
+    "448",
+    "69"
+   ],
+   "vegan": [
+    "31",
+    "1670",
+    "49",
+    "355",
+    "448",
+    "69"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}
