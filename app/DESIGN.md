@@ -345,8 +345,9 @@ Pills (chips, the campus button, the active tab) are fully round.
   the vegan menu leaves out is dimmed like a filtered dish, with "Vegan
   menüde yok" as its reason; only when the vegan list repeats the shared
   dishes, since otherwise nobody knows.
-- Take-away: a closed `Fold` ("Paket menü") under the meal's card, holding
-  the take-away dishes as a second card with the same rows.
+- Take-away: always shown under the meal's card, an overline heading
+  ("Paket menü") over a second card with the same rows. Not folded: people
+  pick from it, so it must be seen.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and

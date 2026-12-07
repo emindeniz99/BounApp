@@ -1,7 +1,7 @@
 // A meal's dish list, shared by Bugün and Menü: one list per meal (lib/meal.ts),
 // the vegan or vegetarian dish under the dish it replaces or on a row of its
-// own ("Vegan menüde") when it replaces none, take-away in a fold
-// at the end, the filters, a "+" on each dish for the tray, the tray bar, and
+// own ("Vegan menüde") when it replaces none, take-away as its own
+// list at the end, the filters, a "+" on each dish for the tray, the tray bar, and
 // the dish sheet.
 import { Ban, Check, Coffee, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
 import { Suspense, lazy, use, useId, useState } from "react"
@@ -16,7 +16,6 @@ import { type Entry, type Kind, type Line, linesOf, mealView } from "../lib/meal
 import { usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
-import { Fold } from "./Fold"
 import { hint } from "./Load"
 import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
@@ -124,9 +123,10 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
           {active(filters) && <p className={css({ textStyle: "label-sm", color: "muted" })}>{t.matching(matching, listed.length)}</p>}
           <DishList lines={lines} {...rowProps} />
           {view.takeaway.length > 0 && (
-            <Fold label={t.takeaway}>
+            <section aria-label={t.takeaway} className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+              <h3 className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted", px: "1" })}>{t.takeaway}</h3>
               <DishList lines={view.takeaway.map((id) => ({ main: { id, side: "standard", missing: false }, sub: null }))} {...rowProps} />
-            </Fold>
+            </section>
           )}
           <TrayBar date={date} meal={meal} total={trayTotal} />
         </>
