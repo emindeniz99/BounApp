@@ -41,6 +41,14 @@ export function films(): Promise<Films | null> {
   return cache
 }
 
+/** films.json's entry for a film written several ways: the first spelling with any match
+ * (SineBU's credits, Wikidata, TMDB), else the first it lists at all. "EMA" is matched and
+ * "BAŞKA ÇARŞAMBA - EMA" is not; both are one film (lib/sinebu.ts), so both get EMA's facts. */
+export function factsOf(titles: readonly string[], f: Films | null): FilmFacts | undefined {
+  const entries = titles.flatMap((t) => f?.films[t] ?? [])
+  return entries.find((e) => e.sinebu || e.wikidata || e.tmdb?.id) ?? entries[0]
+}
+
 type Lang = "tr" | "en"
 export type LinkKey = "google" | "imdb" | "letterboxd" | "tmdb"
 
@@ -61,6 +69,8 @@ export type Film = {
 }
 
 export const POSTER_BASE = "https://image.tmdb.org/t/p/w342"
+/** TMDB's 185px-wide poster, for grids and thumbnails (the history page). */
+export const POSTER_SMALL = "https://image.tmdb.org/t/p/w185"
 
 /** What the sheet shows for a program title, in the reader's language where TMDB has both. */
 export function film(title: string, facts: FilmFacts | undefined, lang: Lang): Film {
