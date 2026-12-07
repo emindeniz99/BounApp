@@ -2,7 +2,9 @@
 # program, the academic calendar and the mekik timetable, and commits JSON
 # files to the data branch. A source that fails, a menu with zero days or a
 # file that breaks its schema fails the run, and GitHub emails the owner.
-# What did succeed is committed first.
+# What did succeed is committed first. A source that has failed three runs in
+# a row, or a menu with no day in the coming week, also gets one open issue
+# labelled data-health (job/health.py), closed when the source recovers.
 name: data
 
 on:
@@ -70,6 +72,34 @@ jobs:
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "chore(data): update menus $(TZ=Europe/Istanbul date +%F)"
           git -C "$DATA" push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data
+
+  health:
+    name: Open or close data-health issues
+    needs: update
+    # After a failed run too, as that is when an issue may be due. A run
+    # dispatched on another branch is a trial and opens nothing.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write # the data-health issues and their label, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Fetch the data branch the update pushed
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin data
+          git worktree add --detach "$RUNNER_TEMP/data" FETCH_HEAD
+      - name: Open, update or close the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m job.health --data "$RUNNER_TEMP/data"
 
   keepalive:
     name: Keep the schedules enabled
