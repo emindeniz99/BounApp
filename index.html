@@ -901,6 +901,14 @@
 				margin-top: -70px;
 				padding-top: 70px;
 			}
+			/* Hotjar's survey covers the bottom of the screen: keep it off an
+			   open dialog, and let the page scroll its last links above it */
+			html body.modal-open div[id^="survey_"] {
+				display: none !important;
+			}
+			body:has(div[id^="survey_"]) {
+				padding-bottom: 160px;
+			}
 		</style>
 
 		<br />
