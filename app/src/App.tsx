@@ -1,8 +1,9 @@
 import { useEffect } from "react"
-import { Route, Routes } from "react-router"
+import { Route, Routes, useLocation } from "react-router"
 import { useFavoriteTags } from "./lib/onesignal"
 import { usePrefs } from "./lib/prefs"
 import { useTheme } from "./lib/theme"
+import { META, tabOf } from "./meta"
 import { Campus } from "./screens/Campus"
 import { Menu } from "./screens/Menu"
 import { More } from "./screens/More"
@@ -16,6 +17,12 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const { title, description } = META[tabOf(pathname)][lang]
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description)
+  }, [pathname, lang])
 
   return (
     <Routes>

@@ -5,10 +5,12 @@ import pandacss from "@pandacss/vite"
 import react from "@vitejs/plugin-react"
 import type { Plugin } from "vite"
 import { defineConfig } from "vitest/config"
+import { headFor } from "./src/meta.ts"
 import { TAB_PATHS } from "./src/routes.ts"
 
 // GitHub Pages has no rewrite rules: a shared link to /menu/ must find a
-// file. Each tab gets its own copy of index.html; a day goes in the query.
+// file. Each tab gets its own copy of index.html, with its own title,
+// description and canonical URL (src/meta.ts); a day goes in the query.
 function tabPages(): Plugin {
   return {
     name: "boun-app-tab-pages",
@@ -17,9 +19,11 @@ function tabPages(): Plugin {
     generateBundle(_, bundle) {
       const html = bundle["index.html"]
       if (html?.type !== "asset") throw new Error("index.html is missing from the bundle")
+      const source = String(html.source)
       for (const path of TAB_PATHS.filter(Boolean)) {
-        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: html.source })
+        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path) })
       }
+      html.source = headFor(source, "")
     },
   }
 }
@@ -37,7 +41,8 @@ const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.
 
 // The service worker (src/sw.js) precaches the app: every file the build
 // makes or copies from public/, except the tab copies of index.html (the
-// worker serves index.html for every page), /beta/ and the worker itself.
+// worker serves index.html for every page), /beta/, the worker itself and
+// og.png, which only link previews read.
 // Its version is a hash of those files, so any change installs a new worker.
 function serviceWorker(): Plugin {
   let root = ""
@@ -58,7 +63,7 @@ function serviceWorker(): Plugin {
       }
       for (const name of readdirSync(publicDir, { recursive: true, encoding: "utf8" })) {
         const path = join(publicDir, name)
-        if (statSync(path).isFile()) files.set(name, readFileSync(path))
+        if (statSync(path).isFile() && name !== "og.png") files.set(name, readFileSync(path))
       }
       const names = [...files.keys()].sort()
       const hash = createHash("sha256")
