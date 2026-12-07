@@ -40,6 +40,20 @@ NOT_FOR_STUDENTS = re.compile(
 # RFC 5545 requires DTSTAMP. A constant keeps the file byte-identical between
 # runs; subscribed calendars re-read the whole feed, so nothing needs it to move.
 DTSTAMP = "20261207T000000Z"
+# Istanbul's zone for every boun.app calendar (this one, and sinebu.ics and
+# events.ics from job/feeds.py). Turkey has kept UTC+3 all year since
+# 2016-09-07, so one fixed offset is right for any time on or after that day.
+VTIMEZONE = (
+    "BEGIN:VTIMEZONE",
+    "TZID:Europe/Istanbul",
+    "BEGIN:STANDARD",
+    "DTSTART:19700101T000000",
+    "TZOFFSETFROM:+0300",
+    "TZOFFSETTO:+0300",
+    "TZNAME:+03",
+    "END:STANDARD",
+    "END:VTIMEZONE",
+)
 
 
 def lower(text):
@@ -108,7 +122,14 @@ def uid(e):
 
 
 def ics(events):
-    """The events as an iCalendar feed of all-day events, CRLF line ends, folded lines."""
+    """The events as an iCalendar feed of all-day events, CRLF line ends, folded lines.
+
+    The header matches sinebu.ics: Istanbul as the calendar's zone (Google
+    reads X-WR-TIMEZONE, the rest the VTIMEZONE) and a hint to re-read it
+    twice a day. DESCRIPTION repeats the category and the official page,
+    because most calendar apps show neither CATEGORIES nor URL. The app's
+    "add this date" (lib/calendar.ts) builds the same event.
+    """
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -116,6 +137,11 @@ def ics(events):
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "X-WR-CALNAME:Boğaziçi Akademik Takvim",
+        "X-WR-CALDESC:Boğaziçi Üniversitesi akademik takviminden öğrencilere dönük tarihler (boun.app)",
+        "X-WR-TIMEZONE:Europe/Istanbul",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+        "X-PUBLISHED-TTL:PT12H",
+        *VTIMEZONE,
     ]
     for e in events:
         start = datetime.date.fromisoformat(e["start"])
@@ -129,6 +155,8 @@ def ics(events):
             f"SUMMARY:{text(e['title'])}",
             "TRANSP:TRANSPARENT",
         ]
+        if details := [e[k] for k in ("category", "url") if k in e]:
+            lines.append(f"DESCRIPTION:{text(chr(10).join(details))}")
         if "category" in e:
             lines.append(f"CATEGORIES:{text(e['category'])}")
         if "url" in e:

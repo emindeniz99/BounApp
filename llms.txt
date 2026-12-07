@@ -27,9 +27,11 @@ Answering questions:
 - [SineBU calendar](https://boun.app/api/v2/sinebu.ics): every screening in the data as iCalendar, Istanbul time; subscribe with `webcal://boun.app/api/v2/sinebu.ics`
 - [University events](https://boun.app/api/v2/events.json): events from takvim.bogazici.edu.tr that end on the day of the last data run or later; may be empty
 - [Events RSS](https://boun.app/api/v2/events.rss): the same events, one item each
+- [Events calendar](https://boun.app/api/v2/events.ics): the same events as iCalendar, Istanbul time; subscribe with `webcal://boun.app/api/v2/events.ics`
 - [Cafeteria announcements](https://boun.app/api/v2/announcements.json): the newest 50 announcements (closures, prices, services), in Turkish, and which of them has the newest prices for students and for staff
 - [Announcements RSS](https://boun.app/api/v2/announcements.rss): the same announcements, one item each
-- [Academic calendar](https://boun.app/api/v2/academic.json): upcoming academic dates; also as [iCalendar](https://boun.app/api/v2/academic.ics)
+- [Academic calendar](https://boun.app/api/v2/academic.json): upcoming academic dates
+- [Academic calendar feed](https://boun.app/api/v2/academic.ics): the same dates as iCalendar, all-day events, Istanbul time; subscribe with `webcal://boun.app/api/v2/academic.ics`
 - [Shuttle (mekik)](https://boun.app/api/v2/shuttle.json): routes and departure times of the inter-campus ring shuttles
 - [İETT 59RK and 59HS](https://boun.app/api/v2/iett.json): planned departures from both ends for weekdays, Saturday and Sunday, and the day's notices; planned times only, no cancellations
 

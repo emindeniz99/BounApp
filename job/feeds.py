@@ -13,6 +13,8 @@ writes into <dir>:
                   data, one item per film of a month's program
 - sinebu.ics      iCalendar: every SineBU screening in the data, for a
                   calendar app to subscribe to
+- events.ics      iCalendar: the events of events.json, for a calendar app
+                  to subscribe to
 - csv/<year>.csv  one row per date, meal, variant and dish; UTF-8 with a BOM
                   so Excel shows Turkish letters
 
@@ -246,20 +248,10 @@ def films_rss(months, films):
 SINEBU_LOCATION = "SineBU, Boğaziçi Üniversitesi Sinema Salonu, Kuzey Kampüs İdari Bina Kat 1, 34342 Bebek/İstanbul"
 # A screening's length when neither the program nor films.json gives the runtime.
 DEFAULT_MINUTES = 120
-# Turkey has kept UTC+3 all year since 2016-09-07, so one fixed offset is
-# right for every screening on or after that day; an earlier one stops the run.
+# Turkey has kept UTC+3 all year since 2016-09-07, so the one fixed offset of
+# academic.VTIMEZONE is right for every time on or after that day; an earlier
+# one stops the run.
 FIXED_OFFSET_SINCE = datetime.date(2016, 9, 7)
-VTIMEZONE = (
-    "BEGIN:VTIMEZONE",
-    "TZID:Europe/Istanbul",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:+0300",
-    "TZOFFSETTO:+0300",
-    "TZNAME:+03",
-    "END:STANDARD",
-    "END:VTIMEZONE",
-)
 ASCII = str.maketrans("çğıöşüâîû", "cgiosuaiu")
 
 
@@ -295,7 +287,7 @@ def sinebu_ics(months, films):
         "X-WR-TIMEZONE:Europe/Istanbul",
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
         "X-PUBLISHED-TTL:PT12H",
-        *VTIMEZONE,
+        *academic.VTIMEZONE,
     ]
     timed, untimed = [], {}
     for month in months:
@@ -340,6 +332,79 @@ def sinebu_ics(months, films):
             f"URL:{SITE}/campus/",
             "END:VEVENT",
         ]
+    lines.append("END:VCALENDAR")
+    return "".join(academic.fold(line) + "\r\n" for line in lines)
+
+
+# events.ics. The university's calendars (this one, the academic calendar and
+# the cafeteria's) share one CMS, which stores a day-long entry as midnight
+# (00:00, or 03:00 where it kept UTC midnight) to 23:59. Such an event is a
+# date, not a time; any other time is the event's own.
+ALL_DAY_STARTS = ("00:00", "03:00")
+
+
+def event_uid(event):
+    """etkinlik-<id>@boun.app, from the id that ends the event's official page
+    (the Turkish one when there is one), so a new run or an edited title keeps
+    the event; the page's path when it ends in no id."""
+    link = event["url"].get("tr") or event["url"]["en"]
+    m = re.search(r"/(\d+)/?$", link)
+    key = m[1] if m else re.sub(r"[^0-9a-z]+", "-", link.split("/events/", 1)[-1].lower()).strip("-")
+    return f"etkinlik-{key}@boun.app"
+
+
+def event_all_day(event):
+    """True when the data gives the event as whole days: it starts at midnight and ends at 23:59."""
+    return event["start"][11:16] in ALL_DAY_STARTS and event.get("end", "")[11:16] == "23:59"
+
+
+def events_ics(doc):
+    """events.json as an iCalendar feed (str, CRLF line ends, folded lines), one
+    event per entry at Istanbul time.
+
+    A timed event runs from its start to its end; one without an end (the
+    calendar gave an end before the start) is an event at its start time, as
+    RFC 5545 reads a DTSTART with no DTEND. A day-long one (event_all_day) is
+    an all-day event over its dates, DTEND the day after the last. The title,
+    place and page are the calendar's own; the English title, where there is
+    one, goes in the description. UIDs come from the official page (event_uid)
+    and DTSTAMP is a constant, so the file follows from events.json alone.
+    """
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//boun.app//Etkinlikler//TR",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Boğaziçi Etkinlikleri",
+        "X-WR-CALDESC:Boğaziçi Üniversitesi etkinlik takviminden yaklaşan etkinlikler (boun.app)",
+        "X-WR-TIMEZONE:Europe/Istanbul",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+        "X-PUBLISHED-TTL:PT12H",
+        *academic.VTIMEZONE,
+    ]
+    for event in doc["events"]:
+        start = datetime.datetime.fromisoformat(event["start"])
+        if start.date() < FIXED_OFFSET_SINCE:
+            raise ValueError(f"{event['start']} {event_uid(event)}: before {FIXED_OFFSET_SINCE}, when Istanbul's offset still changed")
+        end = datetime.datetime.fromisoformat(event["end"]) if "end" in event else None
+        link = event["url"].get("tr") or event["url"]["en"]
+        details = ([event["title"]["en"]] if "tr" in event["title"] and "en" in event["title"] else []) + [link]
+        lines += ["BEGIN:VEVENT", f"UID:{event_uid(event)}", f"DTSTAMP:{academic.DTSTAMP}"]
+        if event_all_day(event):
+            lines += [
+                f"DTSTART;VALUE=DATE:{start:%Y%m%d}",
+                f"DTEND;VALUE=DATE:{end.date() + datetime.timedelta(days=1):%Y%m%d}",
+                "TRANSP:TRANSPARENT",  # as academic.ics: a day-long entry does not fill the day
+            ]
+        else:
+            lines.append(f"DTSTART;TZID=Europe/Istanbul:{start:%Y%m%dT%H%M%S}")
+            if end:
+                lines.append(f"DTEND;TZID=Europe/Istanbul:{end:%Y%m%dT%H%M%S}")
+        lines.append(f"SUMMARY:{academic.text(event['title'].get('tr') or event['title']['en'])}")
+        if "place" in event:
+            lines.append(f"LOCATION:{academic.text(event['place'])}")
+        lines += [f"DESCRIPTION:{academic.text(chr(10).join(details))}", f"URL:{link}", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "".join(academic.fold(line) + "\r\n" for line in lines)
 
@@ -396,6 +461,7 @@ def main(root):
     missing = []
     for name, make in (
         ("events.rss", lambda: events_rss(read(root / "events.json"))),
+        ("events.ics", lambda: events_ics(read(root / "events.json"))),
         ("announcements.rss", lambda: announcements_rss(read(root / "announcements.json"))),
         ("films.rss", lambda: films_rss([read(p) for p in sorted(root.glob("cinema/*.json"))],
                                         read(root / "films.json")["films"])),

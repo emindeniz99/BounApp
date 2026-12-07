@@ -132,3 +132,23 @@ def test_long_turkish_summary_folds_between_characters():
     folded = academic.fold(line)
     assert all(len(part.encode()) <= 75 for part in folded.split("\r\n"))
     assert folded.replace("\r\n ", "") == line
+
+
+def test_ics_reads_in_a_real_calendar_parser_as_istanbul_all_day_dates(doc):
+    # The same bar as sinebu.ics and events.ics (test_feeds.py): what a calendar app reads.
+    import icalendar
+
+    cal = icalendar.Calendar.from_ical(academic.ics(doc["events"]).encode("utf-8"))
+    assert str(cal["X-WR-TIMEZONE"]) == "Europe/Istanbul"
+    assert [str(z["TZID"]) for z in cal.walk("VTIMEZONE")] == ["Europe/Istanbul"]
+    found = {str(e["UID"]): e for e in cal.walk("VEVENT")}
+    assert len(found) == len(doc["events"])
+    # A period of twelve days: all-day dates, the end exclusive, no time and so no zone to get wrong.
+    period = found["akademik-13095@boun.app"]
+    assert (period.decoded("DTSTART"), period.decoded("DTEND")) == (datetime.date(2026, 11, 30), datetime.date(2026, 12, 12))
+    last_day = found["akademik-13101@boun.app"]
+    assert (last_day.decoded("DTSTART"), last_day.decoded("DTEND")) == (datetime.date(2026, 12, 11), datetime.date(2026, 12, 12))
+    # Most apps show neither CATEGORIES nor URL, so the description carries both.
+    assert str(last_day["DESCRIPTION"]) == f"Eğitim-Öğretim\n{doc['events'][3]['url']}"
+    # DTSTAMP is the constant, never the run's clock, so an unchanged calendar is an unchanged file.
+    assert {e.decoded("DTSTAMP") for e in found.values()} == {datetime.datetime(2026, 12, 7, tzinfo=datetime.UTC)}

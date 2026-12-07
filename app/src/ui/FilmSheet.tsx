@@ -11,13 +11,13 @@ import { Suspense, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import type { Screening } from "../lib/api"
-import { download, eventIcs, googleEventUrl, icsName, type ScreeningEvent } from "../lib/calendar"
+import { type ScreeningEvent, screeningEvent } from "../lib/calendar"
 import { dayMonthYear, longDate } from "../lib/dates"
 import { type FilmFacts, type LinkKey, film, films, screeningsOf } from "../lib/films"
 import { usePrefs } from "../lib/prefs"
 import { stripMarker } from "../lib/sinebu"
 import { useNow } from "../lib/useNow"
-import { CalendarMenu } from "./CalendarMenu"
+import { AddEventMenu } from "./CalendarMenu"
 import { Sheet } from "./Sheet"
 import { tapTarget } from "./target"
 
@@ -158,17 +158,14 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
   )
 }
 
-/** A screening's time as a button: Google Calendar, or an .ics file made here (offline too). */
+/** A screening's time as a button that adds it to a calendar. */
 function AddScreening({ event, label }: { event: ScreeningEvent; label: string }) {
   const t = useStrings()
   return (
-    <CalendarMenu
+    <AddEventMenu
+      event={screeningEvent(event)}
       label={label}
       heading={t.calThisScreening}
-      choices={[
-        { key: "google", label: t.calGoogle, href: googleEventUrl(event) },
-        { key: "ics", label: t.calFile, icon: "download", onSelect: () => download(eventIcs(event, new Date()), icsName(event)) },
-      ]}
       trigger={
         <>
           <CalendarPlus size={14} aria-hidden />

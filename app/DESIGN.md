@@ -398,10 +398,18 @@ Pills (chips, the campus button, the active tab) are fully round.
   a 30px pill on `surface`, `accent` text with a calendar-plus icon (a 44px
   tap target), opening the calendar menu for that one screening.
 - Calendar menu: the campus picker's popup (`surface`, radius 12px, a
-  `caption` `muted` heading), above the sheet. On Kampüs, SineBU's
-  "Takvime ekle" subscribes to every screening: Google Calendar, Apple
-  (webcal), Outlook.com, the .ics file, copy the link. For one screening:
-  Google Calendar, or an .ics file made on the phone (works offline).
+  `caption` `muted` heading), above the sheet. Every calendar on Kampüs
+  works the same way. The academic calendar's, SineBU's and Etkinlikler's
+  headings end in "Takvime ekle" (`accent`, calendar-plus icon), which
+  subscribes to that section's feed: Google Calendar, Apple (webcal),
+  Outlook.com, the .ics file, copy the link. Each item still to start (an
+  academic date, a screening, an event) can be added on its own: Google
+  Calendar, or an .ics file made on the phone (works offline). In a list
+  row that is a round 44px button at the row's end, a 30px `surface-2`
+  tile with an `accent` calendar-plus, as a meal row's "+"; the row's text
+  stays the link to the official page. A date or event under way or past
+  has no button. Etkinlikler's link to the whole university calendar is a
+  `surface-2` pill under the list, as SineBU's archive.
 - SineBU archive: Kampüs's view `?view=sinebu`, opened from a `surface-2`
   pill under the program ("Arşiv"). A back link in `accent`, the title in
   `headline-md`, a search field as Menü's, a `caption` with the counts.
