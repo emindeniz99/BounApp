@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Fetch and print
         run: |
-          set -uo pipefail
+          set +e -uo pipefail # every probe runs even when one fails
           out="$RUNNER_TEMP/probe"
           mkdir -p "$out"
           probe() { # name, then curl arguments
@@ -43,6 +43,8 @@ jobs:
             grep -o '\\"SGUNTIPI\\":\\"[^\\]*\\"' "$out/soap-$line" | sort | uniq -c || true
           done
           probe get-59RK "$base/GetPlanlananSeferSaati_json?HatKodu=59RK"
+          probe wsdl-http "http://api.ibb.gov.tr/iett/UlasimAnaVeri/PlanlananSeferSaati.asmx?WSDL"
+          probe ibb-home https://ibb.istanbul/
           probe ckan-search "https://data.ibb.gov.tr/api/3/action/package_search?q=iett&rows=50&fl=name,title,license_id,license_title,license_url"
           python3 - "$out/ckan-search" <<'PY' || true
           import json, sys
