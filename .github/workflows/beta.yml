@@ -5,9 +5,9 @@ name: beta app
 on:
   push:
     branches-ignore: [data]
-    paths: [app/**, .github/workflows/beta.yml]
+    paths: [app/**, job/tests/fixtures/dish_keys.json, .github/workflows/beta.yml]
   pull_request:
-    paths: [app/**, .github/workflows/beta.yml]
+    paths: [app/**, job/tests/fixtures/dish_keys.json, .github/workflows/beta.yml]
 
 permissions:
   contents: read
