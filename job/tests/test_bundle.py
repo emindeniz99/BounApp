@@ -1,0 +1,74 @@
+"""all.json: the file the Menü tab searches and counts.
+
+It is made at deploy time from the published files, so a mistake here
+shows wrong statistics without any day file being wrong.
+"""
+
+import json
+
+from job import bundle
+from job.files import Store, validators
+
+ARCHIVE_DAY = {
+    "date": "2019-01-05",
+    "origin": "archive:YemekOcak",
+    "meals": {"lunch": {"standard": ["legacy:corbalar/saray-corba"]}},
+    "dishes": {"legacy:corbalar/saray-corba": {"name": "Saray Çorba", "category": "soup"}},
+}
+NEW_DAY = {
+    "date": "2026-12-09",
+    "origin": "yemekhane",
+    "meals": {"lunch": {"standard": ["1", "1318"], "vegan": ["1"]}},
+    "dishes": {
+        "1": {"name": "Saray Çorba", "category": "soup", "kcal": 160, "ingredients": ["Yoğurt"]},
+        "1318": {"name": "Et Haşlama", "category": "main"},
+    },
+}
+CATALOG = {
+    "dishes": {
+        "1": {"name": "Saray Çorba", "category": "soup", "kcal": 160, "ingredients": ["Yoğurt"],
+              "allergens": ["milk"], "url": "https://yemekhane.bogazici.edu.tr/x/1",
+              "first_served": "2019-01-05", "last_served": "2026-12-09", "times_served": 2},
+        "1318": {"name": "Et Haşlama", "category": "main",
+                 "first_served": "2026-12-09", "last_served": "2026-12-09", "times_served": 1},
+    },
+    "aliases": {"legacy:corbalar/saray-corba": "1"},
+}
+MONTHS = [
+    {"month": "2026-12", "origin": "sinebu", "screenings": [
+        {"date": "2026-12-04", "time": "21:30", "title": "AKIRA"},
+        {"date": "2026-12-04", "time": "19:00", "title": "EN SEVDİĞİM / THE BELOVED"},
+    ]},
+    {"month": "2019-03", "origin": "archive:cati", "screenings": [{"date": "2019-03-01", "title": "MASUM"}]},
+]
+
+
+def test_archive_days_name_dishes_by_their_current_id():
+    # Counting dish 1 over all.json must find 2019 too, as dishes.json does.
+    doc = bundle.build({d["date"]: d for d in (ARCHIVE_DAY, NEW_DAY)}, CATALOG, MONTHS)
+    assert doc["days"]["2019-01-05"] == {"lunch": {"standard": ["1"]}}
+    assert doc["days"]["2026-12-09"] == {"lunch": {"standard": ["1", "1318"], "vegan": ["1"]}}
+
+
+def test_dishes_keep_what_search_and_statistics_need_and_nothing_heavier():
+    doc = bundle.build({}, CATALOG, [])
+    assert doc["dishes"]["1"] == {"name": "Saray Çorba", "category": "soup", "kcal": 160,
+                                  "first_served": "2019-01-05", "last_served": "2026-12-09", "times_served": 2}
+
+
+def test_screenings_of_every_month_come_in_date_and_time_order():
+    titles = [s["title"] for s in bundle.build({}, CATALOG, MONTHS)["screenings"]]
+    assert titles == ["MASUM", "EN SEVDİĞİM / THE BELOVED", "AKIRA"]
+
+
+def test_main_writes_a_file_its_schema_accepts(tmp_path):
+    store = Store(tmp_path)
+    store.write("days/2019/2019-01-05.json", ARCHIVE_DAY, "day.schema.json")
+    store.write("days/2026/2026-12-09.json", NEW_DAY, "day.schema.json")
+    store.write("dishes.json", CATALOG, "dishes.schema.json")
+    for m in MONTHS:
+        store.write(f"cinema/{m['month']}.json", m, "cinema.schema.json")
+    assert bundle.main(tmp_path) == 0
+    doc = json.loads((tmp_path / "all.json").read_text(encoding="utf-8"))
+    assert list(validators()["all.schema.json"].iter_errors(doc)) == []
+    assert doc["days"]["2019-01-05"] == {"lunch": {"standard": ["1"]}}
