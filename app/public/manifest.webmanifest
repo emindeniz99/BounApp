@@ -1,0 +1,31 @@
+{
+  "id": "/beta/",
+  "start_url": "/beta/",
+  "scope": "/beta/",
+  "name": "boun.app",
+  "short_name": "boun.app",
+  "description": "Boğaziçi yemekhane menüsü, SineBU programı ve akademik takvim.",
+  "lang": "tr",
+  "dir": "ltr",
+  "display": "standalone",
+  "theme_color": "#F5F6FA",
+  "background_color": "#F5F6FA",
+  "icons": [
+    { "src": "/beta/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/beta/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/beta/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/beta/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bugünkü menü",
+      "url": "/beta/",
+      "icons": [{ "src": "/beta/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Menü",
+      "url": "/beta/menu/",
+      "icons": [{ "src": "/beta/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
