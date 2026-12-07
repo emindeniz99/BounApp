@@ -3,7 +3,7 @@
 // The dish view reads all.json, so it downloads only when opened.
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
-import { CalendarDays, ChevronRight, Search } from "lucide-react"
+import { CalendarDays, ChevronRight, Search, Share } from "lucide-react"
 import { use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
@@ -13,6 +13,7 @@ import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
+import { type Story, shareImage, storyOf, storyPng } from "../lib/story"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
@@ -82,6 +83,7 @@ function DayView() {
   // The strip shows the days around today, or around a date picked outside them.
   const near = date >= addDays(now.date, -3) && date <= addDays(now.date, 10)
   const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
+  const title = date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)
   const strip = useRef<HTMLDivElement>(null)
   useEffect(() => {
     strip.current?.querySelector("[data-pressed]")?.scrollIntoView({ block: "nearest", inline: "center" })
@@ -132,11 +134,62 @@ function DayView() {
           />
         </label>
       </div>
-      <h2 className={css({ textStyle: "title-md" })}>{date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)}</h2>
+      <div className={css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
+        <h2 className={css({ textStyle: "title-md" })}>{title}</h2>
+        <ShareDay key={`${date} ${lang}`} date={date} title={title} />
+      </div>
       <Load key={date} skeleton={<Skeleton height="420px" />}>
         <DayMeals date={date} />
       </Load>
     </>
+  )
+}
+
+/** Shares the day's lunch and dinner as a story-sized image. It shows once the
+ * day's file has arrived with a lunch or dinner, and draws the image ahead of the
+ * tap, because a phone allows the share sheet only right after the tap. */
+function ShareDay({ date, title }: { date: string; title: string }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const [story, setStory] = useState<Story | null>(null)
+  const [busy, setBusy] = useState(false)
+  const png = useRef<Promise<Blob> | null>(null)
+
+  useEffect(() => {
+    let live = true
+    Promise.all([day(date), catalog().catch(() => null)])
+      .then(([d, cat]) => live && setStory(d && storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)))
+      .catch(() => undefined) // offline: the day view says so; no button
+    return () => {
+      live = false
+    }
+  }, [date, lang, t, title])
+
+  if (!story) return null
+  const prepare = () => (png.current ??= storyPng(story))
+  const share = async () => {
+    setBusy(true)
+    try {
+      await shareImage(await prepare(), `boun-app-${date}.png`, `boun.app · ${title}`)
+    } catch {
+      png.current = null // try drawing again on the next tap
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <button
+      type="button"
+      onPointerDown={prepare}
+      onFocus={prepare}
+      onClick={share}
+      disabled={busy}
+      aria-label={t.shareDay(title)}
+      className={css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", px: "4", flexShrink: "0", rounded: "full", bg: "surface-2", color: "accent", textStyle: "label-md", fontWeight: "700", _disabled: { opacity: "0.6" } })}
+    >
+      <Share size={17} aria-hidden />
+      {t.share}
+    </button>
   )
 }
 

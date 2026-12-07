@@ -103,8 +103,8 @@ const tr = {
     university: "Boğaziçi Üniversitesi",
     classic: "Klasik sayfa",
     page2019: "2019 sayfası",
-    api: "API v2",
-    apiDetail: "JSON dosyaları ve şemaları",
+    api: "Açık veri (API v2)",
+    apiDetail: "JSON, RSS, CSV ve belgeler",
     telegram: "Telegram kanalı",
     github: "GitHub",
     githubDetail: "Kaynak kod",
@@ -129,6 +129,9 @@ const tr = {
   sourceError: (error?: string) => (error ? `Hata: ${error}` : "Hata"),
   runLog: "Çalışma kaydı",
   statusMissing: "Veri durumu okunamadı.",
+  share: "Paylaş",
+  shareDay: (date: string) => `${date} menüsünü resim olarak paylaş`,
+  storyTagline: "Boğaziçi yemekhane menüsü",
 }
 
 type Strings = typeof tr
@@ -227,8 +230,8 @@ const en: Strings = {
     university: "Boğaziçi University",
     classic: "Classic page",
     page2019: "The 2019 page",
-    api: "API v2",
-    apiDetail: "JSON files and their schemas",
+    api: "Open data (API v2)",
+    apiDetail: "JSON, RSS, CSV and docs",
     telegram: "Telegram channel",
     github: "GitHub",
     githubDetail: "Source code",
@@ -253,6 +256,9 @@ const en: Strings = {
   sourceError: (error) => (error ? `Error: ${error}` : "Error"),
   runLog: "Run log",
   statusMissing: "The data status could not be read.",
+  share: "Share",
+  shareDay: (date) => `Share the menu of ${date} as an image`,
+  storyTagline: "Boğaziçi cafeteria menu",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }
