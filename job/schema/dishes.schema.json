@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/dishes.schema.json",
+  "title": "Catalog of every dish served since 2019",
+  "description": "File dishes.json, rebuilt from all day files on each run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dishes"
+  ],
+  "properties": {
+    "dishes": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "day.schema.json#/$defs/dish_id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "first_served",
+          "last_served",
+          "times_served"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "soup",
+              "main",
+              "side",
+              "extra"
+            ],
+            "description": "The category it was served under most often."
+          },
+          "kcal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3000,
+            "description": "From the latest day that states it."
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "From the latest day that lists them."
+          },
+          "allergens": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "gluten",
+                "crustaceans",
+                "eggs",
+                "fish",
+                "peanuts",
+                "soy",
+                "milk",
+                "nuts",
+                "celery",
+                "mustard",
+                "sesame",
+                "sulphites",
+                "lupin",
+                "molluscs"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Hints found by keyword in the ingredients. 'May contain, per the list'; never a guarantee."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "first_served": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "last_served": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "times_served": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}
