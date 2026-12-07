@@ -14,7 +14,7 @@
  * - Everything else (duyurular, ...) answers "no such document".
  *
  * Load it in place of the three Firebase script tags, before the page's
- * own scripts.
+ * own scripts. The classic root page adds data-titles="text" (see below).
  */
 ;(function () {
 	"use strict"
@@ -24,6 +24,10 @@
 	var SLOTS = ["bir", "iki", "uc", "dort"]
 	var VOTE_COUNTS = ["up1", "down1", "up2", "down2"]
 	var DATE = /^\d{4}-\d{2}-\d{2}$/
+	// <script ... data-titles="text"> for a page that writes film titles with
+	// textContent: escaping them there would show "&amp;" for "&".
+	var script = document.currentScript
+	var TITLES_AS_TEXT = !!(script && script.getAttribute("data-titles") === "text")
 
 	// --- reading v2 files -------------------------------------------------
 
@@ -97,8 +101,9 @@
 		return doc
 	}
 
-	// The old pages put film titles in with innerHTML.
+	// boun.app/2019 puts film titles in with innerHTML.
 	function escape(text) {
+		if (TITLES_AS_TEXT) return String(text)
 		return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 	}
 
