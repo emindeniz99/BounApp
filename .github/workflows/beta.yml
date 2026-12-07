@@ -4,7 +4,7 @@ name: beta app
 
 on:
   push:
-    branches: [master, claude/intelligent-clarke-pcclj7]
+    branches-ignore: [data]
     paths: [app/**, .github/workflows/beta.yml]
   pull_request:
     paths: [app/**, .github/workflows/beta.yml]

@@ -1,0 +1,6 @@
+# The job's dependencies plus what its tests need, for CI.
+# certifi and cryptography: test_net.py verifies the bundled intermediate.
+-r requirements.in
+pytest==9.1.1
+certifi==2026.11.20
+cryptography==51.0.1
