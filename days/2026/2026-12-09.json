@@ -71,17 +71,17 @@
    "name": "Üçgen Peynir",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ucgen-peynir/1646"
   },
+  "1660": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Poğaça",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pogaca/1660"
+  },
   "1664": {
    "category": "extra",
    "ingredients": [],
    "name": "Köy Biberi",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/koy-biberi/1664"
-  },
-  "1689": {
-   "category": "extra",
-   "ingredients": [],
-   "name": "Kat Kat",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kat-kat/1689"
   },
   "1732": {
    "category": "extra",
@@ -136,6 +136,12 @@
    "ingredients": [],
    "name": "Ton Balıklı Salata",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ton-balikli-salata/1944"
+  },
+  "1945": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Şefin Pasta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1945"
   },
   "199": {
    "category": "main",
@@ -300,7 +306,6 @@
   "breakfast": {
    "standard": [
     "870",
-    "1689",
     "885",
     "1769",
     "1770",
@@ -310,7 +315,8 @@
     "1793",
     "1646",
     "1138",
-    "1743"
+    "1743",
+    "1660"
    ]
   },
   "dinner": {
@@ -351,7 +357,7 @@
     "209",
     "1732",
     "1261",
-    "72"
+    "1945"
    ],
    "vegan": [
     "9",
