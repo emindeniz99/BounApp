@@ -1,6 +1,7 @@
 // The Kampüs tab's data in the shape it shows: academic dates split around
 // today, and SineBU screenings grouped by day.
-import type { AcademicEvent, Screening } from "./api"
+import type { AcademicEvent, CampusEvent, EventText, Screening } from "./api"
+import type { Clock } from "./dates"
 
 export type Calendar = { ongoing: AcademicEvent[]; upcoming: AcademicEvent[]; past: AcademicEvent[] }
 
@@ -37,3 +38,15 @@ export function nextMonth(month: string): string {
   const [year, m] = month.split("-").map(Number) as [number, number]
   return m === 12 ? `${year + 1}-01` : `${year}-${String(m + 1).padStart(2, "0")}`
 }
+
+/** Events not over yet, soonest first. An event without an end lasts until the end of its start day. */
+export function upcomingEvents(events: readonly CampusEvent[], now: Clock): CampusEvent[] {
+  const hhmm = `${String(Math.floor(now.minute / 60)).padStart(2, "0")}:${String(now.minute % 60).padStart(2, "0")}`
+  const at = `${now.date}T${hhmm}` // every time in events.json is Istanbul time, so the strings compare
+  return events
+    .filter((e) => (e.end ?? `${e.start.slice(0, 10)}T23:59`).slice(0, 16) > at)
+    .sort((a, b) => a.start.localeCompare(b.start))
+}
+
+/** The text in the reader's language when the calendar has it, else in the other one. */
+export const inLang = (text: EventText, lang: "tr" | "en"): string => (text[lang] ?? text.tr ?? text.en) as string

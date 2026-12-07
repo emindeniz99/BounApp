@@ -2,8 +2,8 @@
 // and which film is on which evening. A date sorted into the wrong group
 // hides a deadline still to come, or counts down to one already over.
 import { describe, expect, test } from "vitest"
-import type { AcademicEvent } from "./api"
-import { nextMonth, screeningDays, splitCalendar } from "./campus"
+import type { AcademicEvent, CampusEvent } from "./api"
+import { inLang, nextMonth, screeningDays, splitCalendar, upcomingEvents } from "./campus"
 
 const TODAY = "2026-12-07"
 const ev = (title: string, start: string, end = start): AcademicEvent => ({ title, start, end })
@@ -64,5 +64,40 @@ describe("nextMonth", () => {
 
   test("keeps the two-digit month the cinema file names use", () => {
     expect(nextMonth("2026-09")).toBe("2026-10")
+  })
+})
+
+describe("upcomingEvents", () => {
+  // A concert is worth showing until it ends, and not a minute after:
+  // one already over would send a student to an empty hall.
+  const concert = (title: string, start: string, end?: string): CampusEvent => ({
+    title: { tr: title },
+    start: `${start}:00+03:00`,
+    ...(end ? { end: `${end}:00+03:00` } : {}),
+    url: { tr: `https://takvim.bogazici.edu.tr/tr/events/bu/${title}/1` },
+  })
+  const list = [
+    concert("next week", "2026-12-16T19:30", "2026-12-16T21:00"),
+    concert("tonight", "2026-12-09T19:30", "2026-12-09T21:00"),
+    concert("this morning", "2026-12-09T09:00", "2026-12-09T12:00"),
+    concert("no end", "2026-12-09T10:00"),
+    concert("last week", "2026-12-02T19:30", "2026-12-02T21:00"),
+  ]
+  const at = (minute: number) => upcomingEvents(list, { date: "2026-12-09", weekday: 3, minute }).map((e) => e.title.tr)
+
+  test("an event stays until its end and goes once it is over, soonest first", () => {
+    expect(at(11 * 60)).toEqual(["this morning", "no end", "tonight", "next week"])
+    expect(at(12 * 60)).toEqual(["no end", "tonight", "next week"])
+  })
+
+  test("an event without an end lasts its start day", () => {
+    expect(at(23 * 60 + 58)).toContain("no end")
+    expect(upcomingEvents(list, { date: "2026-12-10", weekday: 4, minute: 0 }).map((e) => e.title.tr)).toEqual(["next week"])
+  })
+
+  test("a title falls back to the language the calendar has", () => {
+    expect(inLang({ tr: "Klasik Müzik Konseri", en: "Classical Music Concert" }, "en")).toBe("Classical Music Concert")
+    expect(inLang({ tr: "Romantik İzler" }, "en")).toBe("Romantik İzler")
+    expect(inLang({ en: "Graduation Ceremony" }, "tr")).toBe("Graduation Ceremony")
   })
 })

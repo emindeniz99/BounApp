@@ -7,6 +7,7 @@ the 2019-2026 archive. The job writes there:
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
 - academic.json, academic.ics upcoming academic dates (academic.py)
 - shuttle.json                mekik routes and departures (shuttle.py)
+- events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source; a failing source also
@@ -30,7 +31,7 @@ import os
 import sys
 import time
 
-from job import academic, announcements, cinema, dishes, menu, net, shuttle
+from job import academic, announcements, cinema, dishes, events, menu, net, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -128,6 +129,12 @@ def run_shuttle(store, get, today):
     return len(doc["routes"])
 
 
+def run_events(store, get, today):
+    doc = events.document(events.fetch(get, today), today)
+    store.write("events.json", doc, "events.schema.json")
+    return len(doc["events"])
+
+
 def run_announcements(store, get, today, sleep):
     """A page that fails is reported, and the others are still written."""
     doc, errors = announcements.document(get, store.read("announcements.json"), today, sleep)
@@ -153,6 +160,7 @@ def run(data, get=None, now=None, sleep=time.sleep):
         ("cinema", cinema.PROGRAM_PAGE, run_cinema),
         ("academic", academic.CALENDAR, run_academic),
         ("shuttle", shuttle.INDEX, run_shuttle),
+        ("events", events.SOURCE["tr"], run_events),
     ):
         try:
             sources[name] = outcome(url, step(store, get, today))

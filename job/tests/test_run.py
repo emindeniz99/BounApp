@@ -10,7 +10,7 @@ import json
 
 import pytest
 
-from job import announcements, menu, net, run
+from job import announcements, events, menu, net, run
 from job.files import dump
 from job.tests.fakes import NOW, Site
 
@@ -44,7 +44,7 @@ def test_first_run_writes_every_file_from_the_feeds_first_day(tmp_path):
     assert "days/2026/2026-10-26.json" in written
     assert "days/2026/2026-10-25.json" not in written  # the archive's last day
     assert {"cinema/2026-11.json", "cinema/2026-12.json", "academic.json", "academic.ics"} <= written.keys()
-    assert {"dishes.json", "status.json", "announcements.json"} <= written.keys()
+    assert {"dishes.json", "status.json", "announcements.json", "events.json"} <= written.keys()
     assert read(tmp_path, "days/2026/2026-12-08.json")["dishes"]["420"]["kcal"] == 230
 
 
@@ -162,6 +162,17 @@ def test_announcements_are_a_source_of_their_own(tmp_path):
     status = go(tmp_path, Site(broken=[announcements.SITEMAP]))
     assert {name for name, s in status["sources"].items() if not s["ok"]} == {"announcements"}
     assert files(tmp_path)["announcements.json"] == before
+
+
+def test_events_are_a_source_of_their_own_and_an_empty_calendar_is_not_a_failure(tmp_path):
+    # On 2026-12-07 the calendar has nothing ahead: the file says so and the run is fine.
+    status = go(tmp_path)
+    assert status["sources"]["events"] == {"ok": True, "url": "https://takvim.bogazici.edu.tr/tr", "items": 0}
+    assert read(tmp_path, "events.json")["events"] == []
+    before = files(tmp_path)["events.json"]
+    status = go(tmp_path, Site(broken=[events.SITE]))
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"events"}
+    assert files(tmp_path)["events.json"] == before
 
 
 def test_status_shows_one_short_line_per_error_without_the_runner_path(tmp_path, monkeypatch, capsys):
