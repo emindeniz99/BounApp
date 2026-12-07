@@ -21,6 +21,19 @@ export type AcademicEvent = { title: string; start: string; end: string; categor
 export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
 export type Cinema = { month: string; screenings: Screening[] }
+/** shuttle.json: mekik routes, the university's wording in both languages; times are Istanbul time. */
+export type ShuttleText = { tr: string; en: string }
+export type ShuttleDeparture = { time: string; days?: number[] }
+export type ShuttleRing = { start: string; end: string; every_minutes: number; text: ShuttleText }
+export type ShuttleRoute = {
+  id: number
+  name: ShuttleText
+  url: ShuttleText
+  stops: { role: "departure" | "intermediate" | "arrival"; name: ShuttleText }[]
+  departures: ShuttleDeparture[]
+  rings?: ShuttleRing[]
+}
+export type Shuttle = { source: string; read_on: string; routes: ShuttleRoute[] }
 /** status.json: the last data run, and for each source whether it worked. */
 export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
 
@@ -52,6 +65,7 @@ export const academic = () => load<Academic>("academic.json")
 export const catalog = () => load<Catalog>("dishes.json")
 export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
+export const shuttle = () => load<Shuttle>("shuttle.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]

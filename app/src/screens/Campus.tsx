@@ -1,5 +1,6 @@
 // Kampüs: the academic calendar with countdowns, the SineBU program by day,
-// the cafeteria hours of the student's campus, and the university's sites.
+// the cafeteria hours of the student's campus, the next shuttles on their
+// route, and the university's sites.
 import { CalendarPlus } from "lucide-react"
 import { use, useState } from "react"
 import { css } from "../../styled-system/css"
@@ -14,6 +15,7 @@ import { Fold } from "../ui/Fold"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
+import { ShuttleSection } from "../ui/Shuttle"
 
 /** Upcoming dates shown before "show all". */
 const FIRST = 6
@@ -56,6 +58,10 @@ export function Campus() {
       </section>
 
       <Hours />
+
+      <Load skeleton={null}>
+        <ShuttleSection />
+      </Load>
 
       <section className={section}>
         <h2 className={h2}>{t.linksTitle}</h2>
