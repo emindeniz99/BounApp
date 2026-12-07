@@ -240,8 +240,6 @@
 				>
 			</h4>
 
-			<h6><a href="#sinebutable"> SineBu</a></h6>
-
 			<div class="dropdown">
 				<a
 					class="btn btn-outline-primary btn-sm dropdown-toggle"
@@ -450,6 +448,15 @@
 				</button>
 				<!-- <button type="button" class="btn btn-secondary btn-sm" aria-pressed="true" onclick="yarin()">&#62;</button> -->
 				<!-- <a id="listetarihi"></a> <br> <b id="gun"></b> -->
+			</div>
+
+			<div class="w-100 mt-1 small text-muted text-center" id="servis">
+				<select
+					id="kampus"
+					class="custom-select custom-select-sm w-auto"
+					aria-label="Kampüs"
+				></select>
+				<span id="servisdurum"></span>
 			</div>
 		</section>
 
@@ -1163,6 +1170,129 @@
 				}
 				document.addEventListener("visibilitychange", yeniGunMu)
 				setInterval(yeniGunMu, 60000)
+
+				// "Öğle yemeği açık" or the next meal, for the chosen campus. The
+				// hours come from the meal-hours dialog, so updating its tables
+				// updates this line too.
+				function saatTablosu(tablo) {
+					var kampusler = {}
+					var satirlar = tablo.querySelectorAll("tr")
+					for (var r = 1; r < satirlar.length; r++) {
+						var hucre = satirlar[r].querySelectorAll("td")
+						var ogunler = []
+						for (var c = 1; c <= 3; c++) {
+							var m = hucre[c].textContent.match(
+								/(\d\d):(\d\d)\s*–\s*(\d\d):(\d\d)/
+							)
+							ogunler.push(
+								m ? [m[1] * 60 + +m[2], m[3] * 60 + +m[4]] : null
+							)
+						}
+						kampusler[hucre[0].textContent.trim()] = ogunler
+					}
+					return kampusler
+				}
+				var saatTablolari = document.querySelectorAll("#exampleModal table")
+				var haftaici = saatTablosu(saatTablolari[0])
+				var haftasonu = saatTablosu(saatTablolari[1])
+				var OGUNLER = ["Kahvaltı", "Öğle", "Akşam"]
+
+				function saat(dakika) {
+					var s = Math.floor(dakika / 60)
+					var d = dakika % 60
+					return (s < 10 ? "0" : "") + s + ":" + (d < 10 ? "0" : "") + d
+				}
+
+				function sure(dakika) {
+					var s = Math.floor(dakika / 60)
+					return (s ? s + " sa " : "") + (dakika % 60) + " dk"
+				}
+
+				function gununSaatleri(gun, kampus) {
+					var haftaSonu = gun.getDay() == 0 || gun.getDay() == 6
+					return (haftaSonu ? haftasonu : haftaici)[kampus]
+				}
+
+				function servisMetni(simdi, kampus) {
+					var bugunku = gununSaatleri(simdi, kampus)
+					var dk = simdi.getHours() * 60 + simdi.getMinutes()
+					for (var i = 0; bugunku && i < 3; i++) {
+						var aralik = bugunku[i]
+						if (!aralik) continue
+						if (dk >= aralik[0] && dk < aralik[1]) {
+							return (
+								OGUNLER[i] +
+								" açık · bitiş " +
+								saat(aralik[1]) +
+								" (" +
+								sure(aralik[1] - dk) +
+								")"
+							)
+						}
+						if (dk < aralik[0]) {
+							return (
+								"Sıradaki: " +
+								OGUNLER[i] +
+								" " +
+								saat(aralik[0]) +
+								" (" +
+								sure(aralik[0] - dk) +
+								" sonra)"
+							)
+						}
+					}
+					var metin = bugunku ? "Bugünkü servis bitti" : "Bugün servis yok"
+					var yarin = new Date(simdi.getTime() + 864e5)
+					var yarinki = gununSaatleri(yarin, kampus)
+					for (var j = 0; yarinki && j < 3; j++) {
+						if (yarinki[j]) {
+							return (
+								metin +
+								" · Yarın " +
+								OGUNLER[j].toLocaleLowerCase("tr") +
+								" " +
+								saat(yarinki[j][0])
+							)
+						}
+					}
+					return metin + " · Yarın servis yok"
+				}
+
+				var kampusSecimi = document.getElementById("kampus")
+				Object.keys(haftaici).forEach(function(ad) {
+					var secenek = document.createElement("option")
+					secenek.value = ad
+					// "ANADOLU HİSARI KAMPÜS" -> "Anadolu Hisarı"
+					secenek.textContent = ad
+						.replace(/ KAMPÜS$/, "")
+						.toLocaleLowerCase("tr")
+						.split(" ")
+						.map(function(k) {
+							return k.charAt(0).toLocaleUpperCase("tr") + k.slice(1)
+						})
+						.join(" ")
+					kampusSecimi.appendChild(secenek)
+				})
+				try {
+					if (haftaici[localStorage.getItem("kampus")]) {
+						kampusSecimi.value = localStorage.getItem("kampus")
+					}
+				} catch (e) {}
+
+				function servisGoster() {
+					document.getElementById("servisdurum").textContent = servisMetni(
+						new Date(),
+						kampusSecimi.value
+					)
+				}
+				kampusSecimi.addEventListener("change", function() {
+					try {
+						localStorage.setItem("kampus", kampusSecimi.value)
+					} catch (e) {}
+					servisGoster()
+				})
+				servisGoster()
+				setInterval(servisGoster, 30000)
 
 				function oygizle() {
 					document.getElementById("olumlu").style.visibility =
