@@ -3,7 +3,9 @@
 Menus: October and November 2026 lunch and dinner as served on 2026-12-06,
 and 2026-12-05 to 12-08 of all three feeds as served on 2026-12-07. Dish
 pages: the four trimmed live pages; any other id gets a page that lists
-neither kcal nor ingredients, like most drinks and fruit.
+neither kcal nor ingredients, like most drinks and fruit. Mekik: the index
+and all 13 route pages in Turkish and English, trimmed to <main>, as served
+on 2026-12-07.
 """
 
 import datetime
@@ -12,7 +14,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, cinema, menu
+from job import academic, cinema, menu, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -64,4 +66,9 @@ class Site:
             return fixture("sinebu_program_2026-11_12.xlsx")
         if url.startswith(academic.JSON_URL + "?"):
             return fixture("akademiktakvim_2026-12-07.json")
+        if url == shuttle.INDEX:
+            return fixture("mekik/index_tr.html")
+        if url.startswith(shuttle.INDEX + "route.php?"):
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+            return fixture(f"mekik/route_{q['id']}_{q['lang']}.html")
         raise AssertionError(f"unexpected URL {url}")

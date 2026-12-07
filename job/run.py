@@ -6,6 +6,7 @@ the 2019-2026 archive. The job writes there:
 - days/YYYY/YYYY-MM-DD.json   menus from the cafeteria feed (menu.py)
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
 - academic.json, academic.ics upcoming academic dates (academic.py)
+- shuttle.json                mekik routes and departures (shuttle.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source
 
@@ -25,7 +26,7 @@ import os
 import sys
 import time
 
-from job import academic, cinema, dishes, menu, net
+from job import academic, cinema, dishes, menu, net, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -99,6 +100,12 @@ def run_academic(store, get, today):
     return len(doc["events"])
 
 
+def run_shuttle(store, get, today):
+    doc = shuttle.document(shuttle.fetch(get), store.read("shuttle.json"), today)
+    store.write("shuttle.json", doc, "shuttle.schema.json")
+    return len(doc["routes"])
+
+
 def run(data, get=None, now=None, sleep=time.sleep):
     """Write every file into data; returns the status document."""
     get = get or net.get
@@ -116,6 +123,7 @@ def run(data, get=None, now=None, sleep=time.sleep):
     for name, url, step in (
         ("cinema", cinema.PROGRAM_PAGE, run_cinema),
         ("academic", academic.CALENDAR, run_academic),
+        ("shuttle", shuttle.INDEX, run_shuttle),
     ):
         try:
             sources[name] = outcome(url, step(store, get, today))

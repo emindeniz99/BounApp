@@ -6,10 +6,11 @@ export type Prefs = {
   theme: "light" | "dark" | null // null: follow the phone
   campus: string
   favorites: string[]
+  shuttleRoute: number | null // a mekik route id; null: the first route from the student's campus
 }
 
 const KEY = "boun.app:prefs"
-const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [] }
+const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null }
 
 function read(): Prefs {
   try {

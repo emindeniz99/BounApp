@@ -1,8 +1,8 @@
 # The boun.app v2 data job (job/run.py): reads the cafeteria menus, SineBU's
-# program and the academic calendar, and commits JSON files to the data
-# branch. A source that fails, a menu with zero days or a file that breaks
-# its schema fails the run, and GitHub emails the owner. What did succeed is
-# committed first.
+# program, the academic calendar and the mekik timetable, and commits JSON
+# files to the data branch. A source that fails, a menu with zero days or a
+# file that breaks its schema fails the run, and GitHub emails the owner.
+# What did succeed is committed first.
 name: data
 
 on:

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/shuttle.schema.json",
+  "title": "Mekik (inter-campus shuttle) routes and departures",
+  "description": "File shuttle.json, from mekik.bogazici.edu.tr; it changes when the university's pages change. Names and ring texts are the university's own Turkish and English wording. Times are Istanbul time. The pages have no separate weekend, holiday or term timetables: a departure without days is listed without day restriction, and one with days runs only on those ISO weekdays (1 Monday, 7 Sunday).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "read_on",
+    "routes"
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tr",
+        "en"
+      ],
+      "properties": {
+        "tr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    }
+  },
+  "properties": {
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "read_on": {
+      "description": "The day the job first read the timetable as it stands; kept while the pages stay the same.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "url",
+          "stops",
+          "departures"
+        ],
+        "properties": {
+          "id": {
+            "description": "The university's route id, route.php?id=N.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tr",
+              "en"
+            ],
+            "properties": {
+              "tr": {
+                "type": "string",
+                "format": "uri"
+              },
+              "en": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "stops": {
+            "description": "In the order the bus calls at them.",
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "name"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "departure",
+                    "intermediate",
+                    "arrival"
+                  ]
+                },
+                "name": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          },
+          "departures": {
+            "description": "Departure times from the first stop, sorted by time.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time"
+              ],
+              "properties": {
+                "time": {
+                  "$ref": "#/$defs/time"
+                },
+                "days": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                  }
+                }
+              }
+            }
+          },
+          "rings": {
+            "description": "A bus going round all the time, as the page words it: every N minutes between two times. A page may list more than one window without saying which day each is for.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end",
+                "every_minutes",
+                "text"
+              ],
+              "properties": {
+                "start": {
+                  "$ref": "#/$defs/time"
+                },
+                "end": {
+                  "$ref": "#/$defs/time"
+                },
+                "every_minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          }
+        },
+        "anyOf": [
+          {
+            "properties": {
+              "departures": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "rings"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
