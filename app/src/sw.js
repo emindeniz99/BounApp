@@ -1,8 +1,9 @@
 // boun.app's service worker, served as /OneSignalSDKWorker.js (vite.config.ts
 // says why) and scoped to the whole site.
-// vite.config.ts fills in BUILD below with { version, files, pages }: the
-// build's files to precache, a hash that changes whenever one of them does,
-// and the app's pages (routes.ts).
+// vite.config.ts fills in BUILD below with { version, files, hashes, pages }:
+// the build's files to precache, a hash that changes whenever one of them
+// does, the SHA-256 (hex, cut short) of each file whose name has no hash in
+// it, and the app's pages (routes.ts).
 //
 // - the app's files: from the precache (their names are hashed)
 // - the app's pages (/, /menu/, ...): the network first, the cached
@@ -12,8 +13,8 @@
 // Every other request (/2019/, /api/, the old root files, other hosts) is
 // left to the browser and never cached.
 //
-// A new build installs, copying the hashed files it shares with the old
-// precache instead of downloading them again, takes over at once
+// A new build installs, copying the files it shares with the old precache
+// instead of downloading them again, takes over at once
 // (skipWaiting, clients.claim) and drops the old precache, so the next page
 // load runs the new version.
 //
@@ -45,6 +46,7 @@ const API_CACHE = "boun-app-api"
 const ROOT = new URL("./", self.location.href)
 const API_PATH = "/api/v2/"
 const FILES = new Set(BUILD.files.map((f) => new URL(f, ROOT).href))
+const HASHES = new Map(Object.entries(BUILD.hashes).map(([f, hash]) => [new URL(f, ROOT).href, hash]))
 const PAGES = new Set(
   BUILD.pages.flatMap((p) => {
     const page = new URL(p ? `${p}/` : "", ROOT).pathname
@@ -63,10 +65,20 @@ const HASHED = /\/assets\/[^/]+-[\w-]{8}\.\w+$/
 // The same build can install twice: the page registers this file, and on
 // boun.app OneSignal registers it again with its own query. The precache of
 // a version never changes, so the second install fetches only what is missing.
-// A new build copies the hashed files it shares with the previous build from
-// that build's precache, so an update downloads only the files that changed
-// and the unhashed ones (index.html, manifest.json, icons, photos.json),
-// which are fetched every time because their URL says nothing of their content.
+// A new build copies the files it shares with the previous build from that
+// build's precache, so an update downloads only the files that changed:
+// - a hashed file (assets/) when the old precache has its URL, since the
+//   name is taken from the content;
+// - an unhashed one (index.html, manifest.json, icons, photos.json) when the
+//   bytes the old precache holds hash to BUILD.hashes. The worker hashes the
+//   copy it actually holds rather than trusting a record of what the old
+//   build meant to hold: a copy fetched from a cache that was out of date, or
+//   kept by a worker from before BUILD had hashes, is copied only if its bytes
+//   are right. The server cannot decide this for the worker: GitHub Pages
+//   gives every file a new ETag and Last-Modified on each deploy, so a
+//   conditional request answers 200 with the whole file even when it is
+//   unchanged.
+// Every other file is fetched.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
@@ -78,10 +90,11 @@ self.addEventListener("install", (event) => {
       const fetched = []
       await Promise.all(
         missing.map(async (f) => {
-          if (HASHED.test(f)) {
+          const hash = HASHES.get(f)
+          if (HASHED.test(f) || hash) {
             for (const c of old) {
               const hit = await c.match(f, MATCH)
-              if (hit) return cache.put(f, hit)
+              if (hit && (HASHED.test(f) || (await sha256(hit.clone())).startsWith(hash))) return cache.put(f, hit)
             }
           }
           fetched.push(f)
@@ -93,6 +106,11 @@ self.addEventListener("install", (event) => {
     })(),
   )
 })
+
+async function sha256(res) {
+  const digest = await crypto.subtle.digest("SHA-256", await res.arrayBuffer())
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(

@@ -79,6 +79,9 @@ const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.
 // keeps one by one as they are seen, and the Inter subsets a Turkish or an
 // English page never loads (src/fonts.ts).
 // Its version is a hash of those files, so any change installs a new worker.
+// Each file outside assets/ (whose names Vite takes from the content) also
+// gets its own hash, so a new worker can copy it from the old precache when
+// it has not changed instead of downloading it again.
 function serviceWorker(): Plugin {
   let root = ""
   let publicDir = ""
@@ -109,7 +112,10 @@ function serviceWorker(): Plugin {
       }
       const hash = createHash("sha256")
       for (const name of names) hash.update(name).update(files.get(name)!)
-      const build = { version: hash.digest("hex").slice(0, 12), files: names, pages: TAB_PATHS }
+      const hashes = Object.fromEntries(
+        names.filter((name) => !name.startsWith("assets/")).map((name) => [name, createHash("sha256").update(files.get(name)!).digest("hex").slice(0, 16)]),
+      )
+      const build = { version: hash.digest("hex").slice(0, 12), files: names, hashes, pages: TAB_PATHS }
       const source = readFileSync(join(root, "src/sw.js"), "utf8")
       const marker = "const BUILD = __BUILD__"
       if (!source.includes(marker)) throw new Error(`src/sw.js has no "${marker}" to fill in`)
