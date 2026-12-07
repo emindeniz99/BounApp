@@ -18,6 +18,7 @@ export const colors = {
   "hero-fg": { light: "#FFFFFF", dark: "#FFFFFF" },
   "hero-muted": { light: "#C6D2EE", dark: "#BBC8E6" },
   "hero-ok": { light: "#5EE9B5", dark: "#5EE9B5" },
+  chart: { light: "#1346B0", dark: "#749BF2" },
 } as const
 
 /** Colours with no hex form, so not in DESIGN.md's front matter (its prose names them). */

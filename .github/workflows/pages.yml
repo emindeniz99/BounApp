@@ -1,5 +1,6 @@
 # Publishes boun.app: the site files of master, the v2 data branch served
-# at /api/v2, and the new app (app/) built into /beta. Needs the repository's Pages source set to
+# at /api/v2 (plus all.json, made from it here), and the new app (app/)
+# built into /beta. Needs the repository's Pages source set to
 # "GitHub Actions" (Settings > Pages); until then the deploy job fails.
 name: Deploy site
 
@@ -41,6 +42,15 @@ jobs:
             echo "::warning::no data branch yet; /api/v2 has only the schemas"
           fi
           echo "files: $(find "$site" -type f | wc -l), api/v2 days: $(find "$site/api/v2" -path '*/days/*' -type f | wc -l)"
+      # all.json repeats the data branch's files in one, so it is made here and
+      # never committed. Like the beta below, it cannot hold back the deploy.
+      - name: Bundle every menu and screening into all.json
+        id: bundle
+        continue-on-error: true
+        run: python3 -m job.bundle "$RUNNER_TEMP/site/api/v2"
+      - name: Note a missing all.json
+        if: ${{ steps.bundle.outcome != 'success' }}
+        run: echo "::warning::all.json was not made; the site is published without it"
       # The beta must never hold back the data: if it fails to build, the
       # site goes out without /beta and the run shows a warning.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

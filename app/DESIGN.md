@@ -30,6 +30,8 @@ colors:
   hero-muted: "#C6D2EE"
   hero-muted-dark: "#BBC8E6"
   hero-ok: "#5EE9B5"
+  chart: "#1346B0"
+  chart-dark: "#749BF2"
 typography:
   wordmark:
     fontFamily: Inter
@@ -232,6 +234,12 @@ components:
   open-dot:
     backgroundColor: "{colors.hero-ok}"
     size: 8px
+  bar:
+    backgroundColor: "{colors.chart}"
+    rounded: "{rounded.xs}"
+  bar-dark:
+    backgroundColor: "{colors.chart-dark}"
+    rounded: "{rounded.xs}"
 ---
 
 ## Overview
@@ -257,6 +265,10 @@ app uses them as semantic tokens: code names `bg`, never a hex value.
 - `muted` is for secondary text; it keeps at least 6.6:1 on `surface`,
   `surface-2` and `bg` in both modes. `faint` is for icons only (chevrons),
   never text: 3.1:1 on white is enough for a non-text mark, not for words.
+- `chart` fills the bars of the Menü tab's statistics. In light mode it is
+  the accent; in dark mode the accent is too light for a chart mark, so
+  `chart-dark` is one step darker (OKLCH L 0.69, inside the 0.48-0.70
+  band the dataviz palette validator asks of a mark on a dark surface).
 - `hero-ok` is the "open now" dot. It is the same in both modes.
 - Two colours have no hex form, so they live only in the token module
   (`src/design/tokens.ts`): `hero-track`, white at 18% (16% dark) behind the
@@ -303,6 +315,8 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `badge`: "Yeni" on a dish first served today.
 - `chip` / `chip-selected`: menu type (Standart, Vegan, Paket).
 - `hint`: a quiet note in a tinted box (offline, the vegan label note).
+- `bar`: a statistics bar, one colour for every bar (one series), rounded
+  at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
   ingredient chips, and three actions.
 

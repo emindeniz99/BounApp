@@ -1,0 +1,88 @@
+import { describe, expect, test } from "vitest"
+import type { All } from "./api"
+import { around, breakfastOn, fold, onThisDay, perYear, search, servedOn, top } from "./stats"
+
+const all: All = {
+  dishes: {
+    "1": { name: "Saray Çorba", category: "soup", first_served: "2019-01-05", last_served: "2026-12-09", times_served: 3 },
+    "36": { name: "Süzme Mercimek Çorba", category: "soup", first_served: "2019-04-01", last_served: "2026-12-07", times_served: 131 },
+    "1318": { name: "Et Haşlama", category: "main", first_served: "2025-09-19", last_served: "2026-12-07", times_served: 2 },
+    "60": { name: "İmam Bayıldı", category: "main", first_served: "2025-01-01", last_served: "2025-01-01", times_served: 1 },
+    "50": { name: "İskender", category: "main", first_served: "2024-12-07", last_served: "2024-12-07", times_served: 1 },
+    "870": { name: "Siyah Zeytin", category: "extra", first_served: "2026-10-27", last_served: "2026-12-08", times_served: 40 },
+  },
+  days: {
+    "2019-01-05": { lunch: { standard: ["1"] } },
+    "2024-12-07": { lunch: { standard: ["36", "50"] }, dinner: { standard: ["36"] } },
+    "2025-12-07": { lunch: { standard: ["1318", "36"], vegan: ["36"] } },
+    "2026-12-07": { breakfast: { standard: ["870"] }, lunch: { standard: ["36", "1318"] } },
+    "2026-12-08": { breakfast: { standard: ["870"] } },
+    "2026-12-09": { lunch: { standard: ["1"] } },
+  },
+  screenings: [],
+}
+
+describe("search", () => {
+  test("finds a dish typed without Turkish letters", () => {
+    expect(search(all, "corba")).toEqual(["36", "1"]) // the more served first
+    expect(search(all, "iskender")).toEqual(["50"])
+    expect(fold("  SÜZME   Mercimek ")).toBe("suzme mercimek")
+  })
+
+  test("puts a match at a word's start before a more served one inside a word", () => {
+    // "im" starts "İmam Bayıldı" (served once) and sits inside "Mercimek" (served 131 times).
+    expect(search(all, "im")).toEqual(["60", "36"])
+  })
+
+  test("an empty query finds nothing rather than everything", () => {
+    expect(search(all, "  ")).toEqual([])
+  })
+})
+
+describe("served days", () => {
+  test("count a day once, however many meals and menu types served it", () => {
+    expect(servedOn(all, "36")).toEqual(["2024-12-07", "2025-12-07", "2026-12-07"])
+  })
+
+  test("keep breakfast apart: it was not recorded before 2026-10", () => {
+    expect(servedOn(all, "870")).toEqual([])
+    expect(breakfastOn(all, "870")).toEqual(["2026-12-07", "2026-12-08"])
+  })
+
+  test("split into the last serving so far and the next one planned", () => {
+    expect(around(servedOn(all, "1"), "2026-12-07")).toEqual({ last: "2019-01-05", next: "2026-12-09" })
+    expect(around(servedOn(all, "36"), "2026-12-07")).toEqual({ last: "2026-12-07" })
+    expect(around(servedOn(all, "1"), "2018-01-01")).toEqual({ last: undefined, next: "2019-01-05" })
+  })
+
+  test("per year shows the years with no serving as zero", () => {
+    expect(perYear(servedOn(all, "1"))).toEqual([
+      { year: 2019, count: 1 }, { year: 2020, count: 0 }, { year: 2021, count: 0 }, { year: 2022, count: 0 },
+      { year: 2023, count: 0 }, { year: 2024, count: 0 }, { year: 2025, count: 0 }, { year: 2026, count: 1 },
+    ])
+  })
+})
+
+describe("top dishes", () => {
+  test("count only the chosen period and category", () => {
+    expect(top(all, { from: "2025-01-01", to: "2026-12-31" })).toEqual([
+      { id: "1318", count: 2 }, { id: "36", count: 2 }, { id: "1", count: 1 },
+    ])
+    expect(top(all, { from: "2019-01-01", to: "2026-12-31", category: "main" })).toEqual([
+      { id: "1318", count: 2 }, { id: "50", count: 1 },
+    ])
+  })
+
+  test("leave out planned days after the period", () => {
+    expect(top(all, { from: "2019-01-01", to: "2026-12-07", category: "soup" })).toEqual([
+      { id: "36", count: 3 }, { id: "1", count: 1 },
+    ])
+  })
+})
+
+test("on this day lists the lunch soups and mains of earlier years, newest first", () => {
+  expect(onThisDay(all, "2026-12-07")).toEqual([
+    { date: "2025-12-07", ids: ["1318", "36"] },
+    { date: "2024-12-07", ids: ["36", "50"] },
+  ])
+})

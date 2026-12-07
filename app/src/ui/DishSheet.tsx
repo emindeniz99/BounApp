@@ -8,6 +8,8 @@ import { useStrings } from "../i18n"
 import type { CatalogDish, Dish } from "../lib/api"
 import { monthYear } from "../lib/dates"
 import { setPrefs, usePrefs } from "../lib/prefs"
+import { Load, Skeleton } from "./Load"
+import { ServedHistory } from "./ServedHistory"
 
 /** Favorites are kept by name, which survives the cafeteria renumbering its dishes. */
 const nameKey = (name: string) => name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim()
@@ -26,7 +28,8 @@ const action = css({
   fontWeight: "600",
 })
 
-export function DishSheet({ dish, history, onClose }: { dish: (Dish & Partial<CatalogDish>) | null; history: CatalogDish | undefined; onClose: () => void }) {
+/** id: the dish's current id, to show its record from all.json; left out where that record cannot be trusted. */
+export function DishSheet({ dish, history, id, onClose }: { dish: (Dish & Partial<CatalogDish>) | null; history: CatalogDish | undefined; id?: string; onClose: () => void }) {
   return (
     <Drawer.Root open={dish !== null} onOpenChange={(open) => !open && onClose()}>
       <Drawer.Portal>
@@ -63,7 +66,7 @@ export function DishSheet({ dish, history, onClose }: { dish: (Dish & Partial<Ca
               "&[data-starting-style], &[data-ending-style]": { transform: "translateY(calc(100% - var(--bleed) + 2px))" },
             })}
           >
-            {dish && <Body dish={dish} history={history} />}
+            {dish && <Body dish={dish} history={history} id={id} />}
           </Drawer.Popup>
         </Drawer.Viewport>
       </Drawer.Portal>
@@ -71,7 +74,7 @@ export function DishSheet({ dish, history, onClose }: { dish: (Dish & Partial<Ca
   )
 }
 
-function Body({ dish, history }: { dish: Dish & Partial<CatalogDish>; history: CatalogDish | undefined }) {
+function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; history: CatalogDish | undefined; id?: string }) {
   const t = useStrings()
   const prefs = usePrefs()
   const key = nameKey(dish.name)
@@ -106,6 +109,12 @@ function Body({ dish, history }: { dish: Dish & Partial<CatalogDish>; history: C
           </div>
         )}
       </div>
+
+      {id && (
+        <Load skeleton={<Skeleton height="96px" />}>
+          <ServedHistory id={id} />
+        </Load>
+      )}
 
       {allergens.length > 0 && (
         <section className={css({ display: "flex", flexDirection: "column", gap: "2" })}>

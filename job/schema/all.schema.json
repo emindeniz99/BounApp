@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/all.schema.json",
+  "title": "Every menu and SineBU screening in one file",
+  "description": "File all.json, made from the other files each time the site is deployed (job/bundle.py); it is not on the data branch. Meant for search and statistics: one download instead of thousands of day files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dishes",
+    "days",
+    "screenings"
+  ],
+  "properties": {
+    "dishes": {
+      "type": "object",
+      "description": "dishes.json's entries without ingredients, allergens and links.",
+      "propertyNames": {
+        "$ref": "day.schema.json#/$defs/dish_id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "first_served",
+          "last_served",
+          "times_served"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/name"
+          },
+          "name_en": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/name_en"
+          },
+          "category": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/category"
+          },
+          "kcal": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/kcal"
+          },
+          "first_served": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/first_served"
+          },
+          "last_served": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/last_served"
+          },
+          "times_served": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/times_served"
+          }
+        }
+      }
+    },
+    "days": {
+      "type": "object",
+      "description": "Every day with a menu, by date: its meals as in the day file, with each dish under its current id (the key it has in 'dishes').",
+      "propertyNames": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "day.schema.json#/properties/meals"
+      }
+    },
+    "screenings": {
+      "type": "array",
+      "description": "Every screening of every cinema month file, by date and time.",
+      "items": {
+        "$ref": "cinema.schema.json#/properties/screenings/items"
+      }
+    }
+  }
+}
