@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>boun.app API v2: open data of the Boğaziçi cafeteria</title>
+<meta name="description" content="Static JSON, RSS, CSV and text files with every Boğaziçi University cafeteria menu since 2019, SineBU screenings and academic dates.">
+<link rel="alternate" type="application/rss+xml" title="boun.app yemek menüsü" href="/api/v2/menu.rss">
+<link rel="icon" href="/favicon.ico">
+<style>
+  /* Colours from app/DESIGN.md: light, and dark when the device asks for it. */
+  :root {
+    --bg: #F5F6FA; --surface: #FFFFFF; --surface-2: #EDF0F6; --fg: #0B1426;
+    --muted: #4A5568; --accent: #1346B0; --line: #E4E8F0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070B14; --surface: #0F1522; --surface-2: #182033; --fg: #EAF0FA;
+      --muted: #A3AFC2; --accent: #8DB0FF; --line: #1E2838;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; margin: 8px 0 12px; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p, li { max-width: 68ch; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .wordmark { font-weight: 800; letter-spacing: -0.03em; font-size: 19px; text-decoration: none; color: var(--fg); }
+  .lede { color: var(--muted); }
+  .card { background: var(--surface); border-radius: 20px; padding: 4px 16px; }
+  code, pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--surface-2); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+  pre { background: var(--surface); border-radius: 16px; padding: 14px 16px; overflow-x: auto; }
+  pre code { background: none; padding: 0; overflow-wrap: normal; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-top: 1px solid var(--line); }
+  thead th { border-top: none; font-size: 14px; color: var(--muted); }
+  td:first-child { white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  /* On a phone each row becomes a block: the path, then what it holds. */
+  @media (max-width: 600px) {
+    .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .stack tr { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
+    .stack tbody tr:first-child { border-top: none; }
+    .stack td { display: block; border: none; padding: 2px 0; }
+    .stack td:first-child { white-space: normal; font-weight: 600; }
+    .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+  }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<a class="wordmark" href="/beta/">boun.app</a>
+<h1>API v2: open data</h1>
+<p lang="tr" class="lede">Boğaziçi Üniversitesi yemekhanesinin 2019'dan bu yana her menüsü, SineBU programı ve akademik takvim, herkesin okuyabileceği dosyalar olarak. Anahtar gerektirmez; botunuzda, kısayolunuzda ya da tablonuzda kullanın.</p>
+<p>Every menu of the Boğaziçi University cafeteria since 2019, the SineBU film program and the academic calendar, as plain files anyone can read. No key, no sign-up, no rate limit beyond GitHub Pages' own. Keys are English; the content (dish names, film titles, calendar events) stays Turkish as the university writes it.</p>
+
+<h2 id="files">Files</h2>
+<p>Everything lives under <code>https://boun.app/api/v2/</code>. Each JSON file has a <a href="https://json-schema.org/">JSON Schema</a> (draft 2020-12) under <code>/api/v2/schema/</code>; the schemas describe every field.</p>
+<div class="card scroll">
+<table class="stack">
+<thead><tr><th scope="col">Path</th><th scope="col">Holds</th><th scope="col">Schema</th></tr></thead>
+<tbody>
+<tr><td><code>days/YYYY/YYYY-MM-DD.json</code></td><td>One day: breakfast, lunch and dinner with each menu type (<code>standard</code>, <code>vegan</code>, <code>package</code>; <code>vegetarian</code> in the 2019-2026 archive), and every dish it names with category, kcal, ingredients and the university's link. A day without a menu has no file (HTTP 404). Past days are never rewritten.</td><td data-label="Schema"><a href="/api/v2/schema/day.schema.json">day</a></td></tr>
+<tr><td><code>dishes.json</code></td><td>The catalog: one entry per dish (about 1,300) with its English name, kcal, ingredients, allergen hints, first and last date served and times served. <code>aliases</code> maps the older ids a day file may use to the current one.</td><td data-label="Schema"><a href="/api/v2/schema/dishes.schema.json">dishes</a></td></tr>
+<tr><td><code>all.json</code></td><td>Every day's meals (with current dish ids), the catalog's search fields and every screening in one file: 1.1 MB, 150 KB compressed (December 2026). Use it instead of downloading thousands of day files.</td><td data-label="Schema"><a href="/api/v2/schema/all.schema.json">all</a></td></tr>
+<tr><td><code>cinema/YYYY-MM.json</code></td><td>SineBU screenings of a month: date, time, title, length.</td><td data-label="Schema"><a href="/api/v2/schema/cinema.schema.json">cinema</a></td></tr>
+<tr><td><code>academic.json</code></td><td>Upcoming academic dates from the university's academic calendar.</td><td data-label="Schema"><a href="/api/v2/schema/academic.schema.json">academic</a></td></tr>
+<tr><td><code>academic.ics</code></td><td>The same dates as a calendar feed: subscribe to <code>webcal://boun.app/api/v2/academic.ics</code> on a phone.</td><td data-label="Schema">iCalendar</td></tr>
+<tr><td><code>status.json</code></td><td>The last data run: when it ran and, for each source, whether it worked and how many items it read.</td><td data-label="Schema"><a href="/api/v2/schema/status.schema.json">status</a></td></tr>
+<tr><td><code>menu.rss</code></td><td>RSS feed of lunch and dinner, <a href="#feeds">below</a>.</td><td data-label="Schema">RSS 2.0</td></tr>
+<tr><td><code>today.txt</code></td><td>Today's lunch and dinner as short Turkish text, <a href="#today">below</a>.</td><td data-label="Schema">text</td></tr>
+<tr><td><code>csv/YYYY.csv</code></td><td>A year of menus, one row per dish, <a href="#csv">below</a>.</td><td data-label="Schema">CSV</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="example">Example</h3>
+<pre><code>curl https://boun.app/api/v2/days/2026/2026-12-08.json</code></pre>
+<p>Trimmed to the soup and main course of lunch:</p>
+<pre><code>{
+ "date": "2026-12-08",
+ "origin": "yemekhane",
+ "meals": {
+  "lunch": {
+   "standard": ["25", "156"],
+   "vegan": ["25", "379"],
+   "package": ["7", "592"]
+  }
+ },
+ "dishes": {
+  "25": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "kcal": 160,
+   "ingredients": ["Kırmızı Mercimek", "Sıvıyağ", "Un", "Soğan"],
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mahluta-corba/25"
+  },
+  "156": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "kcal": 390
+  }
+ }
+}</code></pre>
+<p>From a web page or a bot:</p>
+<pre><code>const date = "2026-12-08"
+const res = await fetch(`https://boun.app/api/v2/days/${date.slice(0, 4)}/${date}.json`)
+if (res.status === 404) console.log("no menu that day")
+else {
+  const day = await res.json()
+  for (const id of day.meals.lunch?.standard ?? []) console.log(day.dishes[id].name)
+}</code></pre>
+<p>Dates are Istanbul dates. A day file keeps the dish id the university used that day; look it up in <code>dishes.json</code> through <code>aliases</code> to find the dish's English name and history. The <code>vegan</code> list is the university's own label: its ingredients can include milk or yoghurt, so read them. Allergen hints in <code>dishes.json</code> come from the ingredient list by keyword, not from the kitchen.</p>
+
+<h2 id="feeds">Feeds</h2>
+<h3>RSS: <a href="/api/v2/menu.rss"><code>menu.rss</code></a></h3>
+<p>One item per day for the last 14 days and the next 7, newest first, with lunch and dinner in Turkish. Each item links to that day in the app, for example <code>https://boun.app/beta/menu/?date=2026-12-08</code>. Add <code>https://boun.app/api/v2/menu.rss</code> to any feed reader, or to a Slack or Discord RSS bot.</p>
+
+<h3 id="today">Today as text: <a href="/api/v2/today.txt"><code>today.txt</code></a></h3>
+<p>Today's lunch and dinner in a few short Turkish sentences, made for an iOS Shortcut to read aloud ("Bugün öğlen ne var?"):</p>
+<pre><code>Bugün 7 Aralık Pazartesi.
+Öğle: Süzme Mercimek Çorba, Et Haşlama (Alternatif: Ispanak Graten), Nohutlu Pirinç Pilavı, ...
+Akşam: Tavuk Suyu Çorba, Izgara Köfte (Alternatif: Pırasa Yemeği), ...</code></pre>
+<p>The Shortcut: <em>Get Contents of URL</em> <code>https://boun.app/api/v2/today.txt</code>, then <em>Speak Text</em>. Each site deploy writes the file with the Istanbul date of that moment. The data job deploys twice a day, at 05:31 and 10:31 Istanbul, so the file is as fresh as the last deploy: it shows the new day once the 05:31 run has finished (scheduled runs can start a few minutes late). "Alternatif" is the vegan menu's main course.</p>
+
+<h3 id="csv">Spreadsheets: <code>csv/YYYY.csv</code></h3>
+<p>One file per year from 2019, for example <a href="/api/v2/csv/2026.csv"><code>csv/2026.csv</code></a> or <a href="/api/v2/csv/2019.csv"><code>csv/2019.csv</code></a>. One row per date, meal, menu type and dish, in menu order:</p>
+<div class="card scroll">
+<table class="stack">
+<thead><tr><th scope="col">Column</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><td><code>date</code></td><td>YYYY-MM-DD</td></tr>
+<tr><td><code>meal</code></td><td><code>breakfast</code>, <code>lunch</code> or <code>dinner</code> (breakfast is recorded from October 2026)</td></tr>
+<tr><td><code>variant</code></td><td><code>standard</code>, <code>vegan</code>, <code>vegetarian</code> or <code>package</code></td></tr>
+<tr><td><code>category</code></td><td><code>soup</code>, <code>main</code>, <code>side</code> or <code>extra</code>: the dish's role that day</td></tr>
+<tr><td><code>name</code></td><td>The dish's Turkish name as it was written that day</td></tr>
+<tr><td><code>name_en</code></td><td>English name from <code>dishes.json</code>; empty when not translated yet</td></tr>
+<tr><td><code>kcal</code></td><td>Per portion, as the source gave it that day; empty when unknown</td></tr>
+<tr><td><code>dish_id</code></td><td>The dish's current id in <code>dishes.json</code>, the same across years even where the university renumbered it</td></tr>
+</tbody>
+</table>
+</div>
+<p>The files are UTF-8 with a byte order mark, comma-separated, so Excel shows Turkish letters. If Excel puts every row in one column (a Turkish-language Excel expects semicolons), open the file through <em>Data &gt; From Text/CSV</em> and choose the comma.</p>
+
+<h2 id="use">Using it</h2>
+<ul>
+<li><strong>CORS:</strong> every file is served with <code>Access-Control-Allow-Origin: *</code> (GitHub Pages sends it; checked on 2026-12-07), so a web page on any site can <code>fetch</code> it.</li>
+<li><strong>Freshness:</strong> the data job reads the university's pages at 05:31 and 10:31 Istanbul and redeploys the site. Caches may keep a file for up to 10 minutes (<code>Cache-Control: max-age=600</code>). <a href="/api/v2/status.json"><code>status.json</code></a> says when the last run was and whether each source worked.</li>
+<li><strong>Changes:</strong> new fields and files may appear, so read the fields you need and ignore the rest. Past days are never rewritten; a day still to come changes when the university changes its menu.</li>
+<li><strong>Be gentle:</strong> download <code>all.json</code> or a CSV once rather than every day file in a loop.</li>
+</ul>
+
+<h2 id="source">Source and attribution</h2>
+<p>The data comes from Boğaziçi University's public pages: the cafeteria menu (<a href="https://yemekhane.bogazici.edu.tr/">yemekhane.bogazici.edu.tr</a>), the SineBU program (<a href="https://sinebu.bogazici.edu.tr/">sinebu.bogazici.edu.tr</a>) and the academic calendar (<a href="https://akademiktakvim.bogazici.edu.tr/">akademiktakvim.bogazici.edu.tr</a>). Menus from 2019 to October 2026 come from boun.app's own archive of those pages, collected since 2019. boun.app is a student project, not a university service, and the content stays the university's. If you publish something built on it, name the source, for example "Kaynak: Boğaziçi Üniversitesi yemekhanesi, boun.app üzerinden". boun.app added the English dish names.</p>
+<p>The code that collects and publishes the data is open: <a href="https://github.com/emindeniz99/BounApp">github.com/emindeniz99/BounApp</a> (the job in <code>job/</code>, the schemas in <code>job/schema/</code>).</p>
+
+<footer>
+<p><a href="/beta/">boun.app</a> · <a href="/2019/">2019 page</a> · <a href="https://t.me/BounApp">Telegram</a></p>
+</footer>
+</main>
+</body>
+</html>
