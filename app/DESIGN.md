@@ -357,7 +357,7 @@ Pills (chips, the campus button, the active tab) are fully round.
   `surface-2`, the photo cropped to fill it. A "Temsili görsel" overline
   sits on the photo in a small `surface` box (radius 8px), so it reads on any
   photo; under it, the credit in `caption` `muted`: "Fotoğraf: author,
-  licence · Wikimedia Commons", linking to the photo's page. A dish without
+  licence · Wikimedia Commons" (or "· Flickr"), linking to the photo's page. A dish without
   a photo gets no frame and no gap. Daha's "Fotoğraflar" lists every photo
   with its author and licence.
 - Film sheet: the same `sheet` as the dish's, opened from any SineBU

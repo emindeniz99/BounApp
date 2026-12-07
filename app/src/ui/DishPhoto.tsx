@@ -5,7 +5,7 @@
 import { use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { photoOf, photoUrl, photos } from "../lib/photos"
+import { SITE_NAME, photoOf, photoUrl, photos } from "../lib/photos"
 
 export function DishPhoto({ name, alt }: { name: string; alt: string }) {
   const t = useStrings()
@@ -37,7 +37,7 @@ export function DishPhoto({ name, alt }: { name: string; alt: string }) {
           rel="noreferrer"
           className={css({ display: "flex", alignItems: "center", minHeight: "44px", textStyle: "caption", color: "muted", overflowWrap: "anywhere" })}
         >
-          {t.photoCredit(photo.author, photo.license)}
+          {t.photoCredit(photo.author, photo.license, SITE_NAME[photo.site])}
         </a>
       </figcaption>
     </figure>
