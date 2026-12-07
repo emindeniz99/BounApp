@@ -71,3 +71,15 @@ jobs:
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "chore(data): update menus $(TZ=Europe/Istanbul date +%F)"
           git -C "$DATA" push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data
+
+  deploy:
+    name: Publish the data at /api/v2
+    needs: update
+    # What did succeed was committed, so publish it even after a failed source.
+    # Pages deploys only from master; a test run on the job's branch stops here.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
