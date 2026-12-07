@@ -11,7 +11,7 @@ import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all, catalog, entryOf, status } from "../lib/api"
 import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
-import { favoriteDishes } from "../lib/favorites"
+import { favoriteDishes, withoutDish } from "../lib/favorites"
 import { films, usesTmdb } from "../lib/films"
 import { CAMPUSES, campus as campusOf, hhmm } from "../lib/hours"
 import { install, platform, standalone, useCanInstall } from "../lib/install"
@@ -202,7 +202,7 @@ function Favorites({ keys }: { keys: string[] }) {
                   <button
                     type="button"
                     aria-label={t.removeFavorite(f.key)}
-                    onClick={() => setPrefs({ favorites: keys.filter((k) => k !== f.key) })}
+                    onClick={() => setPrefs({ favorites: withoutDish(keys, f.key) })}
                     className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", flexShrink: "0", rounded: "full", color: "muted", _hover: { bg: "surface-2" } })}
                   >
                     <X size={18} aria-hidden />

@@ -1,9 +1,20 @@
 // The favorites list answers "when can I eat it again?". It must find a dish
 // by the name the dish sheet stored, across the ids the cafeteria gave it,
 // and must not call a day already past the next one.
+import { readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import type { All } from "./api"
-import { favoriteDishes, nameKey } from "./favorites"
+import { dishKey, favoriteDishes, isFavorite, nameKey, withoutDish } from "./favorites"
+
+// The same file job/tests/test_dishes.py reads: the data job merges its
+// catalog by dish_key, so a rule that drifts here splits or joins dishes
+// differently in the app than in the data.
+type Keys = {
+  vectors: { name: string; nameKey: string; dishKey: string }[]
+  sameDish: { dishKey: string; names: string[] }[]
+  differentDishes: [string, string][]
+}
+const KEYS: Keys = JSON.parse(readFileSync(new URL("../../../job/tests/fixtures/dish_keys.json", import.meta.url), "utf8"))
 
 const TODAY = "2026-12-07"
 
@@ -58,5 +69,48 @@ describe("favoriteDishes", () => {
   test("today's dishes first, then the soonest next serving, then those with none ahead", () => {
     const order = favoriteDishes(all, keys(["Artık Yok", "İmam Bayıldı", "Et Haşlama", "Süzme Mercimek Çorba"]), TODAY).map((f) => f.key)
     expect(order).toEqual(keys(["Süzme Mercimek Çorba", "Et Haşlama", "İmam Bayıldı", "Artık Yok"]))
+  })
+})
+
+describe("nameKey and dishKey", () => {
+  test.each(KEYS.vectors)("$name", ({ name, nameKey: stored, dishKey: dish }) => {
+    expect(nameKey(name)).toBe(stored)
+    expect(dishKey(name)).toBe(dish)
+    // A favorite is stored as a name key, so folding it again must land on the same dish.
+    expect(dishKey(stored)).toBe(dish)
+  })
+
+  test.each(KEYS.sameDish)("spellings of $dishKey are one dish", ({ dishKey: dish, names }) => {
+    expect(new Set(names.map(dishKey))).toEqual(new Set([dish]))
+  })
+
+  test.each(KEYS.differentDishes)("%s and %s stay apart", (a, b) => {
+    expect(dishKey(a)).not.toBe(dishKey(b))
+  })
+})
+
+describe("a favorite saved under one spelling", () => {
+  // The catalog lists Zy.Barbunya once (job/dishes.py merges its spellings);
+  // a phone may hold the favorite as it read it on any day since 2019.
+  const beans: All = {
+    dishes: { "354": { name: "Zy.Barbunya", category: "side", times_served: 225 } },
+    days: { "2026-12-08": { lunch: { standard: ["354"] } } },
+    screenings: [],
+  }
+
+  test("finds the dish under another spelling", () => {
+    const [f] = favoriteDishes(beans, ["zy. barbunya"], TODAY)
+    expect(f).toMatchObject({ key: "zy. barbunya", id: "354", next: "2026-12-08" })
+  })
+
+  test("is listed once when the phone holds two spellings", () => {
+    expect(favoriteDishes(beans, ["zy. barbunya", "zeytinyağlı barbunya"], TODAY).map((f) => f.key)).toEqual(["zy. barbunya"])
+  })
+
+  test("fills the heart on the dish sheet, and unfavoriting drops every spelling", () => {
+    const keys = ["zy. barbunya", "et haşlama", "zeytinyağlı barbunya"]
+    expect(isFavorite(keys, "Zy.Barbunya")).toBe(true)
+    expect(isFavorite(keys, "Barbunya")).toBe(false) // plain Barbunya is cooked with meat: another dish
+    expect(withoutDish(keys, "Zy.Barbunya")).toEqual(["et haşlama"])
   })
 })
