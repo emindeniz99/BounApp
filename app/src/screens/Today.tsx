@@ -8,7 +8,8 @@ import { Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
-import { academic, announcements, cinema } from "../lib/api"
+import { type Academic, academicYear, announcements, cinema } from "../lib/api"
+import { academicYearOf } from "../lib/campus"
 import { addDays, dayMonthYear, daysBetween, longDate, weekdayOf } from "../lib/dates"
 import { MEALS, type Serving, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
@@ -123,13 +124,18 @@ function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
 
 function Countdowns({ today }: { today: string }) {
   const t = useStrings()
-  const events = (use(academic())?.events ?? []).filter((e) => e.start >= today && !e.gone_since).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 2)
+  const year = academicYearOf(today)
+  const soon = (doc: Academic | null) => (doc?.events ?? []).filter((e) => e.start >= today && !e.gone_since).sort((a, b) => a.start.localeCompare(b.start))
+  let events = soon(use(academicYear(year)))
+  // Late in the academic year the next dates are in next year's file (404, null, until the calendar lists them).
+  if (events.length < 2) events = [...events, ...soon(use(academicYear(year + 1)))]
+  events = events.slice(0, 2)
   if (events.length === 0) return null
   return (
     <section className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
       {events.map((e) => (
         <a
-          key={e.title + e.start}
+          key={e.url ?? e.title + e.start} // what academic.ics's UID is made of: two entries can share a title and start
           href={e.url}
           target="_blank"
           rel="noreferrer"

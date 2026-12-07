@@ -3,7 +3,7 @@
 // hides a deadline still to come, or counts down to one already over.
 import { describe, expect, test } from "vitest"
 import type { AcademicEvent, CampusEvent } from "./api"
-import { byAcademicYear, inLang, nextMonth, screeningDays, splitCalendar, upcomingEvents } from "./campus"
+import { academicYearOf, inLang, nextMonth, screeningDays, splitCalendar, upcomingEvents } from "./campus"
 
 const TODAY = "2026-12-07"
 const ev = (title: string, start: string, end = start): AcademicEvent => ({ title, start, end })
@@ -40,13 +40,11 @@ describe("splitCalendar", () => {
     expect(past.map((e) => e.title)).toEqual(["fall term", "midterms", "add-drop"])
   })
 
-  test("past dates fold by academic year, which starts in September, the latest year first", () => {
-    // academic.json goes back to 2014: a dozen folds of about 150 dates, not one list of 2000.
-    const past = [ev("fall registration", "2026-09-15"), ev("summer finals", "2026-08-13"), ev("spring start", "2026-02-16"), ev("fall 2025", "2025-09-22")]
-    expect(byAcademicYear(past).map(({ year, events }) => [year, events.map((e) => e.title)])).toEqual([
-      [2026, ["fall registration"]],
-      [2025, ["summer finals", "spring start", "fall 2025"]],
-    ])
+  test("the academic year runs from September, so a summer date is the year before's", () => {
+    // The app loads one file per academic year: the wrong year would hide a date still to come.
+    expect(academicYearOf("2026-09-01")).toBe(2026)
+    expect(academicYearOf("2026-08-31")).toBe(2025)
+    expect(academicYearOf(TODAY)).toBe(2026)
   })
 
   test("every date lands in exactly one group", () => {

@@ -106,7 +106,12 @@ export function load<T>(path: string): Promise<T | null> {
 
 export const day = (date: string) => load<Day>(`days/${date.slice(0, 4)}/${date}.json`)
 export const cinema = (month: string) => load<Cinema>(`cinema/${month}.json`)
-export const academic = () => load<Academic>("academic.json")
+/** academic/index.json: the academic years that have a file, with their counts (made at deploy). */
+export type AcademicYears = { years: { year: string; events: number }[] }
+/** One academic year's dates, by its first year: 2026 -> academic/2026-2027.json, made at deploy from
+ * academic.json, which holds every year since 2014 and is too large to load for a few dates. */
+export const academicYear = (year: number) => load<Academic>(`academic/${year}-${year + 1}.json`)
+export const academicYears = () => load<AcademicYears>("academic/index.json")
 export const catalog = () => load<Catalog>("dishes.json")
 export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
