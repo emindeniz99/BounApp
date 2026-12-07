@@ -1,0 +1,75 @@
+{
+  "ran_at": "2026-12-07T10:44:50+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "url": "https://yemekhane.bogazici.edu.tr/tr/json_calendar?type=&date=2026-12-01&last_date=2026-12-31",
+      "status": 200,
+      "bytes": 211910,
+      "content_type": "text/html; charset=UTF-8",
+      "seconds": 1.41,
+      "needed_intermediate": false,
+      "name": "menu, lunch and dinner",
+      "items": 725
+    },
+    {
+      "url": "https://yemekhane.bogazici.edu.tr/tr/json_calendar?type=1&date=2026-12-01&last_date=2026-12-31",
+      "status": 200,
+      "bytes": 47376,
+      "content_type": "text/html; charset=UTF-8",
+      "seconds": 0.85,
+      "needed_intermediate": false,
+      "name": "menu, breakfast",
+      "items": 167
+    },
+    {
+      "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/krutonlu-suzme-mercimek-corba/1144",
+      "status": 200,
+      "bytes": 56021,
+      "content_type": "text/html; charset=UTF-8",
+      "seconds": 0.93,
+      "needed_intermediate": false,
+      "name": "dish page",
+      "mentions_kcal": true
+    },
+    {
+      "url": "https://sinebu.bogazici.edu.tr/tr/pages/aylik-program-cizelgesi/8999",
+      "status": 200,
+      "bytes": 26019,
+      "content_type": "text/html; charset=UTF-8",
+      "seconds": 0.9,
+      "needed_intermediate": false,
+      "name": "SineBU program page",
+      "xlsx_links": 1
+    },
+    {
+      "url": "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/Program_Kasim_Aralik_2026_SineBU_v2.xlsx",
+      "status": 200,
+      "bytes": 13168,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "seconds": 0.63,
+      "needed_intermediate": false,
+      "name": "SineBU xlsx",
+      "is_zip": true
+    },
+    {
+      "url": "https://akademiktakvim.bogazici.edu.tr/tr/json?type=4&date=2026-12-07&last_date=2027-06-05",
+      "status": 200,
+      "bytes": 85685,
+      "content_type": "text/html; charset=UTF-8",
+      "seconds": 0.91,
+      "needed_intermediate": false,
+      "name": "academic calendar",
+      "items": 111
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=41.0839&longitude=29.0503&current=temperature_2m,weather_code&timezone=Europe%2FIstanbul",
+      "status": 200,
+      "bytes": 386,
+      "content_type": "application/json; charset=utf-8",
+      "seconds": 0.1,
+      "needed_intermediate": false,
+      "name": "weather (Open-Meteo)"
+    }
+  ]
+}
