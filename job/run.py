@@ -6,7 +6,7 @@ the 2019-2026 archive. The job writes there:
 - days/YYYY/YYYY-MM-DD.json   menus from the cafeteria feed (menu.py)
 - cinema/YYYY-MM.json         SineBU screenings (cinema.py)
 - films.json                  facts and links per SineBU film (films.py)
-- academic.json, academic.ics upcoming academic dates (academic.py)
+- academic.json, academic.ics academic dates, past ones kept (academic.py)
 - shuttle.json                mekik routes and departures (shuttle.py)
 - iett.json                   İETT 59RK and 59HS planned departures (iett.py)
 - events.json                 upcoming university events (events.py)
@@ -135,9 +135,13 @@ def run_films(store, get, today):
 
 
 def run_academic(store, get, today):
-    doc = academic.document(academic.fetch(get, today), today)
+    # A file from before first_seen was recorded: its entries were in the
+    # source at status.json's run, which left the file as it is.
+    status = store.read("status.json")
+    confirmed = datetime.datetime.fromisoformat(status["run_at"]).astimezone(TURKEY).date() if status else None
+    doc = academic.document(academic.fetch(get, today), store.read("academic.json"), today, confirmed)
     store.write("academic.json", doc, "academic.schema.json")  # validated before the feed is written
-    store.write_bytes("academic.ics", academic.ics(doc["events"]).encode("utf-8"))
+    store.write_bytes("academic.ics", academic.ics(academic.feed_events(doc["events"])).encode("utf-8"))
     return len(doc["events"])
 
 

@@ -128,12 +128,31 @@ def paths(schema_files):
             "Wikidata, IMDb, TMDB and Letterboxd ids where they match, and TMDB's overview and genres.",
             "Films"),
         "/academic.json": json_file(
-            "getAcademic", "Upcoming academic dates",
-            "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr). " + FRESH,
+            "getAcademic", "Academic dates, past ones kept",
+            "Dates from Boğaziçi University's academic calendar (akademiktakvim.bogazici.edu.tr), past dates "
+            "included: a date the calendar removes before it ends stays, with gone_since. " + FRESH,
             "Academic"),
+        "/academic/{year}.json": json_file(
+            "getAcademicYear", "Academic dates of one academic year",
+            "The entries of academic.json that end in one academic year, September to August, in the same "
+            "shape. academic/index.json lists the years. A year without entries answers 404. " + FRESH,
+            "Academic",
+            [{"name": "year", "in": "path", "required": True, "description": "The academic year, YYYY-YYYY.",
+              "schema": {"type": "string", "pattern": "^\\d{4}-\\d{4}$"}, "example": "2026-2027"}],
+            missing=True),
+        "/academic/index.json": json_file(
+            "getAcademicYears", "The academic years with a file",
+            "Each academic year that has a file academic/{year}.json, oldest first, with its number of entries. " + FRESH,
+            "AcademicIndex"),
+        "/academic-all.ics": text_file(
+            "getAcademicCalendarAll", "Every academic date as iCalendar",
+            "Every entry of academic.json, back to 2014, as a calendar feed to subscribe to: all-day events, "
+            "a removed date cancelled. About 1 MB; academic.ics holds the latest two academic years. " + FRESH,
+            "text/calendar"),
         "/academic.ics": text_file(
             "getAcademicCalendar", "Academic dates as iCalendar",
-            "The same dates as academic.json as a calendar feed to subscribe to: all-day events, "
+            "The dates of academic.json in the latest academic year and the one before it, as a calendar feed "
+            "to subscribe to: all-day events, a removed date cancelled, "
             "Europe/Istanbul as the calendar's zone. " + FRESH,
             "text/calendar"),
         "/sinebu.ics": text_file(

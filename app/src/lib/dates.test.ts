@@ -33,6 +33,12 @@ test("a date range names the month once, and the years only when it crosses one"
   expect(range("2026-12-22", "2027-01-03", "tr")).toBe("22 Aralık 2026 – 3 Ocak 2027")
 })
 
+test("a past date can carry its year, as a list of them spans years", () => {
+  const range = (start: string, end: string, lang: "tr" | "en") => dateRange(start, end, lang, true).replace(/\s/g, " ")
+  expect(range("2025-12-13", "2025-12-22", "tr")).toBe("13–22 Aralık 2025")
+  expect(range("2025-12-11", "2025-12-11", "en")).toBe("11 December 2025")
+})
+
 test("minutes between two Istanbul readings cross midnight", () => {
   // The data ran at 23:50 and the student looks at 00:20 the next day: half an hour, not a day.
   expect(minutesBetween({ date: "2026-12-06", weekday: 0, minute: 23 * 60 + 50 }, { date: "2026-12-07", weekday: 1, minute: 20 })).toBe(30)

@@ -3,16 +3,16 @@
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
-import { ChevronRight, History } from "lucide-react"
+import { CalendarX, ChevronRight, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
-import { type AcademicEvent, academic, announcements, cinema } from "../lib/api"
-import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
+import { type AcademicEvent, academicYear, academicYears, announcements, cinema } from "../lib/api"
+import { type ScreeningDay, academicYearOf, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
-import { FEEDS, academicEvent } from "../lib/calendar"
+import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
@@ -136,8 +136,19 @@ function Academic({ today }: { today: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const [expanded, setExpanded] = useState(false)
-  const { ongoing, upcoming, past } = splitCalendar(use(academic())?.events ?? [], today)
+  // academic.json holds every year since 2014; the deploy splits it into one
+  // file per academic year. This year's file starts loading beside the index,
+  // next year's loads once the index says the calendar lists it, and an
+  // earlier year's only when its fold opens.
+  const year = academicYearOf(today)
+  const thisYear = academicYear(year)
+  const years = use(academicYears())?.years ?? []
+  const nextYear = years.some((y) => y.year === `${year + 1}-${year + 2}`) ? use(academicYear(year + 1)) : null
+  const { ongoing, upcoming, past } = splitCalendar([...(use(thisYear)?.events ?? []), ...(nextYear?.events ?? [])], today)
   const shown = expanded ? upcoming : upcoming.slice(0, FIRST)
+  // Every earlier year is over: its count in the index is all past dates.
+  const earlier = years.map((y) => ({ year: Number(y.year.slice(0, 4)), count: y.events })).filter((y) => y.year < year).reverse()
+  const pastCount = past.length + earlier.reduce((n, y) => n + y.count, 0)
 
   return (
     <>
@@ -146,10 +157,10 @@ function Academic({ today }: { today: string }) {
       ) : (
         <ol className={card}>
           {ongoing.map((e) => (
-            <EventRow key={e.title + e.start} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
+            <EventRow key={academicUid(e)} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
           ))}
           {shown.map((e) => (
-            <EventRow key={e.title + e.start} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} add />
+            <EventRow key={academicUid(e)} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} add />
           ))}
         </ol>
       )}
@@ -163,18 +174,44 @@ function Academic({ today }: { today: string }) {
           {expanded ? t.showFewer : t.showAll(upcoming.length)}
         </button>
       )}
-      {past.length > 0 && (
-        <Fold label={t.pastDates(past.length)}>
-          <ol className={card}>
-            {past.map((e) => (
-              <EventRow key={e.title + e.start} event={e} detail={dateRange(e.start, e.end, lang)} />
+      {pastCount > 0 && (
+        // One fold per academic year, the latest open, each date with its year.
+        <Fold label={t.pastDates(pastCount)}>
+          <div className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
+            {past.length > 0 && (
+              <Fold label={t.academicYear(year, past.length)} defaultOpen>
+                <PastDates events={past} />
+              </Fold>
+            )}
+            {earlier.map((y, i) => (
+              <Fold key={y.year} label={t.academicYear(y.year, y.count)} defaultOpen={past.length === 0 && i === 0}>
+                <Load skeleton={<Skeleton height="480px" />}>
+                  <PastYear year={y.year} today={today} />
+                </Load>
+              </Fold>
             ))}
-          </ol>
+          </div>
         </Fold>
       )}
       <p className={caption}>{t.calendarNote}</p>
     </>
   )
+}
+
+function PastDates({ events }: { events: AcademicEvent[] }) {
+  const { lang } = usePrefs()
+  return (
+    <ol className={card}>
+      {events.map((e) => (
+        <EventRow key={academicUid(e)} event={e} detail={dateRange(e.start, e.end, lang, true)} />
+      ))}
+    </ol>
+  )
+}
+
+/** An earlier academic year's dates, loaded when its fold opens. */
+function PastYear({ year, today }: { year: number; today: string }) {
+  return <PastDates events={splitCalendar(use(academicYear(year))?.events ?? [], today).past} />
 }
 
 function Countdown({ days }: { days: number }) {
@@ -188,15 +225,23 @@ function Countdown({ days }: { days: number }) {
   )
 }
 
-/** add: a date still to come, which can be added to a calendar (as a SineBU screening until it starts). */
+/**
+ * add: a date still to come, which can be added to a calendar (as a SineBU screening until it starts).
+ * A date the university removed (gone_since) is struck through, says so, and offers no countdown or add.
+ */
 function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; lead?: React.ReactNode; detail: string; add?: boolean }) {
   const t = useStrings()
+  const gone = event.gone_since !== undefined
   const body = (
     <>
-      {lead && <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>{lead}</span>}
+      {lead && (
+        <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>
+          {gone ? <CalendarX size={22} aria-hidden className={css({ color: "muted" })} /> : lead}
+        </span>
+      )}
       <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
-        <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35" })}>{event.title}</span>
-        <span className={css({ textStyle: "label-sm", color: "muted" })}>{detail}</span>
+        <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35", ...(gone && { textDecoration: "line-through", color: "muted" }) })}>{event.title}</span>
+        <span className={css({ textStyle: "label-sm", color: "muted" })}>{gone ? `${t.removedDate} · ${detail}` : detail}</span>
       </span>
     </>
   )
@@ -210,7 +255,7 @@ function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; 
       ) : (
         <div className={layout}>{body}</div>
       )}
-      {add && <AddEventMenu event={academicEvent(event)} label={`${event.title}: ${t.addToCalendar}`} heading={t.calThisDate} />}
+      {add && !gone && <AddEventMenu event={academicEvent(event)} label={`${event.title}: ${t.addToCalendar}`} heading={t.calThisDate} />}
     </li>
   )
 }

@@ -4,9 +4,9 @@ import { ChevronDown } from "lucide-react"
 import type { ReactNode } from "react"
 import { css } from "../../styled-system/css"
 
-export function Fold({ label, children }: { label: string; children: ReactNode }) {
+export function Fold({ label, children, defaultOpen = false }: { label: string; children: ReactNode; defaultOpen?: boolean }) {
   return (
-    <Collapsible.Root className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
+    <Collapsible.Root defaultOpen={defaultOpen} className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
       <Collapsible.Trigger
         className={css({
           display: "flex",

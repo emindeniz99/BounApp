@@ -12,8 +12,9 @@ import { TAB_PATHS } from "./src/routes.ts"
 
 // The screen each tab loads on first use (src/tabs.tsx).
 const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More" }
-// The file a tab's largest text comes from, fetched while the code loads.
-const DATA: Record<string, string[]> = { campus: ["academic.json"] }
+// A file a tab's screen reads first, fetched while the code loads. Kampüs's
+// academic year files depend on the phone's date; their index does not.
+const DATA: Record<string, string[]> = { campus: ["academic/index.json"] }
 
 /** The files a tab's screen needs beyond the main bundle, so its page can
  * preload them instead of waiting for the main bundle to ask. */

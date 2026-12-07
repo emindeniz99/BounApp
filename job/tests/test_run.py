@@ -153,6 +153,19 @@ def test_one_failing_source_costs_only_its_own_files(tmp_path):
     assert {"days/2026/2026-12-08.json", "cinema/2026-12.json", "dishes.json", "status.json"} <= written.keys()
 
 
+def test_academic_dates_the_source_dropped_stay_in_the_json_and_the_feed(tmp_path):
+    # academic.json as the job wrote it before keeping past dates, after a run on
+    # 2026-12-06 (10:31 Istanbul): its entries have no first_seen.
+    over = {"title": "Ders ekleme/bırakma dönemi", "start": "2026-11-23", "end": "2026-11-27", "url": "https://x/a/12999"}
+    put(tmp_path, "academic.json", {"source": "https://akademiktakvim.bogazici.edu.tr/", "events": [over]})
+    put(tmp_path, "status.json", {"run_at": "2026-12-06T07:31:00+00:00", "sources": {}})
+    status = go(tmp_path)
+    assert status["sources"]["academic"]["items"] == 70  # the 69 the source lists today, and the one it dropped
+    kept = read(tmp_path, "academic.json")["events"][0]
+    assert kept == {**over, "first_seen": "2026-12-06"}  # it ended, so nothing says it was removed
+    assert "UID:akademik-12999@boun.app" in (tmp_path / "academic.ics").read_text(encoding="utf-8")
+
+
 def test_announcements_are_a_source_of_their_own(tmp_path):
     status = go(tmp_path)
     assert status["sources"]["announcements"] == {"ok": True, "url": announcements.SITEMAP, "items": 3}
