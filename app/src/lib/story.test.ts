@@ -52,8 +52,9 @@ describe("storyOf", () => {
     const lunch = storyOf("2026-12-07", d, { dishes: {} }, "tr", STRINGS.tr, "")!.meals[0]!
     expect(lunch.note).toBe("Vegan: Ispanak Graten, Ispanak Yemeği")
     const vegan = storyOf("2026-12-07", d, { dishes: {} }, "tr", STRINGS.tr, "", true)!.meals
-    expect(vegan[0]!.rows.map((r) => r.name)).toEqual(["Süzme Mercimek Çorba", "Ispanak Graten", "Nohutlu Pirinç Pilavı", "Domates Soslu Makarna", "Ispanak Yemeği", "Portakallı Gazoz", "Mercimekli Kuskus Salatası"])
-    expect(vegan[0]!.note).toBe("Standart: Et Haşlama, Profiterol")
+    // the spinach stew is on the vegan menu beside the shared dishes; it replaces nothing, and the dessert is not on it
+    expect(vegan[0]!.rows.map((r) => r.name)).toEqual(["Süzme Mercimek Çorba", "Ispanak Graten", "Nohutlu Pirinç Pilavı", "Domates Soslu Makarna", "Portakallı Gazoz", "Mercimekli Kuskus Salatası", "Ispanak Yemeği"])
+    expect(vegan[0]!.note).toBe("Standart: Et Haşlama")
     // the chicken-stock soup and the dessert are not on the vegan menu, so not on the vegan image
     expect(vegan[1]!.rows.map((r) => r.name)).not.toContain("Tavuk Suyu Çorba")
     expect(vegan[1]!.rows.map((r) => r.name)).not.toContain("Hayrabolu Tatlısı")

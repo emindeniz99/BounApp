@@ -5,6 +5,33 @@ import { breakfastOn, servedOn } from "./stats"
 /** Favorites are kept by name, which survives the cafeteria renumbering its dishes. */
 export const nameKey = (name: string) => name.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim()
 
+// Words the menu spells more than one way for the same dish: "Zy.Barbunya",
+// "Zy. Barbunya" and "Zeytinyağlı Barbunya"; "Antep Çorbası" beside "Antep
+// Çorba"; "İç Pilav" beside "İç Pilavı" (one meal, 2026-12-25).
+const SPELLINGS: Record<string, string> = {
+  zy: "zeytinyağlı",
+  fasülye: "fasulye",
+  çorbası: "çorba",
+  pilavı: "pilav",
+  salatası: "salata",
+  köftesi: "köfte",
+}
+
+/**
+ * One dish, whatever spelling or id the menu gives it: nameKey, then
+ * apostrophes dropped, "." and "+" read as spaces and the SPELLINGS
+ * unified. The cafeteria lists one dish under two numbers, even in one meal
+ * (2026-12-08 lunch: Zy.Barbunya is 354 on the standard menu, 217 on the
+ * vegan one), so the menu list matches dishes by this key, never by id.
+ * nameKey itself stays as it is: it is the favorite stored on the phone, the
+ * push tag job/push.py hashes, and the key of photos.json.
+ */
+export const dishKey = (name: string) =>
+  nameKey(name.replace(/['’]/g, "").replace(/[.+]/g, " "))
+    .split(" ")
+    .map((w) => SPELLINGS[w] ?? w)
+    .join(" ")
+
 export type Favorite = {
   key: string
   /** The dish to open: of the ids with this name, the one served most. Missing when no dish has the name. */

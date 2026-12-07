@@ -1,5 +1,6 @@
 // A meal's dish list, shared by Bugün and Menü: one list per meal (lib/meal.ts),
-// the vegan or vegetarian dish under the dish it replaces, take-away in a fold
+// the vegan or vegetarian dish under the dish it replaces or on a row of its
+// own ("Vegan menüde") when it replaces none, take-away in a fold
 // at the end, the filters, a "+" on each dish for the tray, the tray bar, and
 // the dish sheet.
 import { Ban, Check, Coffee, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
@@ -162,8 +163,8 @@ function DishList({ lines, ...props }: { lines: Line[] } & RowProps) {
   return (
     <ul className={card}>
       {lines.map((l) => (
-        <li key={(l.main ?? l.sub)!.id} className={css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
-          {l.main && <DishRow entry={l.main} sub={false} {...props} />}
+        <li key={l.main.id} className={css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+          <DishRow entry={l.main} sub={false} {...props} />
           {l.sub && <DishRow entry={l.sub} sub {...props} />}
         </li>
       ))}
@@ -176,7 +177,7 @@ function DishList({ lines, ...props }: { lines: Line[] } & RowProps) {
 function DishRow({ entry, sub, day, kind, breakfast, isNew, englishName, facts, why, inTray, onTray, onOpen }: { entry: Entry; sub: boolean } & RowProps) {
   const t = useStrings()
   const { lang } = usePrefs()
-  const { id, side, missing } = entry
+  const { id, side, missing, alone, twin } = entry
   const dish = day.dishes[id]
   if (!dish) return null
   const name = dishName({ name: dish.name, name_en: englishName(id) }, lang)
@@ -185,12 +186,14 @@ function DishRow({ entry, sub, day, kind, breakfast, isNew, englishName, facts, 
   const out = why(id)
   const dimmed = missing || out.length > 0
   const picked = inTray(id)
-  // The university's label is checked against its own ingredient list.
+  // The university's label is checked against its own ingredient list: the
+  // second menu's entry, when it lists the dish under another id (twin).
   const labelled = kind && side !== "standard"
-  const found = labelled ? animals(f?.ingredients, kind === "vegetarian" ? NOT_VEGETARIAN : ANIMALS) : []
+  const found = labelled ? animals((twin ? facts(twin) : f)?.ingredients, kind === "vegetarian" ? NOT_VEGETARIAN : ANIMALS) : []
+  const only = alone && kind ? t.onlyOn[kind] : ""
   const Icon = breakfast ? Coffee : ICONS[dish.category]
   const prefix = sub && kind ? `${t.kinds[side === "alt" ? kind : "standard"]}: ` : ""
-  const detail = [sub || breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · ")
+  const detail = [only, sub || breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · ")
 
   return (
     <div className={css({ display: "flex", alignItems: "center", gap: "1", "&[data-sub]": { pl: "50px", mt: "-1.5", pb: "1" } })} data-dimmed={dimmed ? "" : undefined} data-sub={sub ? "" : undefined}>
@@ -215,13 +218,13 @@ function DishRow({ entry, sub, day, kind, breakfast, isNew, englishName, facts, 
               {prefix && <span className={css({ color: side === "alt" ? "accent" : "muted", "[data-dimmed] &": { color: "muted" } })}>{prefix}</span>}
               {name}
             </span>
-            {!sub && kind && side !== "standard" && <Leaf size={15} role="img" aria-label={side === "both" ? t.alsoOn[kind] : t.kinds[kind]} className={leafMark} />}
+            {!sub && kind && side !== "standard" && <Leaf size={15} role="img" aria-label={side === "both" ? t.alsoOn[kind] : only || t.kinds[kind]} className={leafMark} />}
             {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
           </span>
           {dimmed ? (
             <span className={css({ display: "flex", alignItems: "flex-start", gap: "1", textStyle: "label-sm", color: "muted" })}>
               <Ban size={13} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
-              {[...(missing && kind ? [t.notOn[kind]] : []), ...out.map((r) => reasonText(t, r))].join(" · ")}
+              {[...(missing && kind ? [t.notOn[kind]] : []), ...(only ? [only] : []), ...out.map((r) => reasonText(t, r))].join(" · ")}
             </span>
           ) : (
             detail && <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>{detail}</span>

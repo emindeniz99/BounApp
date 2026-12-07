@@ -1,0 +1,108 @@
+meals 4821: full 0, substitute 4821
+pairs 4820: main by core 1532, main by main 3288
+second-menu dishes paired with nothing: 1 (main 1)
+standard dishes the second menu leaves out (full): 0
+one dish under two ids, one per menu: 0
+against the pairs made before (by id, then category order): 4820 kept; dropped 0 that paired a shared dish's second id, 1 across slots (now a row of its own), 0 moved to another standard dish; 0 new for a dish left over before
+
+2019-01-01 dinner vegetarian substitute
+  pair  main   Tavuk Şinitzel -> Zy.Patlıcan Dolma  [main: tavuk şinitzel | patlıcan dolma]
+2019-05-19 lunch vegetarian substitute
+  pair  main   Tavuk Şinitzel -> Ispanak Yemeği  [main: tavuk şinitzel | ıspanak]
+2019-07-21 lunch vegetarian substitute
+  pair  main   Etli Mantı -> Zy.Orbit Fasulye  [main: mantı | orbit fasulye]
+2019-10-14 dinner vegetarian substitute
+  pair  main   Fırın Baget -> Sebze Sote  [main: fırın baget | sebze sote]
+2019-12-03 dinner vegetarian substitute
+  pair  main   Etli Türlü -> Kabak Kalye  [main: türlü | kabak kalye]
+2020-02-10 lunch vegetarian substitute
+  pair  main   Tavuk Döner -> Brüksel Lahana  [main: tavuk döner | brüksel lahana]
+2020-03-31 lunch vegetarian substitute
+  pair  main   Et Sote -> Karnabahar Yemeği  [main: sote | karnabahar]
+2020-05-20 lunch vegetarian substitute
+  pair  main   Etli Nohut -> Etsiz Nohut  [core: nohut | nohut]
+2020-07-09 lunch vegetarian substitute
+  pair  main   Kibrit Kebabı -> Orbit Fasulye  [main: kibrit kebabı | orbit fasulye]
+2020-09-10 lunch vegetarian substitute
+  pair  main   Etli Nohut -> Etsiz Nohut  [core: nohut | nohut]
+2020-11-15 dinner vegetarian substitute
+  pair  main   Kıymalı Ispanak -> Ispanak Yemeği  [core: ıspanak | ıspanak]
+2021-01-04 dinner vegetarian substitute
+  pair  main   Etli Bezelye -> Etsiz Bezelye  [core: bezelye | bezelye]
+2021-02-23 dinner vegetarian substitute
+  pair  main   Meksika Usulü Tavuk -> Etsiz Nohut  [main: meksika usulü tavuk | nohut]
+2021-04-14 dinner vegetarian substitute
+  pair  main   Kabak Beğendili Kebap -> Kabak Yemeği  [core: kabak beğendi kebap | kabak]
+2021-06-06 dinner vegetarian substitute
+  pair  main   Julyen Kebap -> Sebze Yemeği  [main: julyen kebap | sebze]
+2021-08-04 lunch vegetarian substitute
+  pair  main   Tavuk Sote -> Sebze Yemeği  [main: tavuk sote | sebze]
+2021-10-30 dinner vegetarian substitute
+  pair  main   Püreli Hasanpaşa Köfte -> Falafel  [main: püre hasanpaşa köfte | falafel]
+2021-12-19 dinner vegetarian substitute
+  pair  main   Orman Kebabı -> Sebze Yemeği  [main: orman kebabı | sebze]
+2022-02-07 dinner vegetarian substitute
+  pair  main   Bahçevan Kebabı -> Sebze Sote  [main: bahçevan kebabı | sebze sote]
+2022-03-29 dinner vegetarian substitute
+  pair  main   Akçaabat Köfte -> Mücver  [main: akçaabat köfte | mücver]
+2022-05-22 dinner vegetarian substitute
+  pair  main   Garnitürlü Hasanpaşa Köfte -> Bulgur Köfte  [main: garnitür hasanpaşa köfte | bulgur köfte]
+2022-07-15 dinner vegetarian substitute
+  pair  main   Etli Karışık Dolma -> Zy.Dolma  [core: karışık dolma | dolma]
+2022-09-27 dinner vegetarian substitute
+  pair  main   Kibrit Kebabı -> Karnabahar Yemeği  [main: kibrit kebabı | karnabahar]
+2022-11-16 dinner vegetarian substitute
+  pair  main   İzmir Köfte -> Harput Köfte  [main: izmir köfte | harput köfte]
+2023-01-05 dinner vegetarian substitute
+  pair  main   Etli Taze Fasulye -> Etsiz Taze Fasulye  [core: taze fasulye | taze fasulye]
+2023-02-24 dinner vegetarian substitute
+  pair  main   Sucuklu Kuru Fasulye -> Kuru Fasulye  [core: kuru fasulye | kuru fasulye]
+2023-04-16 lunch vegetarian substitute
+  pair  main   Etli Nohut -> Etsiz Nohut  [core: nohut | nohut]
+2023-07-19 lunch vegetarian substitute
+  pair  main   Etli Taze Fasulye -> Taze Fasulye  [core: taze fasulye | taze fasulye]
+2023-10-01 lunch vegetarian substitute
+  pair  main   Etli Nohut -> Etsiz Nohut  [core: nohut | nohut]
+2023-11-20 lunch vegetarian substitute
+  pair  main   Orman Kebabı -> Sebze Türlü  [main: orman kebabı | sebze türlü]
+2024-01-09 lunch vegetarian substitute
+  pair  main   Et Döner -> Şakşuka  [main: döner | şakşuka]
+2024-02-28 lunch vegetarian substitute
+  pair  main   Tavuk Döner -> Falafel  [main: tavuk döner | falafel]
+2024-04-18 lunch vegetarian substitute
+  pair  main   Etli Taze Fasulye -> Etsiz Taze Fasulye  [core: taze fasulye | taze fasulye]
+2024-06-07 lunch vegetarian substitute
+  pair  main   Etli Güveç -> Sebze Güveç  [core: güveç | sebze güveç]
+2024-07-27 lunch vegetarian substitute
+  pair  main   Etli Taze Fasulye -> Taze Fasulye  [core: taze fasulye | taze fasulye]
+2024-11-24 dinner vegetarian substitute
+  pair  main   Hasanpaşa Köfte -> Vegan köfte  [core: hasanpaşa köfte | köfte]
+2025-01-13 dinner vegetarian substitute
+  pair  main   Tas Kebabı -> Patates Graten  [main: tas kebabı | patates graten]
+2025-03-04 dinner vegetarian substitute
+  pair  main   Fırın Tavuk But -> Karnabahar Graten  [main: fırın tavuk but | karnabahar graten]
+2025-04-23 dinner vegetarian substitute
+  pair  main   Karnıyarık -> Şakşuka  [main: karnıyarık | şakşuka]
+2025-06-12 dinner vegetarian substitute
+  pair  main   Kabak Beğendili Et Sote -> Nohutlu Kabak Yemeği  [main: kabak beğendi sote | nohut kabak]
+2025-08-01 dinner vegetarian substitute
+  pair  main   Ekşili Köfte -> Bezelye Yemeği  [main: ekşi köfte | bezelye]
+2025-08-10 lunch vegetarian substitute
+  alone main   Karnabahar Graten
+  was   main   Pizza -> Karnabahar Graten
+2025-10-10 dinner vegetarian substitute
+  pair  main   Sebzeli Köfte -> Karnabahar Graten  [main: köfte | karnabahar graten]
+2025-11-29 dinner vegetarian substitute
+  pair  main   Et Döner -> Vegan köfte  [main: döner | köfte]
+2026-01-18 dinner vegetarian substitute
+  pair  main   Karışık Dolma -> Zy.Dolma  [core: karışık dolma | dolma]
+2026-03-09 dinner vegetarian substitute
+  pair  main   İskender -> Mantar Tantuni  [main: iskender | mantar tantuni]
+2026-04-28 dinner vegetarian substitute
+  pair  main   Et Yahni -> Nohut Tava  [main: yahni | nohut tava]
+2026-06-17 dinner vegetarian substitute
+  pair  main   İslim Köfte -> Patlıcan Tava  [main: islim köfte | patlıcan tava]
+2026-08-06 dinner vegetarian substitute
+  pair  main   Bodrum Köfte -> Vegan Misket Köfte  [main: bodrum köfte | misket köfte]
+2026-10-15 dinner vegetarian substitute
+  pair  main   Moğol Tavuk -> Nohut Tava  [main: moğol tavuk | nohut tava]

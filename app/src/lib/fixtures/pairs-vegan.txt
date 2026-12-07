@@ -1,0 +1,438 @@
+meals 131: full 86, substitute 45
+pairs 135: soup by core 1, main by core 36, main by main 95, side by core 3
+second-menu dishes paired with nothing: 4 (side 1, extra 3)
+standard dishes the second menu leaves out (full): 126
+one dish under two ids, one per menu: 16
+against the pairs made before (by id, then category order): 135 kept; dropped 16 that paired a shared dish's second id, 3 across slots (now a row of its own), 0 moved to another standard dish; 0 new for a dish left over before
+
+2026-10-26 lunch vegan full
+  pair  main   İzmir Köfte -> Falafel  [main: izmir köfte | falafel]
+2026-10-26 dinner vegan full
+  pair  main   Soslu Sinop Mantı -> Etsiz Mantı  [core: soslu sinop mantı | mantı]
+  twin  side   Zy.Dolma (237) = Zy.Dolma (379)
+  was   side   Zy.Dolma -> Zy.Dolma
+2026-10-27 lunch vegan full
+  pair  main   Çökertme Kebabı -> Patates Graten  [main: çökertme kebabı | patates graten]
+2026-10-27 dinner vegan full
+  pair  main   Piliç Emense -> Patlıcan Tava  [main: piliç emense | patlıcan tava]
+2026-10-28 lunch vegan full
+  pair  main   Et Döner -> Mercimek Yemeği  [main: döner | mercimek]
+2026-10-28 dinner vegan full
+  pair  main   Etli Mantar Sote -> Mantar Sote  [core: mantar sote | mantar sote]
+2026-10-29 lunch vegan full
+  pair  main   Fırında Soslu Tavuk -> Patates Graten  [main: fırında soslu tavuk | patates graten]
+2026-10-29 dinner vegan full
+  pair  main   Meksika Soslu Köfte -> Körili Sebze Sote  [main: meksika soslu köfte | köri sebze sote]
+2026-10-30 lunch vegan full
+  pair  main   Tavuk Fajita -> Kereviz Yemeği  [main: tavuk fajita | kereviz]
+2026-10-30 dinner vegan full
+  pair  main   Etli Nohut Yemeği -> Nohut Yemeği  [core: nohut | nohut]
+2026-10-31 lunch vegan full
+  pair  main   Fesleğen Soslu Köfte -> Sebzeli Patates Yemeği  [main: fesleğen soslu köfte | patates]
+2026-10-31 dinner vegan full
+  pair  main   Tavuk Tantuni + Lavaş -> Harput Köfte  [main: tavuk tantuni lavaş | harput köfte]
+2026-11-01 lunch vegan substitute
+  pair  main   Cantık Pide -> Mücver  [main: cantık pide | mücver]
+2026-11-01 dinner vegan substitute
+  pair  main   Etli Bezelye Yemeği -> Etsiz Bezelye  [core: bezelye | bezelye]
+2026-11-02 lunch vegan substitute
+  pair  main   Etli Kuru Fasulye -> Kuru Fasülye Yemeği  [core: kuru fasulye | kuru fasulye]
+2026-11-02 dinner vegan substitute
+  pair  main   İsveç Köfte -> Vegan Köfte  [core: isveç köfte | köfte]
+2026-11-03 lunch vegan substitute
+  pair  main   Sebzeli Tavuk Sote -> Sebze Sote  [main: tavuk sote | sebze sote]
+2026-11-03 dinner vegan substitute
+  pair  main   Etli Karışık Dolma -> Zy.Dolma  [core: karışık dolma | dolma]
+2026-11-04 lunch vegan substitute
+  pair  main   Hünkar Beğendi -> Mücver  [main: hünkar beğendi | mücver]
+2026-11-04 dinner vegan substitute
+  pair  main   Adaçaylı Kremalı Tavuk Sote -> Mantar Sote  [main: adaçay krema tavuk sote | mantar sote]
+2026-11-05 lunch vegan substitute
+  pair  main   Soslu Hindi -> Karnabahar Yemeği  [main: soslu hindi | karnabahar]
+2026-11-05 dinner vegan substitute
+  pair  main   Kış Türlüsü -> Körili Sebze Sote  [main: kış türlüsü | köri sebze sote]
+2026-11-06 lunch vegan substitute
+  pair  main   Çıtır Balık + Sebze Garnitür -> Kabak Kalye  [main: çıtır balık sebze garnitür | kabak kalye]
+2026-11-06 dinner vegan substitute
+  pair  main   Paris Soslu Tavuk -> Taze Fasulye  [main: paris soslu tavuk | taze fasulye]
+2026-11-07 lunch vegan substitute
+  pair  main   Pizza -> Vegan Hamburger  [main: pizza | hamburger]
+2026-11-07 dinner vegan substitute
+  pair  main   Mitite Köfte -> Sebzeli Patates Yemeği  [main: mitite köfte | patates]
+2026-11-08 lunch vegan substitute
+  pair  main   Kıymalı Ispanak -> Ispanak Graten  [core: ıspanak | ıspanak graten]
+2026-11-08 dinner vegan substitute
+  pair  main   Çıtır Tavuk -> Yeşil Mercimek Yemeği  [main: çıtır tavuk | yeşil mercimek]
+2026-11-09 lunch vegan substitute
+  pair  main   Alinazik Kebabı -> Brokoli Yemeği  [main: alinazik kebabı | broko]
+2026-11-09 dinner vegan substitute
+  pair  main   Manisa Kırkağaç Köfte -> Fellah Köfte  [main: manisa kırkağaç köfte | fellah köfte]
+2026-11-10 lunch vegan substitute
+  pair  main   Sweet Chili Soslu Tavuk -> Kuru Fasülye Yemeği  [main: sweet chili soslu tavuk | kuru fasulye]
+2026-11-10 dinner vegan substitute
+  pair  main   Etli Nohut -> Nohut Tava  [core: nohut | nohut tava]
+2026-11-11 lunch vegan substitute
+  pair  main   Arnavut Ciğeri -> Harput Köfte  [main: arnavut ciğeri | harput köfte]
+2026-11-11 dinner vegan substitute
+  pair  main   Etli Sebze Güveç -> Sebze Sote  [main: sebze güveç | sebze sote]
+2026-11-12 lunch vegan substitute
+  pair  main   Etli Sinop Mantı -> Etsiz Mantı  [core: sinop mantı | mantı]
+2026-11-12 dinner vegan substitute
+  pair  main   Beef Navarin -> Falafel  [main: beef navarin | falafel]
+2026-11-13 lunch vegan substitute
+  pair  main   Orman Kebabı -> Nohutlu Sebze Güveç  [main: orman kebabı | nohut sebze güveç]
+2026-11-13 dinner vegan substitute
+  pair  main   Kadınbudu Köfte -> Mısırlı Patates Köftesi  [main: kadınbudu köfte | mısır patates köfte]
+2026-11-14 lunch vegan substitute
+  pair  main   Körili Tavuk -> Karnabahar Graten  [main: köri tavuk | karnabahar graten]
+2026-11-14 dinner vegan substitute
+  pair  main   Etli Barbunya -> Barbunya Yemeği  [core: barbunya | barbunya]
+2026-11-15 lunch vegan substitute
+  pair  main   Ankara Tava -> Mısırlı Mücver  [main: ankara tava | mısır mücver]
+2026-11-15 dinner vegan substitute
+  pair  main   Acem Köfte -> Kereviz Yemeği  [main: acem köfte | kereviz]
+2026-11-16 lunch vegan substitute
+  pair  main   Etli Kuru Fasulye -> Kuru Fasülye Yemeği  [core: kuru fasulye | kuru fasulye]
+2026-11-16 dinner vegan substitute
+  pair  main   Kibrit Kebabı -> Patates Graten  [main: kibrit kebabı | patates graten]
+2026-11-17 lunch vegan substitute
+  pair  main   Köri Soslu Tavuk -> Falafel  [main: köri soslu tavuk | falafel]
+2026-11-17 dinner vegan substitute
+  pair  main   Etli Sebze Türlü -> Pırasa Yemeği  [main: sebze türlü | pırasa]
+2026-11-18 lunch vegan substitute
+  pair  main   Rosto Köfte -> Nohut Tava  [main: rosto köfte | nohut tava]
+2026-11-18 dinner vegan substitute
+  pair  main   Kıymalı Ispanak -> Ispanak Graten  [core: ıspanak | ıspanak graten]
+2026-11-19 lunch vegan substitute
+  pair  main   Paris Soslu Tavuk -> Bamya Yemeği  [main: paris soslu tavuk | bamya]
+2026-11-19 dinner vegan substitute
+  pair  main   Bodrum Köfte -> Fellah Köfte  [main: bodrum köfte | fellah köfte]
+2026-11-20 lunch vegan full
+  pair  main   Şef'in Özel Döneri -> Mantar Tantuni  [main: şefin özel döneri | mantar tantuni]
+  std   extra  Yoğurt
+  twin  soup   Antep Çorbası (1684) = Antep Çorba (8)
+  was   soup   Antep Çorbası -> Antep Çorba
+2026-11-20 dinner vegan full
+  pair  main   Etli Taze Fasulye -> Etsiz Taze Fasulye  [core: taze fasulye | taze fasulye]
+  std   soup   Muradiye Çorba
+  std   extra  Yoğurt
+2026-11-21 lunch vegan full
+  pair  main   İzmir Köfte -> Vegan Köfte  [core: izmir köfte | köfte]
+  twin  extra  Mevsim Salata (265) = Mevsim Salata (1235)
+  was   extra  Mevsim Salata -> Mevsim Salata
+2026-11-21 dinner vegan full
+  pair  main   Etli Mantı -> Etsiz Mantı  [core: mantı | mantı]
+  std   soup   Andaloz Çorba
+  std   extra  Snickers Pasta
+2026-11-22 lunch vegan full
+  pair  main   Cantık Pide -> Vegan Hamburger  [main: cantık pide | hamburger]
+  std   soup   Havuç Çorba
+  std   extra  Rus Salatası
+2026-11-22 dinner vegan full
+  pair  main   Tavuk Tantuni + Lavaş -> Kabak Yemeği  [main: tavuk tantuni lavaş | kabak]
+  std   soup   Naneli Yoğurt Çorba
+  std   side   Mac And Cheese
+2026-11-23 lunch vegan substitute
+  pair  main   Kekikli Misket Köfte -> Vegan Misket Köfte  [core: kekik misket köfte | misket köfte]
+2026-11-23 dinner vegan substitute
+  pair  main   Etli Yaprak Sarma -> Zy.Dolma  [main: yaprak sarma | dolma]
+2026-11-24 lunch vegan full
+  pair  main   Tavuk Baget -> Etsiz Patates Yemeği  [main: tavuk baget | patates]
+2026-11-24 dinner vegan full
+  pair  main   Etli Bezelye -> Bezelye Yemeği  [core: bezelye | bezelye]
+  std   extra  Spoonful
+  std   extra  Yoğurt
+2026-11-25 lunch vegan full
+  pair  soup   Sebze Çorba -> Vegan Sebze Çorba  [core: sebze çorba | sebze çorba]
+  pair  main   Çoban Kavurma -> Mantar Graten  [main: çoban kavurma | mantar graten]
+2026-11-25 dinner vegan full
+  pair  main   Piliç Samanyolu Kebabı -> Karnabahar Graten  [main: piliç samanyo kebabı | karnabahar graten]
+  std   side   Mac And Cheese
+2026-11-26 lunch vegan full
+  pair  main   Etli Sebzeli Güveç -> Mücver  [main: güveç | mücver]
+  alone side   Bulgur Pilavı
+  std   soup   Bulgur Çorba
+  std   extra  Cheescake
+  std   extra  Yoğurt
+2026-11-26 dinner vegan full
+  pair  main   Fesleğen Soslu Köfte -> Harput Köfte  [main: fesleğen soslu köfte | harput köfte]
+  std   soup   Yayla Çorba
+  twin  extra  Mısırlı Salata (1485) = Mısırlı Salata (411)
+  was   extra  Mısırlı Salata -> Mısırlı Salata
+2026-11-27 lunch vegan full
+  pair  main   Tavuk Döner -> Falafel  [main: tavuk döner | falafel]
+  pair  side   Napoliten Soslu Spagetti -> Napoliten Soslu Makarna  [core: napoliten soslu makarna | napoliten soslu makarna]
+  twin  side   Zy.Barbunya (217) = Zy.Barbunya (354)
+  was   side   Zy.Barbunya -> Zy.Barbunya
+2026-11-27 dinner vegan full
+  pair  main   Patlıcan Oturtma -> Patlıcan Tava  [main: patlıcan oturtma | patlıcan tava]
+  std   extra  Fındıklı Supangle
+  std   extra  Ayran
+2026-11-28 lunch vegan substitute
+  pair  main   Kıymalı Yeşil Mercimek -> Mercimek Yemeği  [core: yeşil mercimek | mercimek]
+2026-11-28 dinner vegan substitute
+  pair  main   Izgara Köfte -> Fellah Köfte  [main: ızgara köfte | fellah köfte]
+2026-11-29 lunch vegan substitute
+  pair  main   Ankara Tava -> Zy.Dolma  [main: ankara tava | dolma]
+  alone extra  Börülce Yemeği
+  was   extra  Ayran -> Börülce Yemeği
+2026-11-30 lunch vegan full
+  pair  main   Etli Nohut -> Nohut Yemeği  [core: nohut | nohut]
+  std   extra  Vişneli Tayfir
+  std   extra  Ayran
+2026-11-30 dinner vegan full
+  pair  main   Meksika Köfte -> Bamya Yemeği  [main: meksika köfte | bamya]
+  std   soup   Tutmaç Çorba
+2026-12-01 lunch vegan substitute
+  pair  main   Barbekü Soslu Tavuk -> Enginar  [main: barbekü soslu tavuk | enginar]
+2026-12-01 dinner vegan substitute
+  pair  main   Orman Kebabı -> Körili Sebze Sote  [main: orman kebabı | köri sebze sote]
+2026-12-02 lunch vegan full
+  pair  main   Rosto Köfte -> Nohut Tava  [main: rosto köfte | nohut tava]
+  std   extra  Sezar Salata
+2026-12-02 dinner vegan full
+  pair  main   Etli Mantı -> Etsiz Mantı  [core: mantı | mantı]
+2026-12-03 lunch vegan full
+  pair  main   Etli Kuru Fasulye -> Kuru Fasülye Yemeği  [core: kuru fasulye | kuru fasulye]
+  std   soup   Mevlana Çorba
+  std   extra  Ayran
+  std   extra  Karamelli Latte Pasta
+2026-12-03 dinner vegan full
+  pair  main   Hasanpaşa Köfte -> Harput Köfte  [main: hasanpaşa köfte | harput köfte]
+  std   soup   Çeşminigâr Çorba
+  std   side   Köri Soslu Makarna
+2026-12-04 lunch vegan full
+  pair  main   Patlıcan Beğendili Kebap -> Barbunya  [main: patlıcan beğendi kebap | barbunya]
+  std   side   Mac And Cheese
+  std   extra  Akdeniz Salata
+2026-12-04 dinner vegan full
+  pair  main   Jalapeno Soslu Köfte -> Nohutlu Kabak Yemeği  [main: jalapeno soslu köfte | nohut kabak]
+  pair  side   Sebzeli Bulgur Pilavı -> Sebzeli Bulgur  [core: bulgur pilav | bulgur]
+  std   soup   Kremalı Domates Çorba
+  std   extra  Fırın Sütlaç
+  std   extra  Yoğurt
+2026-12-05 lunch vegan full
+  pair  main   Bahçıvan Kebabı -> Patlıcan Tava  [main: bahçıvan kebabı | patlıcan tava]
+  pair  side   Arpa Şehriye Pilavı -> Arpa Şehriyeli Pirinç Pilavı  [core: arpa şehriye pilav | arpa şehriye pirinç pilav]
+  std   soup   Yoğurtlu Buğday Çorba
+  std   extra  Yoğurt
+2026-12-05 dinner vegan full
+  pair  main   Tavuklu Bezelye -> Etsiz Bezelye  [core: bezelye | bezelye]
+  std   soup   Şafak Çorba
+  std   side   Kremalı Makarna
+  std   extra  Kabak Borani
+  std   extra  Kadayıflı Muhallebi
+2026-12-06 lunch vegan full
+  pair  main   Piliç Portekiz -> Kuru Fasülye Yemeği  [main: piliç portekiz | kuru fasulye]
+  std   soup   Kremalı Domates Çorba
+  std   extra  Yoğurt
+2026-12-06 dinner vegan full
+  pair  main   Soslu Mitite Köfte -> Falafel  [main: soslu mitite köfte | falafel]
+  std   soup   Şefin Çorba
+2026-12-07 lunch vegan full
+  pair  main   Et Haşlama -> Ispanak Graten  [main: haşlama | ıspanak graten]
+  alone extra  Ispanak Yemeği
+  std   extra  Profiterol
+  was   extra  Profiterol -> Ispanak Yemeği
+2026-12-07 dinner vegan full
+  pair  main   Izgara Köfte -> Pırasa Yemeği  [main: ızgara köfte | pırasa]
+  std   soup   Tavuk Suyu Çorba
+  std   extra  Hayrabolu Tatlısı
+2026-12-08 lunch vegan full
+  pair  main   Etli Karışık Dolma -> Zy.Dolma  [core: karışık dolma | dolma]
+  std   side   Kol Böreği
+  std   extra  Meyve
+  twin  side   Zy.Barbunya (354) = Zy.Barbunya (217)
+  was   side   Kol Böreği -> Zy.Barbunya
+2026-12-08 dinner vegan full
+  pair  main   Tavuk Tikka -> Mücver  [main: tavuk tikka | mücver]
+  std   side   Bolonez Soslu Makarna
+  std   extra  Havuç Tarator
+2026-12-09 lunch vegan full
+  pair  main   Barbekü Soslu Tavuk -> Fellah Köfte  [main: barbekü soslu tavuk | fellah köfte]
+  alone extra  Meyve
+  std   extra  Şefin Pasta
+  was   extra  Şefin Pasta -> Meyve
+2026-12-09 dinner vegan full
+  pair  main   Etli Taze Fasulye -> Etsiz Taze Fasulye  [core: taze fasulye | taze fasulye]
+  std   soup   Saray Çorba
+  std   extra  Yoğurt
+  std   extra  Magnolia
+2026-12-10 lunch vegan full
+  pair  main   Çıtır Balık -> Mantar Sote  [main: çıtır balık | mantar sote]
+  std   extra  Keşkül
+  twin  side   Zy.Barbunya (354) = Zy.Barbunya (217)
+  was   side   Zy.Barbunya -> Zy.Barbunya
+2026-12-10 dinner vegan full
+  pair  main   Kabak Beğendili Köfte -> Kabak Kalye  [main: kabak beğendi köfte | kabak kalye]
+  std   side   Napoliten Soslu Spagetti
+2026-12-11 lunch vegan full
+  pair  main   Pideli Köfte -> Portakallı Kereviz  [main: pide köfte | portakal kereviz]
+  std   extra  Çikolatalı Meyve Salatası
+2026-12-11 dinner vegan full
+  pair  main   Etli Nohut Yemeği -> Etsiz Nohut  [core: nohut | nohut]
+  std   extra  Kıbrıs Tatlısı
+  std   extra  Ayran
+  twin  side   Havuçlu Pirinç Pilavı (1738) = Havuçlu Pirinç Pilavı (97)
+  was   side   Havuçlu Pirinç Pilavı -> Havuçlu Pirinç Pilavı
+2026-12-12 lunch vegan full
+  pair  main   Pizza -> Vegan Hamburger  [main: pizza | hamburger]
+  std   soup   Soğan Çorbası
+  std   extra  Coleslaw Salata
+  std   extra  Ballı Balım Tatlısı
+2026-12-12 dinner vegan full
+  pair  main   Kıymalı Yeşil Mercimek -> Yeşil Mercimek Yemeği  [core: yeşil mercimek | yeşil mercimek]
+  std   side   Gül Böreği
+  std   extra  Yoğurt
+2026-12-13 lunch vegan full
+  pair  main   Ankara Tava -> Mısırlı Mücver  [main: ankara tava | mısır mücver]
+  std   soup   Çeşminigâr Çorba
+  std   extra  Browni
+  std   extra  Ayran
+2026-12-13 dinner vegan full
+  pair  main   Cordon Bleu -> Brüksel Lahana Yemeği  [main: cordon bleu | brüksel lahana]
+  std   side   Bolonez Soslu Makarna
+  std   extra  Rus Salata
+2026-12-14 lunch vegan full
+  pair  main   Ekşili Köfte -> Bulgurlu Pazı Yemeği  [main: ekşi köfte | bulgur pazı]
+  std   soup   Minestrone Çorba
+  std   extra  Snickers Pasta
+2026-12-14 dinner vegan full
+  pair  main   Etli Güveç -> Sebze Musakka  [main: güveç | sebze musakka]
+  std   extra  Ayran
+2026-12-15 lunch vegan full
+  pair  main   İçli Köfte -> Vegan Köfte  [core: içli köfte | köfte]
+  std   soup   Havuç Çorba
+  std   extra  Rus Salatası
+  std   extra  Tiramisu
+  std   extra  Ayran
+2026-12-15 dinner vegan full
+  pair  main   Piliç Şiş -> Portakallı Kereviz  [main: piliç şiş | portakal kereviz]
+  std   side   Fesleğen Soslu Makarna
+  std   extra  Kadayıflı Muhallebi
+2026-12-16 lunch vegan full
+  pair  main   Mantar Soslu Köfte -> Mantar Graten  [main: mantar soslu köfte | mantar graten]
+  std   extra  Coleslaw Salata
+2026-12-16 dinner vegan full
+  pair  main   Etli Kuru Fasulye -> Kuru Fasülye Yemeği  [core: kuru fasulye | kuru fasulye]
+  std   soup   Cennet Çorba
+  std   extra  Kefir
+  std   extra  Nevzine Tatlısı
+2026-12-17 lunch vegan full
+  pair  main   Mezgit Pane -> Balkabağı Mücver  [main: mezgit pane | balkabağı mücver]
+  std   soup   Tarhana Çorba
+  twin  side   Zy. Kereviz (896) = Zy.Kereviz (251)
+  was   side   Zy. Kereviz -> Zy.Kereviz
+2026-12-17 dinner vegan full
+  pair  main   Meksika Soslu Tavuk -> Kuru Fasülye Yemeği  [main: meksika soslu tavuk | kuru fasulye]
+  std   soup   Tutmaç Çorba
+  std   side   Mac And Cheese
+  std   extra  Muzlu Bisküvi Şöleni
+2026-12-18 dinner vegan full
+  pair  main   Çiftlik Kebabı -> Taze Fasulye  [main: çiftlik kebabı | taze fasulye]
+  std   soup   Kremalı Mantar Çorba
+  std   extra  Pembe Sultan
+2026-12-19 lunch vegan full
+  pair  main   Piliç Roti -> Kapuska  [main: piliç roti | kapuska]
+  std   soup   Şefin Çorba
+  std   side   Fesleğen Soslu Makarna
+  std   extra  Ayran
+2026-12-19 dinner vegan full
+  pair  main   İnegöl Köfte -> Kabak Graten  [main: inegöl köfte | kabak graten]
+2026-12-20 lunch vegan full
+  pair  main   Etli Bezelye Yemeği -> Bezelye Yemeği  [core: bezelye | bezelye]
+  std   extra  Yoğurt
+  std   extra  Kemalpaşa Tatlı
+2026-12-20 dinner vegan full
+  pair  main   Et Döner -> Patates Köfte  [main: döner | patates köfte]
+  std   extra  Fındıklı Supangle
+  std   extra  Ayran
+2026-12-21 lunch vegan full
+  pair  main   Etli Nohut -> Nohut Tava  [core: nohut | nohut tava]
+  std   extra  Ayran
+2026-12-21 dinner vegan full
+  pair  main   Çiftlik Köfte -> Sebze Güveç  [main: çiftlik köfte | sebze güveç]
+  std   extra  Yoğurt
+2026-12-22 lunch vegan full
+  pair  main   Şef'in Özel İskenderi -> Portakallı Kereviz  [main: şefin özel iskenderi | portakal kereviz]
+  std   extra  Fırın Sütlaç
+2026-12-22 dinner vegan full
+  pair  main   Soya Soslu Tavuk -> Pırasa Yemeği  [main: soya soslu tavuk | pırasa]
+2026-12-23 lunch vegan full
+  pair  main   Davutpaşa Köfte -> Fellah Köfte  [main: davutpaşa köfte | fellah köfte]
+  std   extra  Ekler
+2026-12-23 dinner vegan full
+  pair  main   Etli Karışık Dolma -> Zy.Dolma  [core: karışık dolma | dolma]
+  std   side   Kol Böreği
+2026-12-24 lunch vegan full
+  pair  main   Tavuklu Sezar Salata -> Nohutlu Sezar Salata  [core: sezar salata | nohut sezar salata]
+  std   side   Mac And Cheese
+2026-12-24 dinner vegan full
+  pair  main   Etli Sinop Mantı -> Etsiz Mantı  [core: sinop mantı | mantı]
+  twin  extra  Soğuk Çay (1178) = Soğuk Çay (1158)
+  was   extra  Soğuk Çay -> Soğuk Çay
+2026-12-25 dinner vegan full
+  pair  main   Tas Kebabı -> Mantar Tantuni  [main: tas kebabı | mantar tantuni]
+  std   extra  Yoğurt
+  twin  side   İç Pilav (1935) = İç Pilavı (49)
+  was   side   İç Pilav -> İç Pilavı
+2026-12-26 lunch vegan full
+  pair  main   Kıymalı Yeşil Mercimek -> Yeşil Mercimek Yemeği  [core: yeşil mercimek | yeşil mercimek]
+  std   side   Gül Böreği
+  std   extra  Yoğurt
+  std   extra  Magnolia
+2026-12-26 dinner vegan full
+  pair  main   Çıtır Tavuk -> Patates Graten  [main: çıtır tavuk | patates graten]
+  std   side   Mac And Cheese
+  std   extra  Coleslaw Salata
+2026-12-27 lunch vegan full
+  pair  main   Cantık Pide -> Zy.Enginar  [main: cantık pide | enginar]
+  std   soup   Minestrone Çorba
+  std   side   Karışık Kızartma
+2026-12-27 dinner vegan full
+  pair  main   Ankara Tava -> Harput Köfte  [main: ankara tava | harput köfte]
+  std   soup   Soğan Çorbası
+  std   extra  Ayran
+  std   extra  Keşkül
+  twin  side   Zy.Bamya (397) = Zy.Bamya (375)
+  was   side   Zy.Bamya -> Zy.Bamya
+2026-12-28 lunch vegan full
+  pair  main   Balık Pane -> Börülce Yemeği  [main: balık pane | börülce]
+  std   soup   Şafak Çorba
+  std   extra  Cheescake
+2026-12-28 dinner vegan full
+  pair  main   Etli Kuru Fasulye -> Kuru Fasülye Yemeği  [core: kuru fasulye | kuru fasulye]
+  std   soup   Mısır Çorba
+  std   extra  Ayran
+  std   extra  Şöbiyet
+2026-12-29 lunch vegan full
+  pair  main   İçli Köfte -> Kabak Kalye  [main: içli köfte | kabak kalye]
+  std   soup   Balkabağı Çorbası
+  std   extra  Piyaz
+  twin  side   Zy. Taze Fasulye (293) = Zy.Taze Fasulye (249)
+  was   side   Zy. Taze Fasulye -> Zy.Taze Fasulye
+2026-12-29 dinner vegan full
+  pair  main   Köri Soslu Tavuk -> Nohutlu Pazı Yemeği  [main: köri soslu tavuk | nohut pazı]
+  std   soup   Naneli Yoğurt Çorba
+  std   extra  Coleslaw Salata
+  twin  side   Zerdeçallı Makarna (1671) = Zerdeçallı Makarna (778)
+  was   side   Zerdeçallı Makarna -> Zerdeçallı Makarna
+2026-12-30 lunch vegan full
+  pair  main   Et Fajita -> Bakla Yemeği  [main: fajita | bakla]
+  std   extra  Tiramisu
+2026-12-30 dinner vegan full
+  pair  main   Kibrit Kebabı -> Nohutlu Pazı Yemeği  [main: kibrit kebabı | nohut pazı]
+  std   soup   Çeşmi Nigar Çorba
+  std   extra  Yoğurt
+  twin  extra  Soğuk Çay (1178) = Soğuk Çay (1158)
+  was   extra  Soğuk Çay -> Soğuk Çay
+2026-12-31 lunch vegan full
+  pair  main   Fırın Hindi -> Mücver  [main: fırın hindi | mücver]
+  std   soup   Krutonlu Kremalı Domates Çorba
+  std   side   Fesleğen Soslu Makarna
+  std   extra  Ayran
+2026-12-31 dinner vegan full
+  pair  main   Kadınbudu Köfte -> Mantar Graten  [main: kadınbudu köfte | mantar graten]
+  std   extra  Fırın Sütlaç
+  twin  extra  Soğuk Çay (1178) = Soğuk Çay (1158)
+  was   extra  Soğuk Çay -> Soğuk Çay
