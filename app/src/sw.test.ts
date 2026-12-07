@@ -191,6 +191,11 @@ describe("service worker", () => {
     expect(await w.request("/images/960.png")).toBe("browser")
     expect(await w.request("/favicon.ico")).toBe("browser")
     expect(await w.request("/api/v1/menu.json")).toBe("browser")
+    // the files agents and crawlers start from always come from the site
+    for (const file of ["/llms.txt", "/robots.txt", "/.well-known/api-catalog"]) {
+      expect(await w.request(file)).toBe("browser")
+      expect(await w.request(file, { mode: "navigate" })).toBe("browser")
+    }
     expect(await w.request("/assets/index-other.js")).toBe("browser")
     expect(await w.request("https://cdn.example.com/assets/index-abc.js")).toBe("browser")
     expect(await w.request("/api/v2/dishes.json", { method: "POST" })).toBe("browser")
