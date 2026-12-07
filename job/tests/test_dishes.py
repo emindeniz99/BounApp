@@ -5,10 +5,16 @@ hides an allergen from a student, and a false one teaches them to ignore
 the hints, so both directions are tested on real ingredient wording.
 """
 
+import json
+from pathlib import Path
+
 import pytest
 
 from job import dishes, menu
 from job.tests.fakes import FEEDS, TYPES
+
+# The same file app/src/lib/favorites.test.ts reads: one rule in two languages.
+KEYS = json.loads((Path(__file__).parent / "fixtures" / "dish_keys.json").read_text(encoding="utf-8"))
 
 # Ingredient lists as dish pages write them (Mücver, Kol Böreği, Mahluta Çorba).
 MUCVER = ["Kabak", "Karnabahar", "Brokoli", "Yoğurt", "Havuç", "Patates", "Un", "Sıvıyağ", "Tuz", "Dereotu"]
@@ -171,9 +177,91 @@ def test_every_dish_in_the_fixture_feeds_has_an_english_name(feeds):
     assert missing == []
 
 
-def test_every_key_in_the_translation_file_is_a_name_key():
-    # A key in any other form ("Mercimek Çorba", a double space, "I" lowered
-    # to "i") never matches a dish, and its translation would silently go unused.
-    bad = [k for k in dishes.NAMES_EN if dishes.name_key(k) != k or not k]
+def test_every_key_in_the_translation_file_is_a_dish_key():
+    # A key in any other form ("Mercimek Çorba", "zy.bamya", "I" lowered to
+    # "i") never matches a dish, and its translation would silently go unused.
+    bad = [k for k in dishes.NAMES_EN if dishes.dish_key(k) != k or not k]
     assert bad == []
     assert all(v and v == v.strip() and "  " not in v for v in dishes.NAMES_EN.values())
+
+
+# One dish, many spellings. The cafeteria writes "Zy.Taze Fasulye" and "Zy.
+# Taze Fasulye", "İç Pilav" and "İç Pilavı"; as two entries a dish showed
+# twice in search, each with half its history, and was "new" on a day it had
+# been served for years under the other spelling.
+
+
+@pytest.mark.parametrize("v", KEYS["vectors"], ids=lambda v: v["name"])
+def test_name_and_dish_keys_are_the_app_s(v):
+    assert dishes.name_key(v["name"]) == v["nameKey"]
+    assert dishes.dish_key(v["name"]) == v["dishKey"]
+    # A favorite is stored as a name key, so folding it again must land on the same dish.
+    assert dishes.dish_key(v["nameKey"]) == v["dishKey"]
+
+
+@pytest.mark.parametrize("group", KEYS["sameDish"], ids=lambda g: g["dishKey"])
+def test_spellings_of_one_dish_share_a_dish_key(group):
+    assert {dishes.dish_key(n) for n in group["names"]} == {group["dishKey"]}
+
+
+@pytest.mark.parametrize("pair", KEYS["differentDishes"], ids=" / ".join)
+def test_different_dishes_keep_different_dish_keys(pair):
+    a, b = pair
+    assert dishes.dish_key(a) != dishes.dish_key(b)
+
+
+def test_spellings_of_one_dish_are_one_entry_under_the_id_served_most():
+    days = {
+        "2019-04-24": served("2019-04-24", ("293", "Zy. Taze Fasulye", {})),
+        "2019-05-18": served("2019-05-18", ("249", "Zy.Taze Fasulye", {})),
+        "2025-01-06": served("2025-01-06", ("293", "Zy. Taze Fasulye", {})),
+        "2026-12-08": served("2026-12-08", ("293", "Zy. Taze Fasulye", {"kcal": 203}),
+                             ("249", "Zy.Taze Fasulye", {})),
+        "2026-12-29": served("2026-12-29", ("293", "Zy. Taze Fasulye", {})),
+        "2026-12-31": served("2026-12-31", ("249", "Zy.Taze Fasulye", {})),
+    }
+    doc = dishes.build(days, None, names_en={"zeytinyağlı taze fasulye": "Green Beans in Olive Oil"})
+    # 293 was on 4 days and 249 on 3: the id served most stays, though 249 was served last.
+    assert set(doc["dishes"]) == {"293"}
+    assert doc["aliases"] == {"249": "293"}
+    entry = doc["dishes"]["293"]
+    # Both spellings' days, a day with both counted once: the sheet's history is whole.
+    assert (entry["first_served"], entry["last_served"], entry["times_served"]) == ("2019-04-24", "2026-12-31", 6)
+    assert entry["name"] == "Zy. Taze Fasulye" and entry["kcal"] == 203
+    assert entry["name_en"] == "Green Beans in Olive Oil"
+
+
+def test_a_merged_dish_is_new_only_on_its_first_day_under_any_spelling():
+    # The app's "Yeni" badge compares first_served with the day; İç Pilavı
+    # first appeared in 2024, but İç Pilav had been served since 2019.
+    days = {
+        "2019-04-17": served("2019-04-17", ("1935", "İç Pilav", {})),
+        "2019-05-01": served("2019-05-01", ("1935", "İç Pilav", {})),
+        "2024-05-12": served("2024-05-12", ("49", "İç Pilavı", {})),
+    }
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {"49": "1935"}
+    assert doc["dishes"]["1935"]["first_served"] == "2019-04-17"
+
+
+def test_a_university_number_is_the_id_even_when_an_archive_key_was_served_more():
+    # Kış Çorbası was served 23 times under its archive key, Kış Çorba 8 times
+    # as 1508. The entry's kcal, ingredients and url come from its id's own
+    # page, and an archive key has none, so 1508 is the id.
+    days = {f"2021-11-{d:02}": served(f"2021-11-{d:02}", ("legacy:corbalar/kis-corbasi", "Kış Çorbası", {})) for d in (1, 2, 3)}
+    days["2026-12-13"] = served("2026-12-13", ("1508", "Kış Çorba", {"url": "https://yemekhane.bogazici.edu.tr/x/1508"}))
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {"legacy:corbalar/kis-corbasi": "1508"}
+    entry = doc["dishes"]["1508"]
+    assert entry["url"] == "https://yemekhane.bogazici.edu.tr/x/1508" and entry["times_served"] == 4
+
+
+def test_a_translation_kept_under_a_merged_spelling_survives():
+    days = {
+        "2026-03-27": served("2026-03-27", ("1684", "Antep Çorbası", {})),
+        "2026-12-09": served("2026-12-09", ("8", "Antep Çorba", {})),
+        "2026-12-10": served("2026-12-10", ("8", "Antep Çorba", {})),
+    }
+    old = {"dishes": {"1684": {"name": "Antep Çorbası", "name_en": "Antep Soup"}}}
+    doc = dishes.build(days, old, names_en={})
+    assert doc["dishes"]["8"]["name_en"] == "Antep Soup"
