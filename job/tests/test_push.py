@@ -7,7 +7,7 @@ import urllib.error
 import pytest
 
 from job import push, telegram
-from job.tests.test_telegram import DAY
+from job.tests.test_telegram import CATALOG, DAY
 
 KEY = "os_v2_app_SECRETSECRET"
 
@@ -33,6 +33,16 @@ def test_the_morning_push_says_what_the_channel_says_without_the_extras():
         for dish in line.split(": ", 1)[1].split(", "):
             assert dish in channel
     assert "Profiterol" not in body and "Kola" not in body
+
+
+def test_the_push_names_each_dish_as_the_channel_and_the_app_do():
+    title, body = push.notification(DAY, ["lunch", "dinner"], CATALOG)
+    assert body.startswith("Öğle: Süzme Mercimek Çorbası, Et Haşlama")
+    assert "Akşam: Tavuk Suyu Çorbası, " in body
+    channel = telegram.message(DAY, ["lunch", "dinner"], CATALOG)
+    for line in body.split("\n"):
+        for dish in line.split(": ", 1)[1].split(", "):
+            assert dish in channel
 
 
 def test_the_afternoon_push_is_dinner_titled_by_its_meal():
@@ -193,6 +203,17 @@ def test_a_favorite_hears_of_its_dish_under_any_spelling():
     assert body["contents"] == {"en": "Zy.Barbunya: bugün öğle yemeğinde."}
     # The label, and so the idempotency key, is the one a single spelling had before.
     assert body["name"] == f"favorite 2026-12-08 {push.favorite_tag('zy.barbunya')}"
+
+
+def test_a_favorite_alert_names_the_dish_as_the_app_does_and_keeps_its_tags():
+    # Phones store the menu's spellings, so the tags stay theirs; the text is
+    # the name the app showed when the dish was starred.
+    names = ["Zeytinyağlı Barbunya", "Zy.Barbunya"]
+    [plain] = push.favorite_payloads(barbunya_day(), ["lunch"], "2026-12-08", names)
+    catalog = {"dishes": {"354": {"name": "Zy.Barbunya", "display_name": "Zeytinyağlı Barbunya"}}, "aliases": {"217": "354"}}
+    [body] = push.favorite_payloads(barbunya_day(), ["lunch"], "2026-12-08", names, catalog=catalog)
+    assert body["contents"] == {"en": "Zeytinyağlı Barbunya: bugün öğle yemeğinde."}
+    assert (body["filters"], body["name"], body["idempotency_key"]) == (plain["filters"], plain["name"], plain["idempotency_key"])
 
 
 def test_a_favorite_hears_of_every_name_in_its_dish_group():

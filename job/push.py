@@ -13,10 +13,11 @@ phone or browser from cutting a longer one
 dessert, drink) go, and each meal is one line:
 
     title: Öğle ve Akşam
-    body:  Öğle: Süzme Mercimek Çorba, Et Haşlama (Alternatif: Ispanak Graten), ...
-           Akşam: Tavuk Suyu Çorba, Izgara Köfte (Alternatif: Pırasa Yemeği), ...
+    body:  Öğle: Süzme Mercimek Çorbası, Et Haşlama (Alternatif: Ispanak Graten), ...
+           Akşam: Tavuk Suyu Çorbası, Izgara Köfte (Alternatif: Pırasa Yemeği), ...
 
-A single meal has its name as the title and its dishes as the body. A tap
+A single meal has its name as the title and its dishes as the body. Dishes
+go by their dishes.json display names, as in the channel and the app. A tap
 opens https://boun.app/. A day or meal the data does not have sends nothing
 and makes no request.
 
@@ -36,7 +37,8 @@ asked, one push to the subscribers whose OneSignal user has the tag of any
 spelling of that dish (see favorite_tag and favorite_tags; the app sets the
 tags, app/src/lib/onesignal.ts). Spellings are one dish by dish_key, through
 dishes.json "keys" when the catalog has them, so the push joins the names the
-catalog joined. It is a
+catalog joined. The tags come from the menu's names, which phones store; the
+text names the dish by its display name. It is a
 dry run only until the app's tags are switched on.
 
 Without --post it prints the JSON it would send and sends nothing; with the
@@ -71,18 +73,19 @@ MEAL_WORDS = {"lunch": "öğle", "dinner": "akşam"}
 TAG_PREFIX = "fav_"
 
 
-def meal_line(day, meal):
+def meal_line(day, meal, catalog=None):
     """One meal's dishes on one line, Telegram's words without the extras; None without a menu."""
-    groups = telegram.meal_groups(day, meal)
+    groups = telegram.meal_groups(day, meal, catalog)
     if not groups:
         return None
     kept = [names for category, names in groups if category != "extra"] or [names for _, names in groups]
     return ", ".join(", ".join(names) for names in kept)
 
 
-def notification(day, meals):
-    """(title, body) for the meals the day has, or None when it has none of them."""
-    lines = [(meal, line) for meal in meals if (line := meal_line(day, meal))]
+def notification(day, meals, catalog=None):
+    """(title, body) for the meals the day has, or None when it has none of them.
+    catalog: dishes.json, for the display names."""
+    lines = [(meal, line) for meal in meals if (line := meal_line(day, meal, catalog))]
     if not lines:
         return None
     if len(lines) == 1:
@@ -149,21 +152,23 @@ def payload(title, body, audience, label):
     }
 
 
-def menu_payloads(day, meals, date, segment):
-    note = notification(day, meals) if day else None
+def menu_payloads(day, meals, date, segment, catalog=None):
+    note = notification(day, meals, catalog) if day else None
     if not note:
         return []
     return [payload(*note, {"included_segments": [segment]}, f"menu {date} {','.join(meals)}")]
 
 
-def favorite_payloads(day, meals, date, names=(), keys=None):
+def favorite_payloads(day, meals, date, names=(), keys=None, catalog=None):
     """One push per dish, to every subscriber with a tag of any of its spellings
     in names or in the day: tag filters joined by {"operator": "OR"}, at most
     200 entries in all (https://documentation.onesignal.com/reference/push-notification);
-    a dish has a handful of spellings."""
+    a dish has a handful of spellings. The text names the dish by its display
+    name in catalog (dishes.json), the menu's own without it."""
     if not day:
         return []
     names = [*names, *(d["name"] for d in day["dishes"].values() if d.get("name"))]
+    shown = {d["name"]: telegram.display_name(i, d, catalog) for i, d in day["dishes"].items() if d.get("name")}
     out = []
     for name, served in favorites_served(day, meals, keys):
         filters = []
@@ -172,7 +177,7 @@ def favorite_payloads(day, meals, date, names=(), keys=None):
                 filters.append({"operator": "OR"})
             filters.append({"field": "tag", "key": tag, "relation": "exists"})
         label = f"favorite {date} {favorite_tag(name_key(name))}"
-        out.append(payload(*favorite_notification(name, served), {"filters": filters}, label))
+        out.append(payload(*favorite_notification(shown.get(name, name), served), {"filters": filters}, label))
     return out
 
 
@@ -180,12 +185,6 @@ def known_names(data):
     """Every dish name in the day files under data."""
     return {d["name"] for p in sorted((data / "days").glob("*/*-*-*.json"))
             for d in json.loads(p.read_text(encoding="utf-8"))["dishes"].values()}
-
-
-def published_keys(data):
-    """dishes.json "keys" under data, or None (the groups file's) without one."""
-    path = data / "dishes.json"
-    return json.loads(path.read_text(encoding="utf-8")).get("keys") if path.exists() else None
 
 
 def call(key, method, path, body=None):
@@ -250,10 +249,13 @@ def main(argv=None):
     path = args.data / "days" / date[:4] / f"{date}.json"
     day = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     segment = os.environ.get("ONESIGNAL_SEGMENT") or SEGMENT
+    catalog = telegram.catalog_of(args.data)
     if args.favorites:
-        bodies = favorite_payloads(day, meals, date, known_names(args.data), published_keys(args.data))
+        # dishes.json "keys", or the groups file's without a catalog
+        keys = catalog.get("keys") if catalog else None
+        bodies = favorite_payloads(day, meals, date, known_names(args.data), keys, catalog)
     else:
-        bodies = menu_payloads(day, meals, date, segment)
+        bodies = menu_payloads(day, meals, date, segment, catalog)
 
     print(f"{date}, {', '.join(meals)}{', favorites' if args.favorites else ''}: {len(bodies)} notifications")
     if not bodies:

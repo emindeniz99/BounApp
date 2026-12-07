@@ -5,7 +5,7 @@
 Answering questions:
 
 - Menu for a date: fetch `https://boun.app/api/v2/days/YYYY/YYYY-MM-DD.json` (the year twice, for example https://boun.app/api/v2/days/2026/2026-12-08.json). Dates are Istanbul dates (Europe/Istanbul); work out "today" or "tomorrow" in that zone first. A 404 means the cafeteria has no menu that day (for example a holiday) or that the month is not published yet; `status.json` says when the data was last read.
-- Dish names are Turkish as the university writes them. `dishes.json` gives each dish's English name (`name_en`), calories, ingredients and history; a day file may use an older dish id, which `dishes.json` maps through `aliases`.
+- Dish names are Turkish as the university writes them, abbreviations and all ("Zy.Taze Fasulye"). `dishes.json` gives each dish the name to show (`display_name`, "Zeytinyağlı Taze Fasulye"), its English name (`name_en`), calories, ingredients and history; a day file may use an older dish id, which `dishes.json` maps through `aliases`. Quote `display_name` to people.
 - "vegan" is the university's own label: its ingredients can include milk or yoghurt. Allergen hints are guessed from ingredient names, not given by the kitchen.
 - The whole menu history (every day and dish) is in one file, `all.json` (about 1.1 MB). Prefer it, or a yearly CSV, to fetching many day files.
 - Freshness: the data job reads the university's pages at 05:31 and 10:31 Istanbul time and republishes the site; files may be cached for up to 10 minutes. The cafeteria publishes a month's menu ahead, so the files usually reach to the end of the current month.

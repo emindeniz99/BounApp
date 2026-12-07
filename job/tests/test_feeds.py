@@ -79,6 +79,14 @@ def test_feed_skips_a_day_with_only_breakfast():
     assert [i.findtext("title") for i in items(feeds.rss(data))] == ["9 Aralık 2026 Çarşamba"]
 
 
+def test_feed_names_each_dish_as_the_app_does_and_falls_back_to_the_menus_name():
+    # The menu writes "Mercimek Çorba"; the app and the channel show the dish
+    # group's "Mercimek Çorbası". A dish the catalog lacks keeps its own name.
+    (item,) = items(feeds.rss(days(menu_day("2026-12-08")), CATALOG))
+    assert item.findtext("description").startswith(
+        "<p><strong>Öğle</strong><br>Mercimek Çorbası<br>Et Haşlama (Alternatif: Ispanak &amp; Pirinç)<br>")
+
+
 def test_feed_names_itself_for_readers_that_check():
     channel = ET.fromstring(feeds.rss({})).find("channel")
     assert channel.findtext("language") == "tr"
@@ -88,8 +96,8 @@ def test_feed_names_itself_for_readers_that_check():
 
 CATALOG = {
     "dishes": {
-        "1": {"name": "Mercimek Çorba", "name_en": "Lentil Soup", "category": "soup",
-              "first_served": "2019-01-02", "last_served": "2026-12-08", "times_served": 3},
+        "1": {"name": "Mercimek Çorba", "display_name": "Mercimek Çorbası", "name_en": "Lentil Soup",
+              "category": "soup", "first_served": "2019-01-02", "last_served": "2026-12-08", "times_served": 3},
     },
     "aliases": {"legacy:corbalar/mercimek-corba": "1"},
 }
@@ -113,20 +121,31 @@ def test_csv_has_one_file_per_year_and_a_row_per_dish_of_each_variant():
     files = feeds.csv_files(days(ARCHIVE_DAY, menu_day("2026-12-08", breakfast=True)), CATALOG)
     assert sorted(files) == ["2019", "2026"]
     rows = read_csv(files["2026"])
-    assert rows[0] == ["date", "meal", "variant", "category", "name", "name_en", "kcal", "dish_id"]
+    assert rows[0] == ["date", "meal", "variant", "category", "name", "name_en", "kcal", "dish_id", "display_name"]
     assert [r[1:3] + [r[7]] for r in rows[1:]] == [
         ["breakfast", "standard", "9"],
         ["lunch", "standard", "1"], ["lunch", "standard", "2"], ["lunch", "standard", "3"],
         ["lunch", "vegan", "1"], ["lunch", "vegan", "4"],
         ["dinner", "standard", "5"],
     ]
-    assert rows[1 + 3] == ["2026-12-08", "lunch", "standard", "extra", "Ayran, büyük", "", "", "3"]
+    assert rows[1 + 3] == ["2026-12-08", "lunch", "standard", "extra", "Ayran, büyük", "", "", "3", "Ayran, büyük"]
+
+
+def test_csv_keeps_the_menus_name_where_it_was_and_adds_the_display_name_last():
+    # Spreadsheets built on the files read columns by position: the first eight
+    # stay as they were, "name" as the day file has it, and the name the app
+    # shows comes after them.
+    rows = read_csv(feeds.csv_files(days(menu_day("2026-12-08")), CATALOG)["2026"])
+    assert rows[0][:8] == ["date", "meal", "variant", "category", "name", "name_en", "kcal", "dish_id"]
+    assert rows[1] == ["2026-12-08", "lunch", "standard", "soup", "Mercimek Çorba", "Lentil Soup", "160", "1",
+                       "Mercimek Çorbası"]
 
 
 def test_csv_counts_a_renumbered_dish_under_its_current_id_with_the_name_of_that_day():
     rows = read_csv(feeds.csv_files(days(ARCHIVE_DAY), CATALOG)["2019"])
-    assert rows[1] == ["2019-01-02", "lunch", "standard", "soup", "Mercimek Çorbası", "Lentil Soup", "", "1"]
-    assert rows[2] == ["2019-01-02", "lunch", "vegetarian", "main", "Nohut", "", "", "name:nohut"]
+    assert rows[1] == ["2019-01-02", "lunch", "standard", "soup", "Mercimek Çorbası", "Lentil Soup", "", "1",
+                       "Mercimek Çorbası"]
+    assert rows[2] == ["2019-01-02", "lunch", "vegetarian", "main", "Nohut", "", "", "name:nohut", "Nohut"]
 
 
 

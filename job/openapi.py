@@ -188,8 +188,9 @@ def paths(schema_files):
             "application/rss+xml"),
         "/csv/{year}.csv": text_file(
             "getMenuCsv", "A year of menus as CSV",
-            "One row per date, meal, menu type and dish: date, meal, variant, category, name, name_en, kcal, "
-            "dish_id. UTF-8 with a byte order mark. Years from 2019.",
+            "One row per date, meal, menu type and dish: date, meal, variant, category, name (as the day's menu "
+            "wrote it), name_en, kcal, dish_id, display_name (the name boun.app shows, from dishes.json). UTF-8 "
+            "with a byte order mark. Years from 2019.",
             "text/csv", [YEAR], missing=True),
         "/schema/{name}.schema.json": {"get": {
             "operationId": "getSchema", "summary": "The JSON Schema of a file",
