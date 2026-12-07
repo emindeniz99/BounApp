@@ -1,5 +1,6 @@
 // Run boun.app/2019 against the v2 shim with fixture data, offline from Firebase.
-// Usage: node tests/legacy/shim-2019.js (needs playwright and Chromium).
+// Usage: node tests/legacy/shim-2019.js [page] (needs playwright and Chromium).
+// page is /2019/ by default; / runs the same checks on the classic root page.
 // fixtures/expected.json is what the Lambda wrote to YemekOcak for those days.
 // Checks: no Firebase/tweetjs traffic, menu equals what the Lambda wrote for
 // the same day, cinema slots, "Menü yok" behaviour, local votes.
@@ -11,6 +12,7 @@ const ROOT = path.resolve(__dirname, "../..")
 const FIX = path.join(__dirname, "fixtures")
 const expected = JSON.parse(fs.readFileSync(path.join(FIX, "expected.json"), "utf8"))
 const FIELDS = ["oglecorba", "ogleyemek", "oglealt", "oglepilav", "oglesalata", "akscorba", "aksyemek", "aksalt", "akspilav", "akssalata"]
+const PAGE = process.argv[2] || "/2019/"
 let failures = 0
 function check(name, ok, detail) {
 	console.log((ok ? "ok   " : "FAIL ") + name + (ok ? "" : "  " + JSON.stringify(detail)))
@@ -46,7 +48,7 @@ function check(name, ok, detail) {
 		return route.abort()
 	})
 
-	await p.goto("https://boun.app/2019/", { waitUntil: "load" })
+	await p.goto("https://boun.app" + PAGE, { waitUntil: "load" })
 	await p.waitForTimeout(1500)
 
 	const read = () =>
@@ -70,7 +72,7 @@ function check(name, ok, detail) {
 		check(`${date} menu equals the Lambda's YemekOcak fields`, diffs.length === 0, diffs.map((f) => [f, shown[f], want[f]]))
 	}
 
-	check("banner shown", (await p.textContent("#ani")).includes("2019"), null)
+	if (PAGE === "/2019/") check("banner shown", (await p.textContent("#ani")).includes("2019"), null)
 	await compare("2026-12-08")
 
 	const slots = await p.evaluate(() => ["bir", "iki", "uc", "dort"].map((s) => [document.getElementById("sinesaat" + s).textContent, document.getElementById("sine" + s).textContent]))
@@ -79,6 +81,9 @@ function check(name, ok, detail) {
 		JSON.stringify(slots) === JSON.stringify([["13:30", "BİR UMUT <b> (93')"], ["19:00", "THE INNOCENT / MASUM (98')"], ["", "-"], ["", "-"]]),
 		slots
 	)
+	// A title is text on both pages: escaped for 2019's innerHTML, as is for the
+	// root page's textContent. Either mistake shows "&lt;" or runs the markup.
+	check("film title markup is not run", await p.evaluate(() => document.querySelector("#sinebir b") === null), null)
 
 	// next day through the page's own button
 	await p.click("text=>", { timeout: 3000 }).catch(() => p.evaluate(() => yarin()))
