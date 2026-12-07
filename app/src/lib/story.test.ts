@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { STRINGS } from "../i18n"
 import type { Catalog, Day } from "./api"
@@ -44,6 +45,23 @@ describe("storyOf", () => {
     expect(story.meals[0]!.heading).toBe("Lunch")
     expect(story.meals[0]!.rows[0]).toEqual({ name: "Mahluta Soup", detail: "160 kcal" })
     expect(story.meals[0]!.rows[1]!.name).toBe("Etli Karışık Dolma") // not translated yet: the Turkish name
+  })
+
+  test("follows the single list: every dish the vegan menu serves instead, and for a vegan student the vegan plate", () => {
+    const d: Day = JSON.parse(readFileSync(new URL("fixtures/2026-12-07.json", import.meta.url), "utf8"))
+    const lunch = storyOf("2026-12-07", d, { dishes: {} }, "tr", STRINGS.tr, "")!.meals[0]!
+    expect(lunch.note).toBe("Vegan: Ispanak Graten, Ispanak Yemeği")
+    const vegan = storyOf("2026-12-07", d, { dishes: {} }, "tr", STRINGS.tr, "", true)!.meals
+    expect(vegan[0]!.rows.map((r) => r.name)).toEqual(["Süzme Mercimek Çorba", "Ispanak Graten", "Nohutlu Pirinç Pilavı", "Domates Soslu Makarna", "Ispanak Yemeği", "Portakallı Gazoz", "Mercimekli Kuskus Salatası"])
+    expect(vegan[0]!.note).toBe("Standart: Et Haşlama, Profiterol")
+    // the chicken-stock soup and the dessert are not on the vegan menu, so not on the vegan image
+    expect(vegan[1]!.rows.map((r) => r.name)).not.toContain("Tavuk Suyu Çorba")
+    expect(vegan[1]!.rows.map((r) => r.name)).not.toContain("Hayrabolu Tatlısı")
+  })
+
+  test("names an old day's second menu as vegetarian", () => {
+    const d: Day = JSON.parse(readFileSync(new URL("fixtures/2025-03-12.json", import.meta.url), "utf8"))
+    expect(storyOf("2025-03-12", d, { dishes: {} }, "en", STRINGS.en, "")!.meals[1]!.note).toBe("Vegetarian: Nohut Yemeği")
   })
 
   test("has nothing to share on a day with breakfast only", () => {

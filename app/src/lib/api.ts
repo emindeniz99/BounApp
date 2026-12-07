@@ -100,9 +100,3 @@ export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.di
  * Day files carry no English names; pass name_en from the dish's catalog entry (entryOf). */
 export const dishName = (dish: { name: string; name_en?: string }, lang: Prefs["lang"]): string =>
   (lang === "en" && dish.name_en) || dish.name
-
-/** A meal's dish ids for a variant. Breakfast has only the standard list. */
-export function dishIds(d: Day, meal: keyof Day["meals"], variant: Variant): string[] {
-  const m = d.meals[meal]
-  return m?.[variant] ?? m?.standard ?? []
-}

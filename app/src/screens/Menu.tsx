@@ -71,7 +71,7 @@ export function Menu() {
 
 function DayView() {
   const t = useStrings()
-  const { lang } = usePrefs()
+  const { lang, vegan } = usePrefs()
   const now = useNow()
   const [params, setParams] = useSearchParams()
   const asked = params.get("date") ?? ""
@@ -144,7 +144,7 @@ function DayView() {
       </div>
       <div className={css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
         <h2 className={css({ textStyle: "title-md" })}>{title}</h2>
-        <ShareDay key={`${date} ${lang}`} date={date} title={title} />
+        <ShareDay key={`${date} ${lang} ${vegan}`} date={date} title={title} />
       </div>
       <Load key={date} skeleton={<Skeleton height="420px" />}>
         <DayMeals date={date} />
@@ -159,7 +159,7 @@ function DayView() {
  * drawing code (lib/story.ts) loads with the day's file, not with the tab. */
 function ShareDay({ date, title }: { date: string; title: string }) {
   const t = useStrings()
-  const { lang } = usePrefs()
+  const { lang, vegan } = usePrefs()
   const [story, setStory] = useState<{ story: Story; lib: typeof import("../lib/story") } | null>(null)
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
@@ -168,14 +168,14 @@ function ShareDay({ date, title }: { date: string; title: string }) {
     let live = true
     Promise.all([day(date), catalog().catch(() => null), import("../lib/story")])
       .then(([d, cat, lib]) => {
-        const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title)
+        const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title, vegan)
         if (live) setStory(story && { story, lib })
       })
       .catch(() => undefined) // offline: the day view says so; no button
     return () => {
       live = false
     }
-  }, [date, lang, t, title])
+  }, [date, lang, t, title, vegan])
 
   if (!story) return null
   const prepare = () => (png.current ??= story.lib.storyPng(story.story))

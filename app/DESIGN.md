@@ -315,8 +315,32 @@ Pills (chips, the campus button, the active tab) are fully round.
   (a check, on `accent`, once it is there).
 - `icon-tile`: the 38px category icon at the start of a dish row.
 - `badge`: "Yeni" on a dish first served today.
-- `chip` / `chip-selected`: menu type (Standart, Vegan, Paket).
-- `hint`: a quiet note in a tinted box (offline, the vegan label note).
+- `chip` / `chip-selected`: the filters and the Menü tab's choices (this
+  year or since 2019, a category).
+- `hint`: a quiet note in a tinted box (offline, the filter note).
+- Meal list: one list per meal, no menu-type tabs. The standard dishes come
+  once, in the university's order. Where the vegan menu (vegetarian before
+  2026-10-26) serves another dish, it sits under the dish it replaces as a
+  sub row inside the same list item: indented to the name column (50px), a
+  16px leaf in `accent`, "Vegan: " in `accent` then the name in `label-md`,
+  its kcal under it, and its own 44px "+". A dish on both menus (only when
+  the university repeats the shared dishes in the vegan list) carries a 15px
+  `accent` leaf after its name, labelled "Vegan menüde de var" for screen
+  readers; when the vegan list holds only the replacement, nothing else is
+  marked. A vegan dish with nothing to replace goes last, as a sub row.
+- Ingredient warning: on a dish the university labels vegan, when its own
+  list names an animal product, a `label-sm` line in `fg` with a warning
+  triangle: "İçindekilerde süt ürünü, yumurta var" (for a vegetarian label,
+  only meat and fish count). It comes from a reviewed table of ingredient
+  names (`src/lib/animal.ts`), never from a substring.
+- "Vegan yiyorum": a switch in the settings card, styled as the campus
+  switch. When on, the vegan dish leads its item and the standard dish is the
+  sub row ("Standart: " and its category icon in `muted`). A standard dish
+  the vegan menu leaves out is dimmed like a filtered dish, with "Vegan
+  menüde yok" as its reason; only when the vegan list repeats the shared
+  dishes, since otherwise nobody knows.
+- Take-away: a closed `Fold` ("Paket menü") under the meal's card, holding
+  the take-away dishes as a second card with the same rows.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
@@ -377,8 +401,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 
 ## Do's and Don'ts
 
-- Do write the university's label "Vegan" as theirs: the note under the
-  chips says to check the ingredients.
+- Do write the university's label "Vegan" as theirs: the switch's caption
+  says so, and the ingredient warning checks the label against their own
+  list. An ingredient the table does not know is not flagged.
 - Do show allergens as "İçerebilir (listeye göre)": they come from the
   ingredient list by keyword, not from the kitchen. Meat is the same kind
   of hint, from the dish's name and list; a dish with neither is unknown,
