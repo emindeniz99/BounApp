@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-08",
+ "origin": "yemekhane",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "25",
+    "156",
+    "401",
+    "354",
+    "264",
+    "384",
+    "1945"
+   ],
+   "vegan": [
+    "25",
+    "379",
+    "217",
+    "264",
+    "384"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "31",
+    "1528",
+    "18",
+    "498",
+    "69",
+    "342",
+    "72"
+   ],
+   "vegan": [
+    "31",
+    "420",
+    "498",
+    "69",
+    "72"
+   ]
+  }
+ },
+ "dishes": {
+  "25": {
+   "name": "Mahluta Çorba",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mahluta-corba/25"
+  },
+  "156": {
+   "name": "Etli Karışık Dolma",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-karisik-dolma/156"
+  },
+  "401": {
+   "name": "Kol Böreği",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kol-boregi/401"
+  },
+  "354": {
+   "name": "Zy.Barbunya",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybarbunya/354"
+  },
+  "264": {
+   "name": "Mercimek Köfte",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimek-kofte/264"
+  },
+  "384": {
+   "name": "Limonata",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/limonata/384"
+  },
+  "1945": {
+   "name": "Şefin Pasta",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1945"
+  },
+  "379": {
+   "name": "Zy.Dolma",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zydolma/379"
+  },
+  "217": {
+   "name": "Zy.Barbunya",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybarbunya/217"
+  },
+  "31": {
+   "name": "Şehriye Çorba",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sehriye-corba/31"
+  },
+  "1528": {
+   "name": "Tavuk Tikka",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tikka/1528"
+  },
+  "18": {
+   "name": "Bolonez Soslu Makarna",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bolonez-soslu-makarna/18"
+  },
+  "498": {
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/arpa-sehriyeli-pirinc-pilavi/498"
+  },
+  "69": {
+   "name": "Soda",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  },
+  "342": {
+   "name": "Havuç Tarator",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuc-tarator/342"
+  },
+  "72": {
+   "name": "Meyve",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "420": {
+   "name": "Mücver",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mucver/420"
+  }
+ }
+}

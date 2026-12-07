@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-12",
+ "origin": "yemekhane",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "350",
+    "767",
+    "1947",
+    "251",
+    "558",
+    "1270",
+    "378"
+   ],
+   "vegan": [
+    "1033",
+    "1947",
+    "251",
+    "378"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "82",
+    "661",
+    "6",
+    "1716",
+    "65",
+    "1732",
+    "72"
+   ],
+   "vegan": [
+    "82",
+    "722",
+    "1716",
+    "1732",
+    "72"
+   ]
+  }
+ },
+ "dishes": {
+  "350": {
+   "name": "Soğan Çorbası",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sogan-corbasi/350"
+  },
+  "767": {
+   "name": "Pizza",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pizza/767"
+  },
+  "1947": {
+   "name": "Sebzeli Türlü",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-turlu/1947"
+  },
+  "251": {
+   "name": "Zy.Kereviz",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zykereviz/251"
+  },
+  "558": {
+   "name": "Coleslaw Salata",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/coleslaw-salata/558"
+  },
+  "1270": {
+   "name": "Ballı Balım Tatlısı",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/balli-balim-tatlisi/1270"
+  },
+  "378": {
+   "name": "Kola",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kola/378"
+  },
+  "1033": {
+   "name": "Vegan Hamburger",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/vegan-hamburger/1033"
+  },
+  "82": {
+   "name": "Köylü Çorba",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/koylu-corba/82"
+  },
+  "661": {
+   "name": "Kıymalı Yeşil Mercimek",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kiymali-yesil-mercimek/661"
+  },
+  "6": {
+   "name": "Gül Böreği",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gul-boregi/6"
+  },
+  "1716": {
+   "name": "Kekik Soslu Spagetti",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kekik-soslu-spagetti/1716"
+  },
+  "65": {
+   "name": "Yoğurt",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "1732": {
+   "name": "Ice Tea",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "72": {
+   "name": "Meyve",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "722": {
+   "name": "Yeşil Mercimek Yemeği",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-mercimek-yemegi/722"
+  }
+ }
+}

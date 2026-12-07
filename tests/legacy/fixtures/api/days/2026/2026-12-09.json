@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-09",
+ "origin": "yemekhane",
+ "meals": {
+  "lunch": {
+   "standard": [
+    "9",
+    "1847",
+    "97",
+    "209",
+    "1732",
+    "1261",
+    "72"
+   ],
+   "vegan": [
+    "9",
+    "199",
+    "97",
+    "209",
+    "1732",
+    "1261",
+    "72"
+   ]
+  },
+  "dinner": {
+   "standard": [
+    "1",
+    "101",
+    "592",
+    "355",
+    "65",
+    "1007",
+    "568"
+   ],
+   "vegan": [
+    "203",
+    "592",
+    "355",
+    "568"
+   ]
+  }
+ },
+ "dishes": {
+  "9": {
+   "name": "Brokoli Çorba",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-corba/9"
+  },
+  "1847": {
+   "name": "Barbekü Soslu Tavuk",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/barbeku-soslu-tavuk/1847"
+  },
+  "97": {
+   "name": "Havuçlu Pirinç Pilavı",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuclu-pirinc-pilavi/97"
+  },
+  "209": {
+   "name": "Mercimekli Bulgur Pilavı",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimekli-bulgur-pilavi/209"
+  },
+  "1732": {
+   "name": "Ice Tea",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1261": {
+   "name": "Mısırlı Yeşil Salata",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-yesil-salata/1261"
+  },
+  "72": {
+   "name": "Meyve",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "199": {
+   "name": "Fellah Köfte",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/fellah-kofte/199"
+  },
+  "1": {
+   "name": "Saray Çorba",
+   "category": "soup",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/saray-corba/1"
+  },
+  "101": {
+   "name": "Etli Taze Fasulye",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-taze-fasulye/101"
+  },
+  "592": {
+   "name": "Sade Pirinç Pilavı",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  },
+  "355": {
+   "name": "Sebzeli Bulgur Pilavı",
+   "category": "side",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-bulgur-pilavi/355"
+  },
+  "65": {
+   "name": "Yoğurt",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "1007": {
+   "name": "Magnolia",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/magnolia/1007"
+  },
+  "568": {
+   "name": "Gazoz",
+   "category": "extra",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gazoz/568"
+  },
+  "203": {
+   "name": "Etsiz Taze Fasulye",
+   "category": "main",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-taze-fasulye/203"
+  }
+ }
+}
