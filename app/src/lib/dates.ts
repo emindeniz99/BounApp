@@ -40,6 +40,16 @@ export function longDate(date: string, lang: "tr" | "en"): string {
   })
 }
 
+/** "7 Aralık 2019": a day that may lie in another year. */
+export function dayMonthYear(date: string, lang: "tr" | "en"): string {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 /** "Eylül 2025": enough to say since when, without a weekday nobody needs. */
 export function monthYear(date: string, lang: "tr" | "en"): string {
   return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", {

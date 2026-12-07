@@ -1,0 +1,313 @@
+// Menü: any day's full menu ("Gün gün"), and every dish since 2019
+// ("Yemekler"): search, the most served, and this day in earlier years.
+// The dish view reads all.json, so it downloads only when opened.
+import { Toggle } from "@base-ui/react/toggle"
+import { ToggleGroup } from "@base-ui/react/toggle-group"
+import { CalendarDays, ChevronRight, Search } from "lucide-react"
+import { use, useDeferredValue, useEffect, useRef, useState } from "react"
+import { useSearchParams } from "react-router"
+import { css } from "../../styled-system/css"
+import { useStrings } from "../i18n"
+import { type Category, all, catalog, day, entryOf } from "../lib/api"
+import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { MEALS } from "../lib/hours"
+import { usePrefs } from "../lib/prefs"
+import { around, onThisDay, search, servedOn, top } from "../lib/stats"
+import { useNow } from "../lib/useNow"
+import { DishSheet } from "../ui/DishSheet"
+import { Load, Skeleton, hint } from "../ui/Load"
+import { MealList, card } from "../ui/Meal"
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
+
+const chip = css({
+  height: "34px",
+  px: "4",
+  rounded: "full",
+  bg: "surface-2",
+  color: "fg",
+  textStyle: "label-md",
+  fontWeight: "500",
+  whiteSpace: "nowrap",
+  flexShrink: "0",
+  _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
+})
+const chipRow = css({ display: "flex", gap: "2", overflowX: "auto", scrollbarWidth: "none" })
+const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
+
+export function Menu() {
+  const t = useStrings()
+  const [params, setParams] = useSearchParams()
+  const view = params.get("view") === "dishes" ? "dishes" : "day"
+  const setView = (v: string) =>
+    setParams((p) => {
+      if (v === "dishes") p.set("view", "dishes")
+      else p.delete("view")
+      return p
+    }, { replace: true })
+
+  return (
+    <div className={stack}>
+      <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.menu}</h1>
+      <ToggleGroup aria-label={t.viewLabel} value={[view]} onValueChange={(v) => v[0] && setView(v[0])} className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1", p: "1", bg: "surface-2", rounded: "full" })}>
+        {(["day", "dishes"] as const).map((v) => (
+          <Toggle
+            key={v}
+            value={v}
+            className={css({ height: "36px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })}
+          >
+            {v === "day" ? t.byDay : t.dishesView}
+          </Toggle>
+        ))}
+      </ToggleGroup>
+      {view === "day" ? <DayView /> : <DishesView />}
+    </div>
+  )
+}
+
+function DayView() {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const now = useNow()
+  const [params, setParams] = useSearchParams()
+  const asked = params.get("date") ?? ""
+  const date = DATE.test(asked) ? asked : now.date
+  const pick = (d: string) =>
+    setParams((p) => {
+      p.set("date", d)
+      return p
+    }, { replace: true })
+
+  const days = Array.from({ length: 14 }, (_, i) => addDays(now.date, i - 3))
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    strip.current?.querySelector("[data-pressed]")?.scrollIntoView({ block: "nearest", inline: "center" })
+  }, [date])
+
+  return (
+    <>
+      <div className={css({ display: "flex", gap: "2", alignItems: "center" })}>
+        <ToggleGroup ref={strip} aria-label={t.pickDate} value={[date]} onValueChange={(v) => v[0] && pick(v[0])} className={css({ flex: "1", minWidth: "0", display: "flex", gap: "2", overflowX: "auto", scrollbarWidth: "none", py: "0.5" })}>
+          {days.map((d) => (
+            <Toggle
+              key={d}
+              value={d}
+              aria-label={longDate(d, lang)}
+              className={css({
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: "0",
+                width: "48px",
+                height: "56px",
+                rounded: "md",
+                bg: "surface",
+                boxShadow: "card",
+                color: "fg",
+                _pressed: { bg: "accent", color: "on-accent" },
+                "&[data-today]:not([data-pressed])": { color: "accent" },
+              })}
+              data-today={d === now.date ? "" : undefined}
+            >
+              <span className={css({ textStyle: "caption", opacity: "0.8" })}>
+                {new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })}
+              </span>
+              <span className={css({ textStyle: "body-lg", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{Number(d.slice(8))}</span>
+            </Toggle>
+          ))}
+        </ToggleGroup>
+        <label className={css({ position: "relative", display: "grid", placeItems: "center", width: "44px", height: "56px", flexShrink: "0", rounded: "md", bg: "surface-2", color: "accent", cursor: "pointer" })}>
+          <CalendarDays size={20} aria-hidden />
+          <input
+            type="date"
+            aria-label={t.pickDate}
+            min="2019-01-01"
+            value={date}
+            onChange={(e) => DATE.test(e.target.value) && pick(e.target.value)}
+            className={css({ position: "absolute", inset: "0", opacity: "0", cursor: "pointer" })}
+          />
+        </label>
+      </div>
+      <h2 className={css({ textStyle: "title-md" })}>{date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)}</h2>
+      <Load key={date} skeleton={<Skeleton height="420px" />}>
+        <DayMeals date={date} />
+      </Load>
+    </>
+  )
+}
+
+function DayMeals({ date }: { date: string }) {
+  const t = useStrings()
+  const d = use(day(date))
+  if (!d) return <p className={hint}>{t.noMenu}</p>
+  return (
+    <>
+      {MEALS.filter((m) => d.meals[m]).map((m) => (
+        <MealList key={m} date={date} meal={m} heading={t.meals[m]} />
+      ))}
+    </>
+  )
+}
+
+function DishesView() {
+  const t = useStrings()
+  const [params, setParams] = useSearchParams()
+  const [query, setQuery] = useState(params.get("q") ?? "")
+  const deferred = useDeferredValue(query)
+  const [openId, setOpenId] = useState<string | null>(null)
+
+  const type = (q: string) => {
+    setQuery(q)
+    setParams((p) => {
+      if (q) p.set("q", q)
+      else p.delete("q")
+      return p
+    }, { replace: true })
+  }
+
+  return (
+    <>
+      <label className={css({ display: "flex", alignItems: "center", gap: "2", height: "48px", px: "4", rounded: "full", bg: "surface", boxShadow: "card", color: "muted" })}>
+        <Search size={18} aria-hidden />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => type(e.target.value)}
+          placeholder={t.searchHint}
+          aria-label={t.searchLabel}
+          enterKeyHint="search"
+          className={css({ flex: "1", minWidth: "0", height: "100%", bg: "transparent", color: "fg", textStyle: "body-lg", outline: "none" })}
+        />
+      </label>
+      <Load skeleton={<Skeleton height="480px" />}>
+        {deferred.trim() ? (
+          <Results query={deferred} onOpen={setOpenId} />
+        ) : (
+          <>
+            <Top onOpen={setOpenId} />
+            <ThisDay onOpen={setOpenId} />
+          </>
+        )}
+        <Sheet id={openId} onClose={() => setOpenId(null)} />
+      </Load>
+    </>
+  )
+}
+
+function Sheet({ id, onClose }: { id: string | null; onClose: () => void }) {
+  const cat = use(catalog()) ?? { dishes: {} }
+  const entry = id ? entryOf(cat, id) : undefined
+  return <DishSheet dish={entry ?? null} history={entry} id={id ?? undefined} onClose={onClose} />
+}
+
+function DishRow({ id, detail, onOpen, children }: { id: string; detail: string; onOpen: (id: string) => void; children?: React.ReactNode }) {
+  const data = use(all())
+  const name = data?.dishes[id]?.name ?? id
+  return (
+    <li className={css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+      <button type="button" onClick={() => onOpen(id)} className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })}>
+        <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1" })}>
+          <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{name}</span>
+          {children}
+          <span className={css({ textStyle: "label-sm", color: "muted" })}>{detail}</span>
+        </span>
+        <ChevronRight size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+      </button>
+    </li>
+  )
+}
+
+function Results({ query, onOpen }: { query: string; onOpen: (id: string) => void }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const { date: today } = useNow()
+  const data = use(all())
+  if (!data) return <p className={hint}>{t.offline}</p>
+  const ids = search(data, query)
+  if (ids.length === 0) return <p className={hint}>{t.noResults}</p>
+  return (
+    <ul className={card}>
+      {ids.map((id) => {
+        const { last } = around(servedOn(data, id), today)
+        const times = data.dishes[id]?.times_served ?? 0
+        return (
+          <DishRow
+            key={id}
+            id={id}
+            onOpen={onOpen}
+            detail={[t.categories[data.dishes[id]!.category], t.timesShort(times), last ? `${t.lastServed.toLocaleLowerCase(lang === "tr" ? "tr" : "en")} ${dayMonthYear(last, lang)} (${t.daysAgo(daysBetween(last, today))})` : ""].filter(Boolean).join(" · ")}
+          />
+        )
+      })}
+    </ul>
+  )
+}
+
+function Top({ onOpen }: { onOpen: (id: string) => void }) {
+  const t = useStrings()
+  const { date: today } = useNow()
+  const data = use(all())
+  const [period, setPeriod] = useState<"year" | "all">("year")
+  const [category, setCategory] = useState<Category | "all">("main")
+  if (!data) return <p className={hint}>{t.offline}</p>
+  const rows = top(data, { from: period === "year" ? `${today.slice(0, 4)}-01-01` : "2019-01-01", to: today, category: category === "all" ? undefined : category })
+  const max = rows[0]?.count ?? 1
+
+  return (
+    <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
+      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2" })}>
+        <h2 className={css({ textStyle: "title-md" })}>{t.topTitle}</h2>
+        <ToggleGroup value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
+          <Toggle value="year" className={chip}>{t.thisYear}</Toggle>
+          <Toggle value="all" className={chip}>{t.allTime}</Toggle>
+        </ToggleGroup>
+      </div>
+      <ToggleGroup value={[category]} onValueChange={(v) => v[0] && setCategory(v[0] as Category | "all")} className={chipRow}>
+        {CATEGORIES.map((c) => (
+          <Toggle key={c} value={c} className={chip}>{t.categories[c]}</Toggle>
+        ))}
+        <Toggle value="all" className={chip}>{t.allCategories}</Toggle>
+      </ToggleGroup>
+      <ol className={card}>
+        {rows.map((r) => (
+          <DishRow key={r.id} id={r.id} onOpen={onOpen} detail="">
+            <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+              <span className={css({ height: "8px", bg: "chart", roundedRight: "xs" })} style={{ width: `${(r.count / max) * 80}%` }} />
+              <span className={css({ textStyle: "label-sm", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{r.count}</span>
+            </span>
+          </DishRow>
+        ))}
+      </ol>
+      <p className={css({ textStyle: "caption", color: "muted" })}>{t.lunchDinnerNote}</p>
+    </section>
+  )
+}
+
+function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
+  const t = useStrings()
+  const { date: today } = useNow()
+  const data = use(all())
+  const years = data ? onThisDay(data, today) : []
+  if (!data || years.length === 0) return null
+  return (
+    <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
+      <h2 className={css({ textStyle: "title-md" })}>{t.onThisDay}</h2>
+      <ul className={css({ bg: "surface", rounded: "xl", boxShadow: "card", px: "4", py: "1" })}>
+        {years.map((y) => (
+          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2.5", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+            <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "40px", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
+            <span className={css({ display: "flex", flexWrap: "wrap", gap: "1.5" })}>
+              {y.ids.map((id) => (
+                <button key={id} type="button" onClick={() => onOpen(id)} className={css({ textStyle: "label-md", px: "2.5", minHeight: "32px", rounded: "full", bg: "surface-2", textAlign: "start" })}>
+                  {data.dishes[id]?.name}
+                </button>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

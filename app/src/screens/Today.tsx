@@ -1,30 +1,24 @@
 // Bugün: what is served now on the student's campus, then what comes next,
 // the next two dates on the academic calendar and tonight's SineBU films.
-import { ToggleGroup } from "@base-ui/react/toggle-group"
-import { Toggle } from "@base-ui/react/toggle"
-import { ChevronRight, Clapperboard, Coffee, Info, Salad, Soup, UtensilsCrossed, Wheat } from "lucide-react"
-import { use, useState } from "react"
-import { Link } from "react-router"
+import { Clapperboard } from "lucide-react"
+import { use } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, type Day, type Variant, academic, catalog, cinema, day, dishIds, entryOf } from "../lib/api"
+import { academic, cinema, day, dishIds } from "../lib/api"
 import { addDays, daysBetween, longDate, weekdayOf } from "../lib/dates"
 import { MEALS, type Meal, type Serving, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
-import { DishSheet } from "../ui/DishSheet"
-import { Load, Skeleton, hint } from "../ui/Load"
+import { Load, Skeleton } from "../ui/Load"
+import { MealList } from "../ui/Meal"
 
-const VARIANTS: readonly Variant[] = ["standard", "vegan", "vegetarian", "package"]
-const ICONS: Record<Category, typeof Soup> = { soup: Soup, main: UtensilsCrossed, side: Wheat, extra: Salad }
-
-const card = css({ bg: "surface", color: "fg", rounded: "xl", boxShadow: "card" })
 const overline = css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })
 const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
 
 export function Today() {
+  const t = useStrings()
   const now = useNow()
-  const { campus } = usePrefs()
+  const { campus, lang } = usePrefs()
   const today = windows(campus, now.weekday)
   const state = serving(today, now.minute)
 
@@ -39,7 +33,12 @@ export function Today() {
       <Hero state={state} hasService={Object.keys(today).length > 0} />
       {shown.meal && (
         <Load skeleton={<Skeleton height="360px" />}>
-          <MealList date={shown.date} meal={shown.meal} today={now.date} />
+          <MealList
+            date={shown.date}
+            meal={shown.meal}
+            heading={`${shown.date === now.date ? t.now : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${t.meals[shown.meal]}`}
+            link
+          />
         </Load>
       )}
       {state.state === "open" && <Later after={state.meal} date={now.date} campus={campus} weekday={now.weekday} />}
@@ -95,114 +94,6 @@ function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
         </div>
       )}
     </section>
-  )
-}
-
-function MealList({ date, meal, today }: { date: string; meal: Meal; today: string }) {
-  const t = useStrings()
-  const { lang } = usePrefs()
-  const d = use(day(date))
-  const cat = use(catalog()) ?? { dishes: {} }
-  const [picked, setPicked] = useState<Variant>("standard")
-  const [openId, setOpenId] = useState<string | null>(null)
-
-  const shown = openId ? d?.dishes[openId] : undefined
-  const entry = openId ? entryOf(cat, openId) : undefined
-  const open = shown ? { ...entry, ...shown } : null
-  const offered = VARIANTS.filter((v) => d?.meals[meal]?.[v]?.length)
-  const variant = offered.includes(picked) ? picked : "standard"
-  const when = date === today ? t.now : date === addDays(today, 1) ? t.tomorrow : longDate(date, lang)
-  // Breakfast was not recorded before 2026-10, so its history would call old dishes new.
-  const breakfast = meal === "breakfast"
-
-  return (
-    <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}>
-        <h2 className={css({ textStyle: "title-md" })}>{`${when} · ${t.meals[meal]}`}</h2>
-        <Link to={`/menu?date=${date}`} className={css({ textStyle: "label-md", color: "accent", fontWeight: "600", whiteSpace: "nowrap" })}>
-          {t.fullMenu}
-        </Link>
-      </div>
-
-      {!d || !d.meals[meal] ? (
-        <p className={hint}>{t.noMenu}</p>
-      ) : (
-        <>
-          {offered.length > 1 && (
-            <ToggleGroup
-              aria-label={t.variantLabel}
-              value={[variant]}
-              onValueChange={(v) => v[0] && setPicked(v[0] as Variant)}
-              className={css({ display: "flex", gap: "2", overflowX: "auto" })}
-            >
-              {offered.map((v) => (
-                <Toggle
-                  key={v}
-                  value={v}
-                  className={css({
-                    height: "34px",
-                    px: "4",
-                    rounded: "full",
-                    bg: "surface-2",
-                    color: "fg",
-                    textStyle: "label-md",
-                    fontWeight: "500",
-                    whiteSpace: "nowrap",
-                    _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
-                  })}
-                >
-                  {t.variants[v]}
-                </Toggle>
-              ))}
-            </ToggleGroup>
-          )}
-          {variant === "vegan" && (
-            <p className={hint}>
-              <Info size={16} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
-              {t.veganNote}
-            </p>
-          )}
-          <DishList day={d} ids={dishIds(d, meal, variant)} breakfast={breakfast} isNew={(id) => !breakfast && entryOf(cat, id)?.first_served === date} onOpen={setOpenId} />
-        </>
-      )}
-      <DishSheet dish={open} history={breakfast ? undefined : entry} onClose={() => setOpenId(null)} />
-    </section>
-  )
-}
-
-function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: string[]; breakfast: boolean; isNew: (id: string) => boolean; onOpen: (id: string) => void }) {
-  const t = useStrings()
-  return (
-    <ul className={card}>
-      {ids.map((id, i) => {
-        const dish = day.dishes[id]
-        if (!dish) return null
-        const Icon = breakfast ? Coffee : ICONS[dish.category]
-        return (
-          <li key={id} className={i > 0 ? css({ borderTop: "1px solid token(colors.line)", mx: "4" }) : css({ mx: "4" })}>
-            <button
-              type="button"
-              onClick={() => onOpen(id)}
-              className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })}
-            >
-              <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent" })}>
-                <Icon size={19} aria-hidden />
-              </span>
-              <span className={css({ flex: "1", minWidth: "0" })}>
-                <span className={css({ display: "flex", alignItems: "center", gap: "1.5", textStyle: "body-md", fontWeight: "600" })}>
-                  {dish.name}
-                  {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
-                </span>
-                <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>
-                  {[breakfast ? "" : t.categories[dish.category], dish.kcal ? `${dish.kcal} ${t.kcal}` : ""].filter(Boolean).join(" · ")}
-                </span>
-              </span>
-              <ChevronRight size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
-            </button>
-          </li>
-        )
-      })}
-    </ul>
   )
 }
 

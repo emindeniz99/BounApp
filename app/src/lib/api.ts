@@ -21,6 +21,9 @@ export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
 export type Cinema = { month: string; screenings: Screening[] }
 
+/** all.json: every day's meals with current dish ids, the dish list, every screening. Made at deploy. */
+export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[] }
+
 export const API = "/api/v2/" // beside the app on boun.app; `pnpm dev` proxies it
 
 const cache = new Map<string, Promise<unknown>>()
@@ -44,6 +47,7 @@ export const day = (date: string) => load<Day>(`days/${date.slice(0, 4)}/${date}
 export const cinema = (month: string) => load<Cinema>(`cinema/${month}.json`)
 export const academic = () => load<Academic>("academic.json")
 export const catalog = () => load<Catalog>("dishes.json")
+export const all = () => load<All>("all.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]
