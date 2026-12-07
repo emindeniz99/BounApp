@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 	<head>
 		<title>
 			Boun.App
@@ -16,7 +16,7 @@
 
 		<meta
 			name="viewport"
-			content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no"
+			content="width=device-width, initial-scale=1, shrink-to-fit=no"
 		/>
 
 		<link
@@ -706,6 +706,7 @@
 								id="pwaios"
 								style="max-width: 49%; position: relative;"
 								src="gif/ios-mini.gif"
+								loading="lazy"
 								alt="APP olarak Ana Ekrana Ekle"
 							/>
 						</a>
@@ -714,6 +715,7 @@
 								id="pwaand"
 								style="max-width: 49%; position: relative;"
 								src="gif/and-mini.gif"
+								loading="lazy"
 								alt="APP olarak Ana Ekrana Ekle"
 							/>
 						</a>
@@ -789,36 +791,40 @@
 										<td>AKŞAM YEMEĞİ</td>
 									</tr>
 									<tr>
-										<td>
-											<p>KUZEY KAMPÜS</p>
-										</td>
+										<td>KUZEY KAMPÜS</td>
 										<td>07:30 – 09:30</td>
 										<td>11:30 – 14:30</td>
-										<td>17:00 – 19:00</td>
+										<td>17:00 – 19:15</td>
 									</tr>
 									<tr>
 										<td>GÜNEY KAMPÜS</td>
 										<td>07:30 – 09:30</td>
-										<td>12:15&nbsp;– 14:30</td>
-										<td>17:00 – 19:00</td>
+										<td>12:15 – 14:30</td>
+										<td>17:00 – 19:15</td>
 									</tr>
 									<tr>
 										<td>KİLYOS KAMPÜS</td>
 										<td>07:30 – 10:00</td>
 										<td>12:00 – 15:00</td>
-										<td>17:00 – 19:00</td>
+										<td>17:00 – 19:15</td>
 									</tr>
 									<tr>
 										<td>KANDİLLİ KAMPÜS</td>
-										<td>07:30-09:30&nbsp;</td>
+										<td>07:30 – 09:30</td>
 										<td>11:30 – 14:30</td>
-										<td>17:00 - 19:00</td>
+										<td>17:00 – 19:15</td>
 									</tr>
 									<tr>
 										<td>HİSAR KAMPÜS</td>
-										<td>07:30 - 09:30</td>
-										<td>11:30 -14:30</td>
-										<td>VERİLMEMEKTEDİR</td>
+										<td>Yok</td>
+										<td>11:30 – 14:30</td>
+										<td>Yok</td>
+									</tr>
+									<tr>
+										<td>ANADOLU HİSARI KAMPÜS</td>
+										<td>07:30 – 09:30</td>
+										<td>11:30 – 14:30</td>
+										<td>17:00 – 19:15</td>
 									</tr>
 								</tbody>
 							</table>
@@ -842,41 +848,52 @@
 										<td>KUZEY KAMPÜS</td>
 										<td>08:30 – 10:00</td>
 										<td>12:00 – 13:45</td>
-										<td>17:30&nbsp;– 19:30</td>
+										<td>17:30 – 19:30</td>
 									</tr>
 									<tr>
 										<td>GÜNEY KAMPÜS</td>
 										<td>08:30 – 10:00</td>
-										<td>12:00 - 13:45</td>
-										<td>17:30&nbsp;– 19:30</td>
+										<td>12:00 – 13:45</td>
+										<td>17:30 – 19:30</td>
 									</tr>
 									<tr>
 										<td>KİLYOS KAMPÜS</td>
 										<td>08:30 – 10:00</td>
 										<td>12:00 – 13:45</td>
-										<td>17:30&nbsp;– 19:30</td>
+										<td>17:30 – 19:30</td>
 									</tr>
 									<tr>
 										<td>KANDİLLİ KAMPÜS</td>
-										<td>08:30 –&nbsp;10:00</td>
-										<td>12:00 –&nbsp;13:45</td>
-										<td>17:30&nbsp;–&nbsp;19:30</td>
+										<td>08:30 – 10:00</td>
+										<td>12:00 – 13:45</td>
+										<td>17:30 – 19:30</td>
+									</tr>
+									<tr>
+										<td>ANADOLU HİSARI KAMPÜS</td>
+										<td>08:30 – 10:00</td>
+										<td>12:00 – 13:45</td>
+										<td>17:30 – 19:30</td>
 									</tr>
 								</tbody>
 							</table>
 						</div>
+						<p class="text-muted">
+							Güncelleme Tarihi: 07.12.2026 ·
+							<a
+								href="https://yemekhane.bogazici.edu.tr/tr/pages/yemek-servis-saatleri/10950"
+								>Kaynak: Yemekhane</a
+							>
+						</p>
 					</div>
-
-					<h3>Güncelleme Tarihi: 29.09.2019 13:56</h3>
-				</div>
-				<div class="modal-footer">
-					<button
-						type="button"
-						class="btn btn-secondary"
-						data-dismiss="modal"
-					>
-						KAPAT
-					</button>
+					<div class="modal-footer">
+						<button
+							type="button"
+							class="btn btn-secondary"
+							data-dismiss="modal"
+						>
+							KAPAT
+						</button>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -885,6 +902,14 @@
 			#sinebutable {
 				margin-top: -70px;
 				padding-top: 70px;
+			}
+			/* Hotjar's survey covers the bottom of the screen: keep it off an
+			   open dialog, and let the page scroll its last links above it */
+			html body.modal-open div[id^="survey_"] {
+				display: none !important;
+			}
+			body:has(div[id^="survey_"]) {
+				padding-bottom: 160px;
 			}
 		</style>
 
@@ -958,32 +983,64 @@
 				var d = new Date()
 				document.getElementById("tarih").innerHTML =
 					"Bugün: " + d.toLocaleString()
-				var dd = d.getDate()
-				var mm = d.getMonth() + 1
-				var yyyy = d.getFullYear()
-				var smm, sdd
-				if (dd < 10) {
-					sdd = "0" + dd
-				} else {
-					sdd = dd
-				}
-				if (mm < 10) {
-					smm = "0" + mm
-				} else {
-					smm = mm
+				// A menu's key: "YYYY-MM-DD" in the phone's own time
+				function gunAnahtari(gun) {
+					var mm = gun.getMonth() + 1
+					var dd = gun.getDate()
+					return (
+						gun.getFullYear() +
+						"-" +
+						(mm < 10 ? "0" : "") +
+						mm +
+						"-" +
+						(dd < 10 ? "0" : "") +
+						dd
+					)
 				}
 
-				var date = yyyy + "-" + smm + "-" + sdd
-				var originaldate = yyyy + "-" + smm + "-" + sdd
-				var originaldd = dd
+				var date = gunAnahtari(d)
+				var originaldate = date
+				// The day the menu cards show; the arrows move it
+				var gosterilen = new Date(d.getFullYear(), d.getMonth(), d.getDate())
 
-				console.log(date)
+				var yemekAlanlari = [
+					"oglecorba",
+					"ogleyemek",
+					"oglealt",
+					"oglepilav",
+					"oglesalata",
+					"akscorba",
+					"aksyemek",
+					"aksalt",
+					"akspilav",
+					"akssalata"
+				]
+
+				// Empty the cards; with a message, show it in place of the menu
+				function kartlariBosalt(mesaj) {
+					yemekAlanlari.forEach(function(alan) {
+						document.getElementById(alan).textContent = ""
+					})
+					document.getElementById("ozlu-1").textContent = "Afiyet Olsun"
+					document.getElementById("ozlu-2").textContent = "Afiyet Olsun"
+					if (mesaj) {
+						document.getElementById("oglecorba").textContent = mesaj
+						document.getElementById("akscorba").textContent = mesaj
+					}
+				}
 
 				function isle(date) {
 					db.collection("YemekOcak")
 						.doc(date)
 						.get()
 						.then(function(doc) {
+							// Tapping fast: only the last chosen day may fill the cards
+							if (date != gunAnahtari(gosterilen)) return
+							if (!doc.exists) {
+								kartlariBosalt("Menü yok")
+								return
+							}
+							kartlariBosalt()
 							for (i in doc.data()) {
 								// if(i=="akssalata" || i=="oglesalata"){
 								document.getElementById(i).innerHTML = ""
@@ -1028,6 +1085,11 @@
 							// if(doc.data()["ozlu-1"]=="1"){document.getElementById("ozlu-1").style.display="none";
 							// document.getElementById("ozlu-2").style.display="none";}
 							// ozlu
+						}, function() {
+							// Offline: the date label has moved, so the old menu must go
+							if (date == gunAnahtari(gosterilen)) {
+								kartlariBosalt("Menü yüklenemedi")
+							}
 						})
 				}
 				isle(date)
@@ -1061,67 +1123,46 @@
 					document.getElementById("dikkat").style.display = "none"
 				}
 
-				function bugun() {
-					isle(originaldate)
-					dd = originaldd
-					date = originaldate
-					document.getElementById("listetarihi").innerHTML =
-						"<br>Menü Tarihi: " + date
+				function gunGit(fark) {
+					gosterilen.setDate(gosterilen.getDate() + fark)
+					var gun = gunAnahtari(gosterilen)
+					isle(gun)
 					tumu()
-					oygoster()
+					document.getElementById("listetarihi").innerHTML =
+						"<br>Menü Tarihi: " + gun
+					// Votes count for today only
+					if (gun == originaldate) {
+						oygoster()
+					} else {
+						oygizle()
+					}
+				}
+
+				function bugun() {
+					gosterilen = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+					gunGit(0)
 				}
 
 				function yarin() {
-					if (dd > 33) {
-					} else {
-						dd++
-						if (dd < 10) {
-							sdd = "0" + dd
-						} else {
-							sdd = dd
-						}
-						if (mm < 10) {
-							smm = "0" + mm
-						} else {
-							smm = mm
-						}
-
-						var date = yyyy + "-" + smm + "-" + sdd
-						console.log(date)
-						isle(date)
-						tumu()
-						document.getElementById("listetarihi").innerHTML =
-							"<br>Menü Tarihi: " + date
-
-						oygizle()
-					}
+					gunGit(1)
 				}
 
 				function dun() {
-					if (dd < 0) {
-					} else {
-						dd--
-						if (dd < 10) {
-							sdd = "0" + dd
-						} else {
-							sdd = dd
-						}
-						if (mm < 10) {
-							smm = "0" + mm
-						} else {
-							smm = mm
-						}
+					gunGit(-1)
+				}
 
-						var date = yyyy + "-" + smm + "-" + sdd
-						console.log(date)
-						isle(date)
-						tumu()
-						document.getElementById("listetarihi").innerHTML =
-							"<br>Menü Tarihi: " + date
-
-						oygizle()
+				// The installed app stays open for days; on screen after midnight,
+				// it would still show yesterday's menu and count votes for it
+				function yeniGunMu() {
+					if (
+						document.visibilityState == "visible" &&
+						gunAnahtari(new Date()) != originaldate
+					) {
+						location.reload()
 					}
 				}
+				document.addEventListener("visibilitychange", yeniGunMu)
+				setInterval(yeniGunMu, 60000)
 
 				function oygizle() {
 					document.getElementById("olumlu").style.visibility =
@@ -1276,7 +1317,10 @@
 
 			// var db = firebase.firestore()
 
-			var dayy = new Date().toLocaleDateString()
+			// "2026-12-07" on every phone; toLocaleDateString() gave "7.12.2026"
+			// on Turkish phones and "12/7/2026" on English ones, so each language
+			// counted its own votes
+			var dayy = originaldate
 
 			dailyVoteRef = db
 				.collection("Votes")
@@ -1495,22 +1539,19 @@
 
 			// EXPER.
 
-			var dk = new Date()
-			// document.getElementById("tarih").innerHTML = "Bugün: "+dk.toLocaleString();
-
-			dk = dk.getDate()
+			// A new day clears the user's "already voted" marks
 			function experi() {
 				db.collection("Votes")
 					.doc(firebase.auth().currentUser.uid)
 					.get()
 					.then(function(doc) {
 						if (doc.exists) {
-							if (doc.data().tar == dk.toLocaleString()) {
+							if (doc.data().tar == originaldate) {
 							} else {
 								db.collection("Votes")
 									.doc(firebase.auth().currentUser.uid)
 									.set(
-										{ tar: dk.toLocaleString() },
+										{ tar: originaldate },
 										{ merge: true }
 									)
 								db.collection("Votes")
@@ -1550,6 +1591,7 @@
 						},
 						{ merge: true }
 					)
+					return // the write above brings this listener back with the zeros
 				}
 
 				document.getElementById("iyi").textContent = doc.data().up1
