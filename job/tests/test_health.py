@@ -164,3 +164,39 @@ def test_three_failing_job_runs_open_the_issue(tmp_path):
     assert Store(tmp_path).read("status.json")["sources"]["academic"]["failed_runs"] == 3
     (call,) = github.made("create")
     assert "since the run of 2026-12-07 06:00" in call[call.index("--body") + 1]
+
+
+NEW_NAMES = [
+    {"name": "Zy.Turp Otu", "id": "2000", "decision": "own", "score": 0.0, "why": "no candidate"},
+    {"name": "Krutonlu Domatez Çorba", "id": "2001", "decision": "join", "score": 0.95, "why": "typo 1, kcal 120/118",
+     "candidate": {"key": "krutonlu domates çorba", "display_name": "Krutonlu Domates Çorbası"}},
+    {"name": "Barbunya `Yemeği`", "id": "2002", "decision": "review", "score": 0.7, "why": "same stems, one says yemeği",
+     "candidate": {"key": "barbunya", "display_name": "Barbunya"}},
+]
+
+
+def test_names_the_dish_groups_do_not_list_get_one_review_issue_until_they_do(tmp_path):
+    # Not a failure: the catalog already shows each one, but the next judgment
+    # pass has to see them, and a join the matcher made needs a human's yes.
+    github = GitHub()
+    data = data_dir(tmp_path, status(menu=OK))
+    (data / "dishes.json").write_text(dump({"dishes": {}, "aliases": {}, "new_names": NEW_NAMES}), encoding="utf-8")
+    check(data, github)
+    (call,) = github.made("create")
+    assert call[call.index("--title") + 1] == "New dish names to review"
+    text = call[call.index("--body") + 1]
+    assert "- `Zy.Turp Otu` (dish 2000): a dish of its own (score 0.0: no candidate)" in text
+    assert "joined to “Krutonlu Domates Çorbası”; confirm or move it" in text
+    assert "`Barbunya 'Yemeği'` (dish 2002): kept apart; maybe “Barbunya”" in text  # no backtick escapes the span
+    # A judgment pass lists them all; the next build has no new names and the issue closes.
+    (data / "dishes.json").write_text(dump({"dishes": {}, "aliases": {}, "new_names": []}), encoding="utf-8")
+    check(data, github)
+    (close,) = github.made("close")
+    assert close[close.index("--comment") + 1] == f"the dish groups list every name in {RUN_URL}."
+
+
+def test_a_catalog_written_before_the_groups_opens_no_names_issue(tmp_path):
+    data = data_dir(tmp_path, status(menu=OK))
+    (data / "dishes.json").write_text(dump({"dishes": {}, "aliases": {}}), encoding="utf-8")
+    assert health.new_dish_names(data) == []
+    assert health.new_dish_names(tmp_path / "nowhere") == []
