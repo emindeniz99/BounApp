@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router"
 import { App } from "./App"
 import { API } from "./lib/api"
+import "./lib/install" // listens for the browser's install prompt from the first moment
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
