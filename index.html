@@ -451,13 +451,40 @@
 			</div>
 
 			<div class="w-100 mt-1 small text-muted text-center" id="servis">
-				<select
-					id="kampus"
-					class="custom-select custom-select-sm w-auto"
-					aria-label="Kampüs"
-				></select>
-				<span id="servisdurum"></span>
+				<span id="servisisik">●</span>
+				<span id="servisdurum"></span> ·
+				<label id="kampusetiket"
+					><span id="kampusadi"></span> ▾<select
+						id="kampus"
+						aria-label="Kampüs"
+					></select
+				></label>
 			</div>
+			<style>
+				/* The campus reads as a word in the sentence; the real picker
+				   lies over it, invisible, so a tap opens the phone's own list */
+				#kampusetiket {
+					position: relative;
+					margin: 0;
+					color: #007bff;
+					white-space: nowrap;
+				}
+				#kampus {
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					opacity: 0;
+					cursor: pointer;
+				}
+				#servisisik {
+					color: #adb5bd;
+				}
+				#servisisik.acik {
+					color: #28a745;
+				}
+			</style>
 		</section>
 
 		<!-- h100 KALDIRABİLİRSİN      yuppi mxauto cozdu margin sorununu  -->
@@ -989,7 +1016,18 @@
 
 				var d = new Date()
 				document.getElementById("tarih").innerHTML =
-					"Bugün: " + d.toLocaleString()
+					"Bugün: " + tarihYazisi(d, true)
+				// "7 Aralık 2026 Pazartesi" (with the time: "... 08:01") on
+				// every phone; the year keeps old screenshots readable
+				function tarihYazisi(gun, saatli) {
+					var secenek = { day: "numeric", month: "long", year: "numeric", weekday: "long" }
+					if (saatli) {
+						secenek.hour = "2-digit"
+						secenek.minute = "2-digit"
+					}
+					return gun.toLocaleString("tr-TR", secenek)
+				}
+
 				// A menu's key: "YYYY-MM-DD" in the phone's own time
 				function gunAnahtari(gun) {
 					var mm = gun.getMonth() + 1
@@ -1136,7 +1174,7 @@
 					isle(gun)
 					tumu()
 					document.getElementById("listetarihi").innerHTML =
-						"<br>Menü Tarihi: " + gun
+						"<br>Menü Tarihi: " + tarihYazisi(gosterilen)
 					// Votes count for today only
 					if (gun == originaldate) {
 						oygoster()
@@ -1203,14 +1241,20 @@
 					return (s < 10 ? "0" : "") + s + ":" + (d < 10 ? "0" : "") + d
 				}
 
-				function sure(dakika) {
-					var s = Math.floor(dakika / 60)
-					return (s ? s + " sa " : "") + (dakika % 60) + " dk"
-				}
-
 				function gununSaatleri(gun, kampus) {
 					var haftaSonu = gun.getDay() == 0 || gun.getDay() == 6
 					return (haftaSonu ? haftasonu : haftaici)[kampus]
+				}
+
+				// "14:30'da", "12:15'te", "17:00'de": the suffix follows the last
+				// number as it is read aloud (otuz, on beş, on yedi)
+				var EKLER = {
+					1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da",
+					10: "da", 20: "de", 30: "da", 40: "ta", 50: "de"
+				}
+				function saatte(dakika) {
+					var son = dakika % 60 || Math.floor(dakika / 60)
+					return saat(dakika) + "'" + (EKLER[son % 10] || EKLER[son - (son % 10)])
 				}
 
 				function servisMetni(simdi, kampus) {
@@ -1220,25 +1264,17 @@
 						var aralik = bugunku[i]
 						if (!aralik) continue
 						if (dk >= aralik[0] && dk < aralik[1]) {
+							var kalan = aralik[1] - dk
 							return (
 								OGUNLER[i] +
-								" açık · bitiş " +
-								saat(aralik[1]) +
-								" (" +
-								sure(aralik[1] - dk) +
-								")"
+								" açık · " +
+								saatte(aralik[1]) +
+								" kapanıyor" +
+								(kalan <= 60 ? " (" + kalan + " dk)" : "")
 							)
 						}
 						if (dk < aralik[0]) {
-							return (
-								"Sıradaki: " +
-								OGUNLER[i] +
-								" " +
-								saat(aralik[0]) +
-								" (" +
-								sure(aralik[0] - dk) +
-								" sonra)"
-							)
+							return OGUNLER[i] + " " + saatte(aralik[0]) + " başlıyor"
 						}
 					}
 					var metin = bugunku ? "Bugünkü servis bitti" : "Bugün servis yok"
@@ -1251,7 +1287,7 @@
 								" · Yarın " +
 								OGUNLER[j].toLocaleLowerCase("tr") +
 								" " +
-								saat(yarinki[j][0])
+								saatte(yarinki[j][0])
 							)
 						}
 					}
@@ -1280,10 +1316,12 @@
 				} catch (e) {}
 
 				function servisGoster() {
-					document.getElementById("servisdurum").textContent = servisMetni(
-						new Date(),
-						kampusSecimi.value
-					)
+					var metin = servisMetni(new Date(), kampusSecimi.value)
+					document.getElementById("servisdurum").textContent = metin
+					document.getElementById("servisisik").className =
+						metin.indexOf(" açık") > 0 ? "acik" : ""
+					document.getElementById("kampusadi").textContent =
+						kampusSecimi.options[kampusSecimi.selectedIndex].textContent
 				}
 				kampusSecimi.addEventListener("change", function() {
 					try {
