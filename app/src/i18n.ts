@@ -274,6 +274,10 @@ const tr = {
   calCopied: "Bağlantı kopyalandı",
   calFile: "Apple Takvim, Outlook (.ics)",
   addScreening: (when: string) => `${when} gösterimini takvime ekle`,
+  calSubscribeAcademic: "Tüm akademik tarihlere abone ol",
+  calSubscribeEvents: "Tüm etkinliklere abone ol",
+  calThisDate: "Bu tarihi ekle",
+  calThisEvent: "Bu etkinliği ekle",
 }
 
 type Strings = typeof tr
@@ -540,6 +544,10 @@ const en: Strings = {
   calCopied: "Link copied",
   calFile: "Apple Calendar, Outlook (.ics)",
   addScreening: (when) => `Add the ${when} screening to a calendar`,
+  calSubscribeAcademic: "Subscribe to every academic date",
+  calSubscribeEvents: "Subscribe to every event",
+  calThisDate: "Add this date",
+  calThisEvent: "Add this event",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }

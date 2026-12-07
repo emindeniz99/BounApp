@@ -3,20 +3,20 @@
 // the cafeteria hours of the student's campus with the price announcements,
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites. ?view=sinebu shows SineBU's archive instead.
-import { CalendarPlus, ChevronRight, History } from "lucide-react"
+import { ChevronRight, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { priceLinks } from "../lib/announcements"
-import { API, type AcademicEvent, academic, announcements, cinema } from "../lib/api"
+import { type AcademicEvent, academic, announcements, cinema } from "../lib/api"
 import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
 import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
-import { feedLinks } from "../lib/calendar"
+import { FEEDS, academicEvent } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
-import { CalendarMenu } from "../ui/CalendarMenu"
+import { AddEventMenu, SubscribeMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
 import { Fold } from "../ui/Fold"
 import { IettSection } from "../ui/Iett"
@@ -41,7 +41,6 @@ const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { 
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
 const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
-const calendarLink = css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })
 
 export function Campus() {
   const t = useStrings()
@@ -61,10 +60,7 @@ export function Campus() {
       <section className={section}>
         <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
           <h2 className={h2}>{t.academicTitle}</h2>
-          <a href={`webcal://${location.host}${API}academic.ics`} className={calendarLink}>
-            <CalendarPlus size={17} aria-hidden />
-            {t.addToCalendar}
-          </a>
+          <SubscribeMenu feed={FEEDS.academic} label={`${t.academicTitle}: ${t.addToCalendar}`} heading={t.calSubscribeAcademic} />
         </div>
         {/* about six dates, the "show all" button and the note; a shorter
             skeleton made SineBU's heading jump down when the dates came */}
@@ -76,7 +72,7 @@ export function Campus() {
       <section className={section}>
         <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
           <h2 className={h2}>SineBU</h2>
-          <SinebuCalendar />
+          <SubscribeMenu feed={FEEDS.sinebu} label={`SineBU: ${t.addToCalendar}`} heading={t.calSubscribe} />
         </div>
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
@@ -136,32 +132,6 @@ export function Campus() {
   )
 }
 
-/** "Takvime ekle" for SineBU: subscribe to sinebu.ics in the calendar app of one's choice. */
-function SinebuCalendar() {
-  const t = useStrings()
-  const links = feedLinks(location.host)
-  return (
-    <CalendarMenu
-      label={`SineBU: ${t.addToCalendar}`}
-      heading={t.calSubscribe}
-      className={calendarLink}
-      trigger={
-        <>
-          <CalendarPlus size={17} aria-hidden />
-          {t.addToCalendar}
-        </>
-      }
-      choices={[
-        { key: "google", label: t.calGoogle, href: links.google },
-        { key: "apple", label: t.calApple, href: links.webcal },
-        { key: "outlook", label: t.calOutlook, href: links.outlook },
-        { key: "download", label: t.calDownload, href: links.https, download: "sinebu.ics" },
-        { key: "copy", label: t.calCopy, copy: links.https },
-      ]}
-    />
-  )
-}
-
 function Academic({ today }: { today: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
@@ -179,7 +149,7 @@ function Academic({ today }: { today: string }) {
             <EventRow key={e.title + e.start} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
           ))}
           {shown.map((e) => (
-            <EventRow key={e.title + e.start} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} />
+            <EventRow key={e.title + e.start} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} add />
           ))}
         </ol>
       )}
@@ -218,7 +188,9 @@ function Countdown({ days }: { days: number }) {
   )
 }
 
-function EventRow({ event, lead, detail }: { event: AcademicEvent; lead?: React.ReactNode; detail: string }) {
+/** add: a date still to come, which can be added to a calendar (as a SineBU screening until it starts). */
+function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; lead?: React.ReactNode; detail: string; add?: boolean }) {
+  const t = useStrings()
   const body = (
     <>
       {lead && <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>{lead}</span>}
@@ -228,9 +200,9 @@ function EventRow({ event, lead, detail }: { event: AcademicEvent; lead?: React.
       </span>
     </>
   )
-  const layout = css({ display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3" })
+  const layout = css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3" })
   return (
-    <li className={row}>
+    <li className={`${row} ${css({ display: "flex", alignItems: "center", gap: "1" })}`}>
       {event.url ? (
         <a href={event.url} target="_blank" rel="noreferrer" className={layout}>
           {body}
@@ -238,6 +210,7 @@ function EventRow({ event, lead, detail }: { event: AcademicEvent; lead?: React.
       ) : (
         <div className={layout}>{body}</div>
       )}
+      {add && <AddEventMenu event={academicEvent(event)} label={`${event.title}: ${t.addToCalendar}`} heading={t.calThisDate} />}
     </li>
   )
 }
