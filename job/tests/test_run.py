@@ -5,6 +5,7 @@ are never touched, a broken source costs only its own files, a run with
 nothing new changes nothing, and a quiet failure is impossible.
 """
 
+import datetime
 import json
 
 import pytest
@@ -217,3 +218,22 @@ def test_run_url_points_at_the_github_run(tmp_path, monkeypatch):
         monkeypatch.setenv(key, value)
     go(tmp_path)
     assert read(tmp_path, "status.json")["run_url"] == "https://github.com/emindeniz99/BounApp/actions/runs/42"
+
+
+def test_a_failing_source_counts_its_runs_in_a_row_and_forgets_them_on_recovery(tmp_path):
+    # job/health.py opens an issue after three failed runs in a row, so each
+    # failing run must reach the data branch, even with nothing else new.
+    broken = Site(broken=["https://akademiktakvim.bogazici.edu.tr/"])
+    for hours, runs in ((0, 1), (5, 2), (24, 3)):
+        when = NOW + datetime.timedelta(hours=hours)
+        run.run(tmp_path, get=broken, now=when, sleep=lambda s: None)
+        academic = read(tmp_path, "status.json")["sources"]["academic"]
+        assert academic["failed_runs"] == runs
+        assert academic["failing_since"] == "2026-12-07T03:00:00+00:00"
+        assert "failed_runs" not in read(tmp_path, "status.json")["sources"]["menu"]
+    go(tmp_path)
+    assert read(tmp_path, "status.json")["sources"]["academic"] == {
+        "ok": True, "url": "https://akademiktakvim.bogazici.edu.tr/", "items": 69,
+    }
+    go(tmp_path, broken)
+    assert read(tmp_path, "status.json")["sources"]["academic"]["failed_runs"] == 1

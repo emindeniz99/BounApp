@@ -9,15 +9,18 @@ the 2019-2026 archive. The job writes there:
 - shuttle.json                mekik routes and departures (shuttle.py)
 - announcements.json          cafeteria announcements (announcements.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
-- status.json                 this run, per source
+- status.json                 this run, per source; a failing source also
+                              counts its failed runs in a row (job/health.py
+                              opens an issue after three)
 
 Each source runs even when another fails. The exit status is 1 when any
 source failed, or when the menu feed has no day in this month or the next
 (the old scraper reported success with zero days for five weeks), so a
 scheduled GitHub run that goes wrong emails the owner.
 
-status.json is rewritten when another file changed or a source's state
-changed; a run that finds nothing new leaves every file as it was.
+status.json is rewritten when another file changed, a source's state
+changed or a source failed again; a run that finds nothing new leaves every
+file as it was.
 """
 
 import argparse
@@ -51,6 +54,24 @@ def outcome(url, items=None, errors=()):
     if errors:
         out["error"] = "; ".join(first_line(x) for x in errors)[:1000]
     return out
+
+
+def count_failures(sources, old, run_at):
+    """Give each failing source failed_runs (in a row, this run included) and
+    failing_since (run_at of the first of them), carried over from the last
+    status. A failing run therefore always rewrites status.json, so the count
+    on the data branch is the true number of runs."""
+    before = old.get("sources", {}) if old else {}
+    for name, source in sources.items():
+        if source["ok"]:
+            continue
+        last = before.get(name)
+        if last and not last["ok"]:
+            source["failed_runs"] = last.get("failed_runs", 1) + 1
+            source["failing_since"] = last.get("failing_since", old["run_at"])
+        else:
+            source["failed_runs"] = 1
+            source["failing_since"] = run_at
 
 
 def run_menu(store, get, today, days, catalog, sleep):
@@ -155,11 +176,13 @@ def run(data, get=None, now=None, sleep=time.sleep):
         if "error" in source:
             source["error"] = source["error"].replace(root, "<data>")
 
-    status = {"run_at": now.astimezone(datetime.UTC).isoformat(timespec="seconds"), "sources": sources}
+    run_at = now.astimezone(datetime.UTC).isoformat(timespec="seconds")
+    old = store.read("status.json")
+    count_failures(sources, old, run_at)
+    status = {"run_at": run_at, "sources": sources}
     env = [os.environ.get(k) for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]
     if all(env):
         status["run_url"] = "{}/{}/actions/runs/{}".format(*env)
-    old = store.read("status.json")
     if store.changed or old is None or old.get("sources") != sources:
         store.write("status.json", status, "status.schema.json")
     return status
