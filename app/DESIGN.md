@@ -329,6 +329,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 - Tray bar: a `card` that sticks above the tab bar while its meal is on
   screen: dish count, the kcal of the dishes that state it, how many do not,
   and "Boşalt".
+- Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
+  `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
+  (CC BY 4.0) asks.
 
 ## Do's and Don'ts
 

@@ -5,6 +5,7 @@ import type { Category, Variant } from "./lib/api"
 import type { Meal } from "./lib/hours"
 import { atTime, hhmm } from "./lib/hours"
 import { usePrefs } from "./lib/prefs"
+import type { Sky } from "./lib/weather"
 import type { TabKey } from "./routes"
 
 type Lang = "tr" | "en"
@@ -158,6 +159,11 @@ const tr = {
   trayCount: (n: number) => `${n} yemek`,
   trayUnknown: (n: number) => `${n} yemeğin kcal'si yok, toplama girmedi`,
   clearTray: "Boşalt",
+  weatherLabel: "Kampüste hava",
+  sky: { clear: "Açık", partly: "Parçalı bulutlu", cloudy: "Kapalı", fog: "Sisli", drizzle: "Çisenti", rain: "Yağmurlu", snow: "Karlı", storm: "Gök gürültülü" } satisfies Record<Sky, string>,
+  highLow: (high: number, low: number) => `En yüksek ${high}° · en düşük ${low}°`,
+  rainChance: (p: number) => `yağış %${p}`,
+  weatherCredit: "Hava verisi: Open-Meteo.com",
 }
 
 type Strings = typeof tr
@@ -311,6 +317,11 @@ const en: Strings = {
   trayCount: (n) => (n === 1 ? "1 dish" : `${n} dishes`),
   trayUnknown: (n) => `${n} without kcal, not in the total`,
   clearTray: "Clear",
+  weatherLabel: "Weather on campus",
+  sky: { clear: "Clear", partly: "Partly cloudy", cloudy: "Overcast", fog: "Fog", drizzle: "Drizzle", rain: "Rain", snow: "Snow", storm: "Thunderstorm" },
+  highLow: (high, low) => `High ${high}° · low ${low}°`,
+  rainChance: (p) => `rain ${p}%`,
+  weatherCredit: "Weather data by Open-Meteo.com",
 }
 
 export const STRINGS: Record<Lang, Strings> = { tr, en }
