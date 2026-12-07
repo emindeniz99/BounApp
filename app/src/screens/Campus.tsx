@@ -1,0 +1,271 @@
+// Kampüs: the academic calendar with countdowns, the SineBU program by day,
+// the cafeteria hours of the student's campus, and the university's sites.
+import { CalendarPlus } from "lucide-react"
+import { use, useState } from "react"
+import { css } from "../../styled-system/css"
+import { useStrings } from "../i18n"
+import { API, type AcademicEvent, academic, cinema } from "../lib/api"
+import { type ScreeningDay, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
+import { dateRange, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
+import { usePrefs } from "../lib/prefs"
+import { useNow } from "../lib/useNow"
+import { Fold } from "../ui/Fold"
+import { Links } from "../ui/Links"
+import { Load, Skeleton, hint } from "../ui/Load"
+import { card } from "../ui/Meal"
+
+/** Upcoming dates shown before "show all". */
+const FIRST = 6
+
+const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
+const section = css({ display: "flex", flexDirection: "column", gap: "3" })
+const h2 = css({ textStyle: "title-md" })
+const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
+const caption = css({ textStyle: "caption", color: "muted" })
+const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
+
+export function Campus() {
+  const t = useStrings()
+  const { date: today } = useNow()
+  return (
+    <div className={stack}>
+      <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.campus}</h1>
+
+      <section className={section}>
+        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+          <h2 className={h2}>{t.academicTitle}</h2>
+          <a
+            href={`webcal://${location.host}${API}academic.ics`}
+            className={css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", textStyle: "label-md", fontWeight: "600", color: "accent", whiteSpace: "nowrap" })}
+          >
+            <CalendarPlus size={17} aria-hidden />
+            {t.addToCalendar}
+          </a>
+        </div>
+        <Load skeleton={<Skeleton height="360px" />}>
+          <Academic today={today} />
+        </Load>
+      </section>
+
+      <section className={section}>
+        <h2 className={h2}>SineBU</h2>
+        <Load skeleton={<Skeleton height="320px" />}>
+          <Cinema today={today} />
+        </Load>
+      </section>
+
+      <Hours />
+
+      <section className={section}>
+        <h2 className={h2}>{t.linksTitle}</h2>
+        <Links
+          items={[
+            { href: "https://yemekhane.bogazici.edu.tr/", title: t.links.cafeteria, detail: "yemekhane.bogazici.edu.tr" },
+            { href: "https://sinebu.bogazici.edu.tr/", title: t.links.sinebu, detail: "sinebu.bogazici.edu.tr" },
+            { href: "https://akademiktakvim.bogazici.edu.tr/", title: t.links.academic, detail: "akademiktakvim.bogazici.edu.tr" },
+            { href: "https://mekik.bogazici.edu.tr/", title: t.links.shuttle, detail: "mekik.bogazici.edu.tr" },
+            { href: "https://bogazici.edu.tr/", title: t.links.university, detail: "bogazici.edu.tr" },
+          ]}
+        />
+      </section>
+    </div>
+  )
+}
+
+function Academic({ today }: { today: string }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const [expanded, setExpanded] = useState(false)
+  const { ongoing, upcoming, past } = splitCalendar(use(academic())?.events ?? [], today)
+  const shown = expanded ? upcoming : upcoming.slice(0, FIRST)
+
+  return (
+    <>
+      {ongoing.length + upcoming.length === 0 ? (
+        <p className={hint}>{t.noDates}</p>
+      ) : (
+        <ol className={card}>
+          {ongoing.map((e) => (
+            <EventRow key={e.title + e.start} event={e} lead={<span className={badge}>{t.ongoing}</span>} detail={`${dateRange(e.start, e.end, lang)} · ${t.endsIn(daysBetween(today, e.end))}`} />
+          ))}
+          {shown.map((e) => (
+            <EventRow key={e.title + e.start} event={e} lead={<Countdown days={daysBetween(today, e.start)} />} detail={[dateRange(e.start, e.end, lang), e.category].filter(Boolean).join(" · ")} />
+          ))}
+        </ol>
+      )}
+      {upcoming.length > FIRST && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
+        >
+          {expanded ? t.showFewer : t.showAll(upcoming.length)}
+        </button>
+      )}
+      {past.length > 0 && (
+        <Fold label={t.pastDates(past.length)}>
+          <ol className={card}>
+            {past.map((e) => (
+              <EventRow key={e.title + e.start} event={e} detail={dateRange(e.start, e.end, lang)} />
+            ))}
+          </ol>
+        </Fold>
+      )}
+      <p className={caption}>{t.calendarNote}</p>
+    </>
+  )
+}
+
+function Countdown({ days }: { days: number }) {
+  const t = useStrings()
+  if (days < 2) return <span className={css({ textStyle: "label-md", fontWeight: "800", color: "accent" })}>{days === 0 ? t.today : t.tomorrow}</span>
+  return (
+    <span className={css({ display: "flex", flexDirection: "column", alignItems: "center", color: "accent" })}>
+      <span className={css({ textStyle: "stat-sm", fontVariantNumeric: "tabular-nums" })}>{days}</span>
+      <span className={css({ textStyle: "caption" })}>{t.days}</span>
+    </span>
+  )
+}
+
+function EventRow({ event, lead, detail }: { event: AcademicEvent; lead?: React.ReactNode; detail: string }) {
+  const body = (
+    <>
+      {lead && <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>{lead}</span>}
+      <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+        <span className={css({ textStyle: "body-md", fontWeight: "600", lineHeight: "1.35" })}>{event.title}</span>
+        <span className={css({ textStyle: "label-sm", color: "muted" })}>{detail}</span>
+      </span>
+    </>
+  )
+  const layout = css({ display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3" })
+  return (
+    <li className={row}>
+      {event.url ? (
+        <a href={event.url} target="_blank" rel="noreferrer" className={layout}>
+          {body}
+        </a>
+      ) : (
+        <div className={layout}>{body}</div>
+      )}
+    </li>
+  )
+}
+
+function Cinema({ today }: { today: string }) {
+  const t = useStrings()
+  const month = today.slice(0, 7)
+  // Both files start downloading before either is awaited; next month's is often not out yet (404, null).
+  const files = [cinema(month), cinema(nextMonth(month))] as const
+  const thisMonth = use(files[0])
+  const following = use(files[1])
+  const days = screeningDays([...(thisMonth?.screenings ?? []), ...(following?.screenings ?? [])])
+  const coming = days.filter((d) => d.date >= today)
+  const earlier = days.filter((d) => d.date < today)
+
+  return (
+    <>
+      {coming.length === 0 ? <p className={hint}>{t.noScreenings}</p> : <Program days={coming} today={today} />}
+      {earlier.length > 0 && (
+        <Fold label={t.earlierThisMonth(earlier.length)}>
+          <Program days={earlier} today={today} />
+        </Fold>
+      )}
+    </>
+  )
+}
+
+function Program({ days, today }: { days: ScreeningDay[]; today: string }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  return (
+    <ol className={card}>
+      {days.map((d) => {
+        const isToday = d.date === today
+        return (
+          <li key={d.date} className={row}>
+            <h3 className={css({ display: "flex", alignItems: "center", gap: "2", pt: "3", pb: "1", textStyle: "label-md", fontWeight: "700", color: isToday ? "accent" : "fg" })}>
+              {longDate(d.date, lang)}
+              {isToday && <span className={badge}>{t.today}</span>}
+            </h3>
+            <ul className={css({ display: "flex", flexDirection: "column", gap: "1", pb: "3" })}>
+              {d.screenings.map((s) => (
+                <li key={(s.time ?? "") + s.title} className={css({ display: "flex", gap: "3", textStyle: "body-md" })}>
+                  <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{s.time ?? ""}</span>
+                  <span className={css({ flex: "1", minWidth: "0" })}>
+                    {s.title}
+                    {s.minutes ? <span className={css({ color: "muted" })}> · {t.minutes(s.minutes)}</span> : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function Hours() {
+  const t = useStrings()
+  const { campus: id, lang } = usePrefs()
+  const now = useNow()
+  const c = campus(id)
+  const weekend = now.weekday === 0 || now.weekday === 6
+  const today = windows(id, now.weekday)
+  const state = serving(today, now.minute)
+  const columns = [
+    { key: "weekday", label: t.weekdays, day: c.weekday, current: !weekend },
+    { key: "weekend", label: t.weekend, day: c.weekend, current: weekend },
+  ] as const
+  const status =
+    Object.keys(today).length === 0
+      ? t.noService
+      : state.state === "open"
+        ? `${t.now}: ${t.meals[state.meal]}, ${t.closesAt(state.window[1])}`
+        : state.state === "next"
+          ? `${t.next}: ${t.meals[state.meal]}, ${t.startsAt(state.window[0])}`
+          : t.over
+  const cell = css({ py: "3", px: "3", textAlign: "start", fontVariantNumeric: "tabular-nums", "&[data-current]": { bg: "accent-soft", color: "accent", fontWeight: "700" } })
+
+  return (
+    <section className={section}>
+      <h2 className={h2}>
+        {t.hoursTitle} · {c.name[lang]}
+      </h2>
+      <p className={css({ textStyle: "body-md", fontWeight: "600" })}>{status}</p>
+      <table className={`${card} ${css({ width: "100%", borderCollapse: "separate", borderSpacing: "0", overflow: "hidden", textStyle: "label-md" })}`}>
+        <thead>
+          <tr className={css({ "& > th": { textStyle: "caption", color: "muted", borderBottom: "1px solid token(colors.line)" } })}>
+            <th scope="col" className={cell}>{t.meal}</th>
+            {columns.map((col) => (
+              <th key={col.key} scope="col" className={cell} data-current={col.current ? "" : undefined}>
+                {col.label}
+                {col.current && <span className={css({ display: "block", textStyle: "badge" })}>{t.today}</span>}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {MEALS.map((m) => (
+            <tr key={m}>
+              <th scope="row" className={cell}>{t.meals[m]}</th>
+              {columns.map((col) => {
+                const w = col.day[m]
+                return (
+                  <td key={col.key} className={cell} data-current={col.current ? "" : undefined}>
+                    {w ? t.window(w) : <span className={css({ color: "muted", fontWeight: "500" })}>{t.noServiceShort}</span>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })}>
+        {t.hoursSource(dayMonthYear(HOURS_SOURCE.checked, lang))}
+      </a>
+    </section>
+  )
+}

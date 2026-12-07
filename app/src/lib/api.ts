@@ -20,6 +20,8 @@ export type AcademicEvent = { title: string; start: string; end: string; categor
 export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
 export type Cinema = { month: string; screenings: Screening[] }
+/** status.json: the last data run, and for each source whether it worked. */
+export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
 
 /** all.json: every day's meals with current dish ids, the dish list, every screening. Made at deploy. */
 export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[] }
@@ -48,6 +50,7 @@ export const cinema = (month: string) => load<Cinema>(`cinema/${month}.json`)
 export const academic = () => load<Academic>("academic.json")
 export const catalog = () => load<Catalog>("dishes.json")
 export const all = () => load<All>("all.json")
+export const status = () => load<Status>("status.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]
