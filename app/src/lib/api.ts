@@ -13,7 +13,9 @@ export type Day = {
   dishes: Record<string, Dish>
 }
 export type CatalogDish = Dish & { allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
-export type Catalog = { dishes: Record<string, CatalogDish> }
+// One entry per dish under its current id; a day file may use an older id,
+// which "aliases" maps to it (the new site renumbered every dish in 2026-10).
+export type Catalog = { dishes: Record<string, CatalogDish>; aliases?: Record<string, string> }
 export type AcademicEvent = { title: string; start: string; end: string; category?: string; url?: string }
 export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
@@ -42,6 +44,9 @@ export const day = (date: string) => load<Day>(`days/${date.slice(0, 4)}/${date}
 export const cinema = (month: string) => load<Cinema>(`cinema/${month}.json`)
 export const academic = () => load<Academic>("academic.json")
 export const catalog = () => load<Catalog>("dishes.json")
+
+/** A dish's catalog entry, whichever of its ids a day file uses. */
+export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]
 
 /** A meal's dish ids for a variant. Breakfast has only the standard list. */
 export function dishIds(d: Day, meal: keyof Day["meals"], variant: Variant): string[] {

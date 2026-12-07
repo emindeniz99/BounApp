@@ -7,9 +7,8 @@ import { use, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, type Day, type Dish, type Variant, academic, catalog, cinema, day, dishIds } from "../lib/api"
+import { type Category, type Day, type Variant, academic, catalog, cinema, day, dishIds, entryOf } from "../lib/api"
 import { addDays, daysBetween, longDate, weekdayOf } from "../lib/dates"
-import { histories, isNew, nameKey } from "../lib/history"
 import { MEALS, type Meal, type Serving, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
@@ -104,12 +103,12 @@ function MealList({ date, meal, today }: { date: string; meal: Meal; today: stri
   const { lang } = usePrefs()
   const d = use(day(date))
   const cat = use(catalog()) ?? { dishes: {} }
-  const history = histories(cat)
   const [picked, setPicked] = useState<Variant>("standard")
   const [openId, setOpenId] = useState<string | null>(null)
 
   const shown = openId ? d?.dishes[openId] : undefined
-  const open = shown ? { ...cat.dishes[openId!], ...shown } : null
+  const entry = openId ? entryOf(cat, openId) : undefined
+  const open = shown ? { ...entry, ...shown } : null
   const offered = VARIANTS.filter((v) => d?.meals[meal]?.[v]?.length)
   const variant = offered.includes(picked) ? picked : "standard"
   const when = date === today ? t.now : date === addDays(today, 1) ? t.tomorrow : longDate(date, lang)
@@ -163,15 +162,15 @@ function MealList({ date, meal, today }: { date: string; meal: Meal; today: stri
               {t.veganNote}
             </p>
           )}
-          <DishList day={d} ids={dishIds(d, meal, variant)} breakfast={breakfast} isNew={(dish) => !breakfast && isNew(history.get(nameKey(dish.name)), date)} onOpen={setOpenId} />
+          <DishList day={d} ids={dishIds(d, meal, variant)} breakfast={breakfast} isNew={(id) => !breakfast && entryOf(cat, id)?.first_served === date} onOpen={setOpenId} />
         </>
       )}
-      <DishSheet dish={open} history={open && !breakfast ? history.get(nameKey(open.name)) : undefined} onClose={() => setOpenId(null)} />
+      <DishSheet dish={open} history={breakfast ? undefined : entry} onClose={() => setOpenId(null)} />
     </section>
   )
 }
 
-function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: string[]; breakfast: boolean; isNew: (d: Dish) => boolean; onOpen: (id: string) => void }) {
+function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: string[]; breakfast: boolean; isNew: (id: string) => boolean; onOpen: (id: string) => void }) {
   const t = useStrings()
   return (
     <ul className={card}>
@@ -192,7 +191,7 @@ function DishList({ day, ids, breakfast, isNew, onOpen }: { day: Day; ids: strin
               <span className={css({ flex: "1", minWidth: "0" })}>
                 <span className={css({ display: "flex", alignItems: "center", gap: "1.5", textStyle: "body-md", fontWeight: "600" })}>
                   {dish.name}
-                  {isNew(dish) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
+                  {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
                 </span>
                 <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>
                   {[breakfast ? "" : t.categories[dish.category], dish.kcal ? `${dish.kcal} ${t.kcal}` : ""].filter(Boolean).join(" · ")}
