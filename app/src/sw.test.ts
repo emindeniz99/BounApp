@@ -43,6 +43,9 @@ function worker({ script = `${ORIGIN}/OneSignalSDKWorker.js`, importScripts = ()
         async match(r: string | URL | Req) {
           return store.get(key(r))?.clone()
         },
+        async delete(r: string | URL | Req) {
+          return store.delete(key(r))
+        },
       }
     },
     async keys() {
@@ -213,12 +216,42 @@ describe("service worker", () => {
     expect(await w.request("/", { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
   })
 
+  it("keeps a dish photo once seen and answers from the cache before the network", async () => {
+    const w = worker()
+    const photo = "/photos/ezogelin-corba.webp"
+    w.net.served.set(ORIGIN + photo, "photo v1")
+    expect(await w.request(photo)).toBe("photo v1")
+    // cache first: a photo is never replaced under its name, so no second download
+    w.net.served.set(ORIGIN + photo, "photo v2")
+    expect(await w.request(photo)).toBe("photo v1")
+    w.net.online = false
+    expect(await w.request(photo)).toBe("photo v1")
+  })
+
+  it("keeps only the latest 60 photos, so the phone's storage stays small", async () => {
+    const w = worker()
+    for (let i = 0; i < 65; i++) {
+      w.net.served.set(`${SCOPE}photos/dish-${i}.webp`, `photo ${i}`)
+      await w.request(`/photos/dish-${i}.webp`)
+    }
+    const kept = [...w.stores.get("boun-app-photos")!.keys()]
+    expect(kept).toHaveLength(60)
+    expect(kept[0]).toBe(`${SCOPE}photos/dish-5.webp`)
+  })
+
+  it("does not keep a photo the server could not give", async () => {
+    const w = worker()
+    expect(await w.request("/photos/missing.webp")).toBe("")
+    expect(w.stores.get("boun-app-photos")!.size).toBe(0)
+  })
+
   it("drops the previous build's precache when it takes over", async () => {
     const w = worker()
     w.stores.set("boun-app-shell-v0", new Map())
     w.stores.set("boun-app-api", new Map())
+    w.stores.set("boun-app-photos", new Map())
     await w.lifecycle("activate")
-    expect([...w.stores.keys()].sort()).toEqual(["boun-app-api"])
+    expect([...w.stores.keys()].sort()).toEqual(["boun-app-api", "boun-app-photos"])
   })
 })
 

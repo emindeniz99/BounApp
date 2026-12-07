@@ -8,6 +8,7 @@
 // - the app's pages (/, /menu/, ...): the network first, the cached
 //   index.html offline
 // - /api/v2/: the network first, the last good answer offline
+// - dish photos (photos/*.webp): the cache first, the latest 60 kept
 // Every other request (/2019/, /api/, the old root files, other hosts) is
 // left to the browser and never cached.
 //
@@ -84,6 +85,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url)
   if (url.origin !== ROOT.origin) return
   if (url.pathname.startsWith(API_PATH)) event.respondWith(networkFirst(event))
+  else if (isPhoto(url)) event.respondWith(photo(event))
   else if (req.mode === "navigate") {
     if (PAGES.has(url.pathname)) event.respondWith(page(req))
   } else if (FILES.has(url.origin + url.pathname)) event.respondWith(fromShell(req))
@@ -124,6 +126,29 @@ async function page(req) {
     if (hit) return hit
     throw err
   }
+}
+
+// Dish photos (photos/*.webp) are left out of the precache, so a new build
+// does not download all of them again. Each one seen is kept, cache first,
+// and only the latest PHOTO_LIMIT stay; a photo never changes under its name.
+const PHOTO_CACHE = "boun-app-photos"
+const PHOTO_LIMIT = 60
+const isPhoto = (url) => url.pathname.startsWith(`${ROOT.pathname}photos/`) && url.pathname.endsWith(".webp")
+
+async function photo(event) {
+  const cache = await caches.open(PHOTO_CACHE)
+  const hit = await cache.match(event.request, MATCH)
+  if (hit) return hit
+  const res = await fetch(event.request)
+  if (res.ok) {
+    event.waitUntil(
+      cache
+        .put(event.request, res.clone())
+        .then(() => cache.keys())
+        .then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT)).map((k) => cache.delete(k)))),
+    )
+  }
+  return res
 }
 
 async function fromShell(req) {
