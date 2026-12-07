@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "styled-system", "panda.config.ts", "vite.config.ts"]
+  "include": ["src", "scripts", "styled-system", "panda.config.ts", "vite.config.ts"]
 }

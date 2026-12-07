@@ -1,19 +1,21 @@
-// A meal's dish list, shared by Bugün and Menü: the menu types offered
-// (standard, vegan, take-away), the filters, the dishes as rows with a "+"
-// for the tray, the tray bar, and the dish sheet.
-import { Toggle } from "@base-ui/react/toggle"
-import { ToggleGroup } from "@base-ui/react/toggle-group"
-import { Ban, Check, Coffee, Info, Plus, Salad, SlidersHorizontal, Soup, UtensilsCrossed, Wheat } from "lucide-react"
+// A meal's dish list, shared by Bugün and Menü: one list per meal (lib/meal.ts),
+// the vegan or vegetarian dish under the dish it replaces, take-away in a fold
+// at the end, the filters, a "+" on each dish for the tray, the tray bar, and
+// the dish sheet.
+import { Ban, Check, Coffee, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
 import { Suspense, lazy, use, useId, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Catalog, type Category, type Day, type Variant, catalog, day, dishIds, dishName, entryOf } from "../lib/api"
+import { ANIMALS, NOT_VEGETARIAN, animals } from "../lib/animal"
+import { type Catalog, type Category, type Day, catalog, day, dishName, entryOf } from "../lib/api"
 import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
+import { type Entry, type Kind, type Line, linesOf, mealView } from "../lib/meal"
 import { usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
+import { Fold } from "./Fold"
 import { hint } from "./Load"
 import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
@@ -22,7 +24,6 @@ import { TrayBar } from "./Tray"
 // loads right after, while the list is read.
 const DishSheet = lazy(() => import("./DishSheet").then((m) => ({ default: m.DishSheet })))
 
-const VARIANTS: readonly Variant[] = ["standard", "vegan", "vegetarian", "package"]
 const ICONS: Record<Category, typeof Soup> = { soup: Soup, main: UtensilsCrossed, side: Wheat, extra: Salad }
 export const card = css({ bg: "surface", color: "fg", rounded: "xl", boxShadow: "card" })
 
@@ -40,12 +41,12 @@ function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
   }
 }
 
-/** One meal of one day: its menu types, its dishes, and the dish sheet. */
+/** One meal of one day: its dishes as one list, take-away, and the dish sheet. */
 export function MealList({ date, meal, heading, link = false }: { date: string; meal: Meal; heading: string; link?: boolean }) {
   const t = useStrings()
+  const { vegan } = usePrefs()
   const d = use(day(date))
   const cat = use(catalog()) ?? { dishes: {} }
-  const [picked, setPicked] = useState<Variant>("standard")
   const [openId, setOpenId] = useState<string | null>(null)
   const filters = useFilters()
   const [filtering, setFiltering] = useState(false)
@@ -55,15 +56,27 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
   const shown = openId ? d?.dishes[openId] : undefined
   const entry = openId ? entryOf(cat, openId) : undefined
   const open = shown ? { ...entry, ...shown } : null
-  const offered = VARIANTS.filter((v) => d?.meals[meal]?.[v]?.length)
-  const variant = offered.includes(picked) ? picked : "standard"
   // Breakfast was not recorded before 2026-10, so its history would call old dishes new.
   const breakfast = meal === "breakfast"
-  const ids = d ? dishIds(d, meal, variant).filter((id) => d.dishes[id]) : []
-  const why = new Map(d ? ids.map((id) => [id, reasons(filters, facts(d, cat, id)!)]) : [])
-  const matching = ids.filter((id) => why.get(id)?.length === 0).length
+  const view = d ? mealView(d, meal) : null
+  const lines = view ? linesOf(view, vegan) : []
+  const listed = lines.flatMap((l) => [l.main, l.sub].flatMap((e) => (e ? [e.id] : [])))
+  const why = new Map(d && view ? [...listed, ...view.takeaway].map((id) => [id, reasons(filters, facts(d, cat, id)!)]) : [])
+  const matching = listed.filter((id) => why.get(id)?.length === 0).length
   const trayTotal = total(d ? tray.filter((id) => d.dishes[id]).map((id) => facts(d, cat, id)!.kcal) : [])
   const on = count(filters)
+  const rowProps: RowProps | null = d && {
+    day: d,
+    kind: view?.kind ?? null,
+    breakfast,
+    isNew: (id) => !breakfast && entryOf(cat, id)?.first_served === date,
+    englishName: (id) => entryOf(cat, id)?.name_en,
+    facts: (id) => facts(d, cat, id),
+    why: (id) => why.get(id) ?? [],
+    inTray: (id) => tray.includes(id),
+    onTray: (id) => toggleDish(date, meal, id),
+    onOpen: setOpenId,
+  }
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
@@ -103,57 +116,17 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
       </div>
       {filtering && <FilterPanel id={panelId} />}
 
-      {!d || !d.meals[meal] ? (
+      {!view || !rowProps || !d?.meals[meal] ? (
         <p className={hint}>{t.noMenu}</p>
       ) : (
         <>
-          {offered.length > 1 && (
-            <ToggleGroup
-              aria-label={t.variantLabel}
-              value={[variant]}
-              onValueChange={(v) => v[0] && setPicked(v[0] as Variant)}
-              className={css({ display: "flex", gap: "2", overflowX: "auto", py: "5px", my: "-5px" })}
-            >
-              {offered.map((v) => (
-                <Toggle
-                  key={v}
-                  value={v}
-                  className={`${css({
-                    height: "34px",
-                    px: "4",
-                    rounded: "full",
-                    bg: "surface-2",
-                    color: "fg",
-                    textStyle: "label-md",
-                    fontWeight: "500",
-                    whiteSpace: "nowrap",
-                    _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
-                  })} ${tapTarget}`}
-                >
-                  {t.variants[v]}
-                </Toggle>
-              ))}
-            </ToggleGroup>
+          {active(filters) && <p className={css({ textStyle: "label-sm", color: "muted" })}>{t.matching(matching, listed.length)}</p>}
+          <DishList lines={lines} {...rowProps} />
+          {view.takeaway.length > 0 && (
+            <Fold label={t.takeaway}>
+              <DishList lines={view.takeaway.map((id) => ({ main: { id, side: "standard", missing: false }, sub: null }))} {...rowProps} />
+            </Fold>
           )}
-          {variant === "vegan" && (
-            <p className={hint}>
-              <Info size={16} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
-              {t.veganNote}
-            </p>
-          )}
-          {active(filters) && <p className={css({ textStyle: "label-sm", color: "muted" })}>{t.matching(matching, ids.length)}</p>}
-          <DishList
-            day={d}
-            ids={ids}
-            breakfast={breakfast}
-            isNew={(id) => !breakfast && entryOf(cat, id)?.first_served === date}
-            englishName={(id) => entryOf(cat, id)?.name_en}
-            kcal={(id) => facts(d, cat, id)?.kcal}
-            why={(id) => why.get(id) ?? []}
-            inTray={(id) => tray.includes(id)}
-            onTray={(id) => toggleDish(date, meal, id)}
-            onOpen={setOpenId}
-          />
           <TrayBar date={date} meal={meal} total={trayTotal} />
         </>
       )}
@@ -171,83 +144,116 @@ export function MealList({ date, meal, heading, link = false }: { date: string; 
 
 type RowProps = {
   day: Day
-  ids: string[]
+  kind: Kind | null // the meal's second menu, if it has one
   breakfast: boolean
   isNew: (id: string) => boolean
   englishName: (id: string) => string | undefined
-  kcal: (id: string) => number | undefined
+  facts: (id: string) => DishFacts | undefined
   why: (id: string) => Reason[]
   inTray: (id: string) => boolean
   onTray: (id: string) => void
   onOpen: (id: string) => void
 }
 
-function DishList({ day, ids, breakfast, isNew, englishName, kcal, why, inTray, onTray, onOpen }: RowProps) {
-  const t = useStrings()
-  const { lang } = usePrefs()
+const leafMark = css({ flexShrink: "0", color: "accent" })
+const warning = css({ display: "flex", alignItems: "flex-start", gap: "1", textStyle: "label-sm", color: "fg" })
+
+function DishList({ lines, ...props }: { lines: Line[] } & RowProps) {
   return (
     <ul className={card}>
-      {ids.map((id, i) => {
-        const dish = day.dishes[id]
-        if (!dish) return null
-        const Icon = breakfast ? Coffee : ICONS[dish.category]
-        const name = dishName({ name: dish.name, name_en: englishName(id) }, lang)
-        const k = kcal(id)
-        const out = why(id)
-        const dimmed = out.length > 0
-        const picked = inTray(id)
-        return (
-          <li key={id} className={css({ display: "flex", alignItems: "center", gap: "1", mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })} data-dimmed={dimmed ? "" : undefined}>
-            <button
-              type="button"
-              onClick={() => onOpen(id)}
-              className={css({ display: "flex", alignItems: "center", gap: "3", flex: "1", minWidth: "0", minHeight: "54px", py: "2", textAlign: "start" })}
-            >
-              <span
-                className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent", "[data-dimmed] &": { bg: "surface-2", color: "muted" } })}
-              >
-                <Icon size={19} aria-hidden />
-              </span>
-              <span className={css({ flex: "1", minWidth: "0" })}>
-                <span className={css({ display: "flex", alignItems: "center", gap: "1.5", textStyle: "body-md", fontWeight: "600", "[data-dimmed] &": { color: "muted", fontWeight: "500" } })}>
-                  {name}
-                  {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
-                </span>
-                {dimmed ? (
-                  <span className={css({ display: "flex", alignItems: "flex-start", gap: "1", textStyle: "label-sm", color: "muted" })}>
-                    <Ban size={13} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
-                    {out.map((r) => reasonText(t, r)).join(" · ")}
-                  </span>
-                ) : (
-                  <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>
-                    {[breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · ")}
-                  </span>
-                )}
-              </span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={picked}
-              aria-label={t.trayAdd(name)}
-              onClick={() => onTray(id)}
-              className={css({
-                display: "grid",
-                placeItems: "center",
-                width: "44px",
-                height: "44px",
-                flexShrink: "0",
-                mr: "-2",
-                rounded: "full",
-                color: "accent",
-                "& > span": { display: "grid", placeItems: "center", width: "30px", height: "30px", rounded: "full", bg: "surface-2" },
-                "&[aria-pressed=true] > span": { bg: "accent", color: "on-accent" },
-              })}
-            >
-              <span>{picked ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}</span>
-            </button>
-          </li>
-        )
-      })}
+      {lines.map((l) => (
+        <li key={(l.main ?? l.sub)!.id} className={css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+          {l.main && <DishRow entry={l.main} sub={false} {...props} />}
+          {l.sub && <DishRow entry={l.sub} sub {...props} />}
+        </li>
+      ))}
     </ul>
+  )
+}
+
+/** A dish of the list. A sub row is the smaller line under a dish: what the
+ * other menu serves in its place, named with that menu ("Vegan: ..."). */
+function DishRow({ entry, sub, day, kind, breakfast, isNew, englishName, facts, why, inTray, onTray, onOpen }: { entry: Entry; sub: boolean } & RowProps) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const { id, side, missing } = entry
+  const dish = day.dishes[id]
+  if (!dish) return null
+  const name = dishName({ name: dish.name, name_en: englishName(id) }, lang)
+  const f = facts(id)
+  const k = f?.kcal
+  const out = why(id)
+  const dimmed = missing || out.length > 0
+  const picked = inTray(id)
+  // The university's label is checked against its own ingredient list.
+  const labelled = kind && side !== "standard"
+  const found = labelled ? animals(f?.ingredients, kind === "vegetarian" ? NOT_VEGETARIAN : ANIMALS) : []
+  const Icon = breakfast ? Coffee : ICONS[dish.category]
+  const prefix = sub && kind ? `${t.kinds[side === "alt" ? kind : "standard"]}: ` : ""
+  const detail = [sub || breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · ")
+
+  return (
+    <div className={css({ display: "flex", alignItems: "center", gap: "1", "&[data-sub]": { pl: "50px", mt: "-1.5", pb: "1" } })} data-dimmed={dimmed ? "" : undefined} data-sub={sub ? "" : undefined}>
+      <button
+        type="button"
+        onClick={() => onOpen(id)}
+        className={css({ display: "flex", alignItems: "center", gap: "3", flex: "1", minWidth: "0", minHeight: "54px", py: "2", textAlign: "start", "[data-sub] > &": { gap: "2", minHeight: "44px", py: "1.5", alignItems: "flex-start" } })}
+      >
+        {sub ? (
+          <span className={css({ display: "grid", placeItems: "center", width: "20px", height: "20px", flexShrink: "0", color: side === "alt" ? "accent" : "muted", "[data-dimmed] &": { color: "muted" } })}>
+            {side === "alt" ? <Leaf size={16} aria-hidden /> : <Icon size={15} aria-hidden />}
+          </span>
+        ) : (
+          <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent", "[data-dimmed] &": { bg: "surface-2", color: "muted" } })}>
+            <Icon size={19} aria-hidden />
+          </span>
+        )}
+        <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+          <span className={css({ display: "flex", alignItems: "center", flexWrap: "wrap", columnGap: "1.5", textStyle: "body-md", fontWeight: "600", "[data-sub] &": { textStyle: "label-md" }, "[data-dimmed] &": { color: "muted", fontWeight: "500" } })}>
+            {/* one item, so a long name wraps after "Vegan:" instead of under it */}
+            <span>
+              {prefix && <span className={css({ color: side === "alt" ? "accent" : "muted", "[data-dimmed] &": { color: "muted" } })}>{prefix}</span>}
+              {name}
+            </span>
+            {!sub && kind && side !== "standard" && <Leaf size={15} role="img" aria-label={side === "both" ? t.alsoOn[kind] : t.kinds[kind]} className={leafMark} />}
+            {isNew(id) && <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>{t.newBadge}</span>}
+          </span>
+          {dimmed ? (
+            <span className={css({ display: "flex", alignItems: "flex-start", gap: "1", textStyle: "label-sm", color: "muted" })}>
+              <Ban size={13} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
+              {[...(missing && kind ? [t.notOn[kind]] : []), ...out.map((r) => reasonText(t, r))].join(" · ")}
+            </span>
+          ) : (
+            detail && <span className={css({ display: "block", textStyle: "label-sm", color: "muted" })}>{detail}</span>
+          )}
+          {found.length > 0 && (
+            <span className={warning}>
+              <TriangleAlert size={13} aria-hidden className={css({ flexShrink: "0", mt: "0.5" })} />
+              {t.contains(found.map((a) => t.animals[a]).join(", "))}
+            </span>
+          )}
+        </span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={picked}
+        aria-label={t.trayAdd(name)}
+        onClick={() => onTray(id)}
+        className={css({
+          display: "grid",
+          placeItems: "center",
+          width: "44px",
+          height: "44px",
+          flexShrink: "0",
+          mr: "-2",
+          rounded: "full",
+          color: "accent",
+          "& > span": { display: "grid", placeItems: "center", width: "30px", height: "30px", rounded: "full", bg: "surface-2" },
+          "&[aria-pressed=true] > span": { bg: "accent", color: "on-accent" },
+        })}
+      >
+        <span>{picked ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}</span>
+      </button>
+    </div>
   )
 }

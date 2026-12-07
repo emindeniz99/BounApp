@@ -6,6 +6,7 @@ import { colors, fontFamily } from "../design/tokens"
 import type { Strings } from "../i18n"
 import { type Catalog, type Day, dishName, entryOf } from "./api"
 import type { Meal } from "./hours"
+import { linesOf, mealView } from "./meal"
 
 export const STORY = { width: 1080, height: 1920 } as const
 
@@ -15,21 +16,25 @@ export type Story = { lang: "tr" | "en"; title: string; tagline: string; meals: 
 
 const SHARED: readonly Meal[] = ["lunch", "dinner"]
 
-/** What the image of a day says: its lunch and dinner (standard menu), with the
- * vegan menu's other main courses as a note. Null when the day has neither meal. */
-export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t: Strings, title: string): Story | null {
+/** What the image of a day says: its lunch and dinner as the menu lists them
+ * (lib/meal.ts), the dishes that lead each line, with the dishes under them as
+ * a note ("Vegan: ..."). With `vegan` the vegan dishes lead, as in the app.
+ * Null when the day has neither meal. */
+export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t: Strings, title: string, vegan = false): Story | null {
   const name = (id: string) => dishName({ name: d.dishes[id]?.name ?? id, name_en: entryOf(cat, id)?.name_en }, lang)
   const meals: StoryMeal[] = []
   for (const meal of SHARED) {
-    const standard = d.meals[meal]?.standard ?? []
-    if (!standard.length) continue
-    const rows = standard.flatMap((id) => {
-      const dish = d.dishes[id]
-      if (!dish) return []
-      return [{ name: name(id), detail: dish.kcal ? `${dish.kcal} ${t.kcal}` : "" }]
+    const view = mealView(d, meal)
+    if (!view.rows.length) continue
+    const lines = linesOf(view, vegan)
+    const rows = lines.flatMap(({ main }) => {
+      if (!main || main.missing) return []
+      const kcal = d.dishes[main.id]!.kcal
+      return [{ name: name(main.id), detail: kcal ? `${kcal} ${t.kcal}` : "" }]
     })
-    const alternatives = (d.meals[meal]?.vegan ?? []).filter((id) => d.dishes[id]?.category === "main" && !standard.includes(id)).map(name)
-    meals.push({ heading: t.meals[meal], rows, ...(alternatives.length ? { note: `${t.variants.vegan}: ${alternatives.join(", ")}` } : {}) })
+    const under = lines.flatMap(({ sub }) => (sub ? [sub] : []))
+    const label = view.kind && t.kinds[vegan ? "standard" : view.kind]
+    meals.push({ heading: t.meals[meal], rows, ...(label && under.length ? { note: `${label}: ${under.map((e) => name(e.id)).join(", ")}` } : {}) })
   }
   if (!meals.length) return null
   return { lang, title, tagline: t.storyTagline, meals, link: `boun.app/menu/?date=${date}` }

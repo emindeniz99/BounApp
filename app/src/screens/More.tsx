@@ -32,6 +32,27 @@ const h2 = css({ textStyle: "title-md" })
 const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
 const caption = css({ textStyle: "caption", color: "muted" })
 const PLAY = "https://play.google.com/store/apps/details?id=com.boun.app"
+const switchRoot = `${css({
+  position: "relative",
+  flexShrink: "0",
+  width: "51px",
+  height: "31px",
+  p: "2px",
+  rounded: "full",
+  bg: "faint",
+  cursor: "pointer",
+  transition: "background-color 150ms",
+  _checked: { bg: "accent" },
+})} ${tapTarget}`
+const switchThumb = css({
+  display: "block",
+  width: "27px",
+  height: "27px",
+  rounded: "full",
+  bg: "surface",
+  transition: "transform 150ms",
+  _checked: { transform: "translateX(20px)" },
+})
 
 export function More() {
   const t = useStrings()
@@ -248,9 +269,30 @@ function Settings() {
           options={(["system", "light", "dark"] as const).map((v) => ({ value: v, label: t.themes[v] }))}
           onChange={(v) => setPrefs({ theme: v === "system" ? null : (v as "light" | "dark") })}
         />
+        <EatVegan />
       </div>
       <Notifications />
     </section>
+  )
+}
+
+/** "Vegan yiyorum": every meal list leads with the vegan dish (lib/meal.ts). */
+function EatVegan() {
+  const t = useStrings()
+  const { vegan } = usePrefs()
+  const id = useId()
+  return (
+    <div className={css({ display: "flex", alignItems: "center", gap: "3" })}>
+      <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
+        <span id={id} className={css({ textStyle: "label-md", fontWeight: "700" })}>
+          {t.eatVegan}
+        </span>
+        <span className={caption}>{t.eatVeganHelp}</span>
+      </span>
+      <Switch.Root aria-labelledby={id} checked={vegan} onCheckedChange={(checked) => setPrefs({ vegan: checked })} className={switchRoot}>
+        <Switch.Thumb className={switchThumb} />
+      </Switch.Root>
+    </div>
   )
 }
 
@@ -288,30 +330,9 @@ function AutoCampus() {
           aria-labelledby={id}
           checked={on}
           onCheckedChange={(checked) => (checked ? void pickFromLocation() : stopAutoCampus())}
-          className={`${css({
-            position: "relative",
-            flexShrink: "0",
-            width: "51px",
-            height: "31px",
-            p: "2px",
-            rounded: "full",
-            bg: "faint",
-            cursor: "pointer",
-            transition: "background-color 150ms",
-            _checked: { bg: "accent" },
-          })} ${tapTarget}`}
+          className={switchRoot}
         >
-          <Switch.Thumb
-            className={css({
-              display: "block",
-              width: "27px",
-              height: "27px",
-              rounded: "full",
-              bg: "surface",
-              transition: "transform 150ms",
-              _checked: { transform: "translateX(20px)" },
-            })}
-          />
+          <Switch.Thumb className={switchThumb} />
         </Switch.Root>
       </div>
       {/* a live region, so a screen reader hears what the phone found */}

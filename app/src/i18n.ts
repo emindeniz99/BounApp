@@ -1,9 +1,11 @@
 // Interface text in Turkish and English. Dish names come in English from
 // dishes.json (name_en, see dishName in lib/api.ts); a dish without one
 // keeps the university's Turkish name.
-import type { Category, Variant } from "./lib/api"
+import type { Animal } from "./lib/animal"
+import type { Category } from "./lib/api"
 import type { Meal } from "./lib/hours"
 import { atTime, hhmm } from "./lib/hours"
+import type { Kind } from "./lib/meal"
 import { usePrefs } from "./lib/prefs"
 import type { Sky } from "./lib/weather"
 import type { TabKey } from "./routes"
@@ -13,7 +15,14 @@ type Lang = "tr" | "en"
 const tr = {
   tabs: { today: "Bugün", menu: "Menü", campus: "Kampüs", more: "Daha" } satisfies Record<TabKey, string>,
   meals: { breakfast: "Kahvaltı", lunch: "Öğle", dinner: "Akşam" } satisfies Record<Meal, string>,
-  variants: { standard: "Standart", vegan: "Vegan", package: "Paket", vegetarian: "Vejetaryen" } satisfies Record<Variant, string>,
+  kinds: { standard: "Standart", vegan: "Vegan", vegetarian: "Vejetaryen" } satisfies Record<"standard" | Kind, string>,
+  alsoOn: { vegan: "Vegan menüde de var", vegetarian: "Vejetaryen menüde de var" } satisfies Record<Kind, string>,
+  notOn: { vegan: "Vegan menüde yok", vegetarian: "Vejetaryen menüde yok" } satisfies Record<Kind, string>,
+  animals: { meat: "et", fish: "balık", dairy: "süt ürünü", egg: "yumurta", honey: "bal" } satisfies Record<Animal, string>,
+  contains: (groups: string) => `İçindekilerde ${groups} var`,
+  takeaway: "Paket menü",
+  eatVegan: "Vegan yiyorum",
+  eatVeganHelp: "Vegan yemek öne çıkar; yerini aldığı yemek altında durur. Vegan, üniversitenin etiketi: içindekilerinde hayvansal ürün yazan yemekler işaretli.",
   categories: { soup: "Çorba", main: "Ana yemek", side: "Yanında", extra: "Seçmeli" } satisfies Record<Category, string>,
   allergens: { gluten: "Gluten", milk: "Süt", eggs: "Yumurta", nuts: "Kabuklu yemiş", sesame: "Susam", celery: "Kereviz", fish: "Balık", soy: "Soya", mustard: "Hardal", peanuts: "Yer fıstığı" } as Record<string, string>,
   now: "Şimdi",
@@ -28,7 +37,6 @@ const tr = {
   overHint: "Yarının ilk öğünü aşağıda.",
   noMenu: "Bu gün için menü yok",
   noService: "Bu kampüste bugün servis yok",
-  veganNote: "Vegan, üniversitenin etiketi. İçindekilere bakın.",
   tonight: "SineBU bugün",
   days: "gün",
   dayLeft: (n: number) => (n === 0 ? "Bugün" : n === 1 ? "Yarın" : `${n} gün`),
@@ -50,7 +58,6 @@ const tr = {
   langLabel: "Switch to English",
   themeLabel: "Temayı değiştir",
   sections: "Bölümler",
-  variantLabel: "Menü türü",
   loading: "Yükleniyor",
   offline: "Bağlantı yok. İnternet gelince yeniden denenecek.",
   retry: "Yeniden dene",
@@ -252,7 +259,14 @@ type Strings = typeof tr
 const en: Strings = {
   tabs: { today: "Today", menu: "Menu", campus: "Campus", more: "More" },
   meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" },
-  variants: { standard: "Standard", vegan: "Vegan", package: "Take-away", vegetarian: "Vegetarian" },
+  kinds: { standard: "Standard", vegan: "Vegan", vegetarian: "Vegetarian" },
+  alsoOn: { vegan: "Also on the vegan menu", vegetarian: "Also on the vegetarian menu" },
+  notOn: { vegan: "Not on the vegan menu", vegetarian: "Not on the vegetarian menu" },
+  animals: { meat: "meat", fish: "fish", dairy: "dairy", egg: "egg", honey: "honey" },
+  contains: (groups) => `Ingredients include ${groups}`,
+  takeaway: "Take-away",
+  eatVegan: "I eat vegan",
+  eatVeganHelp: "Vegan dishes lead, with the dish they replace under them. Vegan is the university's label: dishes whose ingredients name an animal product are marked.",
   categories: { soup: "Soup", main: "Main", side: "Sides", extra: "Extras" },
   allergens: { gluten: "Gluten", milk: "Milk", eggs: "Eggs", nuts: "Tree nuts", sesame: "Sesame", celery: "Celery", fish: "Fish", soy: "Soy", mustard: "Mustard", peanuts: "Peanuts" },
   now: "Now",
@@ -267,7 +281,6 @@ const en: Strings = {
   overHint: "Tomorrow's first meal is below.",
   noMenu: "No menu for this day",
   noService: "No service on this campus today",
-  veganNote: "Vegan is the university's label. Check the ingredients.",
   tonight: "SineBU today",
   days: "days",
   dayLeft: (n) => (n === 0 ? "Today" : n === 1 ? "Tomorrow" : `${n} days`),
@@ -289,7 +302,6 @@ const en: Strings = {
   langLabel: "Türkçe'ye geç",
   themeLabel: "Change theme",
   sections: "Sections",
-  variantLabel: "Menu type",
   loading: "Loading",
   offline: "No connection. It will try again when you are back online.",
   retry: "Try again",
