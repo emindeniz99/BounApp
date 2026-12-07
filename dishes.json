@@ -29,12 +29,14 @@
   "1924": "1732",
   "1936": "1945",
   "1940": "207",
+  "1949": "127",
   "217": "354",
   "225": "199",
   "227": "160",
   "237": "379",
   "249": "293",
   "315": "203",
+  "332": "31",
   "375": "397",
   "420": "222",
   "49": "1935",
@@ -109,7 +111,9 @@
   "legacy:ana-yemekler/etli-yaprak-sarma": "403",
   "legacy:ana-yemekler/etmi-manti": "158",
   "legacy:ana-yemekler/feslegen-soslu-kofte": "1621",
+  "legacy:ana-yemekler/firin-baget-ay-dilim-patates": "legacy:ana-yemekler/firin-baget-elma-dilim-patates",
   "legacy:ana-yemekler/firin-hindi": "121",
+  "legacy:ana-yemekler/firin-patates-oturtma": "legacy:ana-yemekler/patates-oturtma",
   "legacy:ana-yemekler/firin-tavuk-baget": "legacy:ana-yemekler/firin-baget",
   "legacy:ana-yemekler/firin-tavuk-elma-dilim-patates": "legacy:ana-yemekler/firin-tavuk-elma-dilim-patates-0",
   "legacy:ana-yemekler/hamburger": "988",
@@ -160,12 +164,14 @@
   "legacy:ana-yemekler/pilic-kavurma": "510",
   "legacy:ana-yemekler/pilic-kulbasti": "legacy:ana-yemekler/tavuk-kulbasti",
   "legacy:ana-yemekler/pilic-meksika": "legacy:ana-yemekler/meksika-usulu-tavuk",
+  "legacy:ana-yemekler/pilic-nugget-patates": "legacy:ana-yemekler/nugget-patates",
   "legacy:ana-yemekler/pilic-portekiz": "494",
   "legacy:ana-yemekler/pilic-roti": "500",
   "legacy:ana-yemekler/pilic-samanyolu-kebabi": "1325",
   "legacy:ana-yemekler/pilic-sis": "1037",
   "legacy:ana-yemekler/pilic-sis-domates-biber": "legacy:ana-yemekler/tavuk-sis-domates-biber",
   "legacy:ana-yemekler/pilic-sote": "legacy:ana-yemekler/tavuk-sote",
+  "legacy:ana-yemekler/pilic-sultan-kebabi": "legacy:ana-yemekler/tavuklu-sultan-kebabi",
   "legacy:ana-yemekler/pilic-topkapi-kapama": "legacy:ana-yemekler/pilic-topkapi",
   "legacy:ana-yemekler/pizza": "767",
   "legacy:ana-yemekler/rosto-kofte": "424",
@@ -173,6 +179,7 @@
   "legacy:ana-yemekler/sebzeli-tavuk-sote": "623",
   "legacy:ana-yemekler/sefin-ozel-doneri": "1768",
   "legacy:ana-yemekler/sefin-ozel-iskenderi": "1912",
+  "legacy:ana-yemekler/sinitselpure": "legacy:ana-yemekler/patates-pureli-schnitsel",
   "legacy:ana-yemekler/snitzel": "legacy:ana-yemekler/sinitsel",
   "legacy:ana-yemekler/soslu-hindi": "1601",
   "legacy:ana-yemekler/soslu-hindi-sote": "1913",
@@ -190,6 +197,7 @@
   "legacy:ana-yemekler/tavuk-izgara": "legacy:ana-yemekler/izgara-tavuk",
   "legacy:ana-yemekler/tavuk-kavurma": "510",
   "legacy:ana-yemekler/tavuk-kok-kanat": "legacy:ana-yemekler/kok-kanat",
+  "legacy:ana-yemekler/tavuk-sandal": "legacy:ana-yemekler/tavuklu-kabak-sandal",
   "legacy:ana-yemekler/tavuk-schnitzel": "legacy:ana-yemekler/tavuk-sinitzel",
   "legacy:ana-yemekler/tavuk-sis": "1037",
   "legacy:ana-yemekler/tavuk-stroganoff": "legacy:ana-yemekler/pilic-straganof",
@@ -267,9 +275,10 @@
   "legacy:corbalar/suzme-mercimek-corbasi": "36",
   "legacy:corbalar/tarhana-corba": "85",
   "legacy:corbalar/tavuk-suyu-corba": "70",
-  "legacy:corbalar/tel-sehriye-corba": "332",
+  "legacy:corbalar/tel-sehriye-corba": "31",
   "legacy:corbalar/tutmac-corba": "33",
   "legacy:corbalar/vitamin-corba": "142",
+  "legacy:corbalar/yagli-bugday-corba": "legacy:corbalar/bugday-corba",
   "legacy:corbalar/yayla-corba": "40",
   "legacy:corbalar/yesil-orman-corba": "35",
   "legacy:corbalar/yogurtlu-bugday-corba": "326",
@@ -369,6 +378,7 @@
   "legacy:secmeliler/roka-salatasi": "1256",
   "legacy:secmeliler/rus-salata": "1458",
   "legacy:secmeliler/rus-salatasi": "1458",
+  "legacy:secmeliler/sakizli-muhallebi": "755",
   "legacy:secmeliler/salat": "legacy:secmeliler/salata-2",
   "legacy:secmeliler/sari-burma": "538",
   "legacy:secmeliler/sezar-salata": "1896",
@@ -424,7 +434,7 @@
   "legacy:vejetaryenvegan/etsiz-turlu": "1947",
   "legacy:vejetaryenvegan/etsiz-turlu-0": "1947",
   "legacy:vejetaryenvegan/fellah-kofte": "199",
-  "legacy:vejetaryenvegan/firin-patates-oturma": "legacy:ana-yemekler/firin-patates-oturtma",
+  "legacy:vejetaryenvegan/firin-patates-oturma": "legacy:ana-yemekler/patates-oturtma",
   "legacy:vejetaryenvegan/harput-kofte": "305",
   "legacy:vejetaryenvegan/imam-bayildi": "legacy:vejetaryenvegan/imambayildi",
   "legacy:vejetaryenvegan/ispanak-graten": "321",
@@ -434,6 +444,7 @@
   "legacy:vejetaryenvegan/kabak-yemegi": "202",
   "legacy:vejetaryenvegan/kapuska": "1266",
   "legacy:vejetaryenvegan/karisik-dolma": "legacy:ana-yemekler/karisik-dolma",
+  "legacy:vejetaryenvegan/karisik-sebze-kizartma": "207",
   "legacy:vejetaryenvegan/karnabahar-graten": "295",
   "legacy:vejetaryenvegan/karnabahar-yemegi": "572",
   "legacy:vejetaryenvegan/karnibahar-yemegi": "572",
@@ -450,6 +461,7 @@
   "legacy:vejetaryenvegan/mucever": "222",
   "legacy:vejetaryenvegan/mucver": "222",
   "legacy:vejetaryenvegan/nohut-tava-0": "1172",
+  "legacy:vejetaryenvegan/nohut-turlu": "legacy:vejetaryenvegan/nohutlu-turlu",
   "legacy:vejetaryenvegan/nohut-yemegi": "243",
   "legacy:vejetaryenvegan/nohutlu-kabak": "990",
   "legacy:vejetaryenvegan/nohutlu-kabak-yemegi": "990",
@@ -467,7 +479,9 @@
   "legacy:vejetaryenvegan/sebze-musakka": "1147",
   "legacy:vejetaryenvegan/sebze-sote": "289",
   "legacy:vejetaryenvegan/sebze-turlu": "1947",
+  "legacy:vejetaryenvegan/sebze-yemegi-0": "1947",
   "legacy:vejetaryenvegan/sebzeli-patates-yemegi": "745",
+  "legacy:vejetaryenvegan/soslu-saksuka": "legacy:yardimci-yemekler/saksuka",
   "legacy:vejetaryenvegan/tava-patlican-yemegi": "728",
   "legacy:vejetaryenvegan/taze-fasulye": "203",
   "legacy:vejetaryenvegan/taze-fasulye-yemegi": "203",
@@ -581,6 +595,7 @@
   "legacy:yardimci-yemekler/sebzeli-kuskus": "649",
   "legacy:yardimci-yemekler/sebzeli-makarna": "211",
   "legacy:yardimci-yemekler/sebzeli-pirinc-pillavi": "legacy:yardimci-yemekler/sebzeli-pirinc-pilavi",
+  "legacy:yardimci-yemekler/sehriyeli-bulgur-pilavi": "legacy:yardimci-yemekler/tel-sehriyeli-bulgur-pilavi",
   "legacy:yardimci-yemekler/sehriyeli-pilav": "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi",
   "legacy:yardimci-yemekler/sogan-halkasi-0": "legacy:yardimci-yemekler/sogan-halkasi",
   "legacy:yardimci-yemekler/soslu-makarna": "48",
@@ -1838,7 +1853,7 @@
    "last_served": "2026-12-31",
    "name": "Kabak Tatlısı",
    "name_en": "Pumpkin Dessert",
-   "times_served": 28,
+   "times_served": 29,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kabak-tatlisi/127"
   },
   "1270": {
@@ -4076,7 +4091,7 @@
    "last_served": "2026-12-12",
    "name": "Sebzeli Türlü",
    "name_en": "Vegetable Stew",
-   "times_served": 88,
+   "times_served": 186,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-turlu/1947"
   },
   "1948": {
@@ -4089,17 +4104,6 @@
    "name_en": "Pumpkin Fritters",
    "times_served": 1,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/balkabagi-mucver/1948"
-  },
-  "1949": {
-   "category": "extra",
-   "display_name": "Balkabağı Tatlısı",
-   "first_served": "2026-12-21",
-   "ingredients": [],
-   "last_served": "2026-12-21",
-   "name": "Balkabağı Tatlısı",
-   "name_en": "Pumpkin Dessert",
-   "times_served": 1,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/balkabagi-tatlisi/1949"
   },
   "1950": {
    "category": "side",
@@ -4340,7 +4344,7 @@
    "last_served": "2026-12-27",
    "name": "Karışık Kızartma",
    "name_en": "Mixed Fried Vegetables",
-   "times_served": 104,
+   "times_served": 105,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karisik-kizartma/207"
   },
   "209": {
@@ -5239,7 +5243,7 @@
    "last_served": "2026-12-25",
    "name": "Şehriye Çorba",
    "name_en": "Vermicelli Soup",
-   "times_served": 163,
+   "times_served": 210,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sehriye-corba/31"
   },
   "313": {
@@ -5444,32 +5448,6 @@
    "name_en": "Baked Rice Pudding",
    "times_served": 44,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/firin-sutlac/330"
-  },
-  "332": {
-   "allergens": [
-    "gluten"
-   ],
-   "category": "soup",
-   "display_name": "Tel Şehriye Çorbası",
-   "first_served": "2019-04-26",
-   "ingredients": [
-    "Sıvıyağ",
-    "Tel Şehriye",
-    "Domates",
-    "Domates Salçası",
-    "Çarliston Biber",
-    "Un",
-    "Tuz",
-    "Karabiber",
-    "Limon suyu",
-    "Maydanoz"
-   ],
-   "kcal": 95,
-   "last_served": "2026-11-28",
-   "name": "Tel Şehriye Çorba",
-   "name_en": "Vermicelli Soup",
-   "times_served": 47,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tel-sehriye-corba/332"
   },
   "337": {
    "allergens": [
@@ -7943,13 +7921,13 @@
   },
   "755": {
    "category": "extra",
-   "display_name": "Damla Sakızlı Muhallebi",
-   "first_served": "2023-03-09",
+   "display_name": "Sakızlı Muhallebi",
+   "first_served": "2019-01-14",
    "ingredients": [],
    "last_served": "2026-11-02",
    "name": "Damla Sakızlı Muhallebi",
    "name_en": "Mastic Milk Pudding",
-   "times_served": 5,
+   "times_served": 13,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/damla-sakizli-muhallebi/755"
   },
   "761": {
@@ -9871,23 +9849,14 @@
    "name_en": "Baked Chicken Drumsticks",
    "times_served": 25
   },
-  "legacy:ana-yemekler/firin-baget-ay-dilim-patates": {
-   "category": "main",
-   "display_name": "Fırın Baget ve Ay Dilim Patates",
-   "first_served": "2025-11-01",
-   "last_served": "2025-11-01",
-   "name": "Fırın Baget + Ay Dilim Patates",
-   "name_en": "Baked Drumsticks with Potato Wedges",
-   "times_served": 1
-  },
   "legacy:ana-yemekler/firin-baget-elma-dilim-patates": {
    "category": "main",
    "display_name": "Fırın Baget ve Elma Dilim Patates",
    "first_served": "2022-11-21",
-   "last_served": "2023-04-10",
+   "last_served": "2025-11-01",
    "name": "Fırın Baget + Elma Dilim Patates",
    "name_en": "Baked Drumsticks with Potato Wedges",
-   "times_served": 5
+   "times_served": 6
   },
   "legacy:ana-yemekler/firin-baget-pure": {
    "category": "main",
@@ -9965,15 +9934,6 @@
    "name": "Fırın Patates Musakka",
    "name_en": "Baked Potato Moussaka",
    "times_served": 3
-  },
-  "legacy:ana-yemekler/firin-patates-oturtma": {
-   "category": "main",
-   "display_name": "Fırın Patates Oturtma",
-   "first_served": "2021-10-17",
-   "last_served": "2023-10-29",
-   "name": "Fırın Patates Oturtma",
-   "name_en": "Potato Bake",
-   "times_served": 5
   },
   "legacy:ana-yemekler/firin-special-0": {
    "category": "main",
@@ -11708,7 +11668,7 @@
    "last_served": "2026-07-04",
    "name": "Nugget + Patates",
    "name_en": "Chicken Nuggets with Potatoes",
-   "times_served": 9
+   "times_served": 10
   },
   "legacy:ana-yemekler/nugget-sogus": {
    "category": "main",
@@ -11744,16 +11704,16 @@
    "last_served": "2025-09-24",
    "name": "Patates Oturtma",
    "name_en": "Potato Bake",
-   "times_served": 14
+   "times_served": 19
   },
   "legacy:ana-yemekler/patates-pureli-schnitsel": {
    "category": "main",
    "display_name": "Patates Püreli Şinitzel",
    "first_served": "2023-01-17",
-   "last_served": "2023-11-05",
+   "last_served": "2025-11-30",
    "name": "Patates Püreli Schnitsel",
    "name_en": "Schnitzel with Mashed Potatoes",
-   "times_served": 6
+   "times_served": 8
   },
   "legacy:ana-yemekler/patatesli-tas-kebabi": {
    "category": "main",
@@ -11879,15 +11839,6 @@
    "name_en": "Chicken Köfte with Potatoes",
    "times_served": 1
   },
-  "legacy:ana-yemekler/pilic-nugget-patates": {
-   "category": "main",
-   "display_name": "Piliç Nugget ve Patates",
-   "first_served": "2024-02-10",
-   "last_served": "2024-02-10",
-   "name": "Piliç Nugget + Patates",
-   "name_en": "Chicken Nuggets with Potatoes",
-   "times_served": 1
-  },
   "legacy:ana-yemekler/pilic-pane": {
    "category": "main",
    "display_name": "Piliç Pane",
@@ -11930,15 +11881,6 @@
    "name": "Piliç Straganof",
    "name_en": "Chicken Stroganoff",
    "times_served": 9
-  },
-  "legacy:ana-yemekler/pilic-sultan-kebabi": {
-   "category": "main",
-   "display_name": "Piliç Sultan Kebabı",
-   "first_served": "2025-07-16",
-   "last_served": "2025-07-16",
-   "name": "Piliç Sultan Kebabı",
-   "name_en": "Sultan Chicken Kebab",
-   "times_served": 1
   },
   "legacy:ana-yemekler/pilic-tava": {
    "category": "main",
@@ -12607,15 +12549,6 @@
    "name_en": "Schnitzel with Potato Wedges",
    "times_served": 1
   },
-  "legacy:ana-yemekler/sinitselpure": {
-   "category": "main",
-   "display_name": "Şinitzel ve Püre",
-   "first_served": "2025-08-17",
-   "last_served": "2025-11-30",
-   "name": "Şinitsel+Püre",
-   "name_en": "Schnitzel with Mashed Potatoes",
-   "times_served": 2
-  },
   "legacy:ana-yemekler/sivas-kofte": {
    "allergens": [
     "gluten",
@@ -13003,15 +12936,6 @@
    "name_en": "Chicken Sac Kavurma (wok-fried)",
    "times_served": 1
   },
-  "legacy:ana-yemekler/tavuk-sandal": {
-   "category": "main",
-   "display_name": "Tavuk Sandal",
-   "first_served": "2024-11-15",
-   "last_served": "2024-12-13",
-   "name": "Tavuk Sandal",
-   "name_en": "Chicken Courgette Boats",
-   "times_served": 2
-  },
   "legacy:ana-yemekler/tavuk-sarma": {
    "allergens": [],
    "category": "main",
@@ -13157,11 +13081,11 @@
   "legacy:ana-yemekler/tavuklu-kabak-sandal": {
    "category": "main",
    "display_name": "Tavuklu Kabak Sandal",
-   "first_served": "2026-07-10",
+   "first_served": "2024-11-15",
    "last_served": "2026-09-09",
    "name": "Tavuklu Kabak Sandal",
    "name_en": "Chicken Courgette Boats",
-   "times_served": 2
+   "times_served": 4
   },
   "legacy:ana-yemekler/tavuklu-mantar-sote": {
    "allergens": [],
@@ -13207,11 +13131,11 @@
   "legacy:ana-yemekler/tavuklu-sultan-kebabi": {
    "category": "main",
    "display_name": "Tavuklu Sultan Kebabı",
-   "first_served": "2026-09-15",
+   "first_served": "2025-07-16",
    "last_served": "2026-09-15",
    "name": "Tavuklu Sultan Kebabı",
    "name_en": "Sultan Chicken Kebab",
-   "times_served": 1
+   "times_served": 2
   },
   "legacy:ana-yemekler/tepsi-kebabi": {
    "allergens": [],
@@ -13482,10 +13406,10 @@
     "Pulbiber"
    ],
    "kcal": 250,
-   "last_served": "2025-01-16",
+   "last_served": "2025-03-23",
    "name": "Buğday Çorba",
    "name_en": "Wheat Soup",
-   "times_served": 27
+   "times_served": 29
   },
   "legacy:corbalar/cerkez-corba": {
    "category": "soup",
@@ -14053,29 +13977,6 @@
    "name": "Toyga Çorba",
    "name_en": "Toyga Soup (yogurt and wheat)",
    "times_served": 105
-  },
-  "legacy:corbalar/yagli-bugday-corba": {
-   "allergens": [
-    "gluten"
-   ],
-   "category": "soup",
-   "display_name": "Yağlı Buğday Çorbası",
-   "first_served": "2020-03-18",
-   "ingredients": [
-    "Buğday",
-    "Salça",
-    "Nohut",
-    "Sıvıyağ",
-    "Un",
-    "Tuz",
-    "Karabiber",
-    "Pulbiber"
-   ],
-   "kcal": 220,
-   "last_served": "2025-03-23",
-   "name": "Yağlı Buğday Çorba",
-   "name_en": "Wheat Soup",
-   "times_served": 2
   },
   "legacy:corbalar/yarma-corba": {
    "category": "soup",
@@ -15378,15 +15279,6 @@
    "name_en": "Plain Sparkling Water",
    "times_served": 23
   },
-  "legacy:secmeliler/sakizli-muhallebi": {
-   "category": "extra",
-   "display_name": "Sakızlı Muhallebi",
-   "first_served": "2019-01-14",
-   "last_served": "2026-06-14",
-   "name": "Sakızlı Muhallebi",
-   "name_en": "Mastic Milk Pudding",
-   "times_served": 8
-  },
   "legacy:secmeliler/salata-2": {
    "allergens": [],
    "category": "extra",
@@ -16357,15 +16249,6 @@
    "name_en": "Stuffed Courgettes",
    "times_served": 2
   },
-  "legacy:vejetaryenvegan/karisik-sebze-kizartma": {
-   "category": "main",
-   "display_name": "Karışık Sebze Kızartması",
-   "first_served": "2022-04-12",
-   "last_served": "2022-04-12",
-   "name": "Karışık Sebze Kızartma",
-   "name_en": "Mixed Fried Vegetables",
-   "times_served": 1
-  },
   "legacy:vejetaryenvegan/karisik-sebze-sote": {
    "category": "main",
    "display_name": "Karışık Sebze Sote",
@@ -16540,15 +16423,6 @@
    "name_en": "Mantı-Style Pasta",
    "times_served": 3
   },
-  "legacy:vejetaryenvegan/nohut-turlu": {
-   "category": "main",
-   "display_name": "Nohut Türlüsü",
-   "first_served": "2025-10-12",
-   "last_served": "2025-10-12",
-   "name": "Nohut Türlü",
-   "name_en": "Vegetable Stew with Chickpeas",
-   "times_served": 1
-  },
   "legacy:vejetaryenvegan/nohutlu-akdeniz-salata": {
    "category": "main",
    "display_name": "Nohutlu Akdeniz Salatası",
@@ -16643,10 +16517,10 @@
    "category": "main",
    "display_name": "Nohutlu Türlü",
    "first_served": "2023-02-05",
-   "last_served": "2025-06-26",
+   "last_served": "2025-10-12",
    "name": "Nohutlu Türlü",
    "name_en": "Vegetable Stew with Chickpeas",
-   "times_served": 3
+   "times_served": 4
   },
   "legacy:vejetaryenvegan/paneli-karnabahar": {
    "category": "main",
@@ -16840,32 +16714,6 @@
    "name_en": "Vegetable Patties",
    "times_served": 3
   },
-  "legacy:vejetaryenvegan/sebze-yemegi-0": {
-   "allergens": [],
-   "category": "main",
-   "display_name": "Sebze Yemeği",
-   "first_served": "2019-09-09",
-   "ingredients": [
-    "Kuru Soğan 5 gr",
-    "Domates 10 gr",
-    "Patates 30 gr",
-    "Salça 5 gr",
-    "Tuz 1 gr",
-    "Patlıcan 20 gr",
-    "Kabak 20 gr",
-    "Çarliston Biber 5 gr",
-    "Havuç 20 gr",
-    "Pulbiber 1 gr",
-    "Karabiber 1 gr",
-    "Sıvıyağ 10 gr",
-    "Bezelye 20 gr"
-   ],
-   "kcal": 108,
-   "last_served": "2024-05-27",
-   "name": "Sebze Yemeği",
-   "name_en": "Vegetable Stew",
-   "times_served": 98
-  },
   "legacy:vejetaryenvegan/sebzeli-kagit-kebabi": {
    "category": "main",
    "display_name": "Sebzeli Kağıt Kebabı",
@@ -16970,15 +16818,6 @@
    "name": "Sıcak Barbunya",
    "name_en": "Warm Borlotti Beans",
    "times_served": 42
-  },
-  "legacy:vejetaryenvegan/soslu-saksuka": {
-   "category": "main",
-   "display_name": "Soslu Şakşuka",
-   "first_served": "2022-05-19",
-   "last_served": "2022-05-19",
-   "name": "Soslu Şakşuka",
-   "name_en": "Şakşuka (fried vegetables in tomato)",
-   "times_served": 1
   },
   "legacy:vejetaryenvegan/soya-kiymali-manti": {
    "category": "main",
@@ -17472,7 +17311,7 @@
    "first_served": "2022-05-26",
    "last_served": "2024-03-18",
    "name": "Erişte Makarna",
-   "name_en": "Noodles",
+   "name_en": "Noodle-Cut Pasta",
    "times_served": 12
   },
   "legacy:yardimci-yemekler/eristeli-bulgur-pilavi": {
@@ -18144,7 +17983,7 @@
    "last_served": "2026-09-30",
    "name": "Şakşuka",
    "name_en": "Şakşuka (fried vegetables in tomato)",
-   "times_served": 114
+   "times_served": 115
   },
   "legacy:yardimci-yemekler/sebzeli-bahar-pilavi": {
    "category": "side",
@@ -18180,15 +18019,6 @@
    "name": "Sebzeli Spagetti",
    "name_en": "Spaghetti with Vegetables",
    "times_served": 1
-  },
-  "legacy:yardimci-yemekler/sehriyeli-bulgur-pilavi": {
-   "category": "side",
-   "display_name": "Şehriyeli Bulgur Pilavı",
-   "first_served": "2025-03-02",
-   "last_served": "2025-09-18",
-   "name": "Şehriyeli Bulgur Pilavı",
-   "name_en": "Bulgur Pilaf with Vermicelli",
-   "times_served": 2
   },
   "legacy:yardimci-yemekler/sehriyeli-pirinc-pilavi": {
    "allergens": [
@@ -18276,12 +18106,12 @@
   },
   "legacy:yardimci-yemekler/tel-sehriyeli-bulgur-pilavi": {
    "category": "side",
-   "display_name": "Tel Şehriyeli Bulgur Pilavı",
+   "display_name": "Şehriyeli Bulgur Pilavı",
    "first_served": "2023-03-22",
-   "last_served": "2024-07-31",
+   "last_served": "2025-09-18",
    "name": "Tel Şehriyeli Bulgur Pilavı",
    "name_en": "Bulgur Pilaf with Vermicelli",
-   "times_served": 3
+   "times_served": 5
   },
   "legacy:yardimci-yemekler/tepsi-boregi": {
    "allergens": [
@@ -18609,6 +18439,7 @@
   "ayran aşı çorba": "ayranaşı çorba",
   "ayva tatlısı": "ayva tatlı",
   "bahçevan kebabı": "bahçıvan kebabı",
+  "balkabağı tatlısı": "kabak tatlı",
   "ballı balım": "ballı balım tatlısı",
   "beef stroganoff": "böfstrogonof",
   "beefstrogonof": "böfstrogonof",
@@ -18620,6 +18451,7 @@
   "cheescake": "cheesecake",
   "cheesecake frambuazlı": "frambuazlı cheesecake",
   "cihili con carne": "chili con carne",
+  "damla sakızlı muhallebi": "sakızlı muhallebi",
   "dana stroganof": "böfstrogonof",
   "dere otlu poğaça": "dereotlu poğaça",
   "dondurm": "dondurma",
@@ -18640,8 +18472,10 @@
   "etsiz nohut yemeği": "etsiz nohut",
   "ezme salata": "acılı ezme",
   "fanta": "portakallı gazoz",
+  "fırın baget ay dilim patates": "fırın baget elma dilim patates",
   "fırın but tavuk elma dilim patates": "fırın tavuk but elma dilim patates",
-  "fırın patates oturma": "fırın patates oturtma",
+  "fırın patates oturma": "patates oturtma",
+  "fırın patates oturtma": "patates oturtma",
   "fırın tavuk baget": "fırın baget",
   "fırında patates köfte": "fırın köfte patates",
   "gökkuşağı pirinç pilav": "gökkuşağı pilav",
@@ -18653,6 +18487,7 @@
   "kalbura bastı": "kalburabastı",
   "kanat ızgara": "tavuk kanat",
   "karnıbahar yemeği": "karnabahar yemeği",
+  "karışık sebze kızartma": "karışık kızartma",
   "kaşar peyniri": "kaşar peynir",
   "kemalpaşa tatlı": "kemalpaşa",
   "kendime çorba": "gendime çorba",
@@ -18677,6 +18512,7 @@
   "mısırlı mor lahana salata": "mısırlı mor salata",
   "napoliten makarna": "napoliten soslu makarna",
   "nektari": "nektarin",
+  "nohut türlü": "nohutlu türlü",
   "nohut yemeği": "etsiz nohut",
   "nohutlu kabak yemeği": "nohutlu kabak",
   "nohutlu pilav": "nohutlu pirinç pilav",
@@ -18687,6 +18523,7 @@
   "piliç kavurma": "tavuk kavurma",
   "piliç külbastı": "tavuk külbastı",
   "piliç meksika": "meksika usulü tavuk",
+  "piliç nugget patates": "nugget patates",
   "piliç sote": "tavuk sote",
   "piliç straganof": "tavuk stroganoff",
   "piliç topkapı kapama": "piliç topkapı",
@@ -18697,10 +18534,12 @@
   "sade pirinç pilav": "pirinç pilav",
   "salat": "salata",
   "sebze türlü": "etsiz türlü",
+  "sebze yemeği": "etsiz türlü",
   "sebzeli bulgur": "sebzeli bulgur pilav",
   "sebzeli piliç sote": "sebzeli tavuk sote",
   "sebzeli pirinç pillavı": "sebzeli pirinç pilav",
   "sebzeli türlü": "etsiz türlü",
+  "soslu şakşuka": "şakşuka",
   "soya soslu piliç": "soya soslu tavuk",
   "soğuk ayranaşı çorba": "soğuk çorba",
   "soğuk çay": "ıce tea",
@@ -18715,14 +18554,18 @@
   "tavuk schnitzel": "tavuk şinitzel",
   "tavuk ızgara": "ızgara tavuk",
   "tavuklu böfstraganof": "tavuk stroganoff",
+  "tavuklu kabak sandal": "tavuk sandal",
+  "tavuklu sultan kebabı": "piliç sultan kebabı",
   "taze fasulye": "etsiz taze fasulye",
   "taze fasulye yemeği": "etsiz taze fasulye",
+  "tel şehriye çorba": "şehriye çorba",
   "tel şehriyeli pilav": "şehriyeli pirinç pilav",
   "tramisu": "tiramisu",
   "triliçe": "trileçe",
   "tulumba": "tulumba tatlısı",
   "vegan burger": "vegan hamburger",
   "vejetaryen mantı": "vejeteryan mantı",
+  "yağlı buğday çorba": "buğday çorba",
   "yeşil mercimek": "yeşil mercimek yemeği",
   "yoğut": "yoğurt",
   "z kereviz": "zeytinyağlı kereviz",
@@ -18746,7 +18589,9 @@
   "çıtır piliç": "çıtır tavuk",
   "ıce": "ıce tea",
   "şefim çorba": "şefin çorba",
+  "şehriyeli bulgur pilav": "tel şehriyeli bulgur pilav",
   "şehriyeli pilav": "şehriyeli pirinç pilav",
+  "şinitsel püre": "patates püreli schnitsel",
   "şnitzel": "şinitsel"
  },
  "new_names": []
