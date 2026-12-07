@@ -116,3 +116,98 @@ def test_a_bot_that_is_not_a_channel_admin_fails_loudly(monkeypatch):
     monkeypatch.setattr(telegram, "call", lambda token, method, params: replies[method])
     with pytest.raises(RuntimeError, match="cannot post"):
         telegram.check("t", "@BounApp")
+
+
+# announcements.json of a day when the job had already run before: one
+# announcement first seen today, one yesterday, and a backlog entry.
+ANNOUNCEMENTS = {
+    "source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements",
+    "announcements": [
+        {
+            "id": "9002",
+            "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/hisar-kampus-yemekhanesi/9002",
+            "title": "Hisar Kampüs Yemekhanesi",
+            "date": "2026-12-07",
+            "body": "8 Aralık Salı günü Hisar Kampüs Yemekhanesi kullanıma kapalı olacaktır.",
+            "first_seen": "2026-12-07",
+        },
+        {
+            "id": "9001",
+            "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/menu-anketi/9001",
+            "title": "Menü Anketi",
+            "date": "2026-12-06",
+            "body": "",
+            "first_seen": "2026-12-07",
+        },
+        {
+            "id": "9000",
+            "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/yemek-tadim-etkinligi/9000",
+            "title": "Yemek Tadım Etkinliği",
+            "date": "2026-12-05",
+            "body": "Tadım etkinliği.",
+            "first_seen": "2026-12-06",
+        },
+        {
+            "id": "8981",
+            "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/guney-kampus-kiosk-bufe-paket-yemek-hizmeti/8981",
+            "title": "Güney Kampüs Kiosk Büfe Paket Yemek Hizmeti",
+            "date": "2026-11-13",
+            "body": "Paket yemek hizmetine başlamıştır.",
+            "first_seen": "2026-12-07",
+        },
+    ],
+}
+
+
+def test_only_announcements_first_seen_today_are_posted_oldest_first():
+    # Yesterday's run posted 9000. 8981 is from the job's first run, which saw
+    # the site's backlog: the channel must not get dozens of old notices.
+    posted = telegram.announcements_to_post(ANNOUNCEMENTS, "2026-12-07")
+    assert [a["id"] for a in posted] == ["9001", "9002"]
+    assert telegram.announcements_to_post(ANNOUNCEMENTS, "2026-12-08") == []
+    assert telegram.announcements_to_post(None, "2026-12-07") == []
+
+
+def test_an_announcement_post_has_its_title_text_and_link():
+    a = ANNOUNCEMENTS["announcements"][0]
+    assert telegram.announcement_text(a) == (
+        "DUYURU\n"
+        "Hisar Kampüs Yemekhanesi\n"
+        "\n"
+        "8 Aralık Salı günü Hisar Kampüs Yemekhanesi kullanıma kapalı olacaktır.\n"
+        "\n"
+        "https://yemekhane.bogazici.edu.tr/tr/announcements/hisar-kampus-yemekhanesi/9002"
+    )
+    # A picture-only announcement has no text: the title and the link.
+    assert telegram.announcement_text(ANNOUNCEMENTS["announcements"][1]) == (
+        "DUYURU\nMenü Anketi\n\nhttps://yemekhane.bogazici.edu.tr/tr/announcements/menu-anketi/9001"
+    )
+
+
+def test_announcements_mode_sends_one_message_each_and_no_menu(tmp_path, monkeypatch):
+    (tmp_path / "days/2026").mkdir(parents=True)
+    (tmp_path / "days/2026/2026-12-07.json").write_text(json.dumps(DAY), encoding="utf-8")
+    (tmp_path / "announcements.json").write_text(json.dumps(ANNOUNCEMENTS), encoding="utf-8")
+    sent = []
+
+    def fake(token, method, params):
+        if method == "sendMessage":
+            sent.append(params["text"])
+        return {"id": 1, "username": "bot"} if method == "getMe" else {"status": "administrator"}
+
+    monkeypatch.setattr(telegram, "call", fake)
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    args = ["--data", str(tmp_path), "--date", "2026-12-07", "--announcements"]
+    assert telegram.main(args) == 0
+    assert sent == []  # without --post nothing is sent
+    assert telegram.main([*args, "--post"]) == 0
+    assert [t.split("\n")[1] for t in sent] == ["Menü Anketi", "Hisar Kampüs Yemekhanesi"]
+    assert not any("ÖĞLE" in t or "AKŞAM" in t for t in sent)
+
+
+def test_announcements_mode_without_the_file_sends_nothing(tmp_path, monkeypatch):
+    # The data branch has no announcements.json until the job first writes one.
+    replies = {"getMe": {"id": 1, "username": "bot"}, "getChatMember": {"status": "administrator"}}
+    monkeypatch.setattr(telegram, "call", lambda token, method, params: replies[method])  # KeyError on sendMessage
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    assert telegram.main(["--data", str(tmp_path), "--date", "2026-12-07", "--announcements", "--post"]) == 0
