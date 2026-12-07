@@ -38,7 +38,7 @@ export function Today() {
           <MealList
             date={shown.date}
             meal={shown.meal}
-            heading={`${shown.date === now.date ? t.now : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${t.meals[shown.meal]}`}
+            heading={`${shown.date === now.date ? (state.state === "open" ? t.now : t.next) : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${t.meals[shown.meal]}`}
             link
           />
         </Load>
