@@ -7,7 +7,7 @@ import type { Plugin } from "vite"
 import { defineConfig } from "vitest/config"
 import { TAB_PATHS } from "./src/routes.ts"
 
-// GitHub Pages has no rewrite rules: a shared link to /beta/menu/ must find a
+// GitHub Pages has no rewrite rules: a shared link to /menu/ must find a
 // file. Each tab gets its own copy of index.html; a day goes in the query.
 function tabPages(): Plugin {
   return {
@@ -24,10 +24,21 @@ function tabPages(): Plugin {
   }
 }
 
+// The app's worker is served as /OneSignalSDKWorker.js: OneSignal's app is
+// set up as a "Typical Site", so the SDK registers that path whatever
+// OneSignal.init says (lib/onesignal.ts), and the app registers the same.
+// It was also the classic page's worker (SDK v15), as were the other three:
+// each serves the app's worker too, so a browser that still has one installs
+// the app's worker at its next update check instead of keeping the old one.
+// The page never registered pr-sw.js or pwabuilder-sw.js in this
+// repository's history (only OneSignal's), but both files were published.
+const WORKER = "OneSignalSDKWorker.js"
+const OLD_WORKERS = ["OneSignalSDKUpdaterWorker.js", "pr-sw.js", "pwabuilder-sw.js"]
+
 // The service worker (src/sw.js) precaches the app: every file the build
 // makes or copies from public/, except the tab copies of index.html (the
-// worker serves index.html for every page) and itself. Its version is a hash
-// of those files, so any change installs a new worker.
+// worker serves index.html for every page), /beta/ and the worker itself.
+// Its version is a hash of those files, so any change installs a new worker.
 function serviceWorker(): Plugin {
   let root = ""
   let publicDir = ""
@@ -42,7 +53,7 @@ function serviceWorker(): Plugin {
     generateBundle(_, bundle) {
       const files = new Map<string, string | Uint8Array>()
       for (const [name, out] of Object.entries(bundle)) {
-        if (name.endsWith(".map") || (name.endsWith(".html") && name !== "index.html")) continue
+        if (name.endsWith(".map") || name.startsWith("beta/") || (name.endsWith(".html") && name !== "index.html")) continue
         files.set(name, out.type === "chunk" ? out.code : out.source)
       }
       for (const name of readdirSync(publicDir, { recursive: true, encoding: "utf8" })) {
@@ -52,19 +63,54 @@ function serviceWorker(): Plugin {
       const names = [...files.keys()].sort()
       const hash = createHash("sha256")
       for (const name of names) hash.update(name).update(files.get(name)!)
-      const build = { version: hash.digest("hex").slice(0, 12), files: names }
+      const build = { version: hash.digest("hex").slice(0, 12), files: names, pages: TAB_PATHS }
       const source = readFileSync(join(root, "src/sw.js"), "utf8")
       const marker = "const BUILD = __BUILD__"
       if (!source.includes(marker)) throw new Error(`src/sw.js has no "${marker}" to fill in`)
       const filled = source.replace(marker, `const BUILD = ${JSON.stringify(build)}`)
-      this.emitFile({ type: "asset", fileName: "sw.js", source: filled })
+      for (const fileName of [WORKER, ...OLD_WORKERS]) this.emitFile({ type: "asset", fileName, source: filled })
+    },
+  }
+}
+
+// The app was at /beta/ before it moved to the root, and people and installed
+// apps still open /beta/ URLs. Each tab's page there sends the browser to the
+// same page and query at the root, and /beta/sw.js (src/beta-sw.js) retires
+// the beta's service worker.
+function betaRedirects(): Plugin {
+  let root = ""
+  return {
+    name: "boun-app-beta-redirects",
+    apply: "build",
+    enforce: "post",
+    configResolved(config) {
+      root = config.root
+    },
+    generateBundle() {
+      for (const path of TAB_PATHS) {
+        const target = path ? `/${path}/` : "/"
+        const html = [
+          "<!doctype html>",
+          '<html lang="tr">',
+          '<meta charset="utf-8" />',
+          "<title>boun.app</title>",
+          `<link rel="canonical" href="https://boun.app${target}" />`,
+          // "/beta/menu/" less its first five characters is "/menu/"
+          `<script>location.replace(location.pathname.slice(5) + location.search + location.hash)</script>`,
+          `<meta http-equiv="refresh" content="0; url=${target}" />`,
+          `<p><a href="${target}">boun.app${target}</a></p>`,
+          "",
+        ].join("\n")
+        this.emitFile({ type: "asset", fileName: path ? `beta/${path}/index.html` : "beta/index.html", source: html })
+      }
+      this.emitFile({ type: "asset", fileName: "beta/sw.js", source: readFileSync(join(root, "src/beta-sw.js"), "utf8") })
     },
   }
 }
 
 export default defineConfig({
-  base: "/beta/",
-  plugins: [pandacss(), react(), tabPages(), serviceWorker()],
+  base: "/",
+  plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaRedirects()],
   server: {
     // the live data, so `pnpm dev` shows today's menu
     proxy: { "/api": { target: "https://boun.app", changeOrigin: true } },

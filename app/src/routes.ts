@@ -1,4 +1,4 @@
-// The four tabs and their paths under /beta/. vite.config.ts writes an
+// The four tabs and their paths under boun.app/. vite.config.ts writes an
 // index.html into each folder, so the paths must stay real folders.
 export const TABS = [
   { key: "today", path: "" },

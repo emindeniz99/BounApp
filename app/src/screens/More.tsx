@@ -1,9 +1,10 @@
 // Daha: favorite dishes and when each comes back, the settings in full,
-// adding the app to the home screen, whether the data is fresh, boun.app's
-// other pages, and who makes it (the classic page's contact and thanks).
+// notifications, adding the app to the home screen, whether the data is
+// fresh, boun.app's other pages, and who makes it (the classic page's contact
+// and thanks).
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
+import { Bell, BellOff, ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
 import { use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -12,6 +13,7 @@ import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from ".
 import { favoriteDishes } from "../lib/favorites"
 import { CAMPUSES, hhmm } from "../lib/hours"
 import { install, platform, standalone, useCanInstall } from "../lib/install"
+import { togglePush, usePushState } from "../lib/onesignal"
 import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
@@ -62,7 +64,6 @@ export function More() {
         <h2 className={h2}>{t.linksTitle}</h2>
         <Links
           items={[
-            { href: "/", title: t.links.classic, detail: "boun.app" },
             { href: "/2019/", title: t.links.page2019, detail: "boun.app/2019" },
             { href: "/api/", title: t.links.api, detail: `boun.app/api · ${t.links.apiDetail}` },
             { href: "https://t.me/BounApp", title: t.links.telegram, detail: "t.me/BounApp" },
@@ -215,7 +216,56 @@ function Settings() {
           onChange={(v) => setPrefs({ theme: v === "system" ? null : (v as "light" | "dark") })}
         />
       </div>
+      <Notifications />
     </section>
+  )
+}
+
+/** OneSignal push, as the classic page's subscribe link offered it. Only on boun.app. */
+function Notifications() {
+  const t = useStrings()
+  const state = usePushState()
+  const [busy, setBusy] = useState(false)
+  if (!state) return null
+  // iOS has web push only for a site added to the home screen
+  const ios = state === "unsupported" && platform(navigator.userAgent, navigator.maxTouchPoints) === "ios" && !standalone()
+  const action = state === "off" ? t.push.turnOn : state === "on" ? t.push.turnOff : null
+  const toggle = () => {
+    setBusy(true)
+    togglePush()
+      .catch((err: unknown) => console.warn("notifications not changed:", err))
+      .finally(() => setBusy(false))
+  }
+
+  return (
+    <div className={`${card} ${css({ display: "flex", alignItems: "center", gap: "3", minHeight: "54px", px: "4", py: "2" })}`}>
+      <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent" })}>
+        {state === "on" ? <Bell size={18} aria-hidden /> : <BellOff size={18} aria-hidden />}
+      </span>
+      <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
+        <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{t.push.title}</span>
+        <span className={css({ textStyle: "label-sm", color: "muted" })}>{ios ? t.push.ios : t.push[state]}</span>
+      </span>
+      {action && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={toggle}
+          className={css({
+            flexShrink: "0",
+            minHeight: "44px",
+            px: "4",
+            rounded: "full",
+            textStyle: "label-md",
+            fontWeight: "700",
+            ...(state === "off" ? { bg: "accent", color: "on-accent" } : { bg: "surface-2", color: "fg" }),
+            _disabled: { cursor: "progress" },
+          })}
+        >
+          {action}
+        </button>
+      )}
+    </div>
   )
 }
 

@@ -32,7 +32,7 @@ export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t
     meals.push({ heading: t.meals[meal], rows, ...(alternatives.length ? { note: `${t.variants.vegan}: ${alternatives.join(", ")}` } : {}) })
   }
   if (!meals.length) return null
-  return { lang, title, tagline: t.storyTagline, meals, link: `boun.app/beta/menu/?date=${date}` }
+  return { lang, title, tagline: t.storyTagline, meals, link: `boun.app/menu/?date=${date}` }
 }
 
 /** The parts of a 2D canvas context the drawing uses. */

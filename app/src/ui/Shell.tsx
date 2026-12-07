@@ -39,10 +39,7 @@ export function Shell() {
       <header className={column}>
         <div className={css({ display: "flex", alignItems: "center", gap: "1", pt: "4", pb: "3" })}>
           <div className={css({ flex: "1", minWidth: "0" })}>
-            <p className={css({ textStyle: "wordmark", display: "flex", alignItems: "center", gap: "1.5" })}>
-              boun.app
-              <span className={css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5" })}>beta</span>
-            </p>
+            <p className={css({ textStyle: "wordmark" })}>boun.app</p>
             <p className={css({ textStyle: "label-sm", color: "muted" })}>{longDate(now.date, prefs.lang)}</p>
           </div>
 
