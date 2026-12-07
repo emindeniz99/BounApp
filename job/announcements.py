@@ -46,8 +46,8 @@ MONTHS = {
 }
 # Price changes are announced as "Öğrenci Yemek Ücretlerinin Güncellenmesi" and
 # "Personel ve Misafir Yemek Ücretlerinin Güncellenmesi (Hakkında)". The prices
-# are in the text (a sentence, or a table by salary band), so the job links the
-# announcement rather than reading numbers out of prose.
+# are in the text (lines per meal, or a table by salary band); job/prices.py
+# reads them from the announcement's page into prices.json.
 PRICE_UPDATE = re.compile(r"ücret\w* güncel")
 AUDIENCES = {"student": "öğrenci", "staff": "personel"}
 BLOCKS = {"p", "br", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "table", "ul", "ol"}
