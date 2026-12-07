@@ -1,9 +1,10 @@
 // Representative dish photos: the university publishes none, so the app
 // carries free-licensed photos from Wikimedia Commons and Flickr in public/photos/,
 // listed in photos.json by the dish's name key (lib/favorites.ts), so a dish
-// keeps its photo across the cafeteria's renumbering. A photo shows what the
-// dish looks like, never the cafeteria's own plate.
-import { nameKey } from "./favorites"
+// keeps its photo across the cafeteria's renumbering, and found by dish
+// group (dishKey), so one entry serves every spelling of the dish. A photo
+// shows what the dish looks like, never the cafeteria's own plate.
+import { dishKey, nameKey } from "./favorites"
 
 export type Photo = {
   /** The file beside photos.json. */
@@ -48,8 +49,17 @@ export function photos(): Promise<Photos> {
   return cache
 }
 
-/** The photo for a dish name, whatever its spelling or case. */
-export const photoOf = (p: Photos, name: string): Photo | undefined => p.photos[nameKey(name)]
+/**
+ * The photo for a dish name, whatever its spelling or case: the entry under
+ * this spelling, else one under any spelling of the same dish. A group can
+ * hold two photos ("Kuru Fasülye Yemeği" has its own), so the spelling wins.
+ */
+export function photoOf(p: Photos, name: string): Photo | undefined {
+  const exact = p.photos[nameKey(name)]
+  if (exact) return exact
+  const key = dishKey(name)
+  return Object.entries(p.photos).find(([k]) => dishKey(k) === key)?.[1]
+}
 
 /** The photo's URL, from the file name the list gives. */
 export const photoUrl = (photo: Photo) => PHOTO_DIR + photo.file

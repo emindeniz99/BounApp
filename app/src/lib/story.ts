@@ -4,7 +4,7 @@
 // context (tests pass a fake one), storyPng and shareImage do the browser part.
 import { colors, fontFamily } from "../design/tokens"
 import type { Strings } from "../i18n"
-import { type Catalog, type Day, dishName, entryOf } from "./api"
+import { type Catalog, type Day, dayDishName } from "./api"
 import type { Meal } from "./hours"
 import { linesOf, mealView } from "./meal"
 
@@ -21,7 +21,7 @@ const SHARED: readonly Meal[] = ["lunch", "dinner"]
  * a note ("Vegan: ..."). With `vegan` the vegan dishes lead, as in the app.
  * Null when the day has neither meal. */
 export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t: Strings, title: string, vegan = false): Story | null {
-  const name = (id: string) => dishName({ name: d.dishes[id]?.name ?? id, name_en: entryOf(cat, id)?.name_en }, lang)
+  const name = (id: string) => dayDishName(d, cat, id, lang)
   const meals: StoryMeal[] = []
   for (const meal of SHARED) {
     const view = mealView(d, meal)

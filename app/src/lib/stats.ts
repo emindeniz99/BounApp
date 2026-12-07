@@ -4,7 +4,7 @@
 // 2026-10, so mixing it in would rank olives and cheese above every dish of
 // the seven years before; a breakfast dish still has its dates, with a note.
 import type { All } from "./api"
-import { dishKey } from "./favorites"
+import { dishKey, spellingKey } from "./favorites"
 
 const FOLD: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }
 
@@ -25,18 +25,21 @@ function rankIn(name: string, q: string): number | null {
 }
 
 /**
- * Dish ids whose Turkish or English name contains the query: matches at a word's start first, then the most served.
- * The catalog lists a dish under one of its spellings (job/dishes.py merges the others), so the query
- * is also matched by dishKey: "zy.taze" finds "Zy. Taze Fasulye" and "iç pilavı" finds "İç Pilav".
+ * Dish ids whose menu, display or English name contains the query: matches at a word's start first, then the
+ * most served. The catalog lists a dish under one of its spellings (job/dishes.py merges the others), so the
+ * query is also matched by spellingKey ("zy.taze" finds "Zy. Taze Fasulye", "iç pilavı" finds "İç Pilav")
+ * and by dishKey, so a whole name of another spelling in the dish's group finds it ("Zy. Mantar Yemeği").
  */
 export function search(all: All, query: string, limit = 30): string[] {
   const q = fold(query)
   if (!q) return []
+  const qs = fold(spellingKey(query))
   const qd = fold(dishKey(query))
   const hits: { id: string; rank: number; times: number }[] = []
   for (const [id, dish] of Object.entries(all.dishes)) {
-    const named = [dish.name, dish.name_en].flatMap((n) => (n ? [rankIn(fold(n), q)] : []))
-    const ranks = [...named, qd ? rankIn(fold(dishKey(dish.name)), qd) : null].filter((r) => r !== null)
+    const named = [dish.name, dish.display_name, dish.name_en].flatMap((n) => (n ? [rankIn(fold(n), q)] : []))
+    const keyed = qs ? [rankIn(fold(spellingKey(dish.name)), qs), rankIn(fold(dishKey(dish.name)), qd)] : []
+    const ranks = [...named, ...keyed].filter((r) => r !== null)
     if (ranks.length === 0) continue
     hits.push({ id, rank: Math.min(...ranks), times: dish.times_served ?? 0 })
   }

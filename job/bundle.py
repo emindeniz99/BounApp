@@ -6,7 +6,9 @@ the file exists only in the published site: it repeats the data branch's
 files, and committing it there would store each run's copy in git again.
 
 Day files keep the id each dish had that day; all.json gives every dish its
-current id (dishes.json "aliases"), so counting one id counts all its days.
+current id (dishes.json "aliases"), so counting one id counts all its days,
+and carries dishes.json "keys", so the app can join spellings of a dish with
+either file.
 Standard library only: the deploy job installs nothing.
 """
 
@@ -15,7 +17,7 @@ import sys
 from pathlib import Path
 
 # What a search or a statistic needs of a dish; ingredients and links stay in dishes.json.
-DISH_FIELDS = ("name", "name_en", "category", "kcal", "first_served", "last_served", "times_served")
+DISH_FIELDS = ("name", "display_name", "name_en", "category", "kcal", "first_served", "last_served", "times_served")
 
 
 def build(days, catalog, months):
@@ -23,6 +25,7 @@ def build(days, catalog, months):
     current = catalog.get("aliases", {})
     return {
         "dishes": {i: {k: d[k] for k in DISH_FIELDS if k in d} for i, d in catalog["dishes"].items()},
+        "keys": catalog.get("keys", {}),
         "days": {
             date: {
                 meal: {variant: [current.get(i, i) for i in ids] for variant, ids in variants.items()}

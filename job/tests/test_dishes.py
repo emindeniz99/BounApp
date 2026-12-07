@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from job import dishes, menu
+from job.files import validators
 from job.tests.fakes import FEEDS, TYPES
 
 # The same file app/src/lib/favorites.test.ts reads: one rule in two languages.
@@ -69,9 +70,10 @@ def test_catalog_keeps_history_and_the_latest_facts():
         "2026-12-08": day("2026-12-08", "420", category="main", url="https://yemekhane.bogazici.edu.tr/x/420"),
     }
     old = {"dishes": {"420": {"name": "Mücver", "name_en": "Zucchini fritters", "category": "main"}}}
-    entry = dishes.build(days, old, names_en={})["dishes"]["420"]
+    entry = dishes.build(days, old, groups={})["dishes"]["420"]
     assert entry == {
         "name": "Mücver",
+        "display_name": "Mücver",  # no group names it: the raw name, tidied
         "name_en": "Zucchini fritters",  # translated by hand; a rebuild must not lose it
         "category": "main",  # served as main twice, as extra once
         "kcal": 230,  # the latest day that states it
@@ -145,27 +147,34 @@ def test_a_translation_kept_under_an_old_key_moves_to_the_current_one():
         "2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {})),
     }
     old = {"dishes": {"legacy:corbalar/saray-corba": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
-    assert dishes.build(days, old, names_en={})["dishes"]["1"]["name_en"] == "Palace soup"
+    assert dishes.build(days, old, groups={})["dishes"]["1"]["name_en"] == "Palace soup"
 
 
-def test_the_translation_file_names_a_dish_by_its_current_spelling():
-    # The cafeteria writes one dish several ways ("SARAY  ÇORBA"); the file is
-    # keyed by the form they share, and it wins over an older translation, so
-    # a corrected entry reaches the app on the next run.
+SARAY = {"saray çorba": {"tr": "Saray Çorbası", "en": "Saray Soup", "names": ["Saray Çorba"]}}
+
+
+def test_the_groups_file_names_a_dish_by_any_of_its_spellings():
+    # The cafeteria writes one dish several ways ("SARAY  ÇORBA"); the group
+    # lists the spelling they share, and its names win over an older
+    # translation, so a corrected entry reaches the app on the next run.
     days = {"2026-12-09": served("2026-12-09", ("1", "SARAY  ÇORBA", {}))}
     old = {"dishes": {"1": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
-    doc = dishes.build(days, old, names_en={"saray çorba": "Saray Soup"})
-    assert doc["dishes"]["1"]["name_en"] == "Saray Soup"
+    entry = dishes.build(days, old, groups=SARAY)["dishes"]["1"]
+    # The menu's own spelling stays in "name": favorites and push tags are keyed by it.
+    assert (entry["name"], entry["display_name"], entry["name_en"]) == ("SARAY  ÇORBA", "Saray Çorbası", "Saray Soup")
 
 
-def test_a_dish_the_file_does_not_name_keeps_its_old_translation_or_has_none():
-    # A dish first served after the file was written must not get a wrong or
-    # empty English name: without one the app shows the Turkish name.
-    days = {"2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {}), ("2000", "Yeni Çorba", {}))}
+def test_a_dish_the_groups_do_not_name_keeps_its_old_translation_or_has_none():
+    # A dish first served after the groups were written must not get a wrong
+    # or empty English name: without one the app shows the display name.
+    days = {"2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {}), ("2000", "Zy.Turp Otu", {}))}
     old = {"dishes": {"1": {"name": "Saray Çorba", "name_en": "Palace soup"}}}
-    doc = dishes.build(days, old, names_en={"mercimek çorba": "Lentil Soup"})
+    mercimek = {"mercimek çorba": {"tr": "Mercimek Çorbası", "en": "Lentil Soup", "names": ["Mercimek Çorba"]}}
+    doc = dishes.build(days, old, groups=mercimek)
     assert doc["dishes"]["1"]["name_en"] == "Palace soup"
+    assert doc["dishes"]["1"]["display_name"] == "Saray Çorbası"  # tidied by the style rules
     assert "name_en" not in doc["dishes"]["2000"]
+    assert doc["dishes"]["2000"]["display_name"] == "Zeytinyağlı Turp Otu"
 
 
 @pytest.mark.parametrize("feeds", [{"": FEEDS[("2026-11", "")]}, TYPES], ids=["november", "december"])
@@ -173,16 +182,12 @@ def test_every_dish_in_the_fixture_feeds_has_an_english_name(feeds):
     # The file is meant to cover every dish served so far; the fixture feeds
     # are real months, so a dish missing here is one the app shows in Turkish.
     days, _ = menu.build_days({(2026, 12): feeds})
-    missing = [e["name"] for e in dishes.build(days, None)["dishes"].values() if "name_en" not in e]
+    doc = dishes.build(days, None)
+    missing = [e["name"] for e in doc["dishes"].values() if "name_en" not in e]
     assert missing == []
-
-
-def test_every_key_in_the_translation_file_is_a_dish_key():
-    # A key in any other form ("Mercimek Çorba", "zy.bamya", "I" lowered to
-    # "i") never matches a dish, and its translation would silently go unused.
-    bad = [k for k in dishes.NAMES_EN if dishes.dish_key(k) != k or not k]
-    assert bad == []
-    assert all(v and v == v.strip() and "  " not in v for v in dishes.NAMES_EN.values())
+    # The groups were written over every name served up to 2026-12-07, so
+    # none of these is new to them: each shows its group's display name.
+    assert doc["new_names"] == []
 
 
 # One dish, many spellings. The cafeteria writes "Zy.Taze Fasulye" and "Zy.
@@ -194,6 +199,7 @@ def test_every_key_in_the_translation_file_is_a_dish_key():
 @pytest.mark.parametrize("v", KEYS["vectors"], ids=lambda v: v["name"])
 def test_name_and_dish_keys_are_the_app_s(v):
     assert dishes.name_key(v["name"]) == v["nameKey"]
+    assert dishes.spelling_key(v["name"]) == v["spellingKey"]
     assert dishes.dish_key(v["name"]) == v["dishKey"]
     # A favorite is stored as a name key, so folding it again must land on the same dish.
     assert dishes.dish_key(v["nameKey"]) == v["dishKey"]
@@ -220,7 +226,7 @@ def test_spellings_of_one_dish_are_one_entry_under_the_id_served_most():
         "2026-12-29": served("2026-12-29", ("293", "Zy. Taze Fasulye", {})),
         "2026-12-31": served("2026-12-31", ("249", "Zy.Taze Fasulye", {})),
     }
-    doc = dishes.build(days, None, names_en={"zeytinyağlı taze fasulye": "Green Beans in Olive Oil"})
+    doc = dishes.build(days, None)
     # 293 was on 4 days and 249 on 3: the id served most stays, though 249 was served last.
     assert set(doc["dishes"]) == {"293"}
     assert doc["aliases"] == {"249": "293"}
@@ -228,7 +234,8 @@ def test_spellings_of_one_dish_are_one_entry_under_the_id_served_most():
     # Both spellings' days, a day with both counted once: the sheet's history is whole.
     assert (entry["first_served"], entry["last_served"], entry["times_served"]) == ("2019-04-24", "2026-12-31", 6)
     assert entry["name"] == "Zy. Taze Fasulye" and entry["kcal"] == 203
-    assert entry["name_en"] == "Green Beans in Olive Oil"
+    assert entry["display_name"] == "Zeytinyağlı Taze Fasulye"
+    assert entry["name_en"] == dishes.GROUPS["zeytinyağlı taze fasulye"]["en"]
 
 
 def test_a_merged_dish_is_new_only_on_its_first_day_under_any_spelling():
@@ -263,5 +270,36 @@ def test_a_translation_kept_under_a_merged_spelling_survives():
         "2026-12-10": served("2026-12-10", ("8", "Antep Çorba", {})),
     }
     old = {"dishes": {"1684": {"name": "Antep Çorbası", "name_en": "Antep Soup"}}}
-    doc = dishes.build(days, old, names_en={})
+    doc = dishes.build(days, old, groups={})
     assert doc["dishes"]["8"]["name_en"] == "Antep Soup"
+
+
+def test_the_published_keys_are_the_groups_where_a_spelling_is_not_its_own_group():
+    # The app and the push job join spellings by these alone.
+    doc = dishes.build({"2026-12-09": served("2026-12-09", ("1", "Saray Çorba", {}))}, None)
+    assert doc["keys"] == {k: g for k, g in dishes.group_keys(dishes.GROUPS).items() if k != g}
+    assert doc["keys"]["zeytinyağlı mantar yemeği"] == "zeytinyağlı mantar"
+    assert doc["new_names"] == []
+
+
+def test_a_new_spelling_joins_its_group_and_is_listed_for_the_next_judgment_pass():
+    # A misspelling the groups have never seen is one dish with the group on
+    # the menu at once, its history included; a name like nothing known is
+    # a dish of its own with a tidied name. Both wait for a human in new_names.
+    days = {
+        "2026-12-01": served("2026-12-01", ("43", "Krutonlu Domates Çorba", {"kcal": 120})),
+        "2026-12-02": served("2026-12-02", ("43", "Krutonlu Domates Çorba", {"kcal": 120})),
+        "2026-12-08": served("2026-12-08", ("2001", "Krutonlu Domatez Çorba", {"kcal": 118}), ("2002", "Zy.Turp Otu", {})),
+    }
+    doc = dishes.build(days, None)
+    assert doc["aliases"] == {"2001": "43"}
+    assert doc["keys"]["krutonlu domatez çorba"] == "krutonlu domates çorba"
+    entry = doc["dishes"]["43"]
+    assert (entry["display_name"], entry["times_served"], entry["last_served"]) == ("Krutonlu Domates Çorbası", 3, "2026-12-08")
+    assert doc["dishes"]["2002"]["display_name"] == "Zeytinyağlı Turp Otu"
+    joined, own = doc["new_names"]
+    assert joined == {"name": "Krutonlu Domatez Çorba", "id": "43", "decision": "join", "score": joined["score"],
+                      "why": joined["why"], "candidate": {"key": "krutonlu domates çorba", "display_name": "Krutonlu Domates Çorbası"}}
+    assert joined["score"] >= dishes.dish_match.THRESHOLDS["JOIN"] and "typo 1" in joined["why"]
+    assert (own["name"], own["id"], own["decision"]) == ("Zy.Turp Otu", "2002", "own")
+    assert list(validators()["dishes.schema.json"].iter_errors(doc)) == []

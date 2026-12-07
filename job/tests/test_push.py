@@ -195,6 +195,38 @@ def test_a_favorite_hears_of_its_dish_under_any_spelling():
     assert body["name"] == f"favorite 2026-12-08 {push.favorite_tag('zy.barbunya')}"
 
 
+def test_a_favorite_hears_of_every_name_in_its_dish_group():
+    # job/dish_groups.json judges "Zy. Mantar Yemeği" the same dish as
+    # "Zy. Mantar"; a phone that starred the first must hear of the second.
+    day = barbunya_day()
+    day["dishes"] = {"354": {"name": "Zy. Mantar", "category": "side"}}
+    day["meals"] = {"lunch": {"standard": ["354"]}}
+    [body] = push.favorite_payloads(day, ["lunch"], "2026-12-08", ["Zy. Mantar Yemeği", "Mantar Yemeği"])
+    assert push.favorite_tag("zy. mantar yemeği") in str(body["filters"])
+    # The hot Mantar Yemeği is another dish (the groups file's "apart").
+    assert push.favorite_tag("mantar yemeği") not in str(body["filters"])
+
+
+def test_favorites_follow_the_names_the_catalog_joined(tmp_path, monkeypatch, capsys):
+    # A name first served after the groups were written is joined to a group
+    # by the catalog build and published in dishes.json "keys"; the push
+    # joins it too, so the favorite set under the old spelling hears of it.
+    write_day(tmp_path, barbunya_day("2026-12-08"), "2026-12-08")
+    old = barbunya_day("2024-06-03")
+    old["dishes"] = {"9": {"name": "Zeytinyağlı Barbunyaa", "category": "side"}}
+    old["meals"] = {"lunch": {"standard": ["9"]}}
+    (tmp_path / "days/2024").mkdir()
+    (tmp_path / "days/2024/2024-06-03.json").write_text(json.dumps(old), encoding="utf-8")
+    monkeypatch.delenv("ONESIGNAL_REST_API_KEY", raising=False)
+    tag = push.favorite_tag("zeytinyağlı barbunyaa")
+    assert push.main(["--data", str(tmp_path), "--date", "2026-12-08", "--meals", "lunch", "--favorites"]) == 0
+    assert tag not in capsys.readouterr().out
+    keys = {"zeytinyağlı barbunyaa": "zeytinyağlı barbunya"}
+    (tmp_path / "dishes.json").write_text(json.dumps({"dishes": {}, "aliases": {}, "keys": keys}), encoding="utf-8")
+    assert push.main(["--data", str(tmp_path), "--date", "2026-12-08", "--meals", "lunch", "--favorites"]) == 0
+    assert tag in capsys.readouterr().out
+
+
 def test_favorites_mode_reads_every_spelling_from_the_day_files(tmp_path, monkeypatch, capsys):
     write_day(tmp_path, barbunya_day("2026-12-08"), "2026-12-08")
     old = barbunya_day("2024-06-03")

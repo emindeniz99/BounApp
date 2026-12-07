@@ -9,7 +9,7 @@ import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { ANIMALS, NOT_VEGETARIAN, animals } from "../lib/animal"
-import { type Catalog, type Category, type Day, catalog, day, dishName, entryOf } from "../lib/api"
+import { type Catalog, type Category, type Day, catalog, day, dayDishName, entryOf } from "../lib/api"
 import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
 import { type Entry, type Kind, type Line, linesOf, mealView } from "../lib/meal"
@@ -45,7 +45,7 @@ function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
  * With onFold (ui/MealFold.tsx) the heading is a button that closes the meal. */
 export function MealList({ date, meal, heading, link = false, onFold, focus = false }: { date: string; meal: Meal; heading: string; link?: boolean; onFold?: () => void; focus?: boolean }) {
   const t = useStrings()
-  const { vegan } = usePrefs()
+  const { vegan, lang } = usePrefs()
   const d = use(day(date))
   const cat = use(catalog()) ?? { dishes: {} }
   const [openId, setOpenId] = useState<string | null>(null)
@@ -71,7 +71,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
     kind: view?.kind ?? null,
     breakfast,
     isNew: (id) => !breakfast && entryOf(cat, id)?.first_served === date,
-    englishName: (id) => entryOf(cat, id)?.name_en,
+    shownName: (id) => dayDishName(d, cat, id, lang),
     facts: (id) => facts(d, cat, id),
     why: (id) => why.get(id) ?? [],
     inTray: (id) => tray.includes(id),
@@ -158,7 +158,7 @@ type RowProps = {
   kind: Kind | null // the meal's second menu, if it has one
   breakfast: boolean
   isNew: (id: string) => boolean
-  englishName: (id: string) => string | undefined
+  shownName: (id: string) => string
   facts: (id: string) => DishFacts | undefined
   why: (id: string) => Reason[]
   inTray: (id: string) => boolean
@@ -184,13 +184,13 @@ function DishList({ lines, ...props }: { lines: Line[] } & RowProps) {
 
 /** A dish of the list. A sub row is the smaller line under a dish: what the
  * other menu serves in its place, named with that menu ("Vegan: ..."). */
-function DishRow({ entry, sub, day, kind, breakfast, isNew, englishName, facts, why, inTray, onTray, onOpen }: { entry: Entry; sub: boolean } & RowProps) {
+function DishRow({ entry, sub, day, kind, breakfast, isNew, shownName, facts, why, inTray, onTray, onOpen }: { entry: Entry; sub: boolean } & RowProps) {
   const t = useStrings()
   const { lang } = usePrefs()
   const { id, side, missing, alone, twin } = entry
   const dish = day.dishes[id]
   if (!dish) return null
-  const name = dishName({ name: dish.name, name_en: englishName(id) }, lang)
+  const name = shownName(id)
   const f = facts(id)
   const k = f?.kcal
   const out = why(id)

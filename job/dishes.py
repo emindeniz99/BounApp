@@ -11,21 +11,29 @@ and last served, times served, category) covers them all; kcal,
 ingredients and url come from the current id alone, so the job still
 fetches a new number's own page instead of reusing an old list.
 
-English names come from names_en.json, {dish_key: English name}, written
-by hand for every dish in the catalog. A dish takes the entry for its
-current name; a dish the file does not name keeps the English name the old
-catalog gave it, if any, and a new dish has none until the file names it
-(the app then shows the Turkish name).
+The name to show and the English name come from the dish groups
+(job/dish_groups.json, read by job/names.py): "display_name" is the group's
+Turkish name ("Zeytinyağlı Taze Fasulye" for "Zy.Taze Fasulye"), "name_en"
+its English one. "name" stays the menu's own spelling, because the app keys
+favorites and push tags by it. A name the groups do not list goes through
+job/dish_match.py: it joins a group when the name and its data clearly
+agree, else it is a dish of its own, its name tidied by the style rules in
+code (names.tidy) and its English name kept from the old catalog, if any.
+Every such name is listed in "new_names" for the next judgment pass (the
+data-health job opens an issue for them), and "keys" publishes the group of
+every spelling whose group key differs from its own spelling key, so the
+app and the push job join the same names as the catalog.
 
 Allergen hints come from the ingredient names by keyword. They say what the
 list mentions ("içerebilir, listeye göre"), never that a dish is free of
 anything: a dish without an ingredient list has no hints at all.
 """
 
-import json
 import re
 from collections import Counter
-from pathlib import Path
+
+from job import dish_match
+from job.names import GROUPS, dish_key, group_keys, lower, name_key, spelling_key, tidy
 
 ORDER = [
     "gluten",
@@ -80,10 +88,6 @@ NOT_ALLERGENS = ["mısır unu", "pirinç unu", "hindistan cevizi"]
 PATTERNS = {key: re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, words)) + ")") for key, words in KEYWORDS.items()}
 
 
-def lower(text):
-    return text.replace("İ", "i").replace("I", "ı").lower()
-
-
 def allergens(ingredients):
     text = " ; ".join(lower(x) for x in ingredients)
     for phrase in NOT_ALLERGENS:
@@ -91,39 +95,12 @@ def allergens(ingredients):
     return [key for key in ORDER if key in PATTERNS and PATTERNS[key].search(text)]
 
 
-def name_key(name):
-    """Turkish lower case, single spaces: the app's nameKey (app/src/lib/favorites.ts).
-    The app stores a favorite under it and push.favorite_tag hashes it, so it
-    never changes; dish_key is the looser form that says which names are one dish."""
-    return " ".join(lower(name).split())
-
-
-# Words the menu spells more than one way for the same dish: "Zy.Barbunya",
-# "Zy. Barbunya" and "Zeytinyağlı Barbunya"; "Antep Çorbası" beside "Antep
-# Çorba"; "İç Pilav" beside "İç Pilavı". The app's SPELLINGS, word for word.
-SPELLINGS = {
-    "zy": "zeytinyağlı",
-    "fasülye": "fasulye",
-    "çorbası": "çorba",
-    "pilavı": "pilav",
-    "salatası": "salata",
-    "köftesi": "köfte",
-}
-
-
-def dish_key(name):
-    """One dish, whatever spelling the menu gives it: the app's dishKey. name_key,
-    then apostrophes dropped, "." and "+" read as spaces and SPELLINGS unified.
-    job/tests/fixtures/dish_keys.json holds the vectors both test suites check."""
-    plain = re.sub(r"[.+]", " ", re.sub(r"['’]", "", name))
-    return " ".join(SPELLINGS.get(w, w) for w in name_key(plain).split(" "))
-
-
-def current_ids(days):
+def current_ids(days, keys=None):
     """{id: the id its dish is listed under}.
 
     Ids with one name_key are one dish, under the id served last (a university
-    number before an archive key on the same day). Names with one dish_key are
+    number before an archive key on the same day). Names with one dish_key
+    (keys: {spelling_key: group key}, the groups file's by default) are
     one dish too, under the id of the name served most, so most rows keep the
     id they had; a university number comes before an archive key, because the
     entry's kcal, ingredients and url come from that id's own page and an
@@ -144,23 +121,41 @@ def current_ids(days):
     for key, i in best.items():
         date, number, _, _ = last[i]
         rank = (number, len(served[key]), date, i)
-        k = dish_key(key)
+        k = dish_key(key, keys)
         if k not in merged or rank > merged[k][0]:
             merged[k] = (rank, i)
-    return {i: merged[dish_key(key)][1] for i, (*_, key) in last.items()}
+    return {i: merged[dish_key(key, keys)][1] for i, (*_, key) in last.items()}
 
 
-NAMES_EN = json.loads(Path(__file__).with_name("names_en.json").read_text(encoding="utf-8"))
+def resolve(days, groups):
+    """({spelling_key: group key}, {spelling_key: match decision}): the groups file's
+    keys, plus the names dish_match joins to a group. Each name the file does
+    not list is matched against the groups alone, with the data of every day
+    served, so the decision does not depend on the order names arrived in."""
+    keys = group_keys(groups)
+    profiles, _ = dish_match.profiles_of(days)
+    members = {}
+    for k, g in keys.items():
+        members.setdefault(g, []).append(k)
+    candidates = {g: (ks, dish_match.merged(profiles[k] for k in ks if k in profiles)) for g, ks in members.items()}
+    decisions = {}
+    for k in sorted(set(profiles) - set(keys)):
+        decisions[k] = dish_match.match(k, profiles[k], candidates)
+    joined = {k: d["group"] for k, d in decisions.items() if d["decision"] == "join"}
+    return {**keys, **joined}, decisions
 
 
-def build(days, old, names_en=NAMES_EN):
-    """The dishes.json document from {date: day}; name_en from names_en by
-    the current name's dish_key, else from the old catalog."""
-    current = current_ids(days)
-    seen = {}
+def build(days, old, groups=GROUPS):
+    """The dishes.json document from {date: day}. groups: {group key: group},
+    dish_groups.json's by default; display_name and name_en come from the
+    group of the current name, name_en else from the old catalog."""
+    keys, decisions = resolve(days, groups)
+    current = current_ids(days, keys)
+    seen, spelled = {}, {}
     for date in sorted(days):
         for i, dish in days[date]["dishes"].items():
             c = current[i]
+            spelled[spelling_key(dish["name"])] = (dish["name"], c)
             e = seen.setdefault(c, {"first_served": date, "times_served": 0, "categories": Counter(), "last_as": {}})
             if e.get("last_served") != date:  # two of its ids on one day are one serving
                 e["times_served"] += 1
@@ -188,10 +183,29 @@ def build(days, old, names_en=NAMES_EN):
         e["category"] = max(cats, key=lambda c: (cats[c], last_as[c]))
         if e.get("ingredients"):
             e["allergens"] = allergens(e["ingredients"])
+        group = groups.get(dish_key(e["name"], keys))
         kept = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
-        name_en = names_en.get(dish_key(e["name"])) or (kept[0] if kept else None)
+        name_en = (group or {}).get("en") or (kept[0] if kept else None)
+        name = e.pop("name")
+        e = {"name": name, "display_name": group["tr"] if group else tidy(name), **e}
         if name_en:
             e["name_en"] = name_en
         catalog[i] = e
     aliases = {i: c for i, c in sorted(current.items()) if i != c}
-    return {"dishes": catalog, "aliases": aliases}
+    published = {k: g for k, g in sorted(keys.items()) if k != g}
+    return {"dishes": catalog, "aliases": aliases, "keys": published, "new_names": new_names(decisions, spelled, groups)}
+
+
+def new_names(decisions, spelled, groups):
+    """The names the groups file does not list, for the next judgment pass:
+    each as last served, the catalog id it is listed under, dish_match's
+    decision and the best candidate group it saw (for "own", none or one
+    below REVIEW)."""
+    out = []
+    for k, d in sorted(decisions.items()):
+        name, i = spelled[k]
+        entry = {"name": name, "id": i, "decision": d["decision"], "score": d["score"], "why": d["why"]}
+        if d["group"]:
+            entry["candidate"] = {"key": d["group"], "display_name": groups[d["group"]]["tr"]}
+        out.append(entry)
+    return out

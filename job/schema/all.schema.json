@@ -31,6 +31,9 @@
           "name": {
             "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/name"
           },
+          "display_name": {
+            "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/display_name"
+          },
           "name_en": {
             "$ref": "dishes.schema.json#/properties/dishes/additionalProperties/properties/name_en"
           },
@@ -51,6 +54,9 @@
           }
         }
       }
+    },
+    "keys": {
+      "$ref": "dishes.schema.json#/properties/keys"
     },
     "days": {
       "type": "object",

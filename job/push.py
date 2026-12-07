@@ -34,7 +34,9 @@ second run on the same day from sending again (OneSignal keeps it 30 days).
 --favorites prepares favorite-dish alerts: for each dish served at the meals
 asked, one push to the subscribers whose OneSignal user has the tag of any
 spelling of that dish (see favorite_tag and favorite_tags; the app sets the
-tags, app/src/lib/onesignal.ts). It is a
+tags, app/src/lib/onesignal.ts). Spellings are one dish by dish_key, through
+dishes.json "keys" when the catalog has them, so the push joins the names the
+catalog joined. It is a
 dry run only until the app's tags are switched on.
 
 Without --post it prints the JSON it would send and sends nothing; with the
@@ -101,9 +103,10 @@ def favorite_tag(key):
     return f"{TAG_PREFIX}{h:08x}"
 
 
-def favorites_served(day, meals):
+def favorites_served(day, meals, keys=None):
     """[(name, [meals])] for every dish at the meals asked, any variant, once per
-    dish_key: "Zy.Barbunya" and "Zy. Barbunya" in one day are one dish."""
+    dish_key: "Zy.Barbunya" and "Zy. Barbunya" in one day are one dish.
+    keys: dishes.json "keys"; the groups file's when None."""
     found = {}
     for meal in meals:
         for ids in (day["meals"].get(meal) or {}).values():
@@ -111,20 +114,20 @@ def favorites_served(day, meals):
                 name = day["dishes"].get(i, {}).get("name")
                 if not name:
                     continue
-                entry = found.setdefault(dish_key(name), (name, []))
+                entry = found.setdefault(dish_key(name, keys), (name, []))
                 if meal not in entry[1]:
                     entry[1].append(meal)
     return list(found.values())
 
 
-def favorite_tags(name, names):
+def favorite_tags(name, names, keys=None):
     """The tags of every name key a phone may have stored for this dish: the
     app keeps a favorite under the name_key of the spelling it was shown, so
     a "Zy.Barbunya" favorite must hear of a "Zy. Barbunya" day. names: every
     dish name known (the day files); name itself always counts."""
-    key = dish_key(name)
-    keys = {name_key(name)} | {name_key(n) for n in names if dish_key(n) == key}
-    return sorted(favorite_tag(k) for k in keys)
+    key = dish_key(name, keys)
+    stored = {name_key(name)} | {name_key(n) for n in names if dish_key(n, keys) == key}
+    return sorted(favorite_tag(k) for k in stored)
 
 
 def favorite_notification(name, meals):
@@ -153,7 +156,7 @@ def menu_payloads(day, meals, date, segment):
     return [payload(*note, {"included_segments": [segment]}, f"menu {date} {','.join(meals)}")]
 
 
-def favorite_payloads(day, meals, date, names=()):
+def favorite_payloads(day, meals, date, names=(), keys=None):
     """One push per dish, to every subscriber with a tag of any of its spellings
     in names or in the day: tag filters joined by {"operator": "OR"}, at most
     200 entries in all (https://documentation.onesignal.com/reference/push-notification);
@@ -162,9 +165,9 @@ def favorite_payloads(day, meals, date, names=()):
         return []
     names = [*names, *(d["name"] for d in day["dishes"].values() if d.get("name"))]
     out = []
-    for name, served in favorites_served(day, meals):
+    for name, served in favorites_served(day, meals, keys):
         filters = []
-        for tag in favorite_tags(name, names):
+        for tag in favorite_tags(name, names, keys):
             if filters:
                 filters.append({"operator": "OR"})
             filters.append({"field": "tag", "key": tag, "relation": "exists"})
@@ -177,6 +180,12 @@ def known_names(data):
     """Every dish name in the day files under data."""
     return {d["name"] for p in sorted((data / "days").glob("*/*-*-*.json"))
             for d in json.loads(p.read_text(encoding="utf-8"))["dishes"].values()}
+
+
+def published_keys(data):
+    """dishes.json "keys" under data, or None (the groups file's) without one."""
+    path = data / "dishes.json"
+    return json.loads(path.read_text(encoding="utf-8")).get("keys") if path.exists() else None
 
 
 def call(key, method, path, body=None):
@@ -241,7 +250,10 @@ def main(argv=None):
     path = args.data / "days" / date[:4] / f"{date}.json"
     day = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     segment = os.environ.get("ONESIGNAL_SEGMENT") or SEGMENT
-    bodies = favorite_payloads(day, meals, date, known_names(args.data)) if args.favorites else menu_payloads(day, meals, date, segment)
+    if args.favorites:
+        bodies = favorite_payloads(day, meals, date, known_names(args.data), published_keys(args.data))
+    else:
+        bodies = menu_payloads(day, meals, date, segment)
 
     print(f"{date}, {', '.join(meals)}{', favorites' if args.favorites else ''}: {len(bodies)} notifications")
     if not bodies:

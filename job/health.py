@@ -8,6 +8,11 @@ GH_TOKEN that may write issues. A source is unhealthy when
   after it: the old scraper once reported success with zero days for five
   weeks, so the files the app reads are checked, not only the run's verdict.
 
+One more issue, "dish-names", is not a failure: it lists the dish names
+the menu used that job/dish_groups.json does not list yet (dishes.json
+"new_names"), with what job/dish_match.py decided for each, so the next
+judgment pass knows what to look at. It closes once the groups list them all.
+
 An unhealthy source gets one open issue labelled data-health, found again by
 a marker in its body, so a second one is never opened while it is open. Its
 text is rewritten while the source stays unhealthy, and the issue is closed
@@ -30,6 +35,8 @@ COMING_DAYS = 7
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
 MARKER = "<!-- data-health source={} -->"
 MARKER_RE = re.compile(r"<!-- data-health source=([\w-]+) -->")
+DISH_NAMES = "dish-names"
+SHOWN = 100  # names in the issue; a GitHub issue body holds 65536 characters
 
 
 def menu_days(data):
@@ -61,6 +68,25 @@ def problems(status, days, today):
     return found
 
 
+def new_dish_names(data):
+    """[line, ...] for dishes.json "new_names"; none without the file or the field."""
+    path = Path(data) / "dishes.json"
+    entries = json.loads(path.read_text(encoding="utf-8")).get("new_names", []) if path.exists() else []
+    lines = []
+    for e in entries:
+        name = e["name"].replace("`", "'")  # the menu's text, kept inert in a code span
+        near = f"“{e['candidate']['display_name']}”" if e.get("candidate") else None
+        verdict = {
+            "join": f"joined to {near}; confirm or move it",
+            "review": f"kept apart; maybe {near}",
+            "own": "a dish of its own" + (f"; nearest {near}" if near else ""),
+        }[e["decision"]]
+        lines.append(f"`{name}` (dish {e['id']}): {verdict} (score {e['score']}: {e['why']})")
+    if len(lines) > SHOWN:
+        lines = [*lines[:SHOWN], f"and {len(lines) - SHOWN} more in dishes.json \"new_names\""]
+    return lines
+
+
 def fenced(text):
     """text in a code block whose fence is longer than any backtick run in it,
     so the error cannot close the block or format the issue."""
@@ -69,10 +95,24 @@ def fenced(text):
 
 
 def title(name):
-    return f"Data source failing: {name}"
+    return "New dish names to review" if name == DISH_NAMES else f"Data source failing: {name}"
+
+
+def names_body(reasons, run_url):
+    lines = [MARKER.format(DISH_NAMES),
+             "The menu used dish names that job/dish_groups.json does not list yet. "
+             "Each is in the catalog already, as job/dish_match.py decided:", ""]
+    lines += [f"- {r}" for r in reasons]
+    lines += ["", "Add each to a group in job/dish_groups.json (a group of its own if it is a new dish)."]
+    if run_url:
+        lines.append(f"Run: {run_url}")
+    lines += ["", "This issue closes itself after a run in which dishes.json lists no new names."]
+    return "\n".join(lines) + "\n"
 
 
 def body(name, reasons, source, run_url):
+    if name == DISH_NAMES:
+        return names_body(reasons, run_url)
     lines = [MARKER.format(name), f"The data job's `{name}` source needs a look.", ""]
     lines += [f"- {r}" for r in reasons]
     if source.get("error"):
@@ -103,7 +143,8 @@ def plan(found, status, issues, run_url):
     for name, issues in sorted(open_issues.items()):
         if name not in found:
             where = f" in {run_url}" if run_url else ""
-            actions += [("close", i["number"], f"`{name}` is healthy again{where}.") for i in issues]
+            done = "the dish groups list every name" if name == DISH_NAMES else f"`{name}` is healthy again"
+            actions += [("close", i["number"], f"{done}{where}.") for i in issues]
     return actions
 
 
@@ -130,6 +171,8 @@ def check(data, repo, now=None, run=gh):
     now = now or datetime.datetime.now(datetime.UTC)
     status = json.loads((Path(data) / "status.json").read_text(encoding="utf-8"))
     found = problems(status, menu_days(data), now.astimezone(TURKEY).date())
+    if names := new_dish_names(data):
+        found[DISH_NAMES] = names
     env = [os.environ.get(k) for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]
     run_url = "{}/{}/actions/runs/{}".format(*env) if all(env) else status.get("run_url")
     issues = json.loads(run("issue", "list", "--repo", repo, "--label", LABEL, "--state", "open",

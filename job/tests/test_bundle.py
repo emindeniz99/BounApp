@@ -26,13 +26,15 @@ NEW_DAY = {
 }
 CATALOG = {
     "dishes": {
-        "1": {"name": "Saray Çorba", "category": "soup", "kcal": 160, "ingredients": ["Yoğurt"],
+        "1": {"name": "Saray Çorba", "display_name": "Saray Çorbası", "category": "soup", "kcal": 160, "ingredients": ["Yoğurt"],
               "allergens": ["milk"], "url": "https://yemekhane.bogazici.edu.tr/x/1",
               "first_served": "2019-01-05", "last_served": "2026-12-09", "times_served": 2},
         "1318": {"name": "Et Haşlama", "category": "main",
                  "first_served": "2026-12-09", "last_served": "2026-12-09", "times_served": 1},
     },
     "aliases": {"legacy:corbalar/saray-corba": "1"},
+    "keys": {"krotonlu domates çorba": "krutonlu domates çorba"},
+    "new_names": [],
 }
 MONTHS = [
     {"month": "2026-12", "origin": "sinebu", "screenings": [
@@ -52,8 +54,17 @@ def test_archive_days_name_dishes_by_their_current_id():
 
 def test_dishes_keep_what_search_and_statistics_need_and_nothing_heavier():
     doc = bundle.build({}, CATALOG, [])
-    assert doc["dishes"]["1"] == {"name": "Saray Çorba", "category": "soup", "kcal": 160,
+    assert doc["dishes"]["1"] == {"name": "Saray Çorba", "display_name": "Saray Çorbası", "category": "soup", "kcal": 160,
                                   "first_served": "2019-01-05", "last_served": "2026-12-09", "times_served": 2}
+
+
+def test_the_spelling_groups_come_along_so_search_joins_what_the_catalog_joined():
+    # The app reads all.json alone on the Menü tab; without "keys" it would
+    # count "Krotonlu" and "Krutonlu" as two dishes there.
+    assert bundle.build({}, CATALOG, [])["keys"] == CATALOG["keys"]
+    # A catalog written before the groups has none: no spelling is joined.
+    old = {"dishes": CATALOG["dishes"], "aliases": CATALOG["aliases"]}
+    assert bundle.build({}, old, [])["keys"] == {}
 
 
 def test_screenings_of_every_month_come_in_date_and_time_order():

@@ -13,10 +13,12 @@ export type Day = {
   meals: Partial<Record<"breakfast" | "lunch" | "dinner", Partial<Record<Variant, string[]>>>>
   dishes: Record<string, Dish>
 }
-export type CatalogDish = Dish & { name_en?: string; allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
+/** display_name: the name to show (job/dish_groups.json); "name" stays the menu's spelling, which favorites are keyed by. */
+export type CatalogDish = Dish & { display_name?: string; name_en?: string; allergens?: string[]; first_served?: string; last_served?: string; times_served?: number }
 // One entry per dish under its current id; a day file may use an older id,
 // which "aliases" maps to it (the new site renumbered every dish in 2026-10).
-export type Catalog = { dishes: Record<string, CatalogDish>; aliases?: Record<string, string> }
+// "keys" groups the spellings of one dish (lib/favorites.ts dishKey).
+export type Catalog = { dishes: Record<string, CatalogDish>; aliases?: Record<string, string>; keys?: Record<string, string> }
 export type AcademicEvent = { title: string; start: string; end: string; category?: string; url?: string }
 export type Academic = { events: AcademicEvent[] }
 export type Screening = { date: string; time?: string; title: string; minutes?: number }
@@ -61,11 +63,26 @@ export type Events = { source: { tr: string; en: string }; events: CampusEvent[]
 export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
 
 /** all.json: every day's meals with current dish ids, the dish list, every screening. Made at deploy. */
-export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[] }
+export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[]; keys?: Record<string, string> }
 
 export const API = "/api/v2/" // beside the app on boun.app; `pnpm dev` proxies it
 
 const cache = new Map<string, Promise<unknown>>()
+
+// The dish groups, as dishes.json and all.json publish them ("keys"): a
+// spelling key -> its group's key, for the spellings judged one dish
+// (job/dish_groups.json) or joined to a group by the catalog build.
+// lib/favorites.ts dishKey reads them. Until either file arrives, and with
+// files written before the groups, every spelling is its own group.
+let dishGroups = new Map<string, string>()
+
+/** Learn the published groups; a file without them leaves the ones known. */
+export function learnDishKeys(keys: Record<string, string> | undefined) {
+  if (keys) dishGroups = new Map(Object.entries(keys))
+}
+
+/** The group key of a spelling key, when the published groups put it in a group. */
+export const dishGroupOf = (spelling: string): string | undefined => dishGroups.get(spelling)
 
 /** The parsed file, or null when it does not exist (a day without a menu). */
 export function load<T>(path: string): Promise<T | null> {
@@ -74,7 +91,11 @@ export function load<T>(path: string): Promise<T | null> {
     p = fetch(API + path).then((r) => {
       if (r.status === 404) return null
       if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
-      return r.json() as Promise<T>
+      return r.json().then((doc: T) => {
+        // Both carry the dish groups; dishKey needs them before any screen reads either file.
+        if (path === "dishes.json" || path === "all.json") learnDishKeys((doc as Catalog | All).keys)
+        return doc
+      })
     })
     p.catch(() => cache.delete(path)) // a failed read may work on the next try
     cache.set(path, p)
@@ -96,7 +117,14 @@ export const events = () => load<Events>("events.json")
 /** A dish's catalog entry, whichever of its ids a day file uses. */
 export const entryOf = (c: Catalog, id: string): CatalogDish | undefined => c.dishes[c.aliases?.[id] ?? id]
 
-/** The name to show: the English one in English when the catalog has it, else the university's own.
- * Day files carry no English names; pass name_en from the dish's catalog entry (entryOf). */
-export const dishName = (dish: { name: string; name_en?: string }, lang: Prefs["lang"]): string =>
-  (lang === "en" && dish.name_en) || dish.name
+/** The name to show: the English one in English when the catalog has it, else the dish group's
+ * Turkish name ("Zeytinyağlı Taze Fasulye" for "Zy.Taze Fasulye"), else the university's own.
+ * Day files carry neither; dayDishName takes them from the dish's catalog entry. */
+export const dishName = (dish: { name: string; display_name?: string; name_en?: string }, lang: Prefs["lang"]): string =>
+  (lang === "en" && dish.name_en) || dish.display_name || dish.name
+
+/** dishName for a dish of a day file, with the names its catalog entry (entryOf) has. */
+export function dayDishName(d: Day, cat: Catalog, id: string, lang: Prefs["lang"]): string {
+  const entry = entryOf(cat, id)
+  return dishName({ name: d.dishes[id]?.name ?? id, display_name: entry?.display_name, name_en: entry?.name_en }, lang)
+}

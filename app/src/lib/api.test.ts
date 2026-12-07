@@ -1,5 +1,6 @@
-import { expect, test } from "vitest"
-import { type Catalog, dishName, entryOf } from "./api"
+import { expect, test, vi } from "vitest"
+import { type Catalog, type Day, catalog as loadCatalog, dayDishName, dishName, entryOf } from "./api"
+import { dishKey } from "./favorites"
 
 // An archive day names Saray Çorba by its old key; its history lives under
 // the new site's number, or the sheet would say it was served once, in 2019.
@@ -20,8 +21,16 @@ test("a catalog written before aliases existed still answers by id", () => {
 test("dish names follow the interface language", () => {
   const dish = { name: "Mücver", name_en: "Courgette Fritters" }
   expect(dishName(dish, "en")).toBe("Courgette Fritters")
-  // Turkish shows the university's own spelling, as on the cafeteria's boards.
+  // Turkish shows the university's own spelling when the catalog has no cleaner one.
   expect(dishName(dish, "tr")).toBe("Mücver")
+})
+
+test("Turkish shows the dish group's name, not the menu's abbreviation", () => {
+  const dish = { name: "Zy.Taze Fasulye", display_name: "Zeytinyağlı Taze Fasulye", name_en: "Green Beans in Olive Oil" }
+  expect(dishName(dish, "tr")).toBe("Zeytinyağlı Taze Fasulye")
+  expect(dishName(dish, "en")).toBe("Green Beans in Olive Oil")
+  // Untranslated, English falls back to the clean Turkish name too.
+  expect(dishName({ ...dish, name_en: undefined }, "en")).toBe("Zeytinyağlı Taze Fasulye")
 })
 
 test("a dish nobody has translated yet shows its Turkish name, never an empty row", () => {
@@ -34,4 +43,22 @@ test("a day file's dish finds its English name through the catalog, under any of
   const c: Catalog = { dishes: { "1": { ...catalog.dishes["1"]!, name_en: "Saray Soup" } }, aliases: catalog.aliases }
   const fromDay = { name: "Saray Çorba" }
   expect(dishName({ ...fromDay, name_en: entryOf(c, "legacy:corbalar/saray-corba")?.name_en }, "en")).toBe("Saray Soup")
+})
+
+test("a day file's dish is shown by its catalog entry's names, whichever id and spelling the day uses", () => {
+  const c: Catalog = { dishes: { "1": { ...catalog.dishes["1"]!, display_name: "Saray Çorbası", name_en: "Saray Soup" } }, aliases: catalog.aliases }
+  const d: Day = { date: "2019-01-05", origin: "archive", meals: {}, dishes: { "legacy:corbalar/saray-corba": { name: "SARAY ÇORBA", category: "soup" } } }
+  expect(dayDishName(d, c, "legacy:corbalar/saray-corba", "tr")).toBe("Saray Çorbası")
+  expect(dayDishName(d, c, "legacy:corbalar/saray-corba", "en")).toBe("Saray Soup")
+  // A dish the catalog does not have yet keeps the day's own name.
+  expect(dayDishName({ ...d, dishes: { "9": { name: "Yeni Çorba", category: "soup" } } }, c, "9", "tr")).toBe("Yeni Çorba")
+})
+
+test("reading dishes.json teaches dishKey the dish groups", async () => {
+  const keys = { "zeytinyağlı mantar yemeği": "zeytinyağlı mantar" }
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ dishes: {}, aliases: {}, keys }))))
+  expect(dishKey("Zy. Mantar Yemeği")).toBe("zeytinyağlı mantar yemeği")
+  await loadCatalog()
+  expect(dishKey("Zy. Mantar Yemeği")).toBe("zeytinyağlı mantar")
+  vi.unstubAllGlobals()
 })

@@ -1,0 +1,8323 @@
+{
+ "about": "Which menu names are one dish as eaten, and the name to show for it: a judgment pass over every name the cafeteria has served (2019-01 to 2026-12-07), read with its category, kcal, ingredients and dates. job/names.py reads it: a name's spelling_key finds its group, and the group's key is the spelling_key of its first name. 'names' lists one spelling per spelling_key; spellings that differ only in case, spaces, '.', '+', '-', apostrophes or job/names.py SPELLINGS are the same name already. 'why' explains a merge that is not plainly a respelling; 'apart' records close names judged to be different dishes. Same dish only: similar but different dishes stay apart. A name not listed here is matched by job/dish_match.py and listed for the next pass.",
+ "style": [
+  "Turkish, Turkish title case (İ and I), every word capitalised except ve, ile, ya da, veya.",
+  "No abbreviations: Zy., Z. and Zt. are Zeytinyağlı.",
+  "A compound noun takes the possessive on its head: Mercimek Çorbası, Pirinç Pilavı, Ayva Tatlısı, Biber Dolması, Kaşar Peyniri; not after an adjective or a -li/-siz word: Yeşil Salata, Etli Dolma, Şehriyeli Pilav.",
+  "Spelling as in the TDK dictionary where the menu misspells: Bahçıvan, Kruton, Dereotlu, Jülyen, Şinitzel.",
+  "'+' is written 've' (A, B ve C); a choice between dishes ('/', ' - ', '. ') is written 'ya da'.",
+  "Brand-free generic names: Fanta is Portakallı Gazoz; Snickers and Lotus become what they are.",
+  "Names stay recognisable: the menu's own words, corrected, not rewritten."
+ ],
+ "groups": [
+  {
+   "tr": "Acem Köfte",
+   "en": "Acem Köfte",
+   "names": [
+    "Acem Köfte"
+   ]
+  },
+  {
+   "tr": "Acılı Ezme",
+   "en": "Spicy Ezme (tomato and pepper dip)",
+   "names": [
+    "Acılı Ezme",
+    "Ezme Salata"
+   ],
+   "why": "Ezme salata is the spicy tomato and pepper ezme."
+  },
+  {
+   "tr": "Ada Çaylı Tavuk Kavurma",
+   "en": "Pan-Fried Chicken with Sage",
+   "names": [
+    "Ada Çaylı Tavuk Kavurma"
+   ]
+  },
+  {
+   "tr": "Adana Kebap",
+   "en": "Adana Kebab",
+   "names": [
+    "Adana Kebap"
+   ]
+  },
+  {
+   "tr": "Adana Köfte",
+   "en": "Adana Köfte",
+   "names": [
+    "Adana Köfte"
+   ]
+  },
+  {
+   "tr": "Adana Köfte Dürüm",
+   "en": "Adana Köfte Wrap",
+   "names": [
+    "Adana Köfte Dürüm"
+   ]
+  },
+  {
+   "tr": "Adana Köfte ve Elma Dilim Patates",
+   "en": "Adana Köfte with Potato Wedges",
+   "names": [
+    "Adana Köfte + Elma Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Adana Köfte Sandviç",
+   "en": "Adana Köfte Sandwich",
+   "names": [
+    "Adana Köfte Sandviç"
+   ]
+  },
+  {
+   "tr": "Adaçaylı Kremalı Tavuk Sote",
+   "en": "Creamy Chicken Sauté with Sage",
+   "names": [
+    "Adaçaylı Kremalı Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Akdeniz Köfte",
+   "en": "Mediterranean Köfte",
+   "names": [
+    "Akdeniz Köfte"
+   ]
+  },
+  {
+   "tr": "Akdeniz Salatası",
+   "en": "Mediterranean Salad",
+   "names": [
+    "Akdeniz Salata"
+   ]
+  },
+  {
+   "tr": "Akdeniz Yeşilliği",
+   "en": "Mediterranean Greens",
+   "names": [
+    "Akdeniz Yeşilliği"
+   ]
+  },
+  {
+   "tr": "Akçaabat Köfte",
+   "en": "Akçaabat Köfte",
+   "names": [
+    "Akçaabat Köfte"
+   ]
+  },
+  {
+   "tr": "Alaca Çorbası",
+   "en": "Alaca Soup (wheat and chickpea)",
+   "names": [
+    "Alaca Çorba"
+   ]
+  },
+  {
+   "tr": "Alinazik Kebabı",
+   "en": "Alinazik Kebab (beef on aubergine)",
+   "names": [
+    "Alinazik Kebabı"
+   ]
+  },
+  {
+   "tr": "Alman Tiramisu",
+   "en": "German Tiramisu",
+   "names": [
+    "Alman Tiramisu"
+   ]
+  },
+  {
+   "tr": "Amerikan Salatası",
+   "en": "American Salad (potato and yogurt)",
+   "names": [
+    "Amerikan Salata"
+   ]
+  },
+  {
+   "tr": "Anadolu Çorbası",
+   "en": "Anatolian Soup (lentil and yogurt)",
+   "names": [
+    "Anadolu Çorbası"
+   ]
+  },
+  {
+   "tr": "Andaloz Çorbası",
+   "en": "Andalusian Soup (tomato and rice)",
+   "names": [
+    "Andaloz Çorba"
+   ]
+  },
+  {
+   "tr": "Ankara Tava",
+   "en": "Ankara Tava (beef with orzo)",
+   "names": [
+    "Ankara Tava"
+   ]
+  },
+  {
+   "tr": "Antep Çorbası",
+   "en": "Antep Soup (red lentil)",
+   "names": [
+    "Antep Çorba"
+   ]
+  },
+  {
+   "tr": "Arabiata Soslu Makarna",
+   "en": "Pasta with Arrabbiata Sauce",
+   "names": [
+    "Arabiata Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Arabiata Soslu Spagetti",
+   "en": "Spaghetti with Arrabbiata Sauce",
+   "names": [
+    "Arabiata Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Armut",
+   "en": "Pear",
+   "names": [
+    "Armut"
+   ]
+  },
+  {
+   "tr": "Arnavut Ciğeri",
+   "en": "Albanian-Style Liver",
+   "names": [
+    "Arnavut Ciğeri"
+   ]
+  },
+  {
+   "tr": "Arnavut Köfte",
+   "en": "Albanian Köfte",
+   "names": [
+    "Arnavut Köfte"
+   ]
+  },
+  {
+   "tr": "Arnavut Usulü Piliç",
+   "en": "Albanian-Style Chicken",
+   "names": [
+    "Arnavut Usulü Piliç"
+   ]
+  },
+  {
+   "tr": "Arpa Şehriye Pilavı",
+   "en": "Orzo Pilaf",
+   "names": [
+    "Arpa Şehriye Pilavı"
+   ]
+  },
+  {
+   "tr": "Arpa Şehriye Çorbası",
+   "en": "Orzo Soup",
+   "names": [
+    "Arpa Şehriye Çorba"
+   ]
+  },
+  {
+   "tr": "Arpa Şehriyeli Pirinç Pilavı",
+   "en": "Rice Pilaf with Orzo",
+   "names": [
+    "Arpa Şehriyeli Pirinç Pilavı",
+    "Arpa Şehriyeli Pilav"
+   ],
+   "why": "Its list is rice with a little orzo."
+  },
+  {
+   "tr": "Arpa Şehriyeli Salata",
+   "en": "Orzo Salad",
+   "names": [
+    "Arpa Şehriyeli Salata"
+   ]
+  },
+  {
+   "tr": "Arpa Şehriyeli Çorba",
+   "en": "Orzo Soup",
+   "names": [
+    "Arpa Şehriyeli Çorba"
+   ]
+  },
+  {
+   "tr": "Aside Tatlısı",
+   "en": "Aside Dessert",
+   "names": [
+    "Aside Tatlısı"
+   ]
+  },
+  {
+   "tr": "Ayran",
+   "en": "Ayran (yogurt drink)",
+   "names": [
+    "Ayran"
+   ]
+  },
+  {
+   "tr": "Ayran Aşı Çorbası",
+   "en": "Ayran Aşı Soup (yogurt and wheat)",
+   "names": [
+    "Ayranaşı Çorba",
+    "Ayran Aşı Çorba"
+   ]
+  },
+  {
+   "tr": "Ayva Tatlısı",
+   "en": "Quince Dessert",
+   "names": [
+    "Ayva Tatlı",
+    "Ayva Tatlısı"
+   ]
+  },
+  {
+   "tr": "Açma",
+   "en": "Açma (soft bread roll)",
+   "names": [
+    "Açma"
+   ]
+  },
+  {
+   "tr": "Aşure",
+   "en": "Aşure (Noah's pudding)",
+   "names": [
+    "Aşure"
+   ]
+  },
+  {
+   "tr": "Aşçıbaşı Çorbası",
+   "en": "Head Chef's Soup (chicken and lentil)",
+   "names": [
+    "Aşçıbaşı Çorba"
+   ]
+  },
+  {
+   "tr": "Babagannuş",
+   "en": "Baba Ganoush",
+   "names": [
+    "Babagannuş"
+   ]
+  },
+  {
+   "tr": "Bahar Pilavı",
+   "en": "Spring Rice Pilaf",
+   "names": [
+    "Bahar Pilavı"
+   ]
+  },
+  {
+   "tr": "Baharatlı Fırın Patates",
+   "en": "Spiced Roast Potatoes",
+   "names": [
+    "Baharatlı Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Bahçıvan Kebabı",
+   "en": "Bahçıvan Kebab (beef and vegetables)",
+   "names": [
+    "Bahçıvan Kebabı",
+    "Bahçevan Kebabı"
+   ]
+  },
+  {
+   "tr": "Bakla Yemeği",
+   "en": "Broad Bean Stew",
+   "names": [
+    "Bakla Yemeği"
+   ]
+  },
+  {
+   "tr": "Baklava",
+   "en": "Baklava",
+   "names": [
+    "Baklava"
+   ]
+  },
+  {
+   "tr": "Bakliyat Salatası",
+   "en": "Pulse Salad",
+   "names": [
+    "Bakliyat Salatası"
+   ]
+  },
+  {
+   "tr": "Bakliyat Çorbası",
+   "en": "Pulse Soup",
+   "names": [
+    "Bakliyat Çorba"
+   ]
+  },
+  {
+   "tr": "Bal",
+   "en": "Honey",
+   "names": [
+    "Bal"
+   ]
+  },
+  {
+   "tr": "Balkabaklı Magnolia",
+   "en": "Pumpkin Magnolia",
+   "names": [
+    "Balkabaklı Magnolia"
+   ]
+  },
+  {
+   "tr": "Balkabağı Mücver",
+   "en": "Pumpkin Fritters",
+   "names": [
+    "Balkabağı Mücver"
+   ]
+  },
+  {
+   "tr": "Balkabağı Tatlısı",
+   "en": "Pumpkin Dessert",
+   "names": [
+    "Balkabağı Tatlısı"
+   ]
+  },
+  {
+   "tr": "Balkabağı Çorbası",
+   "en": "Pumpkin Soup",
+   "names": [
+    "Balkabağı Çorbası"
+   ]
+  },
+  {
+   "tr": "Balkan Köfte",
+   "en": "Balkan Köfte",
+   "names": [
+    "Balkan Köfte"
+   ]
+  },
+  {
+   "tr": "Ballı Balım Tatlısı",
+   "en": "Ballı Balım (almond cake)",
+   "names": [
+    "Ballı Balım Tatlısı",
+    "Ballı Balım"
+   ],
+   "why": "Ballı Balım is the dessert's name; Tatlısı only says it is a dessert."
+  },
+  {
+   "tr": "Balık",
+   "en": "Fish",
+   "names": [
+    "Balık"
+   ]
+  },
+  {
+   "tr": "Balık Kroket",
+   "en": "Fish Croquettes",
+   "names": [
+    "Balık Kroket"
+   ]
+  },
+  {
+   "tr": "Balık Kızartması",
+   "en": "Fried Fish",
+   "names": [
+    "Balık Kızartma"
+   ]
+  },
+  {
+   "tr": "Balık Pane",
+   "en": "Breaded Fish",
+   "names": [
+    "Balık Pane"
+   ]
+  },
+  {
+   "tr": "Balık Tava",
+   "en": "Pan-Fried Fish",
+   "names": [
+    "Balık Tava"
+   ]
+  },
+  {
+   "tr": "Bamya Yemeği",
+   "en": "Okra Stew",
+   "names": [
+    "Bamya Yemeği"
+   ]
+  },
+  {
+   "tr": "Bamya Çorbası",
+   "en": "Okra Soup",
+   "names": [
+    "Bamya Çorba"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Kanat",
+   "en": "Chicken Wings with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Kanat"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Köfte",
+   "en": "Köfte with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Kök Kanat",
+   "en": "Chicken Drumettes with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Kök Kanat"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Mitite Köfte",
+   "en": "Mitite Köfte with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Mitite Köfte"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Tavuk",
+   "en": "Chicken with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Tavuk Biftek",
+   "en": "Chicken Steak with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Tavuk Biftek"
+   ]
+  },
+  {
+   "tr": "Barbekü Soslu Tavuk Izgara",
+   "en": "Grilled Chicken with Barbecue Sauce",
+   "names": [
+    "Barbekü Soslu Tavuk Izgara"
+   ]
+  },
+  {
+   "tr": "Barbunya",
+   "en": "Borlotti Beans",
+   "names": [
+    "Barbunya"
+   ]
+  },
+  {
+   "tr": "Barbunya Pilaki",
+   "en": "Borlotti Bean Pilaki (in olive oil)",
+   "names": [
+    "Barbunya Pilaki",
+    "Zy. Barbunya Pilaki"
+   ],
+   "why": "Pilaki is an olive-oil dish."
+  },
+  {
+   "tr": "Barbunya Salatası",
+   "en": "Borlotti Bean Salad",
+   "names": [
+    "Barbunya Salatası"
+   ]
+  },
+  {
+   "tr": "Barbunya Yemeği",
+   "en": "Borlotti Bean Stew",
+   "names": [
+    "Barbunya Yemeği"
+   ]
+  },
+  {
+   "tr": "Barbunyalı Ispanak Yemeği",
+   "en": "Spinach Stew with Borlotti Beans",
+   "names": [
+    "Barbunyalı Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Beef Navarin",
+   "en": "Beef Navarin",
+   "names": [
+    "Beef Navarin"
+   ]
+  },
+  {
+   "tr": "Belen Tava",
+   "en": "Belen Tava",
+   "names": [
+    "Belen Tava"
+   ]
+  },
+  {
+   "tr": "Beyaz Peynir",
+   "en": "White Cheese",
+   "names": [
+    "Beyaz Peynir"
+   ]
+  },
+  {
+   "tr": "Bezelye Graten",
+   "en": "Pea Gratin",
+   "names": [
+    "Bezelye Graten"
+   ]
+  },
+  {
+   "tr": "Bezelye Yemeği",
+   "en": "Pea Stew",
+   "names": [
+    "Bezelye Yemeği"
+   ]
+  },
+  {
+   "tr": "Bezelyeli Pirinç Pilavı",
+   "en": "Rice Pilaf with Peas",
+   "names": [
+    "Bezelyeli Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Beğendili Et Sote",
+   "en": "Meat Sauté with Aubergine Purée",
+   "names": [
+    "Beğendili Et Sote"
+   ]
+  },
+  {
+   "tr": "Beğendili Köfte",
+   "en": "Köfte with Aubergine Purée",
+   "names": [
+    "Beğendili Köfte"
+   ]
+  },
+  {
+   "tr": "Beşamel Soslu Et Sote",
+   "en": "Meat Sauté with Béchamel Sauce",
+   "names": [
+    "Beşamel Soslu Et Sote"
+   ]
+  },
+  {
+   "tr": "Beşamel Soslu Karnabahar",
+   "en": "Cauliflower with Béchamel Sauce",
+   "names": [
+    "Beşamel Soslu Karnabahar"
+   ]
+  },
+  {
+   "tr": "Beşamel Soslu Mantar Sote",
+   "en": "Mushroom Sauté with Béchamel Sauce",
+   "names": [
+    "Beşamel Soslu Mantar Sote"
+   ]
+  },
+  {
+   "tr": "Beşamel Soslu Sebze Sote",
+   "en": "Vegetable Sauté with Béchamel Sauce",
+   "names": [
+    "Beşamel Soslu Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Beşamel Soslu Tavuk",
+   "en": "Chicken with Béchamel Sauce",
+   "names": [
+    "Beşamel Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Biber Borani",
+   "en": "Peppers with Yogurt",
+   "names": [
+    "Biber Borani"
+   ]
+  },
+  {
+   "tr": "Biber Dolması",
+   "en": "Stuffed Peppers",
+   "names": [
+    "Biber Dolma"
+   ]
+  },
+  {
+   "tr": "Biber Kızartması",
+   "en": "Fried Peppers",
+   "names": [
+    "Biber Kızartması",
+    "Biber Kızartma"
+   ]
+  },
+  {
+   "tr": "Biberli Patates Yemeği",
+   "en": "Potato Stew with Peppers",
+   "names": [
+    "Biberli Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Bisküvili Muhallebi",
+   "en": "Milk Pudding with Biscuits",
+   "names": [
+    "Bisküvili Muhallebi"
+   ]
+  },
+  {
+   "tr": "Bodrum Köfte",
+   "en": "Bodrum Köfte",
+   "names": [
+    "Bodrum Köfte"
+   ]
+  },
+  {
+   "tr": "Bolonez Soslu Makarna",
+   "en": "Pasta Bolognese",
+   "names": [
+    "Bolonez Soslu Makarna",
+    "Bolenez Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Bolonez Soslu Spagetti",
+   "en": "Spaghetti Bolognese",
+   "names": [
+    "Bolonez Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Boncuk Makarna",
+   "en": "Pearl Pasta",
+   "names": [
+    "Boncuk Makarna"
+   ]
+  },
+  {
+   "tr": "Bostana Salatası",
+   "en": "Bostana Salad (tomato and cucumber)",
+   "names": [
+    "Bostana Salatası"
+   ]
+  },
+  {
+   "tr": "Brokoli Salatası",
+   "en": "Broccoli Salad",
+   "names": [
+    "Brokoli Salatası"
+   ]
+  },
+  {
+   "tr": "Brokoli Yemeği",
+   "en": "Broccoli Stew",
+   "names": [
+    "Brokoli Yemeği"
+   ]
+  },
+  {
+   "tr": "Brokoli Çorba",
+   "en": "Broccoli Soup",
+   "names": [
+    "Brokoli Çorba"
+   ]
+  },
+  {
+   "tr": "Brownie",
+   "en": "Brownie",
+   "names": [
+    "Brownie",
+    "Browni"
+   ]
+  },
+  {
+   "tr": "Brüksel Lahanası",
+   "en": "Brussels Sprouts",
+   "names": [
+    "Brüksel Lahana",
+    "Brüksel Lahana Yemeği"
+   ],
+   "why": "Identical ingredient lists and 108 kcal; 'Yemeği' only says it is a dish."
+  },
+  {
+   "tr": "Buhara Pilavı",
+   "en": "Bukhara Pilaf (rice with lamb)",
+   "names": [
+    "Buhara Pilavı"
+   ]
+  },
+  {
+   "tr": "Bulgur Köfte",
+   "en": "Bulgur Köfte",
+   "names": [
+    "Bulgur Köfte"
+   ]
+  },
+  {
+   "tr": "Bulgur Pilavı",
+   "en": "Bulgur Pilaf",
+   "names": [
+    "Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Bulgur Pilavı ya da Melek Pilavı",
+   "en": "Bulgur Pilaf / Rice Pilaf with Vermicelli",
+   "names": [
+    "Bulgur Pilavı. Melek Pilavı"
+   ]
+  },
+  {
+   "tr": "Bulgur Çorbası",
+   "en": "Bulgur Soup",
+   "names": [
+    "Bulgur Çorba"
+   ]
+  },
+  {
+   "tr": "Bulgurlu Semizotu",
+   "en": "Purslane with Bulgur",
+   "names": [
+    "Bulgurlu Semizotu"
+   ]
+  },
+  {
+   "tr": "Bulgurlu Ispanak",
+   "en": "Spinach with Bulgur",
+   "names": [
+    "Bulgurlu Ispanak"
+   ]
+  },
+  {
+   "tr": "Burgu Makarna",
+   "en": "Fusilli",
+   "names": [
+    "Burgu Makarna"
+   ]
+  },
+  {
+   "tr": "Buğday Salatası",
+   "en": "Wheat Salad",
+   "names": [
+    "Buğday Salata"
+   ]
+  },
+  {
+   "tr": "Buğday Çorbası",
+   "en": "Wheat Soup",
+   "names": [
+    "Buğday Çorba"
+   ]
+  },
+  {
+   "tr": "Buğdaylı Nohutlu Ispanak",
+   "en": "Spinach with Wheat and Chickpeas",
+   "names": [
+    "Buğdaylı Nohutlu Ispanak"
+   ]
+  },
+  {
+   "tr": "Buğdaylı Pazı",
+   "en": "Chard with Wheat",
+   "names": [
+    "Buğdaylı Pazı",
+    "Bulgurlu Pazı Yemeği"
+   ],
+   "why": "The 2025 name says bulgur, but its own ingredient list says aşurelik buğday and both state 146 kcal: the dish was renamed."
+  },
+  {
+   "tr": "Buğdaylı Semizotu Yemeği",
+   "en": "Purslane Stew with Wheat",
+   "names": [
+    "Buğdaylı Semizotu Yemeği"
+   ]
+  },
+  {
+   "tr": "Buğdaylı Ispanak Yemeği",
+   "en": "Spinach Stew with Wheat",
+   "names": [
+    "Buğdaylı Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Buğu Kebabı",
+   "en": "Buğu Kebab (steamed beef)",
+   "names": [
+    "Buğu Kebabı"
+   ]
+  },
+  {
+   "tr": "Beef Stroganoff",
+   "en": "Beef Stroganoff",
+   "names": [
+    "Böfstrogonof",
+    "Beefstrogonof",
+    "Beef Stroganoff",
+    "Dana Stroganof"
+   ],
+   "why": "Four spellings of beef stroganoff; the lists that exist agree (beef, milk or cream, gherkins)."
+  },
+  {
+   "tr": "Börülce Salatası",
+   "en": "Black-Eyed Pea Salad",
+   "names": [
+    "Börülce Salatası"
+   ]
+  },
+  {
+   "tr": "Börülce Yemeği",
+   "en": "Black-Eyed Pea Stew",
+   "names": [
+    "Börülce Yemeği"
+   ]
+  },
+  {
+   "tr": "Bülbül Yuvası",
+   "en": "Bülbül Yuvası (nest baklava)",
+   "names": [
+    "Bülbül Yuvası"
+   ]
+  },
+  {
+   "tr": "Cacık",
+   "en": "Cacık (yogurt with cucumber)",
+   "names": [
+    "Cacık"
+   ]
+  },
+  {
+   "tr": "Café de Paris Soslu Tavuk",
+   "en": "Chicken with Café de Paris Sauce",
+   "names": [
+    "Cafe De Paris Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Cantık Pide",
+   "en": "Cantık Pide (meat flatbread)",
+   "names": [
+    "Cantık Pide"
+   ]
+  },
+  {
+   "tr": "Cennet Çorbası",
+   "en": "Cennet Soup (chicken and potato)",
+   "names": [
+    "Cennet Çorba"
+   ]
+  },
+  {
+   "tr": "Cevizli Baklava",
+   "en": "Walnut Baklava",
+   "names": [
+    "Cevizli Baklava"
+   ]
+  },
+  {
+   "tr": "Cevizli Erişte",
+   "en": "Noodles with Walnuts",
+   "names": [
+    "Cevizli Erişte"
+   ]
+  },
+  {
+   "tr": "Cevizli Kadayıf",
+   "en": "Kadayıf with Walnuts",
+   "names": [
+    "Cevizli Kadayıf"
+   ]
+  },
+  {
+   "tr": "Cevizli Makarna",
+   "en": "Pasta with Walnuts",
+   "names": [
+    "Cevizli Makarna"
+   ]
+  },
+  {
+   "tr": "Cevizli Salata",
+   "en": "Walnut Salad",
+   "names": [
+    "Cevizli Salata"
+   ]
+  },
+  {
+   "tr": "Cheesecake",
+   "en": "Cheesecake",
+   "names": [
+    "Cheesecake",
+    "Cheescake"
+   ]
+  },
+  {
+   "tr": "Limonlu Cheesecake",
+   "en": "Lemon Cheesecake",
+   "names": [
+    "Cheesecake Limonlu"
+   ]
+  },
+  {
+   "tr": "Chili con Carne",
+   "en": "Chili con Carne",
+   "names": [
+    "Chili Con Carne",
+    "Cihili Con Carne"
+   ]
+  },
+  {
+   "tr": "Coleslaw",
+   "en": "Coleslaw",
+   "names": [
+    "Coleslaw Salata"
+   ]
+  },
+  {
+   "tr": "Cordon Bleu",
+   "en": "Chicken Cordon Bleu",
+   "names": [
+    "Cordon Bleu",
+    "Piliç Cordon Bleu"
+   ],
+   "why": "Both lists are chicken (tavuk bonfile)."
+  },
+  {
+   "tr": "Cordon Bleu ve Domates Biber Söğüş",
+   "en": "Cordon Bleu with Sliced Tomato and Pepper",
+   "names": [
+    "Cordon Bleu + Domates Biber Söğüş"
+   ]
+  },
+  {
+   "tr": "Cordon Bleu ve Püre",
+   "en": "Cordon Bleu with Mashed Potatoes",
+   "names": [
+    "Cordon Bleu + Püre"
+   ]
+  },
+  {
+   "tr": "Damla Sakızlı Muhallebi",
+   "en": "Mastic Milk Pudding",
+   "names": [
+    "Damla Sakızlı Muhallebi"
+   ]
+  },
+  {
+   "tr": "Dana Haşlama",
+   "en": "Boiled Beef",
+   "names": [
+    "Dana Haşlama"
+   ]
+  },
+  {
+   "tr": "Dana Stir Fry",
+   "en": "Beef Stir-Fry",
+   "names": [
+    "Dana Stir Fry"
+   ]
+  },
+  {
+   "tr": "Davutpaşa Köfte",
+   "en": "Davutpaşa Köfte",
+   "names": [
+    "Davutpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Dereotlu Bezelye",
+   "en": "Peas with Dill",
+   "names": [
+    "Dere Otlu Bezelye"
+   ]
+  },
+  {
+   "tr": "Dereotlu Havuçlu Tarator",
+   "en": "Carrots with Dill and Garlic Yogurt",
+   "names": [
+    "Dere Otlu Havuçlu Tarator"
+   ]
+  },
+  {
+   "tr": "Dereotlu Kabak",
+   "en": "Courgettes with Dill",
+   "names": [
+    "Dereotlu Kabak"
+   ]
+  },
+  {
+   "tr": "Dereotlu Pirinç Pilavı",
+   "en": "Rice Pilaf with Dill",
+   "names": [
+    "Dereotlu Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Dereotlu Poğaça",
+   "en": "Poğaça with Dill (savoury pastry)",
+   "names": [
+    "Dereotlu Poğaça",
+    "Dere Otlu Poğaça"
+   ]
+  },
+  {
+   "tr": "Domates",
+   "en": "Tomatoes",
+   "names": [
+    "Domates"
+   ]
+  },
+  {
+   "tr": "Domates Soslu Fesleğenli Makarna",
+   "en": "Pasta with Tomato Sauce and Basil",
+   "names": [
+    "Domates Soslu Fesleğenli Makarna"
+   ]
+  },
+  {
+   "tr": "Domates Soslu İzmir Köfte",
+   "en": "İzmir Köfte with Tomato Sauce",
+   "names": [
+    "Domates Soslu İzmir Köfte"
+   ]
+  },
+  {
+   "tr": "Domates Soslu Makarna",
+   "en": "Pasta with Tomato Sauce",
+   "names": [
+    "Domates Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Domates Soslu Spagetti",
+   "en": "Spaghetti with Tomato Sauce",
+   "names": [
+    "Domates Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Domates Çorbası",
+   "en": "Tomato Soup",
+   "names": [
+    "Domates Çorba"
+   ]
+  },
+  {
+   "tr": "Domatesli Arpa Şehriye Pilavı",
+   "en": "Orzo Pilaf with Tomato",
+   "names": [
+    "Domatesli Arpa Şehriye Pilavı"
+   ]
+  },
+  {
+   "tr": "Domatesli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Tomato",
+   "names": [
+    "Domatesli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Domatesli Buğday Çorbası",
+   "en": "Wheat Soup with Tomato",
+   "names": [
+    "Domatesli Buğday Çorba"
+   ]
+  },
+  {
+   "tr": "Domatesli Kuskus",
+   "en": "Couscous with Tomato",
+   "names": [
+    "Domatesli Kuskus"
+   ]
+  },
+  {
+   "tr": "Domatesli Makarna",
+   "en": "Pasta with Tomato",
+   "names": [
+    "Domatesli Makarna"
+   ]
+  },
+  {
+   "tr": "Domatesli Pirinç Pilavı",
+   "en": "Rice Pilaf with Tomato",
+   "names": [
+    "Domatesli Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Domatesli Pirinç Çorbası",
+   "en": "Tomato and Rice Soup",
+   "names": [
+    "Domatesli Pirinç Çorba"
+   ]
+  },
+  {
+   "tr": "Dondurma",
+   "en": "Ice Cream",
+   "names": [
+    "Dondurma",
+    "Dondurm"
+   ]
+  },
+  {
+   "tr": "Dubai Magnolia",
+   "en": "Dubai Magnolia",
+   "names": [
+    "Dubai Magnolia"
+   ]
+  },
+  {
+   "tr": "Dövmeli Alaca Çorbası",
+   "en": "Alaca Soup with Cracked Wheat",
+   "names": [
+    "Dövmeli Alaca Çorba"
+   ]
+  },
+  {
+   "tr": "Dövmeç",
+   "en": "Dövmeç (wheat stew with meat)",
+   "names": [
+    "Dövmeç"
+   ]
+  },
+  {
+   "tr": "Düğün Çorbası",
+   "en": "Wedding Soup (meat and yogurt)",
+   "names": [
+    "Düğün Çorba"
+   ]
+  },
+  {
+   "tr": "Ekler",
+   "en": "Éclair",
+   "names": [
+    "Ekler"
+   ]
+  },
+  {
+   "tr": "Ekler Pasta",
+   "en": "Éclair Cake",
+   "names": [
+    "Ekler Pasta"
+   ]
+  },
+  {
+   "tr": "Ekmek Kadayıfı",
+   "en": "Ekmek Kadayıfı (bread pudding in syrup)",
+   "names": [
+    "Ekmek Kadayıfı"
+   ]
+  },
+  {
+   "tr": "Ekşili Köfte",
+   "en": "Köfte in Lemon Sauce",
+   "names": [
+    "Ekşili Köfte"
+   ]
+  },
+  {
+   "tr": "Elbasan Tava",
+   "en": "Elbasan Tava (baked beef and yogurt)",
+   "names": [
+    "Elbasan Tava"
+   ]
+  },
+  {
+   "tr": "Elma",
+   "en": "Apple",
+   "names": [
+    "Elma"
+   ]
+  },
+  {
+   "tr": "Elmalı Soda",
+   "en": "Apple Sparkling Water",
+   "names": [
+    "Elmalı Soda"
+   ]
+  },
+  {
+   "tr": "Elvankız Çorbası",
+   "en": "Elvankız Soup (red lentil)",
+   "names": [
+    "Elvankız Çorba"
+   ]
+  },
+  {
+   "tr": "Enginar Yemeği",
+   "en": "Artichoke Stew",
+   "names": [
+    "Enginar Yemeği",
+    "Enginar"
+   ],
+   "why": "Both the hot artichoke main; 'Yemeği' only says it is a dish."
+  },
+  {
+   "tr": "Enginarlı Bahar Pilavı",
+   "en": "Spring Rice Pilaf with Artichokes",
+   "names": [
+    "Enginarlı Bahar Pilavı"
+   ]
+  },
+  {
+   "tr": "Enginarlı Pirinç Pilavı",
+   "en": "Rice Pilaf with Artichokes",
+   "names": [
+    "Enginarlı Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Erik",
+   "en": "Plums",
+   "names": [
+    "Erik"
+   ]
+  },
+  {
+   "tr": "Erişte",
+   "en": "Noodles",
+   "names": [
+    "Erişte"
+   ]
+  },
+  {
+   "tr": "Erişte Makarna",
+   "en": "Noodles",
+   "names": [
+    "Erişte Makarna"
+   ]
+  },
+  {
+   "tr": "Erişte Salatası",
+   "en": "Noodle Salad",
+   "names": [
+    "Erişte Salata"
+   ]
+  },
+  {
+   "tr": "Erişte Çorbası",
+   "en": "Noodle Soup",
+   "names": [
+    "Erişte Çorba"
+   ]
+  },
+  {
+   "tr": "Erişteli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Noodles",
+   "names": [
+    "Erişteli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Erişteli Mercimek Çorbası",
+   "en": "Lentil Soup with Noodles",
+   "names": [
+    "Erişteli Mercimek Çorba"
+   ]
+  },
+  {
+   "tr": "Erişteli Nohut Çorbası",
+   "en": "Chickpea Soup with Noodles",
+   "names": [
+    "Erişteli Nohut Çorba"
+   ]
+  },
+  {
+   "tr": "Erişteli Yeşil Mercimek Yemeği",
+   "en": "Green Lentil Stew with Noodles",
+   "names": [
+    "Erişteli Yeşil Mercimek Yemeği"
+   ]
+  },
+  {
+   "tr": "Erişteli Yeşil Mercimek Çorbası",
+   "en": "Green Lentil Soup with Noodles",
+   "names": [
+    "Erişteli Yeşil Mercimek Çorbası"
+   ]
+  },
+  {
+   "tr": "Et Döner",
+   "en": "Meat Döner",
+   "names": [
+    "Et Döner"
+   ]
+  },
+  {
+   "tr": "Et Döner ve Ay Dilim Patates",
+   "en": "Meat Döner with Potato Wedges",
+   "names": [
+    "Et Döner + Ay Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Et Döner ve Fırın Patates",
+   "en": "Meat Döner with Roast Potatoes",
+   "names": [
+    "Et Döner + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Et Döner ya da Kuzu İncik",
+   "en": "Meat Döner / Lamb Shank",
+   "names": [
+    "Et Döner - Kuzu İncik"
+   ]
+  },
+  {
+   "tr": "Et Döner ve Patates",
+   "en": "Meat Döner with Potatoes",
+   "names": [
+    "Et Döner + Patates"
+   ]
+  },
+  {
+   "tr": "Et Döner ve Patates Kızartması",
+   "en": "Meat Döner with French Fries",
+   "names": [
+    "Et Döner + Patates Kızartma"
+   ]
+  },
+  {
+   "tr": "Et Döner Sandviç",
+   "en": "Meat Döner Sandwich",
+   "names": [
+    "Et Döner Sandviç"
+   ]
+  },
+  {
+   "tr": "Et Fajita",
+   "en": "Meat Fajita",
+   "names": [
+    "Et Fajita",
+    "Etli Fajita"
+   ],
+   "why": "Et and Etli both name the beef fajita; the menu has one."
+  },
+  {
+   "tr": "Et Haşlama",
+   "en": "Boiled Meat",
+   "names": [
+    "Et Haşlama"
+   ]
+  },
+  {
+   "tr": "Et Sote",
+   "en": "Meat Sauté",
+   "names": [
+    "Et Sote"
+   ]
+  },
+  {
+   "tr": "Et Tantuni",
+   "en": "Meat Tantuni",
+   "names": [
+    "Et Tantuni"
+   ]
+  },
+  {
+   "tr": "Et Yahni",
+   "en": "Meat Yahni (stew with onions)",
+   "names": [
+    "Et Yahni",
+    "Etli Yahni"
+   ],
+   "why": "Et and Etli both name the meat stew; the menu has one."
+  },
+  {
+   "tr": "Etli Barbunya",
+   "en": "Borlotti Beans with Meat",
+   "names": [
+    "Etli Barbunya"
+   ]
+  },
+  {
+   "tr": "Etli Bezelye",
+   "en": "Pea Stew with Meat",
+   "names": [
+    "Etli Bezelye",
+    "Etli Bezelye Yemeği"
+   ]
+  },
+  {
+   "tr": "Etli Biber Dolması",
+   "en": "Stuffed Peppers with Meat",
+   "names": [
+    "Etli Biber Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Dereotlu Bezelye",
+   "en": "Peas with Meat and Dill",
+   "names": [
+    "Etli Dereotlu Bezelye"
+   ]
+  },
+  {
+   "tr": "Etli Dolma",
+   "en": "Dolma with Meat",
+   "names": [
+    "Etli Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Güveç",
+   "en": "Casserole with Meat",
+   "names": [
+    "Etli Güveç",
+    "Etli Sebzeli Güveç",
+    "Etli Sebze Güveç"
+   ],
+   "why": "Etli Sebzeli Güveç lists exactly Etli Güveç's ingredients; a güveç is vegetables, so 'sebze' adds nothing."
+  },
+  {
+   "tr": "Etli Kabak Dolması",
+   "en": "Stuffed Courgettes with Meat",
+   "names": [
+    "Etli Kabak Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Kabak Musakkası",
+   "en": "Courgette Moussaka with Meat",
+   "names": [
+    "Etli Kabak Musakka"
+   ]
+  },
+  {
+   "tr": "Etli Kapuska",
+   "en": "Cabbage Stew with Meat",
+   "names": [
+    "Etli Kapuska"
+   ]
+  },
+  {
+   "tr": "Etli Karışık Dolma",
+   "en": "Mixed Dolma with Meat",
+   "names": [
+    "Etli Karışık Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Karışık Güveç",
+   "en": "Mixed Casserole with Meat",
+   "names": [
+    "Etli Karışık Güveç"
+   ]
+  },
+  {
+   "tr": "Etli Karışık Musakka",
+   "en": "Mixed Moussaka with Meat",
+   "names": [
+    "Etli Karışık Musakka"
+   ]
+  },
+  {
+   "tr": "Etli Kuru Fasulye",
+   "en": "White Bean Stew with Meat",
+   "names": [
+    "Etli Kuru Fasulye"
+   ]
+  },
+  {
+   "tr": "Etli Kuru Patlıcan Dolması",
+   "en": "Stuffed Dried Aubergines with Meat",
+   "names": [
+    "Etli Kuru Patlıcan Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Mantar Sote",
+   "en": "Mushroom Sauté with Meat",
+   "names": [
+    "Etli Mantar Sote"
+   ]
+  },
+  {
+   "tr": "Etli Mantı",
+   "en": "Meat Mantı (dumplings)",
+   "names": [
+    "Etli Mantı",
+    "Etmi Mantı",
+    "Kıymalı Mantı"
+   ],
+   "why": "'Etmi' is a typo; the meat in mantı is mince, so Kıymalı Mantı is the same dish."
+  },
+  {
+   "tr": "Etli Mevsim Türlüsü",
+   "en": "Seasonal Vegetable Stew with Meat",
+   "names": [
+    "Etli Mevsim Türlü"
+   ]
+  },
+  {
+   "tr": "Etli Nohut",
+   "en": "Chickpea Stew with Meat",
+   "names": [
+    "Etli Nohut",
+    "Etli Nohut Yemeği"
+   ]
+  },
+  {
+   "tr": "Etli Patates Musakkası",
+   "en": "Potato Moussaka with Meat",
+   "names": [
+    "Etli Patates Musakka"
+   ]
+  },
+  {
+   "tr": "Etli Patates Oturtma",
+   "en": "Potato Bake with Meat",
+   "names": [
+    "Etli Patates Oturtma"
+   ]
+  },
+  {
+   "tr": "Etli Patates Yemeği",
+   "en": "Potato Stew with Meat",
+   "names": [
+    "Etli Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Etli Patlıcan Dolması",
+   "en": "Stuffed Aubergines with Meat",
+   "names": [
+    "Etli Patlıcan Dolma"
+   ]
+  },
+  {
+   "tr": "Etli Patlıcan Musakkası",
+   "en": "Aubergine Moussaka with Meat",
+   "names": [
+    "Etli Patlıcan Musakka"
+   ]
+  },
+  {
+   "tr": "Etli Patlıcan Yemeği",
+   "en": "Aubergine Stew with Meat",
+   "names": [
+    "Etli Patlıcan Yemeği"
+   ]
+  },
+  {
+   "tr": "Etli Sebze Musakkası",
+   "en": "Vegetable Moussaka with Meat",
+   "names": [
+    "Etli Sebze Musakka"
+   ]
+  },
+  {
+   "tr": "Etli Sinop Mantı",
+   "en": "Sinop Mantı with Meat",
+   "names": [
+    "Etli Sinop Mantı"
+   ]
+  },
+  {
+   "tr": "Etli Taze Fasulye",
+   "en": "Green Beans with Meat",
+   "names": [
+    "Etli Taze Fasulye"
+   ]
+  },
+  {
+   "tr": "Etli Türlü",
+   "en": "Vegetable Stew with Meat",
+   "names": [
+    "Etli Türlü",
+    "Etli Sebze Türlü"
+   ],
+   "why": "A türlü is a vegetable stew; 'sebze' adds nothing."
+  },
+  {
+   "tr": "Etli Yaprak Sarması",
+   "en": "Stuffed Vine Leaves with Meat",
+   "names": [
+    "Etli Yaprak Sarma"
+   ]
+  },
+  {
+   "tr": "Etsiz Barbunya",
+   "en": "Meatless Borlotti Beans",
+   "names": [
+    "Etsiz Barbunya"
+   ]
+  },
+  {
+   "tr": "Etsiz Bezelye",
+   "en": "Meatless Pea Stew",
+   "names": [
+    "Etsiz Bezelye",
+    "Etsiz Bezelye Yemeği"
+   ]
+  },
+  {
+   "tr": "Etsiz Biber Dolması",
+   "en": "Meatless Stuffed Peppers",
+   "names": [
+    "Etsiz Biber Dolma"
+   ]
+  },
+  {
+   "tr": "Etsiz Dereotlu Bezelye",
+   "en": "Meatless Peas with Dill",
+   "names": [
+    "Etsiz Dereotlu Bezelye"
+   ]
+  },
+  {
+   "tr": "Etsiz Dolma",
+   "en": "Meatless Dolma",
+   "names": [
+    "Etsiz Dolma"
+   ]
+  },
+  {
+   "tr": "Etsiz Fırın Patates",
+   "en": "Meatless Roast Potatoes",
+   "names": [
+    "Etsiz Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Etsiz Kabak Dolması",
+   "en": "Meatless Stuffed Courgettes",
+   "names": [
+    "Etsiz Kabak Dolma"
+   ]
+  },
+  {
+   "tr": "Etsiz Kabak Musakkası",
+   "en": "Meatless Courgette Moussaka",
+   "names": [
+    "Etsiz Kabak Musakka"
+   ]
+  },
+  {
+   "tr": "Etsiz Karışık Musakka",
+   "en": "Meatless Mixed Moussaka",
+   "names": [
+    "Etsiz Karışık Musakka"
+   ]
+  },
+  {
+   "tr": "Etsiz Kuru Fasulye",
+   "en": "Meatless White Bean Stew",
+   "names": [
+    "Etsiz Kuru Fasulye",
+    "Kuru Fasülye Yemeği"
+   ],
+   "why": "Kuru Fasülye Yemeği lists no meat, the same ingredients and the same 267 kcal."
+  },
+  {
+   "tr": "Etsiz Mantı",
+   "en": "Meatless Mantı (dumplings)",
+   "names": [
+    "Etsiz Mantı"
+   ]
+  },
+  {
+   "tr": "Etsiz Nohut",
+   "en": "Meatless Chickpea Stew",
+   "names": [
+    "Etsiz Nohut",
+    "Etsiz Nohut Yemeği",
+    "Nohut Yemeği"
+   ],
+   "why": "Nohut Yemeği lists no meat, the same ingredients as Etsiz Nohut and the same 151 kcal."
+  },
+  {
+   "tr": "Etsiz Patates Graten",
+   "en": "Meatless Potato Gratin",
+   "names": [
+    "Etsiz Patates Graten"
+   ]
+  },
+  {
+   "tr": "Etsiz Patates Oturtma",
+   "en": "Meatless Potato Bake",
+   "names": [
+    "Etsiz Patates Oturtma"
+   ]
+  },
+  {
+   "tr": "Etsiz Patates Yemeği",
+   "en": "Meatless Potato Stew",
+   "names": [
+    "Etsiz Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Etsiz Patlıcan Musakkası",
+   "en": "Meatless Aubergine Moussaka",
+   "names": [
+    "Etsiz Patlıcan Musakka"
+   ]
+  },
+  {
+   "tr": "Etsiz Taze Fasulye",
+   "en": "Meatless Green Beans",
+   "names": [
+    "Etsiz Taze Fasulye",
+    "Taze Fasulye",
+    "Taze Fasulye Yemeği"
+   ],
+   "why": "All three list the same meatless ingredients and 132 kcal."
+  },
+  {
+   "tr": "Sebze Türlüsü",
+   "en": "Vegetable Stew",
+   "names": [
+    "Etsiz Türlü",
+    "Sebze Türlü",
+    "Sebzeli Türlü"
+   ],
+   "why": "Etsiz Türlü and Sebze Türlü list the same vegetables and 108 kcal; a türlü without meat is a vegetable türlü."
+  },
+  {
+   "tr": "Ezogelin Çorbası",
+   "en": "Ezogelin Soup (red lentil)",
+   "names": [
+    "Ezogelin Çorba"
+   ]
+  },
+  {
+   "tr": "Falafel",
+   "en": "Falafel",
+   "names": [
+    "Falafel"
+   ]
+  },
+  {
+   "tr": "Falafelli Akdeniz Salatası",
+   "en": "Mediterranean Salad with Falafel",
+   "names": [
+    "Falafelli Akdeniz Salata"
+   ]
+  },
+  {
+   "tr": "Fasulye Diblesi",
+   "en": "Bean Diblesi (beans with bulgur)",
+   "names": [
+    "Fasulye Diblesi"
+   ]
+  },
+  {
+   "tr": "Fasulye Kavurması",
+   "en": "Pan-Fried Beans",
+   "names": [
+    "Fasulye Kavurması"
+   ]
+  },
+  {
+   "tr": "Fellah Köfte",
+   "en": "Fellah Köfte (bulgur dumplings)",
+   "names": [
+    "Fellah Köfte"
+   ]
+  },
+  {
+   "tr": "Fesleğen Soslu Köfte",
+   "en": "Köfte with Basil Sauce",
+   "names": [
+    "Fesleğen Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Fesleğen Soslu Makarna",
+   "en": "Pasta with Basil Sauce",
+   "names": [
+    "Fesleğen Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Fesleğen Soslu Misket Köfte",
+   "en": "Mini Köfte with Basil Sauce",
+   "names": [
+    "Fesleğen Soslu Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Fesleğen Soslu Spagetti",
+   "en": "Spaghetti with Basil Sauce",
+   "names": [
+    "Fesleğen Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Fesleğen Soslu Tavuk",
+   "en": "Chicken with Basil Sauce",
+   "names": [
+    "Fesleğen Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Firik Pilavı",
+   "en": "Freekeh Pilaf",
+   "names": [
+    "Firik Pilavı"
+   ]
+  },
+  {
+   "tr": "Frambuazlı Cheesecake",
+   "en": "Raspberry Cheesecake",
+   "names": [
+    "Frambuazlı Cheesecake",
+    "Cheesecake Frambuazlı"
+   ]
+  },
+  {
+   "tr": "Fındık Ezme",
+   "en": "Hazelnut Spread",
+   "names": [
+    "Fındık Ezme"
+   ]
+  },
+  {
+   "tr": "Fındık Kreması",
+   "en": "Hazelnut Cream",
+   "names": [
+    "Fındık Kreması"
+   ]
+  },
+  {
+   "tr": "Fındık Mantarlı Köfte",
+   "en": "Köfte with Button Mushrooms",
+   "names": [
+    "Fındık Mantarlı Köfte"
+   ]
+  },
+  {
+   "tr": "Fındık Mantarlı Tavuk",
+   "en": "Chicken with Button Mushrooms",
+   "names": [
+    "Fındık Mantarlı Tavuk"
+   ]
+  },
+  {
+   "tr": "Fındıklı Kakaolu Puding",
+   "en": "Chocolate Pudding with Hazelnuts",
+   "names": [
+    "Fındıklı Kakaolu Puding"
+   ]
+  },
+  {
+   "tr": "Fındıklı Puding",
+   "en": "Hazelnut Pudding",
+   "names": [
+    "Fındıklı Puding"
+   ]
+  },
+  {
+   "tr": "Fındıklı Supangle",
+   "en": "Supangle with Hazelnuts",
+   "names": [
+    "Fındıklı Supangle"
+   ]
+  },
+  {
+   "tr": "Fırın Tavuk Baget",
+   "en": "Baked Chicken Drumsticks",
+   "names": [
+    "Fırın Baget",
+    "Fırın Tavuk Baget"
+   ],
+   "why": "Identical ingredient lists (tavuk but 280 gr, ...)."
+  },
+  {
+   "tr": "Fırın Baget ve Ay Dilim Patates",
+   "en": "Baked Drumsticks with Potato Wedges",
+   "names": [
+    "Fırın Baget + Ay Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Fırın Baget ve Elma Dilim Patates",
+   "en": "Baked Drumsticks with Potato Wedges",
+   "names": [
+    "Fırın Baget + Elma Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Fırın Baget ve Püre",
+   "en": "Baked Drumsticks with Mashed Potatoes",
+   "names": [
+    "Fırın Baget + Püre"
+   ]
+  },
+  {
+   "tr": "Fırın Hindi",
+   "en": "Roast Turkey",
+   "names": [
+    "Fırın Hindi"
+   ]
+  },
+  {
+   "tr": "Fırın Hindi ve Püre",
+   "en": "Roast Turkey with Mashed Potatoes",
+   "names": [
+    "Fırın Hindi + Püre"
+   ]
+  },
+  {
+   "tr": "Fırın Köfte",
+   "en": "Baked Köfte",
+   "names": [
+    "Fırın Köfte"
+   ]
+  },
+  {
+   "tr": "Fırın Köfte ve Patates",
+   "en": "Baked Köfte with Potatoes",
+   "names": [
+    "Fırın Köfte + Patates",
+    "Fırında Patates+Köfte"
+   ],
+   "why": "One plate, its words in another order."
+  },
+  {
+   "tr": "Fırın Makarna",
+   "en": "Baked Pasta",
+   "names": [
+    "Fırın Makarna"
+   ]
+  },
+  {
+   "tr": "Fırın Mücver",
+   "en": "Baked Courgette Fritters",
+   "names": [
+    "Fırın Mücver"
+   ]
+  },
+  {
+   "tr": "Fırın Patates",
+   "en": "Roast Potatoes",
+   "names": [
+    "Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Fırın Patates Musakkası",
+   "en": "Baked Potato Moussaka",
+   "names": [
+    "Fırın Patates Musakka"
+   ]
+  },
+  {
+   "tr": "Fırın Patates Oturtma",
+   "en": "Potato Bake",
+   "names": [
+    "Fırın Patates Oturtma",
+    "Fırın Patates Oturma"
+   ]
+  },
+  {
+   "tr": "Fırın Patates Yemeği",
+   "en": "Baked Potato Stew",
+   "names": [
+    "Fırın Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Fırın Sebze",
+   "en": "Roast Vegetables",
+   "names": [
+    "Fırın Sebze"
+   ]
+  },
+  {
+   "tr": "Fırın Sebze Graten",
+   "en": "Baked Vegetable Gratin",
+   "names": [
+    "Fırın Sebze Graten"
+   ]
+  },
+  {
+   "tr": "Fırın Special But",
+   "en": "Baked Special Chicken Leg",
+   "names": [
+    "Fırın Special But"
+   ]
+  },
+  {
+   "tr": "Fırın Sütlaç",
+   "en": "Baked Rice Pudding",
+   "names": [
+    "Fırın Sütlaç"
+   ]
+  },
+  {
+   "tr": "Fırın Sütlaç ve Supangle",
+   "en": "Baked Rice Pudding and Supangle",
+   "names": [
+    "Fırın Sütlaç+Supangle"
+   ]
+  },
+  {
+   "tr": "Fırın Tavuk",
+   "en": "Roast Chicken",
+   "names": [
+    "Fırın Tavuk"
+   ]
+  },
+  {
+   "tr": "Fırın Tavuk But",
+   "en": "Baked Chicken Leg",
+   "names": [
+    "Fırın Tavuk But"
+   ]
+  },
+  {
+   "tr": "Fırın Tavuk But ve Elma Dilim Patates",
+   "en": "Baked Chicken Leg with Potato Wedges",
+   "names": [
+    "Fırın Tavuk But + Elma Dilim Patates",
+    "Fırın But Tavuk + Elma Dilim Patates"
+   ],
+   "why": "One plate, its words in another order."
+  },
+  {
+   "tr": "Fırın Tavuk But ve Fırın Patates",
+   "en": "Baked Chicken Leg with Roast Potatoes",
+   "names": [
+    "Fırın Tavuk But + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Fırın Tavuk Şiş",
+   "en": "Baked Chicken Shish",
+   "names": [
+    "Fırın Tavuk Şiş"
+   ]
+  },
+  {
+   "tr": "Fırında Sebze Türlüsü",
+   "en": "Baked Vegetable Stew",
+   "names": [
+    "Fırında Sebze Türlü"
+   ]
+  },
+  {
+   "tr": "Fırında Sebzeli Patates Yemeği",
+   "en": "Baked Potato Stew with Vegetables",
+   "names": [
+    "Fırında Sebzeli Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Fırında Soslu Tavuk",
+   "en": "Baked Chicken in Sauce",
+   "names": [
+    "Fırında Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Fırında Zerdeçallı Sebze Sote",
+   "en": "Baked Vegetable Sauté with Turmeric",
+   "names": [
+    "Fırında Zerdeçallı Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Fırınlanmış Sebze Garnitürü",
+   "en": "Roast Vegetable Garnish",
+   "names": [
+    "Fırınlanmış Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Garnish",
+   "names": [
+    "Garnitürlü Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Fırın Baget",
+   "en": "Baked Drumsticks with Garnish",
+   "names": [
+    "Garnitürlü Fırın Baget"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Hasanpaşa Köfte",
+   "en": "Hasanpaşa Köfte with Garnish",
+   "names": [
+    "Garnitürlü Hasanpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Köfte",
+   "en": "Köfte with Garnish",
+   "names": [
+    "Garnitürlü Köfte"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Makarna",
+   "en": "Pasta with Garnish",
+   "names": [
+    "Garnitürlü Makarna"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Pirinç Pilavı",
+   "en": "Rice Pilaf with Garnish",
+   "names": [
+    "Garnitürlü Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Salata",
+   "en": "Salad with Garnish",
+   "names": [
+    "Garnitürlü Salata"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Tavuk Sarması",
+   "en": "Chicken Rolls with Garnish",
+   "names": [
+    "Garnitürlü Tavuk Sarma"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Tavuk Sote",
+   "en": "Chicken Sauté with Garnish",
+   "names": [
+    "Garnitürlü Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Gavurdağı Salatası",
+   "en": "Gavurdağı Salad (tomato and walnut)",
+   "names": [
+    "Gavurdağı Salata"
+   ]
+  },
+  {
+   "tr": "Gazoz",
+   "en": "Lemon Soda",
+   "names": [
+    "Gazoz"
+   ]
+  },
+  {
+   "tr": "Gazpacho Çorbası",
+   "en": "Gazpacho",
+   "names": [
+    "Gazpacho Çorbası"
+   ]
+  },
+  {
+   "tr": "Gemici Usulü Kuru Fasulye",
+   "en": "Sailor-Style White Bean Stew",
+   "names": [
+    "Gemici Usulü Kuru Fasulye"
+   ]
+  },
+  {
+   "tr": "Gendime Çorbası",
+   "en": "Gendime Soup (wheat and bean)",
+   "names": [
+    "Gendime Çorba",
+    "Kendime Çorba"
+   ],
+   "why": "'Kendime' is a misspelling of the same wheat and bean soup."
+  },
+  {
+   "tr": "Granül Kaplamalı Piliç",
+   "en": "Crumb-Coated Chicken",
+   "names": [
+    "Granül Kaplamalı Piliç"
+   ]
+  },
+  {
+   "tr": "Grissini",
+   "en": "Grissini",
+   "names": [
+    "Grissini"
+   ]
+  },
+  {
+   "tr": "Göbek ve Roka",
+   "en": "Lettuce and Rocket",
+   "names": [
+    "Göbek + Roka"
+   ]
+  },
+  {
+   "tr": "Göbek Salatası",
+   "en": "Lettuce Salad",
+   "names": [
+    "Göbek Salata"
+   ]
+  },
+  {
+   "tr": "Göbek ve Tere, Roka ya da Kuzu Kulağı",
+   "en": "Lettuce with Cress, Rocket or Lamb's Lettuce",
+   "names": [
+    "Göbek+Tere/Roka/Kuzu Kulağı"
+   ]
+  },
+  {
+   "tr": "Gökkuşağı Pilavı",
+   "en": "Rainbow Rice Pilaf",
+   "names": [
+    "Gökkuşağı Pilavı",
+    "Gökkuşağı Pirinç Pilavı"
+   ],
+   "why": "The rainbow pilaf is rice."
+  },
+  {
+   "tr": "Gökkuşağı Salatası",
+   "en": "Rainbow Salad",
+   "names": [
+    "Gökkuşağı Salatası"
+   ]
+  },
+  {
+   "tr": "Göçmen Pilavı",
+   "en": "Göçmen Pilaf (rice with chickpeas)",
+   "names": [
+    "Göçmen Pilavı"
+   ]
+  },
+  {
+   "tr": "Gül Böreği",
+   "en": "Gül Börek (spiral pastry)",
+   "names": [
+    "Gül Böreği"
+   ]
+  },
+  {
+   "tr": "Güllaç",
+   "en": "Güllaç (rosewater milk pastry)",
+   "names": [
+    "Güllaç"
+   ]
+  },
+  {
+   "tr": "Halka Tatlısı",
+   "en": "Halka Tatlısı (dough rings in syrup)",
+   "names": [
+    "Halka Tatlısı"
+   ]
+  },
+  {
+   "tr": "Hamburger",
+   "en": "Hamburger",
+   "names": [
+    "Hamburger"
+   ]
+  },
+  {
+   "tr": "Hamsi Tava",
+   "en": "Pan-Fried Anchovies",
+   "names": [
+    "Hamsi Tava"
+   ]
+  },
+  {
+   "tr": "Harput Köfte",
+   "en": "Harput Köfte (bulgur dumplings)",
+   "names": [
+    "Harput Köfte"
+   ]
+  },
+  {
+   "tr": "Hasanpaşa Köfte",
+   "en": "Hasanpaşa Köfte",
+   "names": [
+    "Hasanpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Havuç Borani",
+   "en": "Carrots with Yogurt",
+   "names": [
+    "Havuç Borani"
+   ]
+  },
+  {
+   "tr": "Havuç Dilim Baklava",
+   "en": "Carrot-Slice Baklava",
+   "names": [
+    "Havuç Dilim Baklava"
+   ]
+  },
+  {
+   "tr": "Havuç Salatası",
+   "en": "Carrot Salad",
+   "names": [
+    "Havuç Salata"
+   ]
+  },
+  {
+   "tr": "Havuç Tarator",
+   "en": "Carrots with Garlic Yogurt",
+   "names": [
+    "Havuç Tarator"
+   ]
+  },
+  {
+   "tr": "Havuç Tatlısı",
+   "en": "Carrot Dessert",
+   "names": [
+    "Havuç Tatlı"
+   ]
+  },
+  {
+   "tr": "Havuç Çorbası",
+   "en": "Carrot Soup",
+   "names": [
+    "Havuç Çorba"
+   ]
+  },
+  {
+   "tr": "Havuçlu Kabak Yemeği",
+   "en": "Courgette Stew with Carrots",
+   "names": [
+    "Havuçlu Kabak Yemeği"
+   ]
+  },
+  {
+   "tr": "Havuçlu Pirinç Pilavı",
+   "en": "Rice Pilaf with Carrots",
+   "names": [
+    "Havuçlu Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Havuçlu Turp Salatası",
+   "en": "Radish Salad with Carrots",
+   "names": [
+    "Havuçlu Turp Salatası"
+   ]
+  },
+  {
+   "tr": "Haydari",
+   "en": "Haydari (strained yogurt dip)",
+   "names": [
+    "Haydari"
+   ]
+  },
+  {
+   "tr": "Hayrabolu Tatlısı",
+   "en": "Hayrabolu (cheese dessert in syrup)",
+   "names": [
+    "Hayrabolu Tatlı",
+    "Hayrabolu Tatlısı"
+   ]
+  },
+  {
+   "tr": "Haşhaşlı İrmik Tatlısı",
+   "en": "Semolina Dessert with Poppy Seeds",
+   "names": [
+    "Haşhaşlı İrmik Tatlısı"
+   ]
+  },
+  {
+   "tr": "Haşhaşlı Portakallı Revani",
+   "en": "Orange Revani with Poppy Seeds",
+   "names": [
+    "Haşhaşlı Portakallı Revani"
+   ]
+  },
+  {
+   "tr": "Haşhaşlı Revani",
+   "en": "Revani with Poppy Seeds",
+   "names": [
+    "Haşhaşlı Revani"
+   ]
+  },
+  {
+   "tr": "Helva",
+   "en": "Halva",
+   "names": [
+    "Helva"
+   ]
+  },
+  {
+   "tr": "Hindi Külbastı",
+   "en": "Turkey Külbastı (grilled cutlet)",
+   "names": [
+    "Hindi Külbastı"
+   ]
+  },
+  {
+   "tr": "Hindi Sote",
+   "en": "Turkey Sauté",
+   "names": [
+    "Hindi Sote"
+   ]
+  },
+  {
+   "tr": "Hindistan Cevizli Muhallebi",
+   "en": "Coconut Milk Pudding",
+   "names": [
+    "Hindistan Cevizli Muhallebi"
+   ]
+  },
+  {
+   "tr": "Humus",
+   "en": "Hummus",
+   "names": [
+    "Humus"
+   ]
+  },
+  {
+   "tr": "Höşmerim",
+   "en": "Höşmerim (sweet cheese halva)",
+   "names": [
+    "Höşmerim"
+   ]
+  },
+  {
+   "tr": "Hünkar Beğendi",
+   "en": "Hünkar Beğendi (beef on aubergine purée)",
+   "names": [
+    "Hünkar Beğendi"
+   ]
+  },
+  {
+   "tr": "İki Renkli Muhallebi",
+   "en": "Two-Colour Milk Pudding",
+   "names": [
+    "İki Renkli Muhallebi"
+   ]
+  },
+  {
+   "tr": "İmam Bayıldı",
+   "en": "İmam Bayıldı (aubergine in olive oil)",
+   "names": [
+    "İmambayıldı",
+    "İmam Bayıldı"
+   ]
+  },
+  {
+   "tr": "İncirli Muhallebi",
+   "en": "Fig Milk Pudding",
+   "names": [
+    "İncirli Muhallebi"
+   ]
+  },
+  {
+   "tr": "İncirli Puding",
+   "en": "Fig Pudding",
+   "names": [
+    "İncirli Puding"
+   ]
+  },
+  {
+   "tr": "İnegöl Köfte",
+   "en": "İnegöl Köfte",
+   "names": [
+    "İnegöl Köfte"
+   ]
+  },
+  {
+   "tr": "İnegöl Köfte ve Fırın Patates",
+   "en": "İnegöl Köfte with Roast Potatoes",
+   "names": [
+    "İnegöl Köfte + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "İnegöl Köfte Sandviç",
+   "en": "İnegöl Köfte Sandwich",
+   "names": [
+    "İnegöl Köfte Sandviç"
+   ]
+  },
+  {
+   "tr": "İrmik Helvası",
+   "en": "Semolina Halva",
+   "names": [
+    "İrmik Helvası",
+    "İrmik Helva"
+   ]
+  },
+  {
+   "tr": "İrmik Tatlısı",
+   "en": "Semolina Dessert",
+   "names": [
+    "İrmik Tatlı"
+   ]
+  },
+  {
+   "tr": "İskender Kebap",
+   "en": "İskender Kebab",
+   "names": [
+    "İskender",
+    "İskender Kebap"
+   ],
+   "why": "Identical ingredient lists."
+  },
+  {
+   "tr": "İslim Köfte",
+   "en": "İslim Köfte (in aubergine)",
+   "names": [
+    "İslim Köfte"
+   ]
+  },
+  {
+   "tr": "İsveç Köfte",
+   "en": "Swedish Köfte",
+   "names": [
+    "İsveç Köfte"
+   ]
+  },
+  {
+   "tr": "İtalyan Soslu Köfte",
+   "en": "Köfte with Italian Sauce",
+   "names": [
+    "İtalyan Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "İzmir Köfte",
+   "en": "İzmir Köfte",
+   "names": [
+    "İzmir Köfte"
+   ]
+  },
+  {
+   "tr": "İç Pilavı",
+   "en": "İç Pilav (spiced rice with currants)",
+   "names": [
+    "İç Pilav"
+   ]
+  },
+  {
+   "tr": "İçli Köfte",
+   "en": "İçli Köfte (stuffed bulgur balls)",
+   "names": [
+    "İçli Köfte"
+   ]
+  },
+  {
+   "tr": "İçli Köfte ve Garnitür",
+   "en": "İçli Köfte with Garnish",
+   "names": [
+    "İçli Köfte+Garnitür"
+   ]
+  },
+  {
+   "tr": "İçli Köfte ve Püre",
+   "en": "İçli Köfte with Mashed Potatoes",
+   "names": [
+    "İçli Köfte + Püre"
+   ]
+  },
+  {
+   "tr": "İçli Köfte ve Sebze Garnitürü",
+   "en": "İçli Köfte with Vegetable Garnish",
+   "names": [
+    "İçli Köfte + Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Jalapeno Soslu Köfte",
+   "en": "Köfte with Jalapeño Sauce",
+   "names": [
+    "Jalapeno Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Jalapeno Soslu Tavuk",
+   "en": "Chicken with Jalapeño Sauce",
+   "names": [
+    "Jalapeno Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Jülyen Kebap",
+   "en": "Julienne Kebab",
+   "names": [
+    "Julyen Kebap"
+   ]
+  },
+  {
+   "tr": "Jülyen Tavuk Sote",
+   "en": "Julienne Chicken Sauté",
+   "names": [
+    "Julyen Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Jülyen Havuç",
+   "en": "Julienne Carrots",
+   "names": [
+    "Jülyen Havuç"
+   ]
+  },
+  {
+   "tr": "Jülyen Tavuk",
+   "en": "Julienne Chicken",
+   "names": [
+    "Jülyen Tavuk"
+   ]
+  },
+  {
+   "tr": "Kabak Beğendi",
+   "en": "Courgette Purée",
+   "names": [
+    "Kabak Beğendi"
+   ]
+  },
+  {
+   "tr": "Kabak Beğendili Et Sote",
+   "en": "Meat Sauté with Courgette Purée",
+   "names": [
+    "Kabak Beğendili Et Sote"
+   ]
+  },
+  {
+   "tr": "Kabak Beğendili Kebap",
+   "en": "Kebab with Courgette Purée",
+   "names": [
+    "Kabak Beğendili Kebap"
+   ]
+  },
+  {
+   "tr": "Kabak Beğendili Köfte",
+   "en": "Köfte with Courgette Purée",
+   "names": [
+    "Kabak Beğendili Köfte"
+   ]
+  },
+  {
+   "tr": "Kabak Beğendili Tas Kebabı",
+   "en": "Tas Kebab with Courgette Purée",
+   "names": [
+    "Kabak Beğendili Tas Kebabı"
+   ]
+  },
+  {
+   "tr": "Kabak Borani",
+   "en": "Courgettes with Yogurt",
+   "names": [
+    "Kabak Borani"
+   ]
+  },
+  {
+   "tr": "Kabak Dolması",
+   "en": "Stuffed Courgettes",
+   "names": [
+    "Kabak Dolma"
+   ]
+  },
+  {
+   "tr": "Kabak Graten",
+   "en": "Courgette Gratin",
+   "names": [
+    "Kabak Graten"
+   ]
+  },
+  {
+   "tr": "Kabak Kalye",
+   "en": "Courgette Kalye (braised courgettes)",
+   "names": [
+    "Kabak Kalye"
+   ]
+  },
+  {
+   "tr": "Kabak Musakkası",
+   "en": "Courgette Moussaka",
+   "names": [
+    "Kabak Musakka"
+   ]
+  },
+  {
+   "tr": "Kabak Tarator",
+   "en": "Courgettes with Garlic Yogurt",
+   "names": [
+    "Kabak Tarator"
+   ]
+  },
+  {
+   "tr": "Kabak Tatlısı",
+   "en": "Pumpkin Dessert",
+   "names": [
+    "Kabak Tatlı",
+    "Kabak Tatlısı"
+   ]
+  },
+  {
+   "tr": "Kabak Yemeği",
+   "en": "Courgette Stew",
+   "names": [
+    "Kabak Yemeği"
+   ]
+  },
+  {
+   "tr": "Kabak Çorbası",
+   "en": "Courgette Soup",
+   "names": [
+    "Kabak Çorba"
+   ]
+  },
+  {
+   "tr": "Kadayıf Tatlısı",
+   "en": "Kadayıf (shredded pastry in syrup)",
+   "names": [
+    "Kadayıf Tatlısı"
+   ]
+  },
+  {
+   "tr": "Kadayıflı Muhallebi",
+   "en": "Milk Pudding with Kadayıf",
+   "names": [
+    "Kadayıflı Muhallebi"
+   ]
+  },
+  {
+   "tr": "Kadınbudu Köfte",
+   "en": "Kadınbudu Köfte (meat croquettes)",
+   "names": [
+    "Kadınbudu Köfte"
+   ]
+  },
+  {
+   "tr": "Kafkas Çorbası",
+   "en": "Caucasian Soup (wheat and vegetables)",
+   "names": [
+    "Kafkas Çorba"
+   ]
+  },
+  {
+   "tr": "Kakao Soslu Muhallebi",
+   "en": "Milk Pudding with Cocoa Sauce",
+   "names": [
+    "Kakao Soslu Muhallebi"
+   ]
+  },
+  {
+   "tr": "Kakaolu Puding",
+   "en": "Chocolate Pudding",
+   "names": [
+    "Kakaolu Puding"
+   ]
+  },
+  {
+   "tr": "Kalburabastı",
+   "en": "Kalburabastı (syrup cookies)",
+   "names": [
+    "Kalburabastı",
+    "Kalbura Bastı"
+   ]
+  },
+  {
+   "tr": "Etsiz Kapuska",
+   "en": "Meatless Cabbage Stew",
+   "names": [
+    "Kapuska",
+    "Etsiz Kapuska"
+   ],
+   "why": "Kapuska's list has no meat and the same cabbage, rice and tomato paste as Etsiz Kapuska."
+  },
+  {
+   "tr": "Karamelli Latte Pasta",
+   "en": "Caramel Latte Cake",
+   "names": [
+    "Karamelli Latte Pasta"
+   ]
+  },
+  {
+   "tr": "Karnabahar Graten",
+   "en": "Cauliflower Gratin",
+   "names": [
+    "Karnabahar Graten"
+   ]
+  },
+  {
+   "tr": "Karnabahar Kızartması",
+   "en": "Fried Cauliflower",
+   "names": [
+    "Karnabahar Kızartma"
+   ]
+  },
+  {
+   "tr": "Karnabahar Yemeği",
+   "en": "Cauliflower Stew",
+   "names": [
+    "Karnabahar Yemeği",
+    "Karnıbahar yemeği"
+   ]
+  },
+  {
+   "tr": "Karnıyarık",
+   "en": "Karnıyarık (stuffed aubergine)",
+   "names": [
+    "Karnıyarık"
+   ]
+  },
+  {
+   "tr": "Karpuz",
+   "en": "Watermelon",
+   "names": [
+    "Karpuz"
+   ]
+  },
+  {
+   "tr": "Karışık Antep Dolması",
+   "en": "Mixed Antep Dolma",
+   "names": [
+    "Karışık Antep Dolma"
+   ]
+  },
+  {
+   "tr": "Karışık Dolma",
+   "en": "Mixed Dolma",
+   "names": [
+    "Karışık Dolma"
+   ]
+  },
+  {
+   "tr": "Karışık Kızartma",
+   "en": "Mixed Fried Vegetables",
+   "names": [
+    "Karışık Kızartma"
+   ]
+  },
+  {
+   "tr": "Karışık Musakka",
+   "en": "Mixed Moussaka",
+   "names": [
+    "Karışık Musakka"
+   ]
+  },
+  {
+   "tr": "Karışık Oturtma",
+   "en": "Mixed Vegetable Bake",
+   "names": [
+    "Karışık Oturtma"
+   ]
+  },
+  {
+   "tr": "Karışık Salata",
+   "en": "Mixed Salad",
+   "names": [
+    "Karışık Salata"
+   ]
+  },
+  {
+   "tr": "Karışık Sebze Kızartması",
+   "en": "Mixed Fried Vegetables",
+   "names": [
+    "Karışık Sebze Kızartma"
+   ]
+  },
+  {
+   "tr": "Karışık Sebze Sote",
+   "en": "Mixed Vegetable Sauté",
+   "names": [
+    "Karışık Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Karışık Soda",
+   "en": "Mixed Fruit Sparkling Water",
+   "names": [
+    "Karışık Soda"
+   ]
+  },
+  {
+   "tr": "Karışık Turşu",
+   "en": "Mixed Pickles",
+   "names": [
+    "Karışık Turşu"
+   ]
+  },
+  {
+   "tr": "Karışık Izgara",
+   "en": "Mixed Grill",
+   "names": [
+    "Karışık Izgara"
+   ]
+  },
+  {
+   "tr": "Kasap Köfte",
+   "en": "Butcher's Köfte",
+   "names": [
+    "Kasap Köfte"
+   ]
+  },
+  {
+   "tr": "Kat Kat",
+   "en": "Kat Kat (layered dessert)",
+   "names": [
+    "Kat Kat"
+   ]
+  },
+  {
+   "tr": "Kavun",
+   "en": "Melon",
+   "names": [
+    "Kavun"
+   ]
+  },
+  {
+   "tr": "Kavurma",
+   "en": "Kavurma (pan-fried meat)",
+   "names": [
+    "Kavurma"
+   ]
+  },
+  {
+   "tr": "Kayısı",
+   "en": "Apricots",
+   "names": [
+    "Kayısı"
+   ]
+  },
+  {
+   "tr": "Kayısılı Puding",
+   "en": "Apricot Pudding",
+   "names": [
+    "Kayısılı Puding"
+   ]
+  },
+  {
+   "tr": "Kazandibi",
+   "en": "Kazandibi (caramelised pudding)",
+   "names": [
+    "Kazandibi"
+   ]
+  },
+  {
+   "tr": "Kazandibi ve Vegan Tatlı",
+   "en": "Kazandibi / Vegan Dessert",
+   "names": [
+    "Kazandibi+ vegan tatlı"
+   ]
+  },
+  {
+   "tr": "Kağıt Kebabı",
+   "en": "Kağıt Kebab (baked in paper)",
+   "names": [
+    "Kağıt Kebabı"
+   ]
+  },
+  {
+   "tr": "Kaşar Peyniri",
+   "en": "Kaşar Cheese",
+   "names": [
+    "Kaşar Peynir",
+    "Kaşar Peyniri"
+   ]
+  },
+  {
+   "tr": "Kaşarlı Köfte",
+   "en": "Köfte with Kaşar Cheese",
+   "names": [
+    "Kaşarlı Köfte"
+   ]
+  },
+  {
+   "tr": "Kefir",
+   "en": "Kefir",
+   "names": [
+    "Kefir"
+   ]
+  },
+  {
+   "tr": "Kek",
+   "en": "Cake",
+   "names": [
+    "Kek"
+   ]
+  },
+  {
+   "tr": "Kekik Soslu Makarna",
+   "en": "Pasta with Thyme Sauce",
+   "names": [
+    "Kekik Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Kekik Soslu Spagetti",
+   "en": "Spaghetti with Thyme Sauce",
+   "names": [
+    "Kekik Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Kekikli Köfte",
+   "en": "Köfte with Thyme",
+   "names": [
+    "Kekikli Köfte"
+   ]
+  },
+  {
+   "tr": "Kekikli Köfte ve Fırın Patates",
+   "en": "Köfte with Thyme and Roast Potatoes",
+   "names": [
+    "Kekikli Köfte+Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Kekikli Makarna",
+   "en": "Pasta with Thyme",
+   "names": [
+    "Kekikli Makarna"
+   ]
+  },
+  {
+   "tr": "Kekikli Misket Köfte",
+   "en": "Mini Köfte with Thyme",
+   "names": [
+    "Kekikli Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Kekikli Penne Makarna",
+   "en": "Penne with Thyme",
+   "names": [
+    "Kekikli Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Kekikli Piliç Kavurma",
+   "en": "Pan-Fried Chicken with Thyme",
+   "names": [
+    "Kekikli Piliç Kavurma"
+   ]
+  },
+  {
+   "tr": "Kekikli Tavuk Bonfile",
+   "en": "Chicken Fillet with Thyme",
+   "names": [
+    "Kekikli Tavuk Bonfile"
+   ]
+  },
+  {
+   "tr": "Kekikli Tavuk Sote",
+   "en": "Chicken Sauté with Thyme",
+   "names": [
+    "Kekikli Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Kekikli Yayla Çorbası",
+   "en": "Yayla Soup with Thyme",
+   "names": [
+    "Kekikli Yayla Çorbası"
+   ]
+  },
+  {
+   "tr": "Kemalpaşa Tatlısı",
+   "en": "Kemalpaşa (cheese dessert in syrup)",
+   "names": [
+    "Kemalpaşa",
+    "Kemalpaşa Tatlı"
+   ],
+   "why": "Kemalpaşa is the dessert's name; Tatlı only says it is a dessert."
+  },
+  {
+   "tr": "Kereviz Salatası",
+   "en": "Celeriac Salad",
+   "names": [
+    "Kereviz Salatası"
+   ]
+  },
+  {
+   "tr": "Kereviz Yemeği",
+   "en": "Celeriac Stew",
+   "names": [
+    "Kereviz Yemeği"
+   ]
+  },
+  {
+   "tr": "Kereviz Çorbası",
+   "en": "Celeriac Soup",
+   "names": [
+    "Kereviz Çorba"
+   ]
+  },
+  {
+   "tr": "Keşkül",
+   "en": "Keşkül (almond pudding)",
+   "names": [
+    "Keşkül"
+   ]
+  },
+  {
+   "tr": "Kibrit Kebabı",
+   "en": "Kibrit Kebab (beef with potatoes)",
+   "names": [
+    "Kibrit Kebabı"
+   ]
+  },
+  {
+   "tr": "Kiraz",
+   "en": "Cherries",
+   "names": [
+    "Kiraz"
+   ]
+  },
+  {
+   "tr": "Kol Böreği",
+   "en": "Kol Börek (rolled pastry)",
+   "names": [
+    "Kol Böreği"
+   ]
+  },
+  {
+   "tr": "Kola",
+   "en": "Cola",
+   "names": [
+    "Kola"
+   ]
+  },
+  {
+   "tr": "Komposto",
+   "en": "Compote",
+   "names": [
+    "Komposto"
+   ]
+  },
+  {
+   "tr": "Kornişonlu Salata",
+   "en": "Salad with Gherkins",
+   "names": [
+    "Kornişonlu Salata"
+   ]
+  },
+  {
+   "tr": "Krem Şokola",
+   "en": "Crème Chocolat",
+   "names": [
+    "Krem Şokola"
+   ]
+  },
+  {
+   "tr": "Kremalı Domates Çorbası",
+   "en": "Cream of Tomato Soup",
+   "names": [
+    "Kremalı Domates Çorba"
+   ]
+  },
+  {
+   "tr": "Kremalı Kabak Çorbası",
+   "en": "Cream of Courgette Soup",
+   "names": [
+    "Kremalı Kabak Çorba"
+   ]
+  },
+  {
+   "tr": "Kremalı Kabak Çorbası ve Vegan Çorba",
+   "en": "Cream of Courgette Soup / Vegan Soup",
+   "names": [
+    "Kremalı Kabak Çorba + Vegan Çorba"
+   ]
+  },
+  {
+   "tr": "Kremalı Makarna",
+   "en": "Creamy Pasta",
+   "names": [
+    "Kremalı Makarna"
+   ]
+  },
+  {
+   "tr": "Kremalı Mantar Soslu Tavuk",
+   "en": "Chicken with Creamy Mushroom Sauce",
+   "names": [
+    "Kremalı Mantar Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Kremalı Mantar Çorbası",
+   "en": "Cream of Mushroom Soup",
+   "names": [
+    "Kremalı Mantar Çorba"
+   ]
+  },
+  {
+   "tr": "Kremalı Mantarlı Makarna",
+   "en": "Creamy Mushroom Pasta",
+   "names": [
+    "Kremalı Mantarlı Makarna"
+   ]
+  },
+  {
+   "tr": "Kremalı Mantarlı Tavuk",
+   "en": "Creamy Chicken with Mushrooms",
+   "names": [
+    "Kremalı Mantarlı Tavuk"
+   ]
+  },
+  {
+   "tr": "Kremalı Sebze Çorbası",
+   "en": "Cream of Vegetable Soup",
+   "names": [
+    "Kremalı Sebze Çorba"
+   ]
+  },
+  {
+   "tr": "Kremalı Sebzeli Makarna",
+   "en": "Creamy Pasta with Vegetables",
+   "names": [
+    "Kremalı Sebzeli Makarna"
+   ]
+  },
+  {
+   "tr": "Kremalı Spagetti",
+   "en": "Creamy Spaghetti",
+   "names": [
+    "Kremalı Spagetti"
+   ]
+  },
+  {
+   "tr": "Kremalı Tavuk Sote",
+   "en": "Creamy Chicken Sauté",
+   "names": [
+    "Kremalı Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Kremalı Tavuk Suyu Çorbası",
+   "en": "Cream of Chicken Soup",
+   "names": [
+    "Kremalı Tavuk Suyu Çorba"
+   ]
+  },
+  {
+   "tr": "Krutonlu Antep Çorbası",
+   "en": "Antep Soup with Croutons",
+   "names": [
+    "Krutonlu Antep Çorba"
+   ]
+  },
+  {
+   "tr": "Krutonlu Domates Çorbası",
+   "en": "Tomato Soup with Croutons",
+   "names": [
+    "Krutonlu Domates Çorba",
+    "Krotonlu Domates Çorba"
+   ],
+   "why": "'Kroton' is a misspelling of kruton."
+  },
+  {
+   "tr": "Krutonlu Ezogelin Çorbası",
+   "en": "Ezogelin Soup with Croutons",
+   "names": [
+    "Krutonlu Ezogelin Çorba"
+   ]
+  },
+  {
+   "tr": "Krutonlu Kremalı Domates Çorbası",
+   "en": "Cream of Tomato Soup with Croutons",
+   "names": [
+    "Krutonlu Kremalı Domates Çorba"
+   ]
+  },
+  {
+   "tr": "Krutonlu Mercimek Çorbası",
+   "en": "Lentil Soup with Croutons",
+   "names": [
+    "Krutonlu Mercimek Çorba",
+    "Krotonlu Mercimek Çorba"
+   ],
+   "why": "'Kroton' is a misspelling of kruton."
+  },
+  {
+   "tr": "Krutonlu Süzme Mercimek Çorbası",
+   "en": "Strained Lentil Soup with Croutons",
+   "names": [
+    "Krutonlu Süzme Mercimek Çorba",
+    "Krotonlu Süzme Mercimek Çorba"
+   ],
+   "why": "'Kroton' is a misspelling of kruton."
+  },
+  {
+   "tr": "Kuru Cacık",
+   "en": "Thick Cacık",
+   "names": [
+    "Kuru Cacık"
+   ]
+  },
+  {
+   "tr": "Kuru Fasulye",
+   "en": "White Bean Stew",
+   "names": [
+    "Kuru Fasulye"
+   ]
+  },
+  {
+   "tr": "Kuru Köfte",
+   "en": "Kuru Köfte (pan-fried köfte)",
+   "names": [
+    "Kuru Köfte"
+   ]
+  },
+  {
+   "tr": "Kuru Köfte ve Fırın Patates",
+   "en": "Kuru Köfte with Roast Potatoes",
+   "names": [
+    "Kuru Köfte + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Kuru Meyveli Pilav",
+   "en": "Rice Pilaf with Dried Fruit",
+   "names": [
+    "Kuru Meyveli Pilav"
+   ]
+  },
+  {
+   "tr": "Kuru Patlıcan Dolması",
+   "en": "Stuffed Dried Aubergines",
+   "names": [
+    "Kuru Patlıcan Dolma"
+   ]
+  },
+  {
+   "tr": "Kuruyemiş",
+   "en": "Mixed Nuts",
+   "names": [
+    "Kuruyemiş"
+   ]
+  },
+  {
+   "tr": "Kuskus",
+   "en": "Couscous",
+   "names": [
+    "Kuskus",
+    "Kuskus Makarna"
+   ],
+   "why": "Both the couscous side, both 175 kcal."
+  },
+  {
+   "tr": "Kuskus Salatası",
+   "en": "Couscous Salad",
+   "names": [
+    "Kuskus Salata"
+   ]
+  },
+  {
+   "tr": "Kuzu Fırın",
+   "en": "Roast Lamb",
+   "names": [
+    "Kuzu Fırın"
+   ]
+  },
+  {
+   "tr": "Kuzu İncik",
+   "en": "Lamb Shank",
+   "names": [
+    "Kuzu İncik"
+   ]
+  },
+  {
+   "tr": "Kuş Üzümlü Pirinç Pilavı",
+   "en": "Rice Pilaf with Currants",
+   "names": [
+    "Kuş Üzümlü Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Tavuk Kök Kanat",
+   "en": "Chicken Drumettes",
+   "names": [
+    "Kök Kanat",
+    "Tavuk Kök Kanat"
+   ],
+   "why": "Kök kanat is a cut of chicken wing; Tavuk only says so."
+  },
+  {
+   "tr": "Kök Kanat ve Fırın Patates",
+   "en": "Chicken Drumettes with Roast Potatoes",
+   "names": [
+    "Kök Kanat + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Kök Kanat ve Patates",
+   "en": "Chicken Drumettes with Potatoes",
+   "names": [
+    "Kök Kanat + Patates"
+   ]
+  },
+  {
+   "tr": "Kök Kanat ve Sebze Garnitürü",
+   "en": "Chicken Drumettes with Vegetable Garnish",
+   "names": [
+    "Kök Kanat + Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Köri Soslu Makarna",
+   "en": "Pasta with Curry Sauce",
+   "names": [
+    "Köri Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Köri Soslu Penne Makarna",
+   "en": "Penne with Curry Sauce",
+   "names": [
+    "Köri Soslu Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Köri Soslu Tavuk",
+   "en": "Chicken with Curry Sauce",
+   "names": [
+    "Köri Soslu Tavuk",
+    "Köri Soslu Piliç"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Köri Soslu Tavuk Sote",
+   "en": "Chicken Sauté with Curry Sauce",
+   "names": [
+    "Köri Soslu Tavuk Sote",
+    "Köri Soslu Piliç Sote"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Körili Makarna",
+   "en": "Curried Pasta",
+   "names": [
+    "Körili Makarna"
+   ]
+  },
+  {
+   "tr": "Körili Sebze Sote",
+   "en": "Curried Vegetable Sauté",
+   "names": [
+    "Körili Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Körili Tavuk",
+   "en": "Curried Chicken",
+   "names": [
+    "Körili Tavuk"
+   ]
+  },
+  {
+   "tr": "Köy Biberi",
+   "en": "Village Peppers",
+   "names": [
+    "Köy Biberi"
+   ]
+  },
+  {
+   "tr": "Köy Çorbası",
+   "en": "Village Soup (noodles and mint)",
+   "names": [
+    "Köy Çorba"
+   ]
+  },
+  {
+   "tr": "Köylü Çorbası",
+   "en": "Köylü Soup (green lentil and noodles)",
+   "names": [
+    "Köylü Çorba"
+   ]
+  },
+  {
+   "tr": "Köz Biber Çorbası",
+   "en": "Roasted Pepper Soup",
+   "names": [
+    "Köz Biber Çorbası"
+   ]
+  },
+  {
+   "tr": "Kıbrıs Tatlısı",
+   "en": "Cyprus Dessert (coconut cake)",
+   "names": [
+    "Kıbrıs Tatlı",
+    "Kıbrıs Tatlısı"
+   ]
+  },
+  {
+   "tr": "Kırmızı Pancar Salatası",
+   "en": "Beetroot Salad",
+   "names": [
+    "Kırmızı Pancar Salata",
+    "Pancar Salatası"
+   ],
+   "why": "The menu's beetroot is the red one; Kırmızı only says so."
+  },
+  {
+   "tr": "Kısır",
+   "en": "Kısır (bulgur salad)",
+   "names": [
+    "Kısır"
+   ]
+  },
+  {
+   "tr": "Kıymalı Bamya",
+   "en": "Okra with Mince",
+   "names": [
+    "Kıymalı Bamya"
+   ]
+  },
+  {
+   "tr": "Kıymalı Bezelye",
+   "en": "Peas with Mince",
+   "names": [
+    "Kıymalı Bezelye"
+   ]
+  },
+  {
+   "tr": "Kıymalı Dereotlu Bezelye",
+   "en": "Peas with Mince and Dill",
+   "names": [
+    "Kıymalı Dere Otlu Bezelye"
+   ]
+  },
+  {
+   "tr": "Kıymalı Karnabahar",
+   "en": "Cauliflower with Mince",
+   "names": [
+    "Kıymalı Karnabahar"
+   ]
+  },
+  {
+   "tr": "Kıymalı Karnabahar Graten",
+   "en": "Cauliflower Gratin with Mince",
+   "names": [
+    "Kıymalı Karnabahar Graten"
+   ]
+  },
+  {
+   "tr": "Kıymalı Karışık Dolma",
+   "en": "Mixed Dolma with Mince",
+   "names": [
+    "Kıymalı Karışık Dolma"
+   ]
+  },
+  {
+   "tr": "Kıymalı Karışık Musakka",
+   "en": "Mixed Moussaka with Mince",
+   "names": [
+    "Kıymalı Karışık Musakka"
+   ]
+  },
+  {
+   "tr": "Kıymalı Kibrit Kebabı",
+   "en": "Kibrit Kebab with Mince",
+   "names": [
+    "Kıymalı Kibrit Kebabı"
+   ]
+  },
+  {
+   "tr": "Kıymalı Kuru Fasulye",
+   "en": "White Bean Stew with Mince",
+   "names": [
+    "Kıymalı Kuru Fasulye"
+   ]
+  },
+  {
+   "tr": "Kıymalı Kuru Patlıcan Dolması",
+   "en": "Stuffed Dried Aubergines with Mince",
+   "names": [
+    "Kıymalı Kuru Patlıcan Dolma"
+   ]
+  },
+  {
+   "tr": "Kıymalı Mercimek",
+   "en": "Lentils with Mince",
+   "names": [
+    "Kıymalı Mercimek"
+   ]
+  },
+  {
+   "tr": "Kıymalı Patates Oturtma",
+   "en": "Potato Bake with Mince",
+   "names": [
+    "Kıymalı Patates Oturtma"
+   ]
+  },
+  {
+   "tr": "Kıymalı Patlıcan Musakkası",
+   "en": "Aubergine Moussaka with Mince",
+   "names": [
+    "Kıymalı Patlıcan Musakka"
+   ]
+  },
+  {
+   "tr": "Kıymalı Patlıcan Oturtma",
+   "en": "Aubergine Bake with Mince",
+   "names": [
+    "Kıymalı Patlıcan Oturtma"
+   ]
+  },
+  {
+   "tr": "Kıymalı Patlıcan Yemeği",
+   "en": "Aubergine Stew with Mince",
+   "names": [
+    "Kıymalı Patlıcan Yemeği"
+   ]
+  },
+  {
+   "tr": "Kıymalı Pazı Yemeği",
+   "en": "Chard Stew with Mince",
+   "names": [
+    "Kıymalı Pazı Yemeği"
+   ]
+  },
+  {
+   "tr": "Kıymalı Pide",
+   "en": "Pide with Mince",
+   "names": [
+    "Kıymalı Pide"
+   ]
+  },
+  {
+   "tr": "Kıymalı Semizotu",
+   "en": "Purslane with Mince",
+   "names": [
+    "Kıymalı Semizotu"
+   ]
+  },
+  {
+   "tr": "Kıymalı Taze Fasulye",
+   "en": "Green Beans with Mince",
+   "names": [
+    "Kıymalı Taze Fasulye"
+   ]
+  },
+  {
+   "tr": "Kıymalı Yeşil Mercimek",
+   "en": "Green Lentils with Mince",
+   "names": [
+    "Kıymalı Yeşil Mercimek"
+   ]
+  },
+  {
+   "tr": "Kıymalı Çökertme Kebabı",
+   "en": "Çökertme Kebab with Mince",
+   "names": [
+    "Kıymalı Çökertme Kebabı",
+    "Çökertme Kebabı ( Kıymalı )"
+   ]
+  },
+  {
+   "tr": "Kıymalı Ispanak",
+   "en": "Spinach with Mince",
+   "names": [
+    "Kıymalı Ispanak",
+    "Kıymalı Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Kıymalı Ispanak Graten",
+   "en": "Spinach Gratin with Mince",
+   "names": [
+    "Kıymalı Ispanak Graten"
+   ]
+  },
+  {
+   "tr": "Kıymasız Karnabahar",
+   "en": "Cauliflower without Mince",
+   "names": [
+    "Kıymasız Karnabahar"
+   ]
+  },
+  {
+   "tr": "Kıymasız Karışık Musakka",
+   "en": "Mixed Moussaka without Mince",
+   "names": [
+    "Kıymasız Karışık Musakka"
+   ]
+  },
+  {
+   "tr": "Kıymasız Kuru Fasulye",
+   "en": "White Bean Stew without Mince",
+   "names": [
+    "Kıymasız Kuru Fasulye"
+   ]
+  },
+  {
+   "tr": "Kıymasız Taze Fasulye",
+   "en": "Green Beans without Mince",
+   "names": [
+    "Kıymasız Taze Fasulye"
+   ]
+  },
+  {
+   "tr": "Etli Kış Türlüsü",
+   "en": "Winter Vegetable Stew with Meat",
+   "names": [
+    "Kış Türlüsü",
+    "Etli Kış Türlü"
+   ],
+   "why": "Kış Türlüsü's ingredient list has beef (395 kcal against 385)."
+  },
+  {
+   "tr": "Kış Çorbası",
+   "en": "Winter Vegetable Soup",
+   "names": [
+    "Kış Çorbası",
+    "Kış Sebzeli Çorba"
+   ],
+   "why": "Both the winter vegetable soup."
+  },
+  {
+   "tr": "Labne Peyniri",
+   "en": "Labneh",
+   "names": [
+    "Labne",
+    "Labne Peynir"
+   ],
+   "why": "Labne is a soft cheese; Peynir only says so."
+  },
+  {
+   "tr": "Lazanya",
+   "en": "Lasagne",
+   "names": [
+    "Lazanya"
+   ]
+  },
+  {
+   "tr": "Limonata",
+   "en": "Lemonade",
+   "names": [
+    "Limonata"
+   ]
+  },
+  {
+   "tr": "Limonlu Soda",
+   "en": "Lemon Sparkling Water",
+   "names": [
+    "Limonlu Soda"
+   ]
+  },
+  {
+   "tr": "Lokma Tatlısı",
+   "en": "Lokma (fried dough balls in syrup)",
+   "names": [
+    "Lokma Tatlısı"
+   ]
+  },
+  {
+   "tr": "Lorlu Makarna",
+   "en": "Pasta with Curd Cheese",
+   "names": [
+    "Lorlu Makarna"
+   ]
+  },
+  {
+   "tr": "Mac and Cheese",
+   "en": "Mac and Cheese",
+   "names": [
+    "Mac And Cheese"
+   ]
+  },
+  {
+   "tr": "Macar Gulaş",
+   "en": "Hungarian Goulash",
+   "names": [
+    "Macar Gulaş"
+   ]
+  },
+  {
+   "tr": "Madalyon Köfte",
+   "en": "Medallion Köfte",
+   "names": [
+    "Madalyon Köfte"
+   ]
+  },
+  {
+   "tr": "Magnolia",
+   "en": "Magnolia (pudding with biscuits)",
+   "names": [
+    "Magnolia"
+   ]
+  },
+  {
+   "tr": "Yaban Mersinli Magnolia",
+   "en": "Blueberry Magnolia",
+   "names": [
+    "Magnolia Blueberry"
+   ]
+  },
+  {
+   "tr": "Karamelize Bisküvili Magnolia",
+   "en": "Caramelised Biscuit Magnolia",
+   "names": [
+    "Magnolia Lotus"
+   ]
+  },
+  {
+   "tr": "Mahluta Çorbası",
+   "en": "Mahluta Soup (red lentil)",
+   "names": [
+    "Mahluta Çorba"
+   ]
+  },
+  {
+   "tr": "Mahmudiye Çorbası",
+   "en": "Mahmudiye Soup",
+   "names": [
+    "Mahmudiye Çorba"
+   ]
+  },
+  {
+   "tr": "Makarna",
+   "en": "Pasta",
+   "names": [
+    "Makarna"
+   ]
+  },
+  {
+   "tr": "Makarna Salatası",
+   "en": "Pasta Salad",
+   "names": [
+    "Makarna Salatası"
+   ]
+  },
+  {
+   "tr": "Malta Eriği",
+   "en": "Loquats",
+   "names": [
+    "Malta Eriği"
+   ]
+  },
+  {
+   "tr": "Mandalina",
+   "en": "Tangerine",
+   "names": [
+    "Mandalina"
+   ]
+  },
+  {
+   "tr": "Manisa Kırkağaç Köfte",
+   "en": "Manisa Kırkağaç Köfte",
+   "names": [
+    "Manisa Kırkağaç Köfte"
+   ]
+  },
+  {
+   "tr": "Mantar Graten",
+   "en": "Mushroom Gratin",
+   "names": [
+    "Mantar Graten"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Köfte",
+   "en": "Köfte with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Makarna",
+   "en": "Pasta with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Misket Köfte",
+   "en": "Mini Köfte with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Penne Makarna",
+   "en": "Penne with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Tavuk",
+   "en": "Chicken with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Tavuk",
+    "Mantar Soslu Piliç"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Mantar Soslu Tavuk Biftek",
+   "en": "Chicken Steak with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Tavuk Biftek"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Tavuk Sote",
+   "en": "Chicken Sauté with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Tavuk Izgara",
+   "en": "Grilled Chicken with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Tavuk Izgara"
+   ]
+  },
+  {
+   "tr": "Mantar Soslu Tavuk Şinitzel",
+   "en": "Chicken Schnitzel with Mushroom Sauce",
+   "names": [
+    "Mantar Soslu Tavuk Şinitzel"
+   ]
+  },
+  {
+   "tr": "Mantar Sote",
+   "en": "Mushroom Sauté",
+   "names": [
+    "Mantar Sote"
+   ]
+  },
+  {
+   "tr": "Mantar Tantuni",
+   "en": "Mushroom Tantuni",
+   "names": [
+    "Mantar Tantuni"
+   ]
+  },
+  {
+   "tr": "Mantar Yemeği",
+   "en": "Mushroom Stew",
+   "names": [
+    "Mantar Yemeği"
+   ]
+  },
+  {
+   "tr": "Mantar Çorbası",
+   "en": "Mushroom Soup",
+   "names": [
+    "Mantar Çorba"
+   ]
+  },
+  {
+   "tr": "Mantarlı Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Mushrooms",
+   "names": [
+    "Mantarlı Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Mantarlı Et Sote",
+   "en": "Meat Sauté with Mushrooms",
+   "names": [
+    "Mantarlı Et Sote"
+   ]
+  },
+  {
+   "tr": "Mantarlı Karnabahar Graten",
+   "en": "Cauliflower Gratin with Mushrooms",
+   "names": [
+    "Mantarlı Karnabahar Graten"
+   ]
+  },
+  {
+   "tr": "Mantarlı Makarna",
+   "en": "Pasta with Mushrooms",
+   "names": [
+    "Mantarlı Makarna"
+   ]
+  },
+  {
+   "tr": "Mantarlı Pirinç Pilavı",
+   "en": "Rice Pilaf with Mushrooms",
+   "names": [
+    "Mantarlı Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Mantarlı Sebze Sote",
+   "en": "Vegetable Sauté with Mushrooms",
+   "names": [
+    "Mantarlı Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Mantarlı Soslu Mitite Köfte",
+   "en": "Mitite Köfte with Mushroom Sauce",
+   "names": [
+    "Mantarlı Soslu Mitite Köfte"
+   ]
+  },
+  {
+   "tr": "Mantarlı Tavuk Sote",
+   "en": "Chicken Sauté with Mushrooms",
+   "names": [
+    "Mantarlı Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Mantarlı Tavuk Şinitzel",
+   "en": "Chicken Schnitzel with Mushrooms",
+   "names": [
+    "Mantarlı Tavuk Şinitzel"
+   ]
+  },
+  {
+   "tr": "Mantı",
+   "en": "Mantı (dumplings)",
+   "names": [
+    "Mantı"
+   ]
+  },
+  {
+   "tr": "Mantı Makarna",
+   "en": "Mantı-Style Pasta",
+   "names": [
+    "Mantı Makarna"
+   ]
+  },
+  {
+   "tr": "Maydanozlu Şehriye Çorbası",
+   "en": "Vermicelli Soup with Parsley",
+   "names": [
+    "Maydanozlu Şehriye Çorbası",
+    "Maydonozlu Şehriye Çorbası"
+   ]
+  },
+  {
+   "tr": "Meksika Köfte",
+   "en": "Mexican Köfte",
+   "names": [
+    "Meksika Köfte"
+   ]
+  },
+  {
+   "tr": "Meksika Pilavı",
+   "en": "Mexican Rice",
+   "names": [
+    "Meksika Pilav"
+   ]
+  },
+  {
+   "tr": "Meksika Soslu Hindi Sote",
+   "en": "Turkey Sauté with Mexican Sauce",
+   "names": [
+    "Meksika Soslu Hindi Sote"
+   ]
+  },
+  {
+   "tr": "Meksika Soslu Köfte",
+   "en": "Köfte with Mexican Sauce",
+   "names": [
+    "Meksika Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Meksika Soslu Tavuk",
+   "en": "Chicken with Mexican Sauce",
+   "names": [
+    "Meksika Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Meksika Usulü Tavuk",
+   "en": "Mexican-Style Chicken",
+   "names": [
+    "Meksika Usulü Tavuk",
+    "Piliç Meksika"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Melek Pilavı",
+   "en": "Rice Pilaf with Vermicelli",
+   "names": [
+    "Melek Pilavı"
+   ]
+  },
+  {
+   "tr": "Melek Pilavı ya da Soslu Makarna",
+   "en": "Rice Pilaf with Vermicelli / Pasta with Sauce",
+   "names": [
+    "Melek Pilavı. Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Menemen",
+   "en": "Menemen (eggs with tomato and pepper)",
+   "names": [
+    "Menemen"
+   ]
+  },
+  {
+   "tr": "Mengen Çorbası",
+   "en": "Mengen Soup (bulgur and mint)",
+   "names": [
+    "Mengen Çorba"
+   ]
+  },
+  {
+   "tr": "Mercimek Köfte",
+   "en": "Mercimek Köfte (lentil patties)",
+   "names": [
+    "Mercimek Köfte"
+   ]
+  },
+  {
+   "tr": "Mercimek Salatası",
+   "en": "Lentil Salad",
+   "names": [
+    "Mercimek Salata"
+   ]
+  },
+  {
+   "tr": "Mercimek Yemeği",
+   "en": "Lentil Stew",
+   "names": [
+    "Mercimek Yemeği"
+   ]
+  },
+  {
+   "tr": "Mercimek Çorbası",
+   "en": "Lentil Soup",
+   "names": [
+    "Mercimek Çorba"
+   ]
+  },
+  {
+   "tr": "Mercimekli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Lentils",
+   "names": [
+    "Mercimekli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Mercimekli Kuskus Salatası",
+   "en": "Couscous Salad with Lentils",
+   "names": [
+    "Mercimekli Kuskus Salatası"
+   ]
+  },
+  {
+   "tr": "Mevlana Çorbası",
+   "en": "Mevlana Soup",
+   "names": [
+    "Mevlana Çorba"
+   ]
+  },
+  {
+   "tr": "Mevsim Kızartması",
+   "en": "Fried Seasonal Vegetables",
+   "names": [
+    "Mevsim Kızartma"
+   ]
+  },
+  {
+   "tr": "Mevsim Salatası",
+   "en": "Seasonal Salad",
+   "names": [
+    "Mevsim Salata"
+   ]
+  },
+  {
+   "tr": "Meyhane Pilavı",
+   "en": "Meyhane Pilaf (bulgur with tomato)",
+   "names": [
+    "Meyhane Pilavı"
+   ]
+  },
+  {
+   "tr": "Meyve",
+   "en": "Fruit",
+   "names": [
+    "Meyve"
+   ]
+  },
+  {
+   "tr": "Meyve Suyu",
+   "en": "Fruit Juice",
+   "names": [
+    "Meyve Suyu"
+   ]
+  },
+  {
+   "tr": "Meyve Şekerpare",
+   "en": "Fruit Şekerpare (syrup cookies)",
+   "names": [
+    "Meyve Şekerpare"
+   ]
+  },
+  {
+   "tr": "Meyveli Bar",
+   "en": "Fruit Bar",
+   "names": [
+    "Meyveli Bar"
+   ]
+  },
+  {
+   "tr": "Meyveli Gazoz",
+   "en": "Fruit Soda",
+   "names": [
+    "Meyveli Gazoz"
+   ]
+  },
+  {
+   "tr": "Meyveli İçecek",
+   "en": "Fruit Drink",
+   "names": [
+    "Meyveli İçecek"
+   ]
+  },
+  {
+   "tr": "Meyveli Kefir",
+   "en": "Fruit Kefir",
+   "names": [
+    "Meyveli Kefir"
+   ]
+  },
+  {
+   "tr": "Meyveli Puding",
+   "en": "Fruit Pudding",
+   "names": [
+    "Meyveli Puding"
+   ]
+  },
+  {
+   "tr": "Meyveli Soda",
+   "en": "Fruit Sparkling Water",
+   "names": [
+    "Meyveli Soda"
+   ]
+  },
+  {
+   "tr": "Meyveli Yoğurt",
+   "en": "Fruit Yogurt",
+   "names": [
+    "Meyveli Yoğurt"
+   ]
+  },
+  {
+   "tr": "Mezgit Fileto",
+   "en": "Whiting Fillet",
+   "names": [
+    "Mezgit Fileto"
+   ]
+  },
+  {
+   "tr": "Mezgit Pane",
+   "en": "Breaded Whiting",
+   "names": [
+    "Mezgit Pane"
+   ]
+  },
+  {
+   "tr": "Mezgit Tava",
+   "en": "Pan-Fried Whiting",
+   "names": [
+    "Mezgit Tava"
+   ]
+  },
+  {
+   "tr": "Minestrone Çorbası",
+   "en": "Minestrone",
+   "names": [
+    "Minestrone Çorba"
+   ]
+  },
+  {
+   "tr": "Misket Köfte",
+   "en": "Mini Köfte",
+   "names": [
+    "Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Misket Peyniri",
+   "en": "Mini Cheese Balls",
+   "names": [
+    "Misket Peynir"
+   ]
+  },
+  {
+   "tr": "Mitite Köfte",
+   "en": "Mitite Köfte",
+   "names": [
+    "Mitite Köfte"
+   ]
+  },
+  {
+   "tr": "Mor Dünya",
+   "en": "Mor Dünya (red cabbage with yogurt)",
+   "names": [
+    "Mor Dünya"
+   ]
+  },
+  {
+   "tr": "Mor Lahana Tarator",
+   "en": "Red Cabbage with Garlic Yogurt",
+   "names": [
+    "Mor Lahana Tarator"
+   ]
+  },
+  {
+   "tr": "Kırmızı Lahana Salatası",
+   "en": "Red Cabbage Salad",
+   "names": [
+    "Mor Salata",
+    "Kırmızı Lahana Salata",
+    "Mor Lahana Salatası"
+   ],
+   "why": "Mor lahana is red cabbage; Mor Salata's list is red cabbage, vinegar and lemon."
+  },
+  {
+   "tr": "Mozaik Pasta",
+   "en": "Mosaic Cake (chocolate biscuit cake)",
+   "names": [
+    "Mozaik Pasta"
+   ]
+  },
+  {
+   "tr": "Moğol Tavuk",
+   "en": "Mongolian Chicken",
+   "names": [
+    "Moğol Tavuk"
+   ]
+  },
+  {
+   "tr": "Muradiye Çorbası",
+   "en": "Muradiye Soup",
+   "names": [
+    "Muradiye Çorba"
+   ]
+  },
+  {
+   "tr": "Muz",
+   "en": "Banana",
+   "names": [
+    "Muz"
+   ]
+  },
+  {
+   "tr": "Muzlu Bisküvi Şöleni",
+   "en": "Banana and Biscuit Dessert",
+   "names": [
+    "Muzlu Bisküvi Şöleni"
+   ]
+  },
+  {
+   "tr": "Muzlu Puding",
+   "en": "Banana Pudding",
+   "names": [
+    "Muzlu Puding"
+   ]
+  },
+  {
+   "tr": "Mücver",
+   "en": "Courgette Fritters",
+   "names": [
+    "Mücver",
+    "Mücever"
+   ]
+  },
+  {
+   "tr": "Mürdüm Eriği",
+   "en": "Damson Plums",
+   "names": [
+    "Mürdüm Eriği"
+   ]
+  },
+  {
+   "tr": "Mütebbel",
+   "en": "Mutabal",
+   "names": [
+    "Mütebbel"
+   ]
+  },
+  {
+   "tr": "Mısır Gevreği ve Süt",
+   "en": "Cornflakes with Milk",
+   "names": [
+    "Mısır Gevreği+Süt"
+   ]
+  },
+  {
+   "tr": "Mısır Çorbası",
+   "en": "Corn Soup",
+   "names": [
+    "Mısır Çorba"
+   ]
+  },
+  {
+   "tr": "Mısırlı Akdeniz Salatası",
+   "en": "Mediterranean Salad with Corn",
+   "names": [
+    "Mısırlı Akdeniz Salata"
+   ]
+  },
+  {
+   "tr": "Mısırlı Erişte",
+   "en": "Noodles with Corn",
+   "names": [
+    "Mısırlı Erişte"
+   ]
+  },
+  {
+   "tr": "Mısırlı Kırmızı Pancar Salatası",
+   "en": "Beetroot Salad with Corn",
+   "names": [
+    "Mısırlı Kırmızı Pancar Salatası"
+   ]
+  },
+  {
+   "tr": "Mısırlı Lahana Salatası",
+   "en": "Cabbage Salad with Corn",
+   "names": [
+    "Mısırlı Lahana Salatası"
+   ]
+  },
+  {
+   "tr": "Mısırlı Makarna",
+   "en": "Pasta with Corn",
+   "names": [
+    "Mısırlı Makarna"
+   ]
+  },
+  {
+   "tr": "Mısırlı Mevsim Salatası",
+   "en": "Seasonal Salad with Corn",
+   "names": [
+    "Mısırlı Mevsim Salata"
+   ]
+  },
+  {
+   "tr": "Mısırlı Kırmızı Lahana Salatası",
+   "en": "Red Cabbage Salad with Corn",
+   "names": [
+    "Mısırlı Mor Salata",
+    "Mısırlı Kırmızı Lahana Salatası",
+    "Mısırlı Mor Lahana Salata"
+   ],
+   "why": "Mor lahana is red cabbage."
+  },
+  {
+   "tr": "Mısırlı Mücver",
+   "en": "Courgette Fritters with Corn",
+   "names": [
+    "Mısırlı Mücver"
+   ]
+  },
+  {
+   "tr": "Mısırlı Patates Köftesi",
+   "en": "Potato Patties with Corn",
+   "names": [
+    "Mısırlı Patates Köftesi"
+   ]
+  },
+  {
+   "tr": "Mısırlı Pirinç Pilavı",
+   "en": "Rice Pilaf with Corn",
+   "names": [
+    "Mısırlı Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Mısırlı Roka Salatası",
+   "en": "Rocket Salad with Corn",
+   "names": [
+    "Mısırlı Roka Salatası"
+   ]
+  },
+  {
+   "tr": "Mısırlı Salata",
+   "en": "Salad with Corn",
+   "names": [
+    "Mısırlı Salata"
+   ]
+  },
+  {
+   "tr": "Mısırlı Semizotu Salatası",
+   "en": "Purslane Salad with Corn",
+   "names": [
+    "Mısırlı Semizotu Salatası"
+   ]
+  },
+  {
+   "tr": "Mısırlı Yeşil Salata",
+   "en": "Green Salad with Corn",
+   "names": [
+    "Mısırlı Yeşil Salata"
+   ]
+  },
+  {
+   "tr": "Naneli Yoğurt Çorbası",
+   "en": "Yogurt Soup with Mint",
+   "names": [
+    "Naneli Yoğurt Çorba"
+   ]
+  },
+  {
+   "tr": "Napoliten Soslu Makarna",
+   "en": "Pasta Napoletana",
+   "names": [
+    "Napoliten Soslu Makarna",
+    "Napoliten Makarna"
+   ],
+   "why": "Napoliten names the sauce; Soslu only says so."
+  },
+  {
+   "tr": "Napoliten Soslu Spagetti",
+   "en": "Spaghetti Napoletana",
+   "names": [
+    "Napoliten Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Nektarin",
+   "en": "Nectarine",
+   "names": [
+    "Nektarin",
+    "Nektari"
+   ]
+  },
+  {
+   "tr": "Nevzine Tatlısı",
+   "en": "Nevzine (tahini and walnut cake)",
+   "names": [
+    "Nevzine Tatlısı"
+   ]
+  },
+  {
+   "tr": "Nohut Salatası",
+   "en": "Chickpea Salad",
+   "names": [
+    "Nohut Salatası"
+   ]
+  },
+  {
+   "tr": "Nohut Tava",
+   "en": "Pan-Fried Chickpeas",
+   "names": [
+    "Nohut Tava"
+   ]
+  },
+  {
+   "tr": "Nohut Türlüsü",
+   "en": "Vegetable Stew with Chickpeas",
+   "names": [
+    "Nohut Türlü"
+   ]
+  },
+  {
+   "tr": "Nohutlu Akdeniz Salatası",
+   "en": "Mediterranean Salad with Chickpeas",
+   "names": [
+    "Nohutlu Akdeniz Salata"
+   ]
+  },
+  {
+   "tr": "Nohutlu Brüksel Lahana",
+   "en": "Brussels Sprouts with Chickpeas",
+   "names": [
+    "Nohutlu Brüksel Lahana"
+   ]
+  },
+  {
+   "tr": "Nohutlu Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Chickpeas",
+   "names": [
+    "Nohutlu Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Nohutlu Kabak",
+   "en": "Courgettes with Chickpeas",
+   "names": [
+    "Nohutlu Kabak",
+    "Nohutlu Kabak Yemeği"
+   ]
+  },
+  {
+   "tr": "Nohutlu Kabak Kalye",
+   "en": "Courgette Kalye with Chickpeas",
+   "names": [
+    "Nohutlu Kabak Kalye"
+   ]
+  },
+  {
+   "tr": "Nohutlu Kapuska",
+   "en": "Cabbage Stew with Chickpeas",
+   "names": [
+    "Nohutlu Kapuska"
+   ]
+  },
+  {
+   "tr": "Nohutlu Kıymalı Ispanak Yemeği",
+   "en": "Spinach Stew with Chickpeas and Mince",
+   "names": [
+    "Nohutlu Kıymalı Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Nohutlu Misket Köfte",
+   "en": "Mini Köfte with Chickpeas",
+   "names": [
+    "Nohutlu Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Nohutlu Pazı Yemeği",
+   "en": "Chard Stew with Chickpeas",
+   "names": [
+    "Nohutlu Pazı Yemeği"
+   ]
+  },
+  {
+   "tr": "Nohutlu Pirinç Pilavı",
+   "en": "Rice Pilaf with Chickpeas",
+   "names": [
+    "Nohutlu Pirinç Pilavı",
+    "Nohutlu Pilav"
+   ],
+   "why": "The menu's plain Pilav is rice pilaf; Pirinç only says so."
+  },
+  {
+   "tr": "Nohutlu Sebze Güveci",
+   "en": "Vegetable Casserole with Chickpeas",
+   "names": [
+    "Nohutlu Sebze Güveç"
+   ]
+  },
+  {
+   "tr": "Nohutlu Sebze Sote",
+   "en": "Vegetable Sauté with Chickpeas",
+   "names": [
+    "Nohutlu Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Nohutlu Sezar Salatası",
+   "en": "Caesar Salad with Chickpeas",
+   "names": [
+    "Nohutlu Sezar Salata"
+   ]
+  },
+  {
+   "tr": "Nohutlu Türlü",
+   "en": "Vegetable Stew with Chickpeas",
+   "names": [
+    "Nohutlu Türlü",
+    "Nohutlu Sebze Türlü"
+   ],
+   "why": "A türlü is a vegetable stew; 'sebze' adds nothing."
+  },
+  {
+   "tr": "Nohutlu Yoğurt Çorbası",
+   "en": "Yogurt Soup with Chickpeas",
+   "names": [
+    "Nohutlu Yoğurt Çorba"
+   ]
+  },
+  {
+   "tr": "Nohutlu Ispanak Yemeği",
+   "en": "Spinach Stew with Chickpeas",
+   "names": [
+    "Nohutlu Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Nugget",
+   "en": "Chicken Nuggets",
+   "names": [
+    "Nugget"
+   ]
+  },
+  {
+   "tr": "Nugget ve Patates",
+   "en": "Chicken Nuggets with Potatoes",
+   "names": [
+    "Nugget + Patates"
+   ]
+  },
+  {
+   "tr": "Nugget ve Sebze Garnitürü",
+   "en": "Chicken Nuggets with Vegetable Garnish",
+   "names": [
+    "Nugget+Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Nugget ve Söğüş",
+   "en": "Chicken Nuggets with Sliced Vegetables",
+   "names": [
+    "Nugget + Söğüş"
+   ]
+  },
+  {
+   "tr": "Orbit Fasulye",
+   "en": "Flat Green Beans",
+   "names": [
+    "Orbit Fasulye"
+   ]
+  },
+  {
+   "tr": "Orman Kebabı",
+   "en": "Orman Kebab (beef and vegetables)",
+   "names": [
+    "Orman Kebabı"
+   ]
+  },
+  {
+   "tr": "Otlu Lor Peyniri",
+   "en": "Herbed Curd Cheese",
+   "names": [
+    "Otlu Lor Peynir"
+   ]
+  },
+  {
+   "tr": "Padişah Lokumu",
+   "en": "Padişah Lokumu (Turkish delight)",
+   "names": [
+    "Padişah Lokumu"
+   ]
+  },
+  {
+   "tr": "Palamut",
+   "en": "Bonito",
+   "names": [
+    "Palamut"
+   ]
+  },
+  {
+   "tr": "Paneli Karnabahar",
+   "en": "Breaded Cauliflower",
+   "names": [
+    "Paneli Karnabahar"
+   ]
+  },
+  {
+   "tr": "Paneli Çıtır Tavuk",
+   "en": "Breaded Crispy Chicken",
+   "names": [
+    "Paneli Çıtır Tavuk"
+   ]
+  },
+  {
+   "tr": "Paris Soslu Tavuk",
+   "en": "Chicken with Paris Sauce",
+   "names": [
+    "Paris Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Patates Graten",
+   "en": "Potato Gratin",
+   "names": [
+    "Patates Graten"
+   ]
+  },
+  {
+   "tr": "Patates Köfte",
+   "en": "Potato Patties",
+   "names": [
+    "Patates Köfte"
+   ]
+  },
+  {
+   "tr": "Patates Kızartması",
+   "en": "French Fries",
+   "names": [
+    "Patates Kızartması"
+   ]
+  },
+  {
+   "tr": "Patates Oturtma",
+   "en": "Potato Bake",
+   "names": [
+    "Patates Oturtma"
+   ]
+  },
+  {
+   "tr": "Patates Püreli Şinitzel",
+   "en": "Schnitzel with Mashed Potatoes",
+   "names": [
+    "Patates Püreli Schnitsel"
+   ]
+  },
+  {
+   "tr": "Patates Püresi",
+   "en": "Mashed Potatoes",
+   "names": [
+    "Patates Püresi"
+   ]
+  },
+  {
+   "tr": "Patates Salatası",
+   "en": "Potato Salad",
+   "names": [
+    "Patates Salata"
+   ]
+  },
+  {
+   "tr": "Patates Yemeği",
+   "en": "Potato Stew",
+   "names": [
+    "Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Patates Çorbası",
+   "en": "Potato Soup",
+   "names": [
+    "Patates Çorba"
+   ]
+  },
+  {
+   "tr": "Patatesli Gül Böreği",
+   "en": "Gül Börek with Potato",
+   "names": [
+    "Patatesli Gül Böreği"
+   ]
+  },
+  {
+   "tr": "Patatesli Jülyen Kebap",
+   "en": "Julienne Kebab with Potatoes",
+   "names": [
+    "Patatesli Julyen Kebap"
+   ]
+  },
+  {
+   "tr": "Patatesli Kol Böreği",
+   "en": "Kol Börek with Potato",
+   "names": [
+    "Patatesli Kol Böreği"
+   ]
+  },
+  {
+   "tr": "Patatesli Mantar Graten",
+   "en": "Mushroom Gratin with Potatoes",
+   "names": [
+    "Patatesli mantar graten"
+   ]
+  },
+  {
+   "tr": "Patatesli Sebze Yemeği",
+   "en": "Vegetable Stew with Potatoes",
+   "names": [
+    "Patatesli Sebze Yemeği"
+   ]
+  },
+  {
+   "tr": "Patatesli Tas Kebabı",
+   "en": "Tas Kebab with Potatoes",
+   "names": [
+    "Patatesli Tas Kebabı"
+   ]
+  },
+  {
+   "tr": "Patatesli Tepsi Böreği",
+   "en": "Tray Börek with Potato",
+   "names": [
+    "Patatesli Tepsi Böreği"
+   ]
+  },
+  {
+   "tr": "Patlıcan Beğendili Kebap",
+   "en": "Kebab with Aubergine Purée",
+   "names": [
+    "Patlıcan Beğendili Kebap"
+   ]
+  },
+  {
+   "tr": "Patlıcan Dolması",
+   "en": "Stuffed Aubergines",
+   "names": [
+    "Patlıcan Dolma"
+   ]
+  },
+  {
+   "tr": "Patlıcan Kebabı",
+   "en": "Aubergine Kebab",
+   "names": [
+    "Patlıcan Kebabı",
+    "Patlıcan Kebap",
+    "Etli Patlıcan kebabı"
+   ],
+   "why": "Patlıcan Kebabı's list has beef, so 'Etli' adds nothing."
+  },
+  {
+   "tr": "Patlıcan Musakkası",
+   "en": "Aubergine Moussaka",
+   "names": [
+    "Patlıcan Musakka"
+   ]
+  },
+  {
+   "tr": "Patlıcan Oturtma",
+   "en": "Aubergine Bake",
+   "names": [
+    "Patlıcan Oturtma"
+   ]
+  },
+  {
+   "tr": "Patlıcan Tava",
+   "en": "Fried Aubergine",
+   "names": [
+    "Patlıcan Tava",
+    "Tava Patlıcan Yemeği"
+   ],
+   "why": "Fried aubergine, its words in another order."
+  },
+  {
+   "tr": "Patlıcan Yemeği",
+   "en": "Aubergine Stew",
+   "names": [
+    "Patlıcan Yemeği"
+   ]
+  },
+  {
+   "tr": "Patlıcanlı Pirinç Pilavı",
+   "en": "Rice Pilaf with Aubergine",
+   "names": [
+    "Patlıcanlı Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Pazı Borani",
+   "en": "Chard with Yogurt",
+   "names": [
+    "Pazı Borani"
+   ]
+  },
+  {
+   "tr": "Pazı Yemeği",
+   "en": "Chard Stew",
+   "names": [
+    "Pazı Yemeği"
+   ]
+  },
+  {
+   "tr": "Pazı Çorbası",
+   "en": "Chard Soup",
+   "names": [
+    "Pazı Çorba"
+   ]
+  },
+  {
+   "tr": "Pembe Sultan",
+   "en": "Pembe Sultan (red cabbage with yogurt)",
+   "names": [
+    "Pembe Sultan"
+   ]
+  },
+  {
+   "tr": "Penne Makarna",
+   "en": "Penne",
+   "names": [
+    "Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Pesto Soslu Makarna",
+   "en": "Pasta with Pesto",
+   "names": [
+    "Pesto Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Peynir Tatlısı",
+   "en": "Cheese Dessert",
+   "names": [
+    "Peynir Tatlısı"
+   ]
+  },
+  {
+   "tr": "Peynirli Erişte",
+   "en": "Noodles with Cheese",
+   "names": [
+    "Peynirli Erişte"
+   ]
+  },
+  {
+   "tr": "Peynirli Gül Böreği",
+   "en": "Gül Börek with Cheese",
+   "names": [
+    "Peynirli Gül Böreği"
+   ]
+  },
+  {
+   "tr": "Peynirli Kalem Börek",
+   "en": "Kalem Börek with Cheese",
+   "names": [
+    "Peynirli Kalem Börek"
+   ]
+  },
+  {
+   "tr": "Peynirli Kol Böreği",
+   "en": "Kol Börek with Cheese",
+   "names": [
+    "Peynirli Kol Böreği"
+   ]
+  },
+  {
+   "tr": "Peynirli Makarna",
+   "en": "Pasta with Cheese",
+   "names": [
+    "Peynirli Makarna"
+   ]
+  },
+  {
+   "tr": "Peynirli Paçanga Böreği",
+   "en": "Paçanga Börek with Cheese",
+   "names": [
+    "Peynirli Paçanga Böreği"
+   ]
+  },
+  {
+   "tr": "Peynirli Penne Makarna",
+   "en": "Penne with Cheese",
+   "names": [
+    "Peynirli Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Peynirli Tepsi Böreği",
+   "en": "Tray Börek with Cheese",
+   "names": [
+    "Peynirli Tepsi Böreği"
+   ]
+  },
+  {
+   "tr": "Peynirli Yüksük Makarna",
+   "en": "Ditalini with Cheese",
+   "names": [
+    "Peynirli Yüksük Makarna"
+   ]
+  },
+  {
+   "tr": "Pideli Köfte",
+   "en": "Köfte on Pide",
+   "names": [
+    "Pideli Köfte"
+   ]
+  },
+  {
+   "tr": "Pideli Parmak Köfte",
+   "en": "Finger Köfte on Pide",
+   "names": [
+    "Pideli Parmak Köfte"
+   ]
+  },
+  {
+   "tr": "Piliç Elbasan Tava",
+   "en": "Chicken Elbasan Tava",
+   "names": [
+    "Piliç Elbasan Tava"
+   ]
+  },
+  {
+   "tr": "Piliç Emense",
+   "en": "Chicken Emense (with mushrooms)",
+   "names": [
+    "Piliç Emense"
+   ]
+  },
+  {
+   "tr": "Piliç Forşmak",
+   "en": "Chicken Forşmak",
+   "names": [
+    "Piliç Forşmak"
+   ]
+  },
+  {
+   "tr": "Piliç Köfte",
+   "en": "Chicken Köfte",
+   "names": [
+    "Piliç Köfte"
+   ]
+  },
+  {
+   "tr": "Piliç Köfte ve Patates",
+   "en": "Chicken Köfte with Potatoes",
+   "names": [
+    "Piliç Köfte + Patates"
+   ]
+  },
+  {
+   "tr": "Piliç Nugget ve Patates",
+   "en": "Chicken Nuggets with Potatoes",
+   "names": [
+    "Piliç Nugget + Patates"
+   ]
+  },
+  {
+   "tr": "Piliç Pane",
+   "en": "Breaded Chicken",
+   "names": [
+    "Piliç Pane"
+   ]
+  },
+  {
+   "tr": "Piliç Portekiz",
+   "en": "Portuguese Chicken",
+   "names": [
+    "Piliç Portekiz"
+   ]
+  },
+  {
+   "tr": "Piliç Roti",
+   "en": "Roast Chicken",
+   "names": [
+    "Piliç Roti"
+   ]
+  },
+  {
+   "tr": "Piliç Samanyolu Kebabı",
+   "en": "Samanyolu Chicken Kebab",
+   "names": [
+    "Piliç Samanyolu Kebabı"
+   ]
+  },
+  {
+   "tr": "Piliç Special But",
+   "en": "Special Chicken Leg",
+   "names": [
+    "Piliç Special But"
+   ]
+  },
+  {
+   "tr": "Piliç Sultan Kebabı",
+   "en": "Sultan Chicken Kebab",
+   "names": [
+    "Piliç Sultan Kebabı"
+   ]
+  },
+  {
+   "tr": "Piliç Tava",
+   "en": "Pan-Fried Chicken",
+   "names": [
+    "Piliç Tava"
+   ]
+  },
+  {
+   "tr": "Piliç Topkapı",
+   "en": "Chicken Topkapı (with spiced rice)",
+   "names": [
+    "Piliç Topkapı",
+    "Piliç Topkapı Kapama"
+   ],
+   "why": "The same dish, 560 kcal in both."
+  },
+  {
+   "tr": "Piliçli Patlıcan Kebap",
+   "en": "Aubergine Kebab with Chicken",
+   "names": [
+    "Piliçli Patlıcan Kebap"
+   ]
+  },
+  {
+   "tr": "Pirinç",
+   "en": "Rice",
+   "names": [
+    "Pirinç"
+   ]
+  },
+  {
+   "tr": "Pirinç Pilavı",
+   "en": "Rice Pilaf",
+   "names": [
+    "Pirinç Pilavı",
+    "Pirin. Pilavı",
+    "Sade Pirinç Pilavı"
+   ],
+   "why": "'Pirin.' is a typo; Sade Pirinç Pilavı lists the same rice, oil and salt."
+  },
+  {
+   "tr": "Pirinç Pilavı ya da Domatesli Bulgur Pilavı",
+   "en": "Rice Pilaf / Bulgur Pilaf with Tomato",
+   "names": [
+    "Pirinç Pilavı. Domatesli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Pirinçli Kabak Yemeği",
+   "en": "Courgette Stew with Rice",
+   "names": [
+    "Pirinçli Kabak Yemeği"
+   ]
+  },
+  {
+   "tr": "Piyaz",
+   "en": "Piyaz (white bean salad)",
+   "names": [
+    "Piyaz"
+   ]
+  },
+  {
+   "tr": "Pizza",
+   "en": "Pizza",
+   "names": [
+    "Pizza"
+   ]
+  },
+  {
+   "tr": "Pizza ve Patates",
+   "en": "Pizza with Potatoes",
+   "names": [
+    "Pizza + Patates"
+   ]
+  },
+  {
+   "tr": "Pişi",
+   "en": "Pişi (fried dough)",
+   "names": [
+    "Pişi"
+   ]
+  },
+  {
+   "tr": "Portakal",
+   "en": "Orange",
+   "names": [
+    "Portakal"
+   ]
+  },
+  {
+   "tr": "Portakal Dilim",
+   "en": "Orange Slices",
+   "names": [
+    "Portakal Dilim"
+   ]
+  },
+  {
+   "tr": "Portakallı Gazoz",
+   "en": "Orange Soda",
+   "names": [
+    "Portakallı Gazoz",
+    "Fanta"
+   ],
+   "why": "Fanta is a brand of the same orange soda."
+  },
+  {
+   "tr": "Portakallı Kereviz",
+   "en": "Celeriac with Orange",
+   "names": [
+    "Portakallı Kereviz",
+    "Portakallı Kereviz Yemeği"
+   ],
+   "why": "'Yemeği' only says it is a dish; both mains in 2025-2026."
+  },
+  {
+   "tr": "Portakallı Revani",
+   "en": "Orange Revani (semolina cake)",
+   "names": [
+    "Portakallı Revani"
+   ]
+  },
+  {
+   "tr": "Poğaça",
+   "en": "Poğaça (savoury pastry)",
+   "names": [
+    "Poğaça"
+   ]
+  },
+  {
+   "tr": "Prenses Tatlısı",
+   "en": "Princess Dessert",
+   "names": [
+    "Prenses Tatlısı"
+   ]
+  },
+  {
+   "tr": "Profiterol",
+   "en": "Profiteroles",
+   "names": [
+    "Profiterol"
+   ]
+  },
+  {
+   "tr": "Puding",
+   "en": "Pudding",
+   "names": [
+    "Puding"
+   ]
+  },
+  {
+   "tr": "Puf Börek",
+   "en": "Puff Börek",
+   "names": [
+    "Puf Börek"
+   ]
+  },
+  {
+   "tr": "Püreli Davutpaşa Köfte",
+   "en": "Davutpaşa Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli Davutpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli Et Sote",
+   "en": "Meat Sauté with Mashed Potatoes",
+   "names": [
+    "Püreli Et Sote"
+   ]
+  },
+  {
+   "tr": "Püreli Hasanpaşa Köfte",
+   "en": "Hasanpaşa Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli Hasanpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli İzmir Köfte",
+   "en": "İzmir Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli İzmir Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli Kebap",
+   "en": "Kebab with Mashed Potatoes",
+   "names": [
+    "Püreli Kebap"
+   ]
+  },
+  {
+   "tr": "Püreli Köfte",
+   "en": "Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli Misket Köfte",
+   "en": "Mini Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli Rosto Köfte",
+   "en": "Roast Köfte with Mashed Potatoes",
+   "names": [
+    "Püreli Rosto Köfte"
+   ]
+  },
+  {
+   "tr": "Püreli Sini Kebabı",
+   "en": "Sini Kebab with Mashed Potatoes",
+   "names": [
+    "Püreli Sini Kebabı"
+   ]
+  },
+  {
+   "tr": "Püreli Tas Kebabı",
+   "en": "Tas Kebab with Mashed Potatoes",
+   "names": [
+    "Püreli Tas Kebabı"
+   ]
+  },
+  {
+   "tr": "Püreli Çoban Kavurma",
+   "en": "Çoban Kavurma with Mashed Potatoes",
+   "names": [
+    "Püreli Çoban Kavurma"
+   ]
+  },
+  {
+   "tr": "Pırasa Yemeği",
+   "en": "Leek Stew",
+   "names": [
+    "Pırasa Yemeği"
+   ]
+  },
+  {
+   "tr": "Ratatuy",
+   "en": "Ratatouille",
+   "names": [
+    "Ratatuy"
+   ]
+  },
+  {
+   "tr": "Revani",
+   "en": "Revani (semolina cake)",
+   "names": [
+    "Revani"
+   ]
+  },
+  {
+   "tr": "Reyhanlı Kuskus",
+   "en": "Couscous with Basil",
+   "names": [
+    "Reyhanlı Kuskus"
+   ]
+  },
+  {
+   "tr": "Reçel",
+   "en": "Jam",
+   "names": [
+    "Reçel"
+   ]
+  },
+  {
+   "tr": "Roka",
+   "en": "Rocket",
+   "names": [
+    "Roka"
+   ]
+  },
+  {
+   "tr": "Roka Salatası",
+   "en": "Rocket Salad",
+   "names": [
+    "Roka Salatası"
+   ]
+  },
+  {
+   "tr": "Roka ve Turp Salatası",
+   "en": "Rocket and Radish Salad",
+   "names": [
+    "Roka+Turp Salata"
+   ]
+  },
+  {
+   "tr": "Romen Çorbası",
+   "en": "Romanian Soup",
+   "names": [
+    "Romen Çorba"
+   ]
+  },
+  {
+   "tr": "Rosto Köfte",
+   "en": "Roast Köfte",
+   "names": [
+    "Rosto Köfte"
+   ]
+  },
+  {
+   "tr": "Rulo Börek",
+   "en": "Rolled Börek",
+   "names": [
+    "Rulo Börek"
+   ]
+  },
+  {
+   "tr": "Rus Salatası",
+   "en": "Russian Salad",
+   "names": [
+    "Rus Salatası"
+   ]
+  },
+  {
+   "tr": "Sade Soda",
+   "en": "Plain Sparkling Water",
+   "names": [
+    "Sade Soda"
+   ]
+  },
+  {
+   "tr": "Safranlı Pilav",
+   "en": "Saffron Rice Pilaf",
+   "names": [
+    "Safranlı Pilav"
+   ]
+  },
+  {
+   "tr": "Sahan Köfte",
+   "en": "Sahan Köfte (with vegetables)",
+   "names": [
+    "Sahan Köfte"
+   ]
+  },
+  {
+   "tr": "Sakızlı Muhallebi",
+   "en": "Mastic Milk Pudding",
+   "names": [
+    "Sakızlı Muhallebi"
+   ]
+  },
+  {
+   "tr": "Salata",
+   "en": "Salad",
+   "names": [
+    "Salata",
+    "Salat"
+   ]
+  },
+  {
+   "tr": "Salatalık",
+   "en": "Cucumber",
+   "names": [
+    "Salatalık"
+   ]
+  },
+  {
+   "tr": "Salça Soslu Etli Mantı",
+   "en": "Meat Mantı with Tomato Paste Sauce",
+   "names": [
+    "Salça Soslu Etli Mantı"
+   ]
+  },
+  {
+   "tr": "Salçalı Buğday Çorbası",
+   "en": "Wheat Soup with Tomato Paste",
+   "names": [
+    "Salçalı Buğday Çorbası"
+   ]
+  },
+  {
+   "tr": "Salçalı Fırın Köfte",
+   "en": "Baked Köfte with Tomato Paste",
+   "names": [
+    "Salçalı Fırın Köfte"
+   ]
+  },
+  {
+   "tr": "Salçalı Köfte",
+   "en": "Köfte with Tomato Paste",
+   "names": [
+    "Salçalı Köfte"
+   ]
+  },
+  {
+   "tr": "Samanyolu Kebabı",
+   "en": "Samanyolu Kebab",
+   "names": [
+    "Samanyolu Kebabı"
+   ]
+  },
+  {
+   "tr": "Samsa Tatlısı",
+   "en": "Samsa (walnut pastry in syrup)",
+   "names": [
+    "Samsa Tatlı"
+   ]
+  },
+  {
+   "tr": "Sandal Sefası",
+   "en": "Sandal Sefası (courgette boats)",
+   "names": [
+    "Sandal Sefası"
+   ]
+  },
+  {
+   "tr": "Saray Köfte",
+   "en": "Saray Köfte",
+   "names": [
+    "Saray Köfte"
+   ]
+  },
+  {
+   "tr": "Saray Muhallebisi",
+   "en": "Palace Milk Pudding",
+   "names": [
+    "Saray Muhallebisi"
+   ]
+  },
+  {
+   "tr": "Saray Sarması",
+   "en": "Saray Sarma (rolled baklava)",
+   "names": [
+    "Saray Sarma"
+   ]
+  },
+  {
+   "tr": "Saray Çorbası",
+   "en": "Saray Soup (chicken and yogurt)",
+   "names": [
+    "Saray Çorba"
+   ]
+  },
+  {
+   "tr": "Sarı Burma",
+   "en": "Sarı Burma (rolled baklava)",
+   "names": [
+    "Sarı Burma"
+   ]
+  },
+  {
+   "tr": "Şinitzel ve Patates",
+   "en": "Schnitzel with Potatoes",
+   "names": [
+    "Schnitsel + Patates"
+   ]
+  },
+  {
+   "tr": "Sebze Buketi",
+   "en": "Vegetable Medley",
+   "names": [
+    "Sebze Buketi"
+   ]
+  },
+  {
+   "tr": "Sebze Graten",
+   "en": "Vegetable Gratin",
+   "names": [
+    "Sebze Graten"
+   ]
+  },
+  {
+   "tr": "Sebze Güveci",
+   "en": "Vegetable Casserole",
+   "names": [
+    "Sebze Güveç",
+    "Etsiz Güveç"
+   ],
+   "why": "The same vegetables and 108 kcal."
+  },
+  {
+   "tr": "Sebze Haşlama",
+   "en": "Boiled Vegetables",
+   "names": [
+    "Sebze Haşlama"
+   ]
+  },
+  {
+   "tr": "Sebze Köfte",
+   "en": "Vegetable Patties",
+   "names": [
+    "Sebze Köfte"
+   ]
+  },
+  {
+   "tr": "Sebze Musakkası",
+   "en": "Vegetable Moussaka",
+   "names": [
+    "Sebze Musakka"
+   ]
+  },
+  {
+   "tr": "Sebze Sote",
+   "en": "Vegetable Sauté",
+   "names": [
+    "Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Sebze Yemeği",
+   "en": "Vegetable Stew",
+   "names": [
+    "Sebze Yemeği"
+   ]
+  },
+  {
+   "tr": "Sebze Çorbası",
+   "en": "Vegetable Soup",
+   "names": [
+    "Sebze Çorba"
+   ]
+  },
+  {
+   "tr": "Sebzeli Bahar Pilavı",
+   "en": "Spring Rice Pilaf with Vegetables",
+   "names": [
+    "Sebzeli Bahar Pilavı"
+   ]
+  },
+  {
+   "tr": "Sebzeli Bulgur Köfte",
+   "en": "Bulgur Köfte with Vegetables",
+   "names": [
+    "Sebzeli Bulgur Köfte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Vegetables",
+   "names": [
+    "Sebzeli Bulgur Pilavı",
+    "Sebzeli Bulgur"
+   ],
+   "why": "The same list and 254 kcal."
+  },
+  {
+   "tr": "Sebzeli Erişte",
+   "en": "Noodles with Vegetables",
+   "names": [
+    "Sebzeli Erişte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Et Kavurma",
+   "en": "Pan-Fried Meat with Vegetables",
+   "names": [
+    "Sebzeli Et Kavurma"
+   ]
+  },
+  {
+   "tr": "Sebzeli Et Sote",
+   "en": "Meat Sauté with Vegetables",
+   "names": [
+    "Sebzeli Et Sote"
+   ]
+  },
+  {
+   "tr": "Sebzeli Fırın Tavuk",
+   "en": "Roast Chicken with Vegetables",
+   "names": [
+    "Sebzeli Fırın Tavuk"
+   ]
+  },
+  {
+   "tr": "Sebzeli Hasanpaşa Köfte",
+   "en": "Hasanpaşa Köfte with Vegetables",
+   "names": [
+    "Sebzeli Hasanpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Kağıt Kebabı",
+   "en": "Kağıt Kebab with Vegetables",
+   "names": [
+    "Sebzeli Kağıt Kebabı"
+   ]
+  },
+  {
+   "tr": "Sebzeli Kebap",
+   "en": "Kebab with Vegetables",
+   "names": [
+    "Sebzeli Kebap"
+   ]
+  },
+  {
+   "tr": "Sebzeli Kuskus",
+   "en": "Couscous with Vegetables",
+   "names": [
+    "Sebzeli Kuskus"
+   ]
+  },
+  {
+   "tr": "Sebzeli Köfte",
+   "en": "Köfte with Vegetables",
+   "names": [
+    "Sebzeli Köfte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Lazanya",
+   "en": "Vegetable Lasagne",
+   "names": [
+    "Sebzeli Lazanya"
+   ]
+  },
+  {
+   "tr": "Sebzeli Makarna",
+   "en": "Pasta with Vegetables",
+   "names": [
+    "Sebzeli Makarna"
+   ]
+  },
+  {
+   "tr": "Sebzeli Mantar Graten",
+   "en": "Mushroom Gratin with Vegetables",
+   "names": [
+    "Sebzeli Mantar Graten"
+   ]
+  },
+  {
+   "tr": "Sebzeli Mantar Sote",
+   "en": "Mushroom Sauté with Vegetables",
+   "names": [
+    "Sebzeli Mantar Sote"
+   ]
+  },
+  {
+   "tr": "Sebzeli Misket Köfte",
+   "en": "Mini Köfte with Vegetables",
+   "names": [
+    "Sebzeli Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Patates Köfte",
+   "en": "Potato Patties with Vegetables",
+   "names": [
+    "Sebzeli Patates Köfte"
+   ]
+  },
+  {
+   "tr": "Sebzeli Patates Oturtma",
+   "en": "Potato Bake with Vegetables",
+   "names": [
+    "Sebzeli Patates Oturtma"
+   ]
+  },
+  {
+   "tr": "Sebzeli Patates Yemeği",
+   "en": "Potato Stew with Vegetables",
+   "names": [
+    "Sebzeli Patates Yemeği"
+   ]
+  },
+  {
+   "tr": "Sebzeli Piliç Kebap",
+   "en": "Chicken Kebab with Vegetables",
+   "names": [
+    "Sebzeli Piliç Kebap"
+   ]
+  },
+  {
+   "tr": "Sebzeli Pirinç Pilavı",
+   "en": "Rice Pilaf with Vegetables",
+   "names": [
+    "Sebzeli Pirinç Pilavı",
+    "Sebzeli Pirinç Pillavı"
+   ]
+  },
+  {
+   "tr": "Sebzeli Spagetti",
+   "en": "Spaghetti with Vegetables",
+   "names": [
+    "Sebzeli Spagetti"
+   ]
+  },
+  {
+   "tr": "Sebzeli Tavuk",
+   "en": "Chicken with Vegetables",
+   "names": [
+    "Sebzeli Tavuk"
+   ]
+  },
+  {
+   "tr": "Sebzeli Tavuk Kavurma",
+   "en": "Pan-Fried Chicken with Vegetables",
+   "names": [
+    "Sebzeli Tavuk Kavurma"
+   ]
+  },
+  {
+   "tr": "Sebzeli Tavuk Sarması",
+   "en": "Chicken Rolls with Vegetables",
+   "names": [
+    "Sebzeli Tavuk Sarma"
+   ]
+  },
+  {
+   "tr": "Sebzeli Tavuk Sote",
+   "en": "Chicken Sauté with Vegetables",
+   "names": [
+    "Sebzeli Tavuk Sote",
+    "Sebzeli Piliç Sote"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Sebzeli Tavuklu Yufka Kebabı",
+   "en": "Chicken Kebab in Yufka with Vegetables",
+   "names": [
+    "Sebzeli Tavuklu Yufka Kebabı"
+   ]
+  },
+  {
+   "tr": "Sebzeli Çoban Kavurma",
+   "en": "Çoban Kavurma with Vegetables",
+   "names": [
+    "Sebzeli Çoban Kavurma"
+   ]
+  },
+  {
+   "tr": "Semizotu Borani",
+   "en": "Purslane with Yogurt",
+   "names": [
+    "Semizotu Borani"
+   ]
+  },
+  {
+   "tr": "Semizotu Salatası",
+   "en": "Purslane Salad",
+   "names": [
+    "Semizotu Salata"
+   ]
+  },
+  {
+   "tr": "Semizotu Yemeği",
+   "en": "Purslane Stew",
+   "names": [
+    "Semizotu Yemeği"
+   ]
+  },
+  {
+   "tr": "Sezar Salatası",
+   "en": "Caesar Salad",
+   "names": [
+    "Sezar Salata"
+   ]
+  },
+  {
+   "tr": "Sigara Böreği",
+   "en": "Sigara Börek (cheese rolls)",
+   "names": [
+    "Sigara Böreği"
+   ]
+  },
+  {
+   "tr": "Simit",
+   "en": "Simit (sesame bread ring)",
+   "names": [
+    "Simit"
+   ]
+  },
+  {
+   "tr": "Sini Kebabı",
+   "en": "Sini Kebab (tray-baked beef)",
+   "names": [
+    "Sini Kebabı"
+   ]
+  },
+  {
+   "tr": "Sivas Köfte",
+   "en": "Sivas Köfte",
+   "names": [
+    "Sivas Köfte"
+   ]
+  },
+  {
+   "tr": "Sivri Biber",
+   "en": "Green Peppers",
+   "names": [
+    "Sivri Biber"
+   ]
+  },
+  {
+   "tr": "Siyah Zeytin",
+   "en": "Black Olives",
+   "names": [
+    "Siyah Zeytin"
+   ]
+  },
+  {
+   "tr": "Fıstıklı Karamelli Pasta",
+   "en": "Peanut Caramel Cake",
+   "names": [
+    "Snickers Pasta"
+   ]
+  },
+  {
+   "tr": "Soda",
+   "en": "Sparkling Water",
+   "names": [
+    "Soda"
+   ]
+  },
+  {
+   "tr": "Soslu Burgu Makarna",
+   "en": "Fusilli with Sauce",
+   "names": [
+    "Soslu Burgu Makarna"
+   ]
+  },
+  {
+   "tr": "Soslu Dilim Zeytin",
+   "en": "Dressed Sliced Olives",
+   "names": [
+    "Soslu Dilim Zeytin"
+   ]
+  },
+  {
+   "tr": "Soslu Etli Sinop Mantı",
+   "en": "Sinop Mantı with Meat and Sauce",
+   "names": [
+    "Soslu Etli Sinop Mantı"
+   ]
+  },
+  {
+   "tr": "Soslu Fırın Köfte",
+   "en": "Baked Köfte with Sauce",
+   "names": [
+    "Soslu Fırın Köfte"
+   ]
+  },
+  {
+   "tr": "Soslu Hindi",
+   "en": "Turkey with Sauce",
+   "names": [
+    "Soslu Hindi"
+   ]
+  },
+  {
+   "tr": "Soslu Hindi Sote",
+   "en": "Turkey Sauté with Sauce",
+   "names": [
+    "Soslu Hindi Sote"
+   ]
+  },
+  {
+   "tr": "Soslu İrmik Tatlısı",
+   "en": "Semolina Dessert with Sauce",
+   "names": [
+    "Soslu İrmik Tatlı"
+   ]
+  },
+  {
+   "tr": "Soslu Makarna",
+   "en": "Pasta with Sauce",
+   "names": [
+    "Soslu Makarna"
+   ]
+  },
+  {
+   "tr": "Soslu Misket Köfte",
+   "en": "Mini Köfte with Sauce",
+   "names": [
+    "Soslu Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Soslu Mitite Köfte",
+   "en": "Mitite Köfte with Sauce",
+   "names": [
+    "Soslu Mitite Köfte"
+   ]
+  },
+  {
+   "tr": "Soslu Muhallebi",
+   "en": "Milk Pudding with Sauce",
+   "names": [
+    "Soslu Muhallebi"
+   ]
+  },
+  {
+   "tr": "Soslu Penne",
+   "en": "Penne with Sauce",
+   "names": [
+    "Soslu Penne"
+   ]
+  },
+  {
+   "tr": "Soslu Sinop Mantı",
+   "en": "Sinop Mantı with Sauce",
+   "names": [
+    "Soslu Sinop Mantı"
+   ]
+  },
+  {
+   "tr": "Soslu Spagetti",
+   "en": "Spaghetti with Sauce",
+   "names": [
+    "Soslu Spagetti"
+   ]
+  },
+  {
+   "tr": "Soslu Tavuk Biftek",
+   "en": "Chicken Steak with Sauce",
+   "names": [
+    "Soslu Tavuk Biftek"
+   ]
+  },
+  {
+   "tr": "Soslu Zeytin",
+   "en": "Dressed Olives",
+   "names": [
+    "Soslu Zeytin"
+   ]
+  },
+  {
+   "tr": "Soslu Şakşuka",
+   "en": "Şakşuka (fried vegetables in tomato)",
+   "names": [
+    "Soslu Şakşuka"
+   ]
+  },
+  {
+   "tr": "Soya Kıymalı Mantı",
+   "en": "Mantı with Soy Mince",
+   "names": [
+    "Soya Kıymalı Mantı"
+   ]
+  },
+  {
+   "tr": "Soya Kıymalı Mercimek Yemeği",
+   "en": "Lentil Stew with Soy Mince",
+   "names": [
+    "Soya Kıymalı Mercimek Yemeği"
+   ]
+  },
+  {
+   "tr": "Soya Soslu Köfte",
+   "en": "Köfte with Soy Sauce",
+   "names": [
+    "Soya Soslu Köfte"
+   ]
+  },
+  {
+   "tr": "Soya Soslu Sebze Sote",
+   "en": "Vegetable Sauté with Soy Sauce",
+   "names": [
+    "Soya Soslu Sebze Sote"
+   ]
+  },
+  {
+   "tr": "Soya Soslu Tavuk",
+   "en": "Chicken with Soy Sauce",
+   "names": [
+    "Soya Soslu Tavuk",
+    "Soya Soslu Piliç"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Soya Soslu Tavuk Kavurma",
+   "en": "Pan-Fried Chicken with Soy Sauce",
+   "names": [
+    "Soya Soslu Tavuk Kavurma"
+   ]
+  },
+  {
+   "tr": "Soya Soslu Tavuk Sote",
+   "en": "Chicken Sauté with Soy Sauce",
+   "names": [
+    "Soya Soslu Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Soğan Halkası",
+   "en": "Onion Rings",
+   "names": [
+    "Soğan Halkası"
+   ]
+  },
+  {
+   "tr": "Soğan Çorbası",
+   "en": "Onion Soup",
+   "names": [
+    "Soğan Çorbası"
+   ]
+  },
+  {
+   "tr": "Soğuk Meşrubat",
+   "en": "Cold Soft Drink",
+   "names": [
+    "Soğuk Meşrubat"
+   ]
+  },
+  {
+   "tr": "Soğuk Ayran Aşı Çorbası",
+   "en": "Cold Ayran Aşı Soup",
+   "names": [
+    "Soğuk Çorba",
+    "Soğuk Ayranaşı Çorba"
+   ],
+   "why": "Soğuk Çorba's list is ayran aşı's: yogurt, wheat and chickpeas, 371 kcal."
+  },
+  {
+   "tr": "Spagetti",
+   "en": "Spaghetti",
+   "names": [
+    "Spagetti",
+    "Spagetti Makarna"
+   ],
+   "why": "Spaghetti is pasta; Makarna only says so."
+  },
+  {
+   "tr": "Special But ve Fırın Patates",
+   "en": "Special Chicken Leg with Roast Potatoes",
+   "names": [
+    "Speciyal But + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Spoonful",
+   "en": "Spoonful",
+   "names": [
+    "Spoonful"
+   ]
+  },
+  {
+   "tr": "Sriracha Soslu Tavuk",
+   "en": "Chicken with Sriracha Sauce",
+   "names": [
+    "Sriracha Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Su Böreği",
+   "en": "Su Börek (layered pastry)",
+   "names": [
+    "Su Böreği"
+   ]
+  },
+  {
+   "tr": "Sucuklu Kuru Fasulye",
+   "en": "White Bean Stew with Sucuk",
+   "names": [
+    "Sucuklu Kuru Fasulye",
+    "Sucuklu Kuru Fasülye Yemeği"
+   ]
+  },
+  {
+   "tr": "Sultan Mahmut Çorbası",
+   "en": "Sultan Mahmut Soup (red lentil)",
+   "names": [
+    "Sultan Mahmut Çorba"
+   ]
+  },
+  {
+   "tr": "Sultan Çorbası",
+   "en": "Sultan Soup",
+   "names": [
+    "Sultan Çorba"
+   ]
+  },
+  {
+   "tr": "Sulu Köfte",
+   "en": "Köfte in Broth",
+   "names": [
+    "Sulu Köfte"
+   ]
+  },
+  {
+   "tr": "Supangle",
+   "en": "Supangle (chocolate pudding)",
+   "names": [
+    "Supangle",
+    "Spangle"
+   ]
+  },
+  {
+   "tr": "Sweet Chili Soslu Tavuk",
+   "en": "Chicken with Sweet Chili Sauce",
+   "names": [
+    "Sweet Chili Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Söğüş Salatası",
+   "en": "Sliced Vegetable Salad",
+   "names": [
+    "Söğüş Salata"
+   ]
+  },
+  {
+   "tr": "Süleymaniye Çorbası",
+   "en": "Süleymaniye Soup (red lentil)",
+   "names": [
+    "Süleymaniye Çorba"
+   ]
+  },
+  {
+   "tr": "Sütlaç",
+   "en": "Rice Pudding",
+   "names": [
+    "Sütlaç"
+   ]
+  },
+  {
+   "tr": "Sütlü İrmik Tatlısı",
+   "en": "Semolina Milk Dessert",
+   "names": [
+    "Sütlü İrmik Tatlı",
+    "Sütlü İrmik Tatlısı"
+   ]
+  },
+  {
+   "tr": "Sütlü Nuriye",
+   "en": "Sütlü Nuriye (milk baklava)",
+   "names": [
+    "Sütlü Nuriye"
+   ]
+  },
+  {
+   "tr": "Süzme Mercimek Çorbası",
+   "en": "Strained Lentil Soup",
+   "names": [
+    "Süzme Mercimek Çorba"
+   ]
+  },
+  {
+   "tr": "Sıcak Barbunya",
+   "en": "Warm Borlotti Beans",
+   "names": [
+    "Sıcak Barbunya"
+   ]
+  },
+  {
+   "tr": "Tabule",
+   "en": "Tabbouleh",
+   "names": [
+    "Tabule",
+    "Tabbule"
+   ]
+  },
+  {
+   "tr": "Tahin Helvası",
+   "en": "Tahini Halva",
+   "names": [
+    "Tahin Helva",
+    "Tahin Helvası"
+   ]
+  },
+  {
+   "tr": "Tahin Pekmez",
+   "en": "Tahini and Grape Molasses",
+   "names": [
+    "Tahin Pekmez"
+   ]
+  },
+  {
+   "tr": "Tahinli Muhallebi",
+   "en": "Tahini Milk Pudding",
+   "names": [
+    "Tahinli Muhallebi"
+   ]
+  },
+  {
+   "tr": "Tahinli Puding",
+   "en": "Tahini Pudding",
+   "names": [
+    "Tahinli Puding"
+   ]
+  },
+  {
+   "tr": "Tahinli Saray Muhallebisi",
+   "en": "Tahini Palace Milk Pudding",
+   "names": [
+    "Tahinli Saray Muhallebi"
+   ]
+  },
+  {
+   "tr": "Tarator",
+   "en": "Tarator (garlic yogurt dip)",
+   "names": [
+    "Tarator"
+   ]
+  },
+  {
+   "tr": "Tarhana Çorbası",
+   "en": "Tarhana Soup (fermented grain)",
+   "names": [
+    "Tarhana Çorba"
+   ]
+  },
+  {
+   "tr": "Tas Kebabı",
+   "en": "Tas Kebab (beef stew)",
+   "names": [
+    "Tas Kebabı"
+   ]
+  },
+  {
+   "tr": "Tas Kebabı ve Küp Patates",
+   "en": "Tas Kebab with Diced Potatoes",
+   "names": [
+    "Tas Kebabı+Garnitür Küp Patates"
+   ]
+  },
+  {
+   "tr": "Tatlı",
+   "en": "Dessert",
+   "names": [
+    "Tatlı"
+   ]
+  },
+  {
+   "tr": "Tavuk Baget",
+   "en": "Chicken Drumsticks",
+   "names": [
+    "Tavuk Baget"
+   ]
+  },
+  {
+   "tr": "Tavuk Baget Haşlama",
+   "en": "Boiled Chicken Drumsticks",
+   "names": [
+    "Tavuk Baget Haşlama"
+   ]
+  },
+  {
+   "tr": "Tavuk Baget ve Patates",
+   "en": "Chicken Drumsticks with Potatoes",
+   "names": [
+    "Tavuk Baget + Patates"
+   ]
+  },
+  {
+   "tr": "Tavuk Burger",
+   "en": "Chicken Burger",
+   "names": [
+    "Tavuk Burger"
+   ]
+  },
+  {
+   "tr": "Tavuk But Haşlama",
+   "en": "Boiled Chicken Leg",
+   "names": [
+    "Tavuk But Haşlama"
+   ]
+  },
+  {
+   "tr": "Tavuk Döner",
+   "en": "Chicken Döner",
+   "names": [
+    "Tavuk Döner"
+   ]
+  },
+  {
+   "tr": "Tavuk Döner Dürüm",
+   "en": "Chicken Döner Wrap",
+   "names": [
+    "Tavuk Döner Dürüm"
+   ]
+  },
+  {
+   "tr": "Tavuk Döner ve Patates",
+   "en": "Chicken Döner with Potatoes",
+   "names": [
+    "Tavuk Döner + Patates"
+   ]
+  },
+  {
+   "tr": "Tavuk Döner Sandviç",
+   "en": "Chicken Döner Sandwich",
+   "names": [
+    "Tavuk Döner Sandviç"
+   ]
+  },
+  {
+   "tr": "Tavuk Döner ve Sebze Garnitürü",
+   "en": "Chicken Döner with Vegetable Garnish",
+   "names": [
+    "Tavuk Döner + Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Garnitürlü Tavuk Döner",
+   "en": "Chicken Döner with Garnish",
+   "names": [
+    "Tavuk Döner/Garnitür"
+   ]
+  },
+  {
+   "tr": "Tavuk Fajita",
+   "en": "Chicken Fajita",
+   "names": [
+    "Tavuk Fajita"
+   ]
+  },
+  {
+   "tr": "Tavuk Fajita Sandviç",
+   "en": "Chicken Fajita Sandwich",
+   "names": [
+    "Tavuk Fajita Sandviç"
+   ]
+  },
+  {
+   "tr": "Tavuk Fileminyon",
+   "en": "Chicken Filet Mignon",
+   "names": [
+    "Tavuk Fileminyon"
+   ]
+  },
+  {
+   "tr": "Tavuk Göğsü",
+   "en": "Tavuk Göğsü (chicken milk pudding)",
+   "names": [
+    "Tavuk Göğsü"
+   ]
+  },
+  {
+   "tr": "Tavuk Haşlama",
+   "en": "Boiled Chicken",
+   "names": [
+    "Tavuk Haşlama"
+   ]
+  },
+  {
+   "tr": "Tavuk Kanat",
+   "en": "Chicken Wings",
+   "names": [
+    "Tavuk Kanat",
+    "Kanat Izgara"
+   ],
+   "why": "Identical ingredient lists and 287 kcal."
+  },
+  {
+   "tr": "Tavuk Kapama",
+   "en": "Chicken Kapama (with rice)",
+   "names": [
+    "Tavuk Kapama"
+   ]
+  },
+  {
+   "tr": "Tavuk Kavurma",
+   "en": "Pan-Fried Chicken",
+   "names": [
+    "Tavuk Kavurma",
+    "Piliç Kavurma"
+   ],
+   "why": "Piliç and tavuk both name chicken; the lists agree."
+  },
+  {
+   "tr": "Tavuk Külbastı",
+   "en": "Chicken Külbastı (grilled cutlet)",
+   "names": [
+    "Tavuk Külbastı",
+    "Piliç Külbastı"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Tavuk Pirzola ve Cips Patates",
+   "en": "Chicken Chops with French Fries",
+   "names": [
+    "Tavuk Pirzola + Cips Patates"
+   ]
+  },
+  {
+   "tr": "Tavuk Sac Kavurma",
+   "en": "Chicken Sac Kavurma (wok-fried)",
+   "names": [
+    "Tavuk Sac Kavurma"
+   ]
+  },
+  {
+   "tr": "Tavuk Sandal",
+   "en": "Chicken Courgette Boats",
+   "names": [
+    "Tavuk Sandal"
+   ]
+  },
+  {
+   "tr": "Tavuk Sarması",
+   "en": "Chicken Rolls",
+   "names": [
+    "Tavuk Sarma"
+   ]
+  },
+  {
+   "tr": "Tavuk Sote",
+   "en": "Chicken Sauté",
+   "names": [
+    "Tavuk Sote",
+    "Piliç Sote"
+   ],
+   "why": "Piliç and tavuk both name chicken; the lists agree."
+  },
+  {
+   "tr": "Tavuk Stroganof",
+   "en": "Chicken Stroganoff",
+   "names": [
+    "Tavuk Stroganoff",
+    "Piliç Straganof",
+    "Tavuklu böfstraganof"
+   ],
+   "why": "Piliç is chicken, and Böfstraganof with chicken is chicken stroganoff."
+  },
+  {
+   "tr": "Tavuk Suyu Çorbası",
+   "en": "Chicken Soup",
+   "names": [
+    "Tavuk Suyu Çorba"
+   ]
+  },
+  {
+   "tr": "Tavuk Tantuni",
+   "en": "Chicken Tantuni",
+   "names": [
+    "Tavuk Tantuni"
+   ]
+  },
+  {
+   "tr": "Tavuk Tantuni Dürüm",
+   "en": "Chicken Tantuni Wrap",
+   "names": [
+    "Tavuk Tantuni Dürüm"
+   ]
+  },
+  {
+   "tr": "Tavuk Tantuni ve Lavaş",
+   "en": "Chicken Tantuni with Lavash",
+   "names": [
+    "Tavuk Tantuni+Lavaş"
+   ]
+  },
+  {
+   "tr": "Tavuk Tantuni Sandviç",
+   "en": "Chicken Tantuni Sandwich",
+   "names": [
+    "Tavuk Tantuni Sandviç"
+   ]
+  },
+  {
+   "tr": "Tavuk Tikka",
+   "en": "Chicken Tikka",
+   "names": [
+    "Tavuk Tikka"
+   ]
+  },
+  {
+   "tr": "Tavuk Yahni",
+   "en": "Chicken Yahni (stew with onions)",
+   "names": [
+    "Tavuk Yahni"
+   ]
+  },
+  {
+   "tr": "Tavuk Çöp Şiş",
+   "en": "Chicken Çöp Şiş (small skewers)",
+   "names": [
+    "Tavuk Çöp Şiş"
+   ]
+  },
+  {
+   "tr": "Tavuk Şinitzel",
+   "en": "Chicken Schnitzel",
+   "names": [
+    "Tavuk Şinitzel",
+    "Tavuk Schnitzel"
+   ],
+   "why": "Schnitzel and Şinitzel are one word in two spellings."
+  },
+  {
+   "tr": "Tavuk Şiş",
+   "en": "Chicken Shish",
+   "names": [
+    "Tavuk Şiş",
+    "Piliç Şiş"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Tavuk Şiş, Domates ve Biber",
+   "en": "Chicken Shish with Tomato and Pepper",
+   "names": [
+    "Tavuk Şiş + Domates + Biber",
+    "Piliç Şiş + Domates + Biber"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Tavuk Şiş ve Fırında Köz Biber Domates",
+   "en": "Chicken Shish with Roasted Pepper and Tomato",
+   "names": [
+    "Tavuk Şiş+Fırında Köz Biber Domates"
+   ]
+  },
+  {
+   "tr": "Tavuk Şiş ve Patates",
+   "en": "Chicken Shish with Potatoes",
+   "names": [
+    "Tavuk Şiş + Patates"
+   ]
+  },
+  {
+   "tr": "Tavuklu Abant Kebabı",
+   "en": "Abant Kebab with Chicken",
+   "names": [
+    "Tavuklu Abant Kebabı"
+   ]
+  },
+  {
+   "tr": "Tavuklu Arpa Şehriye Çorbası",
+   "en": "Orzo Soup with Chicken",
+   "names": [
+    "Tavuklu Arpa Şehriye Çorbası"
+   ]
+  },
+  {
+   "tr": "Tavuklu Bezelye",
+   "en": "Peas with Chicken",
+   "names": [
+    "Tavuklu Bezelye"
+   ]
+  },
+  {
+   "tr": "Tavuklu Kabak Sandal",
+   "en": "Chicken Courgette Boats",
+   "names": [
+    "Tavuklu Kabak Sandal"
+   ]
+  },
+  {
+   "tr": "Tavuklu Mantar Sote",
+   "en": "Mushroom Sauté with Chicken",
+   "names": [
+    "Tavuklu Mantar Sote"
+   ]
+  },
+  {
+   "tr": "Tavuklu Sebze Güveci",
+   "en": "Vegetable Casserole with Chicken",
+   "names": [
+    "Tavuklu Sebze Güveç"
+   ]
+  },
+  {
+   "tr": "Tavuklu Sezar Salatası",
+   "en": "Chicken Caesar Salad",
+   "names": [
+    "Tavuklu Sezar Salata"
+   ]
+  },
+  {
+   "tr": "Tavuklu Sultan Kebabı",
+   "en": "Sultan Chicken Kebab",
+   "names": [
+    "Tavuklu Sultan Kebabı"
+   ]
+  },
+  {
+   "tr": "Tavuklu Şehzade Kebabı",
+   "en": "Şehzade Kebab with Chicken",
+   "names": [
+    "Tavuklu Şehzade Kebabı"
+   ]
+  },
+  {
+   "tr": "Taze Börülce Yemeği",
+   "en": "Fresh Black-Eyed Pea Stew",
+   "names": [
+    "Taze Börülce Yemeği"
+   ]
+  },
+  {
+   "tr": "Tekirdağ Köfte",
+   "en": "Tekirdağ Köfte",
+   "names": [
+    "Tekirdağ Köfte"
+   ]
+  },
+  {
+   "tr": "Tel Şehriye Çorbası",
+   "en": "Vermicelli Soup",
+   "names": [
+    "Tel Şehriye Çorba"
+   ]
+  },
+  {
+   "tr": "Tel Şehriyeli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Vermicelli",
+   "names": [
+    "Tel Şehriyeli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Tepsi Böreği",
+   "en": "Tray Börek",
+   "names": [
+    "Tepsi Böreği"
+   ]
+  },
+  {
+   "tr": "Tepsi Kebabı",
+   "en": "Tepsi Kebab (tray-baked beef)",
+   "names": [
+    "Tepsi Kebabı"
+   ]
+  },
+  {
+   "tr": "Terbiyeli Arpa Şehriye Çorbası",
+   "en": "Orzo Soup with Egg and Lemon",
+   "names": [
+    "Terbiyeli Arpa Şehriye Çorba"
+   ]
+  },
+  {
+   "tr": "Terbiyeli Et Haşlama",
+   "en": "Boiled Meat with Egg and Lemon Sauce",
+   "names": [
+    "Terbiyeli Et Haşlama"
+   ]
+  },
+  {
+   "tr": "Terbiyeli Sulu Köfte",
+   "en": "Köfte in Broth with Egg and Lemon",
+   "names": [
+    "Terbiyeli Sulu Köfte"
+   ]
+  },
+  {
+   "tr": "Terbiyeli Tavuksuyu Çorbası",
+   "en": "Chicken Soup with Egg and Lemon",
+   "names": [
+    "Terbiyeli Tavuksuyu Çorba"
+   ]
+  },
+  {
+   "tr": "Tere, Roka ya da Kuzu Kulağı",
+   "en": "Cress, Rocket or Lamb's Lettuce",
+   "names": [
+    "Tere/Roka/Kuzu Kulağı"
+   ]
+  },
+  {
+   "tr": "Tereyağı",
+   "en": "Butter",
+   "names": [
+    "Tereyağı"
+   ]
+  },
+  {
+   "tr": "Tiramisu",
+   "en": "Tiramisu",
+   "names": [
+    "Tiramisu",
+    "Tramisu"
+   ]
+  },
+  {
+   "tr": "Ton Balıklı Salata",
+   "en": "Tuna Salad",
+   "names": [
+    "Ton Balıklı Salata"
+   ]
+  },
+  {
+   "tr": "Toyga Çorbası",
+   "en": "Toyga Soup (yogurt and wheat)",
+   "names": [
+    "Toyga Çorba"
+   ]
+  },
+  {
+   "tr": "Trileçe",
+   "en": "Trileçe (tres leches cake)",
+   "names": [
+    "Trileçe",
+    "Triliçe"
+   ]
+  },
+  {
+   "tr": "Trüflü Tavuk",
+   "en": "Truffle Chicken",
+   "names": [
+    "Trüflü Tavuk"
+   ]
+  },
+  {
+   "tr": "Tulumba Tatlısı",
+   "en": "Tulumba (fried dough in syrup)",
+   "names": [
+    "Tulumba Tatlısı",
+    "Tulumba"
+   ],
+   "why": "Tulumba is the dessert's name; Tatlısı only says it is a dessert."
+  },
+  {
+   "tr": "Turp Salatası",
+   "en": "Radish Salad",
+   "names": [
+    "Turp Salata"
+   ]
+  },
+  {
+   "tr": "Turşu",
+   "en": "Pickles",
+   "names": [
+    "Turşu"
+   ]
+  },
+  {
+   "tr": "Tutmaç Çorbası",
+   "en": "Tutmaç Soup (yogurt and noodles)",
+   "names": [
+    "Tutmaç Çorba"
+   ]
+  },
+  {
+   "tr": "Un Helvası",
+   "en": "Flour Halva",
+   "names": [
+    "Un Helvası"
+   ]
+  },
+  {
+   "tr": "Uskumru Pane",
+   "en": "Breaded Mackerel",
+   "names": [
+    "Uskumru Pane"
+   ]
+  },
+  {
+   "tr": "Vegan Hamburger",
+   "en": "Vegan Burger",
+   "names": [
+    "Vegan Hamburger",
+    "Vegan Burger"
+   ],
+   "why": "Burger is short for hamburger."
+  },
+  {
+   "tr": "Vegan Harput Köfte",
+   "en": "Vegan Harput Köfte (bulgur dumplings)",
+   "names": [
+    "Vegan Harput Köfte"
+   ]
+  },
+  {
+   "tr": "Vegan Köfte",
+   "en": "Vegan Köfte",
+   "names": [
+    "Vegan köfte"
+   ]
+  },
+  {
+   "tr": "Vegan Mantı",
+   "en": "Vegan Mantı (dumplings)",
+   "names": [
+    "Vegan Mantı"
+   ]
+  },
+  {
+   "tr": "Vegan Misket Köfte",
+   "en": "Vegan Mini Köfte",
+   "names": [
+    "Vegan Misket Köfte"
+   ]
+  },
+  {
+   "tr": "Vegan Sebze Çorbası",
+   "en": "Vegan Vegetable Soup",
+   "names": [
+    "Vegan Sebze Çorba"
+   ]
+  },
+  {
+   "tr": "Vegan Tatlı",
+   "en": "Vegan Dessert",
+   "names": [
+    "Vegan Tatlı"
+   ]
+  },
+  {
+   "tr": "Vejetaryen Mantı",
+   "en": "Vegetarian Mantı (dumplings)",
+   "names": [
+    "Vejeteryan Mantı",
+    "Vejetaryen Mantı"
+   ]
+  },
+  {
+   "tr": "Vezir Parmağı",
+   "en": "Vezir Parmağı (syrup pastry)",
+   "names": [
+    "Vezirparmağı"
+   ]
+  },
+  {
+   "tr": "Vitamin Çorbası",
+   "en": "Vitamin Soup (red lentil)",
+   "names": [
+    "Vitamin Çorba"
+   ]
+  },
+  {
+   "tr": "Vişne Komposto",
+   "en": "Sour Cherry Compote",
+   "names": [
+    "Vişne Komposto"
+   ]
+  },
+  {
+   "tr": "Vişne Soslu Muhallebi",
+   "en": "Milk Pudding with Sour Cherry Sauce",
+   "names": [
+    "Vişne Soslu Muhallebi"
+   ]
+  },
+  {
+   "tr": "Vişne Soslu Revani",
+   "en": "Revani with Sour Cherry Sauce",
+   "names": [
+    "Vişne Soslu Revani"
+   ]
+  },
+  {
+   "tr": "Vişneli Brownie",
+   "en": "Sour Cherry Brownie",
+   "names": [
+    "Vişneli Brownie"
+   ]
+  },
+  {
+   "tr": "Vişneli Kazandibi",
+   "en": "Sour Cherry Kazandibi",
+   "names": [
+    "Vişneli Kazandibi"
+   ]
+  },
+  {
+   "tr": "Vişneli Muhallebi",
+   "en": "Sour Cherry Milk Pudding",
+   "names": [
+    "Vişneli Muhallebi"
+   ]
+  },
+  {
+   "tr": "Vişneli Soda",
+   "en": "Sour Cherry Sparkling Water",
+   "names": [
+    "Vişneli Soda"
+   ]
+  },
+  {
+   "tr": "Vişneli Tayfir",
+   "en": "Sour Cherry Tayfir",
+   "names": [
+    "Vişneli Tayfir"
+   ]
+  },
+  {
+   "tr": "Vişneli Yaş Pasta",
+   "en": "Sour Cherry Cream Cake",
+   "names": [
+    "Vişneli Yaş Pasta"
+   ]
+  },
+  {
+   "tr": "Vişnovski",
+   "en": "Vişnovski (sour cherry cake)",
+   "names": [
+    "Vişnovski"
+   ]
+  },
+  {
+   "tr": "Yarma Çorbası",
+   "en": "Yarma Soup (cracked wheat)",
+   "names": [
+    "Yarma Çorba"
+   ]
+  },
+  {
+   "tr": "Yayla Soslu Tavuk",
+   "en": "Chicken with Yogurt Sauce",
+   "names": [
+    "Yayla Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Yayla Çorbası",
+   "en": "Yayla Soup (yogurt and rice)",
+   "names": [
+    "Yayla Çorba"
+   ]
+  },
+  {
+   "tr": "Yaz Türlüsü",
+   "en": "Summer Vegetable Stew",
+   "names": [
+    "Yaz Türlüsü"
+   ]
+  },
+  {
+   "tr": "Yaz Çorbası",
+   "en": "Summer Soup",
+   "names": [
+    "Yaz Çorba"
+   ]
+  },
+  {
+   "tr": "Yağlı Buğday Çorbası",
+   "en": "Wheat Soup",
+   "names": [
+    "Yağlı Buğday Çorba"
+   ]
+  },
+  {
+   "tr": "Yaş Pasta",
+   "en": "Cream Cake",
+   "names": [
+    "Yaş Pasta"
+   ]
+  },
+  {
+   "tr": "Yeşil Erik",
+   "en": "Green Plums",
+   "names": [
+    "Yeşil Erik"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimek Köfte",
+   "en": "Green Lentil Patties",
+   "names": [
+    "Yeşil Mercimek Köfte"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimek Salatası",
+   "en": "Green Lentil Salad",
+   "names": [
+    "Yeşil Mercimek Salatası"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimek Yemeği",
+   "en": "Green Lentil Stew",
+   "names": [
+    "Yeşil Mercimek Yemeği",
+    "Yeşil Mercimek"
+   ],
+   "why": "The same list; 217 and 232 kcal."
+  },
+  {
+   "tr": "Yeşil Mercimek Çorbası",
+   "en": "Green Lentil Soup",
+   "names": [
+    "Yeşil Mercimek Çorba"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimekli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Green Lentils",
+   "names": [
+    "Yeşil Mercimekli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimekli Kuskus",
+   "en": "Couscous with Green Lentils",
+   "names": [
+    "Yeşil Mercimekli Kuskus"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimekli Kuskus Salatası",
+   "en": "Couscous Salad with Green Lentils",
+   "names": [
+    "Yeşil Mercimekli Kuskus Salatası"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimekli Nohut Çorbası",
+   "en": "Chickpea Soup with Green Lentils",
+   "names": [
+    "Yeşil Mercimekli Nohut Çorba"
+   ]
+  },
+  {
+   "tr": "Yeşil Mercimekli Pirinç Pilavı",
+   "en": "Rice Pilaf with Green Lentils",
+   "names": [
+    "Yeşil Mercimekli Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Yeşil Orman Çorbası",
+   "en": "Green Forest Soup (green vegetables)",
+   "names": [
+    "Yeşil Orman Çorba"
+   ]
+  },
+  {
+   "tr": "Yeşil Salata",
+   "en": "Green Salad",
+   "names": [
+    "Yeşil Salata"
+   ]
+  },
+  {
+   "tr": "Yeşil Zeytin",
+   "en": "Green Olives",
+   "names": [
+    "Yeşil Zeytin"
+   ]
+  },
+  {
+   "tr": "Yeşillik",
+   "en": "Greens",
+   "names": [
+    "Yeşillik"
+   ]
+  },
+  {
+   "tr": "Yoğurt",
+   "en": "Yogurt",
+   "names": [
+    "Yoğurt",
+    "Yoğut"
+   ]
+  },
+  {
+   "tr": "Yoğurt Çorbası",
+   "en": "Yogurt Soup",
+   "names": [
+    "Yoğurt Çorba"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Buğday Çorbası",
+   "en": "Yogurt Soup with Wheat",
+   "names": [
+    "Yoğurtlu Buğday Çorba"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Kabak",
+   "en": "Courgettes with Yogurt",
+   "names": [
+    "Yoğurtlu Kabak"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Kereviz Salatası",
+   "en": "Celeriac Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Kereviz Salata"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Kırmızı Lahana Salatası",
+   "en": "Red Cabbage Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Kırmızı Lahana Salata"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Kızartma",
+   "en": "Fried Vegetables with Yogurt",
+   "names": [
+    "Yoğurtlu Kızartma"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Mor Lahana",
+   "en": "Red Cabbage with Yogurt",
+   "names": [
+    "Yoğurtlu Mor Lahana"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Nane Çorbası",
+   "en": "Yogurt Soup with Mint",
+   "names": [
+    "Yoğurtlu Nane Çorba"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Nohutlu Salata",
+   "en": "Chickpea Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Nohutlu Salata"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Pancar Salatası",
+   "en": "Beetroot Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Pancar Salata"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Patlıcan Salatası",
+   "en": "Aubergine Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Patlıcan Salata"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Semizotu",
+   "en": "Purslane with Yogurt",
+   "names": [
+    "Yoğurtlu Semizotu"
+   ]
+  },
+  {
+   "tr": "Yoğurtlu Semizotu Salatası",
+   "en": "Purslane Salad with Yogurt",
+   "names": [
+    "Yoğurtlu Semizotu Salatası"
+   ]
+  },
+  {
+   "tr": "Yumurta",
+   "en": "Egg",
+   "names": [
+    "Yumurta"
+   ]
+  },
+  {
+   "tr": "Yumurtalı Ispanak",
+   "en": "Spinach with Egg",
+   "names": [
+    "Yumurtalı Ispanak"
+   ]
+  },
+  {
+   "tr": "Yörük Çorbası",
+   "en": "Yörük Soup (wheat and green lentil)",
+   "names": [
+    "Yörük Çorba"
+   ]
+  },
+  {
+   "tr": "Yıldız Çorbası",
+   "en": "Star Pasta Soup",
+   "names": [
+    "Yıldız Çorba"
+   ]
+  },
+  {
+   "tr": "Zerde",
+   "en": "Zerde (saffron rice pudding)",
+   "names": [
+    "Zerde Tatlısı",
+    "Zerde"
+   ],
+   "why": "Zerde is the dessert's name; Tatlısı only says it is a dessert."
+  },
+  {
+   "tr": "Zerdeçallı Makarna",
+   "en": "Pasta with Turmeric",
+   "names": [
+    "Zerdeçallı Makarna"
+   ]
+  },
+  {
+   "tr": "Zerdeçallı Penne Makarna",
+   "en": "Penne with Turmeric",
+   "names": [
+    "Zerdeçallı Penne Makarna"
+   ]
+  },
+  {
+   "tr": "Zerdeçallı Pirinç Pilavı",
+   "en": "Rice Pilaf with Turmeric",
+   "names": [
+    "Zerdeçallı Pirinç Pilavı"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Bamya",
+   "en": "Okra in Olive Oil",
+   "names": [
+    "Zy.Bamya"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Barbunya",
+   "en": "Borlotti Beans in Olive Oil",
+   "names": [
+    "Zy.Barbunya",
+    "Zt. Barbunya"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Bezelye",
+   "en": "Peas in Olive Oil",
+   "names": [
+    "Zy.Bezelye"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Brokoli",
+   "en": "Broccoli in Olive Oil",
+   "names": [
+    "Zy.Brokoli"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Brüksel Lahanası",
+   "en": "Brussels Sprouts in Olive Oil",
+   "names": [
+    "Zy. Brüksel Lahana",
+    "Zy. Brüksel Lahanası"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Biber Dolması",
+   "en": "Stuffed Peppers in Olive Oil",
+   "names": [
+    "Zy.Dolma",
+    "Zy.Biber Dolma"
+   ],
+   "why": "Identical lists (dolmalık biber, rice, currants) and 273 kcal."
+  },
+  {
+   "tr": "Zeytinyağlı Enginar",
+   "en": "Artichokes in Olive Oil",
+   "names": [
+    "Zy.Enginar"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Kabak",
+   "en": "Courgettes in Olive Oil",
+   "names": [
+    "Zy. Kabak",
+    "Zy. Kabak Yemeği"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Kabak Dolması",
+   "en": "Stuffed Courgettes in Olive Oil",
+   "names": [
+    "Zy.Kabak Dolma"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Kabak Kalye",
+   "en": "Courgette Kalye in Olive Oil",
+   "names": [
+    "Zy.Kabak Kalye"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Karnabahar",
+   "en": "Cauliflower in Olive Oil",
+   "names": [
+    "Zy.Karnabahar"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Karışık Dolma",
+   "en": "Mixed Dolma in Olive Oil",
+   "names": [
+    "Zy.Karışık Dolma"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Kereviz",
+   "en": "Celeriac in Olive Oil",
+   "names": [
+    "Zy.Kereviz",
+    "Z.Kereviz"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Mantar",
+   "en": "Mushrooms in Olive Oil",
+   "names": [
+    "Zy.Mantar",
+    "Zy. Mantar Yemeği"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Orbit Fasulye",
+   "en": "Flat Green Beans in Olive Oil",
+   "names": [
+    "Zy.Orbit Fasulye"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Patlıcan Dolması",
+   "en": "Stuffed Aubergines in Olive Oil",
+   "names": [
+    "Zy. Patlıcan Dolma",
+    "Zy. Kuru Patlıcan Dolma"
+   ],
+   "why": "Its list says kuru patlıcan."
+  },
+  {
+   "tr": "Zeytinyağlı Pendik Pilaki",
+   "en": "Pendik Pilaki (beans in olive oil)",
+   "names": [
+    "Zy. Pendik Pilaki"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Pırasa",
+   "en": "Leeks in Olive Oil",
+   "names": [
+    "Zy.Pırasa",
+    "Zy. Pırasa Yemeği"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Yaprak Sarma",
+   "en": "Stuffed Vine Leaves in Olive Oil",
+   "names": [
+    "Zy.Sarma",
+    "Zy.Yaprak Sarma",
+    "Z.Sarma"
+   ],
+   "why": "Sarma here is vine leaves: both lists start with salamura yaprak."
+  },
+  {
+   "tr": "Zeytinyağlı Taze Fasulye",
+   "en": "Green Beans in Olive Oil",
+   "names": [
+    "Zy. Taze Fasulye",
+    "Zy. Fasulye"
+   ],
+   "why": "Zeytinyağlı fasulye is the green-bean dish (one serving, 2024-11)."
+  },
+  {
+   "tr": "Zeytinyağlı Türlü",
+   "en": "Vegetable Stew in Olive Oil",
+   "names": [
+    "Zy.Türlü"
+   ]
+  },
+  {
+   "tr": "Zeytinyağlı Ispanak",
+   "en": "Spinach in Olive Oil",
+   "names": [
+    "Zy.Ispanak"
+   ]
+  },
+  {
+   "tr": "Çerkez Çorbası",
+   "en": "Circassian Soup",
+   "names": [
+    "Çerkez Çorba"
+   ]
+  },
+  {
+   "tr": "Çeçil Peyniri",
+   "en": "Çeçil Cheese (string cheese)",
+   "names": [
+    "Çeçil Peynir"
+   ]
+  },
+  {
+   "tr": "Çeşminigâr Çorbası",
+   "en": "Çeşmi Nigar Soup (red lentil)",
+   "names": [
+    "Çeşmi Nigar Çorba",
+    "Çeşminigâr Çorba"
+   ],
+   "why": "Identical lists and kcal."
+  },
+  {
+   "tr": "Çiftlik Kebabı",
+   "en": "Çiftlik Kebab (beef and vegetables)",
+   "names": [
+    "Çiftlik Kebabı"
+   ]
+  },
+  {
+   "tr": "Çiftlik Köfte",
+   "en": "Çiftlik Köfte (with vegetables)",
+   "names": [
+    "Çiftlik Köfte"
+   ]
+  },
+  {
+   "tr": "Çikolata Soslu Muhallebi",
+   "en": "Milk Pudding with Chocolate Sauce",
+   "names": [
+    "Çikolata Soslu Muhallebi"
+   ]
+  },
+  {
+   "tr": "Çikolatalı Magnolia",
+   "en": "Chocolate Magnolia",
+   "names": [
+    "Çikolatalı Magnolia"
+   ]
+  },
+  {
+   "tr": "Çikolatalı Meyve Salatası",
+   "en": "Fruit Salad with Chocolate",
+   "names": [
+    "Çikolatalı Meyve Salatası"
+   ]
+  },
+  {
+   "tr": "Çikolatalı Puding",
+   "en": "Chocolate Pudding",
+   "names": [
+    "Çikolatalı Puding"
+   ]
+  },
+  {
+   "tr": "Çilek",
+   "en": "Strawberries",
+   "names": [
+    "Çilek"
+   ]
+  },
+  {
+   "tr": "Çilekli Kazandibi",
+   "en": "Strawberry Kazandibi",
+   "names": [
+    "Çilekli Kazandibi"
+   ]
+  },
+  {
+   "tr": "Çilekli Puding",
+   "en": "Strawberry Pudding",
+   "names": [
+    "Çilekli Puding"
+   ]
+  },
+  {
+   "tr": "Çilekli Semizotu Salatası",
+   "en": "Purslane Salad with Strawberries",
+   "names": [
+    "Çilekli Semizotu Salatası"
+   ]
+  },
+  {
+   "tr": "Çin Usulü Sebzeli Tavuk",
+   "en": "Chinese-Style Chicken with Vegetables",
+   "names": [
+    "Çin Usulü Sebzeli Tavuk"
+   ]
+  },
+  {
+   "tr": "Çin Usulü Tavuk",
+   "en": "Chinese-Style Chicken",
+   "names": [
+    "Çin Usulü Tavuk"
+   ]
+  },
+  {
+   "tr": "Çin Usulü Tavuk Kavurma",
+   "en": "Chinese-Style Pan-Fried Chicken",
+   "names": [
+    "Çin Usulü Tavuk Kavurma",
+    "Çin Usulü Piliç Kavurma"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Çin Usulü Tavuk Sote",
+   "en": "Chinese-Style Chicken Sauté",
+   "names": [
+    "Çin Usulü Tavuk Sote"
+   ]
+  },
+  {
+   "tr": "Çiğ Köfte",
+   "en": "Çiğ Köfte (spicy bulgur patties)",
+   "names": [
+    "Çiğ köfte",
+    "Çiğköfte"
+   ]
+  },
+  {
+   "tr": "Çoban Kavurma",
+   "en": "Çoban Kavurma (beef and mushrooms)",
+   "names": [
+    "Çoban Kavurma"
+   ]
+  },
+  {
+   "tr": "Çoban Köfte",
+   "en": "Çoban Köfte",
+   "names": [
+    "Çoban Köfte"
+   ]
+  },
+  {
+   "tr": "Çoban Payı",
+   "en": "Shepherd's Pie",
+   "names": [
+    "Çoban Payı",
+    "Çoban Pie"
+   ],
+   "why": "Payı is the Turkish spelling of pie."
+  },
+  {
+   "tr": "Çoban Salatası",
+   "en": "Shepherd's Salad",
+   "names": [
+    "Çoban Salata"
+   ]
+  },
+  {
+   "tr": "Çorba",
+   "en": "Soup",
+   "names": [
+    "Çorba"
+   ]
+  },
+  {
+   "tr": "Çökertme Kebabı",
+   "en": "Çökertme Kebab (beef on fries)",
+   "names": [
+    "Çökertme Kebabı"
+   ]
+  },
+  {
+   "tr": "Çıtır Balık",
+   "en": "Crispy Fish",
+   "names": [
+    "Çıtır Balık"
+   ]
+  },
+  {
+   "tr": "Çıtır Balık ve Sebze Garnitürü",
+   "en": "Crispy Fish with Vegetable Garnish",
+   "names": [
+    "Çıtır Balık + Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Çıtır Tavuk",
+   "en": "Crispy Chicken",
+   "names": [
+    "Çıtır Tavuk",
+    "Çıtır Piliç"
+   ],
+   "why": "Piliç and tavuk both name chicken on this menu."
+  },
+  {
+   "tr": "Çıtır Tavuk Fleto",
+   "en": "Crispy Chicken Fillet",
+   "names": [
+    "Çıtır Tavuk Fleto"
+   ]
+  },
+  {
+   "tr": "Çıtır Tavuk ve Fırın Patates",
+   "en": "Crispy Chicken with Roast Potatoes",
+   "names": [
+    "Çıtır Tavuk + Fırın Patates"
+   ]
+  },
+  {
+   "tr": "Çıtır Tavuk ve Patates",
+   "en": "Crispy Chicken with Potatoes",
+   "names": [
+    "Çıtır Tavuk + Patates"
+   ]
+  },
+  {
+   "tr": "Çıtır Tavuk Sandviç",
+   "en": "Crispy Chicken Sandwich",
+   "names": [
+    "Çıtır Tavuk Sandviç"
+   ]
+  },
+  {
+   "tr": "Çıtır Tavuk ve Sebze Garnitürü",
+   "en": "Crispy Chicken with Vegetable Garnish",
+   "names": [
+    "Çıtır Tavuk+ Sebze Garnitür"
+   ]
+  },
+  {
+   "tr": "Üzüm",
+   "en": "Grapes",
+   "names": [
+    "Üzüm"
+   ]
+  },
+  {
+   "tr": "Üzüm Hoşafı",
+   "en": "Grape Compote",
+   "names": [
+    "üzüm Hoşafı"
+   ]
+  },
+  {
+   "tr": "Üçgen Peynir",
+   "en": "Cheese Triangles",
+   "names": [
+    "Üçgen Peynir"
+   ]
+  },
+  {
+   "tr": "Soğuk Çay",
+   "en": "Iced Tea",
+   "names": [
+    "Ice Tea",
+    "Soğuk Çay",
+    "Ice"
+   ],
+   "why": "Ice Tea, Ice and Soğuk Çay all name the iced tea in the drinks slot."
+  },
+  {
+   "tr": "Islak Kek",
+   "en": "Chocolate Wet Cake",
+   "names": [
+    "Islak Kek"
+   ]
+  },
+  {
+   "tr": "Islama Köfte",
+   "en": "Islama Köfte (köfte on soaked bread)",
+   "names": [
+    "Islama Köfte"
+   ]
+  },
+  {
+   "tr": "Islama Köfte Sandviç",
+   "en": "Islama Köfte Sandwich",
+   "names": [
+    "Islama Köfte Sandviç"
+   ]
+  },
+  {
+   "tr": "Ispanak Beğendili Et Sote",
+   "en": "Meat Sauté with Spinach Purée",
+   "names": [
+    "Ispanak Beğendili Et Sote"
+   ]
+  },
+  {
+   "tr": "Ispanak Beğendili Köfte",
+   "en": "Köfte with Spinach Purée",
+   "names": [
+    "Ispanak Beğendili Köfte"
+   ]
+  },
+  {
+   "tr": "Ispanak Beğendili Tavuk",
+   "en": "Chicken with Spinach Purée",
+   "names": [
+    "Ispanak Beğendili Tavuk"
+   ]
+  },
+  {
+   "tr": "Ispanak Borani",
+   "en": "Spinach with Yogurt",
+   "names": [
+    "Ispanak Borani"
+   ]
+  },
+  {
+   "tr": "Ispanak Graten",
+   "en": "Spinach Gratin",
+   "names": [
+    "Ispanak Graten"
+   ]
+  },
+  {
+   "tr": "Ispanak Kavurma",
+   "en": "Pan-Fried Spinach",
+   "names": [
+    "Ispanak Kavurma"
+   ]
+  },
+  {
+   "tr": "Ispanak Soslu Tavuk",
+   "en": "Chicken with Spinach Sauce",
+   "names": [
+    "Ispanak Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Ispanak Tarator",
+   "en": "Spinach with Garlic Yogurt",
+   "names": [
+    "Ispanak Tarator"
+   ]
+  },
+  {
+   "tr": "Ispanak Yemeği",
+   "en": "Spinach Stew",
+   "names": [
+    "Ispanak Yemeği"
+   ]
+  },
+  {
+   "tr": "Ispanak Çorbası",
+   "en": "Spinach Soup",
+   "names": [
+    "Ispanak Çorba"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Beşamel Soslu Tavuk",
+   "en": "Chicken with Spinach and Béchamel Sauce",
+   "names": [
+    "Ispanaklı Beşamel Soslu Tavuk"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Gül Böreği",
+   "en": "Gül Börek with Spinach",
+   "names": [
+    "Ispanaklı Gül Böreği"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Hasanpaşa Köfte",
+   "en": "Hasanpaşa Köfte with Spinach",
+   "names": [
+    "Ispanaklı Hasanpaşa Köfte"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Kol Böreği",
+   "en": "Kol Börek with Spinach",
+   "names": [
+    "Ispanaklı Kol Böreği"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Tavuk Sarması",
+   "en": "Chicken Rolls with Spinach",
+   "names": [
+    "Ispanaklı Tavuk Sarma"
+   ]
+  },
+  {
+   "tr": "Ispanaklı Tepsi Böreği",
+   "en": "Tray Börek with Spinach",
+   "names": [
+    "Ispanaklı Tepsi Böreği"
+   ]
+  },
+  {
+   "tr": "Izgara Köfte",
+   "en": "Grilled Köfte",
+   "names": [
+    "Izgara Köfte"
+   ]
+  },
+  {
+   "tr": "Izgara Köfte ve Biber",
+   "en": "Grilled Köfte with Peppers",
+   "names": [
+    "Izgara Köfte + Biber"
+   ]
+  },
+  {
+   "tr": "Izgara Köfte, Biber ve Domates",
+   "en": "Grilled Köfte with Peppers and Tomato",
+   "names": [
+    "Izgara Köfte + Biber + Domates"
+   ]
+  },
+  {
+   "tr": "Izgara Köfte ve Elma Dilim Patates",
+   "en": "Grilled Köfte with Potato Wedges",
+   "names": [
+    "Izgara Köfte + Elma Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Izgara Tavuk",
+   "en": "Grilled Chicken",
+   "names": [
+    "Izgara Tavuk",
+    "Tavuk Izgara"
+   ]
+  },
+  {
+   "tr": "Izgara Zeytin",
+   "en": "Grilled Olives",
+   "names": [
+    "Izgara Zeytin"
+   ]
+  },
+  {
+   "tr": "Şafak Çorbası",
+   "en": "Şafak Soup (orzo and tomato)",
+   "names": [
+    "Şafak Çorba"
+   ]
+  },
+  {
+   "tr": "Şakşuka",
+   "en": "Şakşuka (fried vegetables in tomato)",
+   "names": [
+    "Şakşuka"
+   ]
+  },
+  {
+   "tr": "Şark Pilavı",
+   "en": "Şark Pilaf (orzo and vermicelli)",
+   "names": [
+    "Şark Pilavı"
+   ]
+  },
+  {
+   "tr": "Şefin Köftesi",
+   "en": "Chef's Köfte",
+   "names": [
+    "Şef'in Köftesi"
+   ]
+  },
+  {
+   "tr": "Şefin Pastası",
+   "en": "Chef's Cake",
+   "names": [
+    "Şef'in Pasta"
+   ]
+  },
+  {
+   "tr": "Şefin Çorbası",
+   "en": "Chef's Soup",
+   "names": [
+    "Şef'in Çorbası",
+    "Şefim Çorba"
+   ]
+  },
+  {
+   "tr": "Şefin Özel Döneri",
+   "en": "Chef's Special Döner",
+   "names": [
+    "Şef'in Özel Döneri"
+   ]
+  },
+  {
+   "tr": "Şefin Özel İskenderi",
+   "en": "Chef's Special İskender",
+   "names": [
+    "Şef'in Özel İskenderi"
+   ]
+  },
+  {
+   "tr": "Şeftali",
+   "en": "Peach",
+   "names": [
+    "Şeftali"
+   ]
+  },
+  {
+   "tr": "Şehriye Çorbası",
+   "en": "Vermicelli Soup",
+   "names": [
+    "Şehriye Çorba"
+   ]
+  },
+  {
+   "tr": "Şehriyeli Bulgur Pilavı",
+   "en": "Bulgur Pilaf with Vermicelli",
+   "names": [
+    "Şehriyeli Bulgur Pilavı"
+   ]
+  },
+  {
+   "tr": "Şehriyeli Domates Çorbası",
+   "en": "Tomato Soup with Vermicelli",
+   "names": [
+    "Şehriyeli Domates Çorba"
+   ]
+  },
+  {
+   "tr": "Şehriyeli Pirinç Pilavı",
+   "en": "Rice Pilaf with Vermicelli",
+   "names": [
+    "Şehriyeli Pirinç Pilavı",
+    "Şehriyeli Pilav",
+    "Tel Şehriyeli Pilav"
+   ],
+   "why": "Rice with vermicelli in each list."
+  },
+  {
+   "tr": "Şehriyeli Tavuk Suyu Çorbası",
+   "en": "Chicken Soup with Vermicelli",
+   "names": [
+    "Şehriyeli Tavuk Suyu Çorba"
+   ]
+  },
+  {
+   "tr": "Şehriyeli Yoğurt Çorbası",
+   "en": "Yogurt Soup with Vermicelli",
+   "names": [
+    "Şehriyeli Yoğurt Çorba"
+   ]
+  },
+  {
+   "tr": "Şehzade Kebabı",
+   "en": "Şehzade Kebab (beef with aubergine)",
+   "names": [
+    "Şehzade Kebabı"
+   ]
+  },
+  {
+   "tr": "Şekerpare",
+   "en": "Şekerpare (syrup cookies)",
+   "names": [
+    "Şekerpare"
+   ]
+  },
+  {
+   "tr": "Şifa Çorbası",
+   "en": "Şifa Soup (red lentil)",
+   "names": [
+    "Şifa Çorba"
+   ]
+  },
+  {
+   "tr": "Şinitzel",
+   "en": "Schnitzel",
+   "names": [
+    "Şinitsel",
+    "Şnitzel"
+   ],
+   "why": "Two spellings of schnitzel."
+  },
+  {
+   "tr": "Şinitzel ve Ay Dilim Patates",
+   "en": "Schnitzel with Potato Wedges",
+   "names": [
+    "Şinitsel + Ay Dilim Patates"
+   ]
+  },
+  {
+   "tr": "Şinitzel ve Püre",
+   "en": "Schnitzel with Mashed Potatoes",
+   "names": [
+    "Şinitsel+Püre"
+   ]
+  },
+  {
+   "tr": "Şöbiyet",
+   "en": "Şöbiyet (cream-filled baklava)",
+   "names": [
+    "Şöbiyet"
+   ]
+  }
+ ],
+ "apart": [
+  {
+   "names": [
+    "Tavuk Suyu Çorba",
+    "Terbiyeli Tavuksuyu Çorba"
+   ],
+   "why": "Terbiyeli: thickened with egg and lemon, another soup; both served in 2025."
+  },
+  {
+   "names": [
+    "Mercimek Çorba",
+    "Süzme Mercimek Çorba"
+   ],
+   "why": "Süzme is the strained soup; both on the menu for years."
+  },
+  {
+   "names": [
+    "Etli Bezelye",
+    "Etsiz Bezelye"
+   ],
+   "why": "With and without meat."
+  },
+  {
+   "names": [
+    "Etsiz Bezelye",
+    "Bezelye Yemeği"
+   ],
+   "why": "Different lists (Bezelye Yemeği adds potato and carrot) and 110 against 330 kcal."
+  },
+  {
+   "names": [
+    "Etli Taze Fasulye",
+    "Zy. Taze Fasulye"
+   ],
+   "why": "A hot meat stew and a cold olive-oil dish."
+  },
+  {
+   "names": [
+    "Kıymalı Taze Fasulye",
+    "Kıymasız Taze Fasulye"
+   ],
+   "why": "With and without mince."
+  },
+  {
+   "names": [
+    "Kıymasız Taze Fasulye",
+    "Etsiz Taze Fasulye"
+   ],
+   "why": "Probably one dish, but Kıymasız has no ingredient list to prove it; three servings in 2022-2023."
+  },
+  {
+   "names": [
+    "Barbunya",
+    "Zy. Barbunya"
+   ],
+   "why": "Plain Barbunya is served hot as a main as well; the olive-oil dish is cold."
+  },
+  {
+   "names": [
+    "Brüksel Lahana",
+    "Zy. Brüksel Lahana"
+   ],
+   "why": "The lists agree, but the menu keeps the hot dish and the olive-oil dish apart in the same weeks."
+  },
+  {
+   "names": [
+    "Mantar Yemeği",
+    "Zy. Mantar"
+   ],
+   "why": "A hot stew with tomato paste and a cold olive-oil dish."
+  },
+  {
+   "names": [
+    "İzmir Köfte",
+    "Püreli İzmir Köfte"
+   ],
+   "why": "Püreli names the mashed potatoes it comes with."
+  },
+  {
+   "names": [
+    "Sini Kebabı",
+    "Püreli Sini Kebabı"
+   ],
+   "why": "The lists agree, but Püreli names the mashed potatoes it comes with."
+  },
+  {
+   "names": [
+    "Melek Pilavı",
+    "Şehriyeli Pirinç Pilavı"
+   ],
+   "why": "The same list and 350 kcal, but the cafeteria serves both names in the same years; kept apart until it shows they are one."
+  },
+  {
+   "names": [
+    "Köy Çorba",
+    "Köylü Çorba"
+   ],
+   "why": "Köylü Çorba has green lentils; Köy Çorba is noodles and mint."
+  },
+  {
+   "names": [
+    "Göbek + Roka",
+    "Göbek+Tere/Roka/Kuzu Kulağı"
+   ],
+   "why": "One names rocket; the other is whichever green the day has."
+  },
+  {
+   "names": [
+    "Erişte",
+    "Erişte Makarna"
+   ],
+   "why": "Probably the same noodles, but no list proves it."
+  },
+  {
+   "names": [
+    "Balık Pane",
+    "Mezgit Pane"
+   ],
+   "why": "Balık Pane's list is breaded whiting too, but 473 against 570 kcal; kept apart."
+  },
+  {
+   "names": [
+    "Naneli Yoğurt Çorba",
+    "Yoğurtlu Nane Çorba"
+   ],
+   "why": "Different lists: wheat in one, egg and flour in the other."
+  },
+  {
+   "names": [
+    "Kol Böreği",
+    "Patatesli Kol Böreği"
+   ],
+   "why": "Patatesli is the potato börek; Kol Böreği is the plain one with potato on some days."
+  },
+  {
+   "names": [
+    "Kuru Fasulye",
+    "Kuru Fasülye Yemeği"
+   ],
+   "why": "Kuru Fasulye has no ingredient list; it may be with meat, and Kuru Fasülye Yemeği is the meatless one."
+  },
+  {
+   "names": [
+    "Barbunya",
+    "Barbunya Yemeği"
+   ],
+   "why": "Plain Barbunya is the lemony recipe at 255 kcal, like Zy. Barbunya; Barbunya Yemeği is a stew at 156 kcal."
+  },
+  {
+   "names": [
+    "Fırın Patates",
+    "Fırın Patates Yemeği"
+   ],
+   "why": "A side of roast potatoes and a main."
+  },
+  {
+   "names": [
+    "Bulgur Pilavı",
+    "Bulgur Pilavı. Melek Pilavı"
+   ],
+   "why": "A choice of two pilafs is not one of them."
+  },
+  {
+   "names": [
+    "Zy. Dolma",
+    "Etli Dolma"
+   ],
+   "why": "With and without meat."
+  },
+  {
+   "names": [
+    "Etli Türlü",
+    "Etli Mevsim Türlü"
+   ],
+   "why": "Mevsim names the season's vegetables; kept apart."
+  },
+  {
+   "names": [
+    "Yoğurtlu Semizotu",
+    "Yoğurtlu Semizotu Salatası"
+   ],
+   "why": "Probably one dish, both in 2025-2026; no list proves it."
+  }
+ ]
+}
