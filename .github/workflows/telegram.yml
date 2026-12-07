@@ -2,14 +2,25 @@
 # in the "telegram" environment, which only master may use.
 #
 # A manual run checks the bot and prints the message without sending,
-# unless "post" is ticked. The schedule (11:15 lunch and dinner, 16:45
-# dinner, Istanbul time, as the channel has posted since 2019) is added
-# once the old poster is confirmed stopped, so nothing posts twice.
+# unless "post" is ticked.
+#
+# Scheduled: at 16:50 Istanbul, the cafeteria announcements first seen
+# today (the data job reads them at 05:31 and 10:31). The old poster never
+# posted announcements, so this cannot post twice. The menu schedule
+# (11:15 lunch and dinner, 16:45 dinner, as the channel has posted since
+# 2019) is added once the old poster is confirmed stopped.
 name: telegram
 
 on:
+  schedule:
+    - cron: "50 13 * * *" # 16:50 Istanbul: new cafeteria announcements
   workflow_dispatch:
     inputs:
+      what:
+        description: What to post
+        type: choice
+        options: [menu, announcements]
+        default: menu
       meals:
         description: Meals to post
         type: choice
@@ -46,10 +57,12 @@ jobs:
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MEALS: ${{ inputs.meals }}
-          POST: ${{ inputs.post }}
+          WHAT: ${{ github.event_name == 'schedule' && 'announcements' || inputs.what }}
+          MEALS: ${{ inputs.meals || 'lunch,dinner' }}
+          POST: ${{ github.event_name == 'schedule' || inputs.post }}
         run: |
           set -euo pipefail
-          send=()
-          if [ "$POST" = true ]; then send=(--post); fi
-          python -m job.telegram --data "$RUNNER_TEMP/data" --meals "$MEALS" "${send[@]}"
+          args=(--meals "$MEALS")
+          if [ "$WHAT" = announcements ]; then args=(--announcements); fi
+          if [ "$POST" = true ]; then args+=(--post); fi
+          python -m job.telegram --data "$RUNNER_TEMP/data" "${args[@]}"
