@@ -1,22 +1,24 @@
-// Bugün: what is served now on the student's campus, a new cafeteria
-// announcement, then the day's meals (the one served now or next open, the
-// others closed with what sets them apart), the next shuttle on the
-// student's route, the campus weather, the next two dates on the academic
-// calendar and tonight's SineBU films.
-import { ChevronRight, Clapperboard, ExternalLink, Megaphone } from "lucide-react"
+// Bugün: what is served now on the student's campus, in Ramadan the
+// announced hours, a new cafeteria announcement, then the day's meals (the
+// one served now or next open, the others closed with what sets them
+// apart), the next shuttle on the student's route, the campus weather, the
+// next two dates on the academic calendar and tonight's SineBU films.
+import { ChevronRight, Clapperboard, ExternalLink, Megaphone, Moon } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
-import { type Academic, academicYear, announcements, cinema } from "../lib/api"
+import { type Academic, type RamadanAnnouncement, academicYear, announcements, cinema, ramadan } from "../lib/api"
 import { academicYearOf } from "../lib/campus"
-import { addDays, dayMonthYear, daysBetween, longDate, weekdayOf } from "../lib/dates"
-import { MEALS, type Serving, serving, windows } from "../lib/hours"
+import { type Clock, addDays, dayMonthYear, daysBetween, longDate, weekdayOf } from "../lib/dates"
+import { type Day, MEALS, type Serving, type Slot, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
+import { isRamadan, ramadanAnnouncement, ramadanDay } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
 import { Load, Skeleton } from "../ui/Load"
 import { MealFold } from "../ui/MealFold"
 import { NextShuttle } from "../ui/Shuttle"
+import { tapTarget } from "../ui/target"
 import { Weather } from "../ui/Weather"
 
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
@@ -24,44 +26,19 @@ const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m
 const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
 
 export function Today() {
-  const t = useStrings()
   const now = useNow()
-  const { campus, lang } = usePrefs()
-  const today = windows(campus, now.weekday)
-  const state = serving(today, now.minute)
-
-  // After the last meal the list turns to tomorrow's first one.
-  const tomorrow = addDays(now.date, 1)
-  const shown = state.state === "over"
-    ? { date: tomorrow, meal: MEALS.find((m) => windows(campus, weekdayOf(tomorrow))[m]) }
-    : { date: now.date, meal: state.meal }
-  // Every meal of that day, in order; the one served now or next is open.
-  const hours = windows(campus, weekdayOf(shown.date))
-  const day = shown.date === now.date ? "" : shown.date === tomorrow ? `${t.tomorrow} · ` : `${longDate(shown.date, lang)} · `
+  // Only a Ramadan day, or the evening before one, can have other hours
+  // (lib/ramadan.ts), so the rest of the year nothing waits for ramadan.json.
+  const ramadanNear = isRamadan(now.date) || isRamadan(addDays(now.date, 1))
 
   return (
     <div className={stack}>
-      <Hero state={state} hasService={Object.keys(today).length > 0} />
-      <Load skeleton={null}>
-        <News today={now.date} />
-      </Load>
-      {shown.meal && (
-        <Load skeleton={<Skeleton height="480px" />}>
-          {MEALS.filter((m) => hours[m]).map((m) =>
-            m === shown.meal ? (
-              <MealFold
-                key={`${shown.date} ${m} open`}
-                open
-                date={shown.date}
-                meal={m}
-                heading={`${shown.date === now.date ? (state.state === "open" ? t.now : t.next) : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${t.meals[m]}`}
-                link
-              />
-            ) : (
-              <MealFold key={`${shown.date} ${m}`} open={false} date={shown.date} meal={m} heading={`${day}${t.meals[m]}`} hours={t.window(hours[m]!)} link />
-            ),
-          )}
+      {ramadanNear ? (
+        <Load skeleton={<Skeleton height="236px" />}>
+          <RamadanServing now={now} />
         </Load>
+      ) : (
+        <ServingNow now={now} />
       )}
       <Load skeleton={null}>
         <NextShuttle />
@@ -77,7 +54,109 @@ export function Today() {
   )
 }
 
-function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
+function RamadanServing({ now }: { now: Clock }) {
+  const doc = use(ramadan())
+  const announcement = ramadanAnnouncement(doc, now.date) ?? ramadanAnnouncement(doc, addDays(now.date, 1))
+  return <ServingNow now={now} announcement={announcement} />
+}
+
+/** The hero, in Ramadan the announced hours, the new announcements, and the meals of the day shown. */
+function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanAnnouncement }) {
+  const t = useStrings()
+  const { campus, lang } = usePrefs()
+  const hoursOn = (date: string): Day => {
+    const usual = windows(campus, weekdayOf(date))
+    return ramadanDay(usual, announcement, campus, date) ?? usual
+  }
+  // A day with a sahur window has the Ramadan hours: its dinner is the evening (iftar) window.
+  const name = (date: string, m: Slot) => (m === "dinner" && hoursOn(date).sahur ? t.ramadan.iftar : t.meals[m])
+  const today = hoursOn(now.date)
+  const state = serving(today, now.minute)
+
+  // After the last meal the list turns to tomorrow's first one. Sahur has no
+  // menu of its own, so while it is served or next the day's first meal opens.
+  const tomorrow = addDays(now.date, 1)
+  const firstMeal = (day: Day) => MEALS.find((m) => day[m])
+  const shown = state.state === "over"
+    ? { date: tomorrow, meal: firstMeal(hoursOn(tomorrow)) }
+    : { date: now.date, meal: state.meal === "sahur" ? firstMeal(today) : state.meal }
+  // Every meal of the day, in order; the one served now or next is open.
+  const hours = hoursOn(shown.date)
+  const day = shown.date === now.date ? "" : shown.date === tomorrow ? `${t.tomorrow} · ` : `${longDate(shown.date, lang)} · `
+  const inForce = announcement?.ramadan && announcement.ramadan.first_day <= now.date && now.date <= announcement.ramadan.last_day
+
+  return (
+    <>
+      <Hero state={state} hasService={Object.keys(today).length > 0} label={state.state === "over" ? "" : name(now.date, state.meal)} />
+      {inForce && <RamadanHours announcement={announcement} />}
+      <Load skeleton={null}>
+        <News today={now.date} />
+      </Load>
+      {shown.meal && (
+        <Load skeleton={<Skeleton height="480px" />}>
+          {MEALS.filter((m) => hours[m]).map((m) =>
+            m === shown.meal ? (
+              <MealFold
+                key={`${shown.date} ${m} open`}
+                open
+                date={shown.date}
+                meal={m}
+                heading={`${shown.date === now.date ? (state.state === "open" && state.meal === m ? t.now : t.next) : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${name(shown.date, m)}`}
+                link
+              />
+            ) : (
+              <MealFold key={`${shown.date} ${m}`} open={false} date={shown.date} meal={m} heading={`${day}${name(shown.date, m)}`} hours={t.window(hours[m]!)} link />
+            ),
+          )}
+        </Load>
+      )}
+    </>
+  )
+}
+
+/** The Ramadan hours as the cafeteria announced them, with the announcement's date and link. One the
+ * data job could not read is its link only, and the usual hours stand. */
+function RamadanHours({ announcement: a }: { announcement: RamadanAnnouncement }) {
+  const t = useStrings()
+  const { lang } = usePrefs()
+  const rows = a.hours ? ([["sahur", a.hours.sahur], ["lunch", a.hours.lunch], ["dinner", a.hours.iftar]] as const) : []
+  const note = css({ textStyle: "label-sm", color: "muted" })
+  return (
+    <section className={css({ bg: "surface", rounded: "xl", boxShadow: "card", p: "4", display: "flex", flexDirection: "column", gap: "2" })}>
+      <h2 className={css({ display: "flex", alignItems: "center", gap: "2", textStyle: "label-md", fontWeight: "700" })}>
+        <Moon size={17} aria-hidden className={css({ color: "accent" })} />
+        {t.ramadan.title}
+      </h2>
+      {a.campuses && <p className={note}>{t.ramadan.campuses(a.campuses.join(", "))}</p>}
+      {a.hours ? (
+        <dl className={css({ display: "grid", gridTemplateColumns: "1fr auto", columnGap: "3", rowGap: "1", textStyle: "body-md" })}>
+          {rows.map(([slot, w]) =>
+            w && (
+              <div key={slot} className={css({ display: "contents" })}>
+                <dt>{slot === "dinner" ? t.ramadan.iftar : t.meals[slot]}</dt>
+                <dd className={css({ fontWeight: "600", fontVariantNumeric: "tabular-nums" })}>{`${w.start}–${w.end}`}</dd>
+              </div>
+            ),
+          )}
+        </dl>
+      ) : (
+        <p className={note}>{t.ramadan.unread}</p>
+      )}
+      {a.hours && a.sahur_package?.includes("dinner") && <p className={note}>{t.ramadan.package(a.sahur_package.includes("kiosk") ? a.kiosk_closes : undefined)}</p>}
+      <a
+        href={a.url}
+        target="_blank"
+        rel="noreferrer"
+        className={`${css({ display: "inline-flex", alignItems: "center", gap: "1.5", alignSelf: "flex-start", textStyle: "label-sm", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px", "& > svg": { flexShrink: "0" } })} ${tapTarget}`}
+      >
+        {t.ramadan.source(dayMonthYear(a.date, lang))}
+        <ExternalLink size={14} aria-hidden />
+      </a>
+    </section>
+  )
+}
+
+function Hero({ state, hasService, label }: { state: Serving; hasService: boolean; label: string }) {
   const t = useStrings()
   const box = css({ bg: "hero", color: "hero-fg", rounded: "2xl", p: "5", display: "flex", flexDirection: "column", gap: "1" })
   const muted = css({ color: "hero-muted", textStyle: "label-md" })
@@ -101,7 +180,7 @@ function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
         </span>
         <span className={css({ textStyle: "label-md", color: "hero-muted", fontVariantNumeric: "tabular-nums" })}>{t.window(state.window)}</span>
       </div>
-      <h1 className={css({ textStyle: "headline-lg" })}>{t.meals[state.meal]}</h1>
+      <h1 className={css({ textStyle: "headline-lg" })}>{label}</h1>
       <p className={css({ textStyle: "display", fontVariantNumeric: "tabular-nums", mt: "2" })}>
         {open ? t.left(state.left) : t.startsIn(state.startsIn)}
       </p>
@@ -112,7 +191,7 @@ function Hero({ state, hasService }: { state: Serving; hasService: boolean }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(state.progress * 100)}
-          aria-label={t.meals[state.meal]}
+          aria-label={label}
           className={css({ height: "6px", rounded: "full", bg: "hero-track", mt: "3", overflow: "hidden" })}
         >
           <div className={css({ height: "100%", bg: "hero-fg", rounded: "full" })} style={{ width: `${state.progress * 100}%` }} />
