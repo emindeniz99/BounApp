@@ -333,7 +333,10 @@ Pills (chips, the campus button, the active tab) are fully round.
   "Etli", "Zy." and the like are set aside, or the one main course each
   menu has to itself. A vegan dish that replaces nothing is a row of its
   own after its category, with the 15px leaf and "Vegan menüde" before its
-  category and kcal.
+  category and kcal. A favorite, main or sub row, carries a filled 14px
+  heart in `accent` after its name (after the leaf, if any), labelled
+  "Favorilerde" for screen readers, as on the photo tiles; other rows keep
+  no space for it.
 - Ingredient warning: on a dish the university labels vegan, when its own
   list names an animal product, a `label-sm` line in `fg` with a warning
   triangle: "İçindekilerde süt ürünü, yumurta var" (for a vegetarian label,
