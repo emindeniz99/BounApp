@@ -9,6 +9,7 @@ content block: the students' 6702, 6711, 6724, 6730, 6742 and the staff's
 
 import datetime
 
+import jsonschema
 import pytest
 
 from job import announcements, prices
@@ -218,9 +219,11 @@ def test_a_point_picked_by_hand_never_stands_beside_or_over_an_announcement():
     # first lunch read, so a point on or after that date is dropped, not merged.
     point = {"meal": "lunch", "date_basis": "effective", "source": "news", "url": "https://example.org/a", "quote": "x"}
     curated = [
-        point | {"amount": 25, "from": "2024-09-01"},
-        point | {"amount": 45, "from": "2025-03-01"},
-        point | {"amount": 15, "from": "2023-09-01"},
+        point | {"as_written": "25 TL", "from": "2024-09-01"},
+        point | {"as_written": "45 TL", "from": "2025-03-01"},
+        point | {"as_written": "15 TL", "from": "2023-09-01"},
+        # An approximate date says less than an announcement, never more.
+        point | {"as_written": "28 TL", "from": "2024-10-01", "date_basis": "by"},
     ]
     doc, _ = prices.document(Site(), listing(), None, sleep=lambda s: None, curated=curated)
     assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [("2023-09-01", 15)]
@@ -235,13 +238,75 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
         assert p["url"].startswith("https://") and p["quote"].strip()
         assert p["source"] in ("news", "report")
         assert p["source"] != "news" or "published" in p  # an article's date, to find it again
+        assert "amount" not in p  # worked out from as_written, never typed in twice
     # Today every point predates the oldest announcement, so all of them reach
     # prices.json, oldest first, and the lunch line runs on into the announcements.
     doc, _ = document(Site())
-    assert doc["earlier"] == sorted(prices.EARLIER, key=lambda p: p["from"])
+    assert [{k: v for k, v in p.items() if k not in ("amount", "approximate")} for p in doc["earlier"]] == sorted(
+        prices.EARLIER, key=lambda p: p["from"]
+    )
     assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [
+        ("2016-11-18", 1.5), ("2017-09-01", 2.5),
         ("2018-08-08", 3.75), ("2020-02-19", 4.1), ("2022-09-01", 7.5), ("2023-09-01", 15),
     ]
+
+
+def test_a_point_whose_source_gives_no_date_of_the_change_is_marked_approximate():
+    # The owner accepts a price known only to apply on some date, or in some
+    # school year, as long as nobody reads the row's month as the month it
+    # changed. So the basis travels with the point and approximate is set from
+    # it, not typed by hand, and a school year always says which one.
+    doc, _ = document(Site())
+    by_from = {p["from"]: p for p in doc["earlier"]}
+    shown = by_from["2016-11-18"]
+    assert (shown["date_basis"], shown.get("approximate"), shown["as_written"]) == ("by", True, "1,5 TL")
+    year = by_from["2017-09-01"]
+    assert (year["date_basis"], year["period"], year.get("approximate")) == ("school_year", "2017-2018", True)
+    assert year["period"].startswith(year["from"][:4])  # from only orders the rows inside its year
+    for p in doc["earlier"]:
+        assert ("approximate" in p) == (p["date_basis"] in ("by", "school_year"))
+
+
+def test_a_school_year_without_its_period_or_a_flag_that_disagrees_with_the_basis_is_refused():
+    # prices.json is an API: a consumer must not get a school-year point it
+    # cannot place, nor an exact-looking date marked approximate by mistake.
+    doc, _ = document(Site())
+    check = validators()["prices.schema.json"]
+    year = next(p for p in doc["earlier"] if p["date_basis"] == "school_year")
+    exact = next(p for p in doc["earlier"] if p["date_basis"] == "effective")
+    for broken in (
+        {k: v for k, v in year.items() if k != "period"},
+        {k: v for k, v in year.items() if k != "approximate"},
+        exact | {"approximate": True},
+        exact | {"period": "2022-2023"},
+    ):
+        with pytest.raises(jsonschema.ValidationError):
+            check.validate(doc | {"earlier": [broken]})
+
+
+@pytest.mark.parametrize(
+    ("written", "on", "lira"),
+    [
+        # Before 2005 a meal cost hundreds of thousands of old lira: bianet,
+        # 2002-03-28, on Ankara, ODTÜ and Hacettepe ("850 bin liradan 1 milyon
+        # 250 bin liraya"). Copied as written, it would be a million times today's.
+        ("850.000 lira", "2002-03-28", 0.85),
+        ("1.250.000 TL", "2004-12-31", 1.25),
+        # The new lira was YTL from 2005 to 2008, then TL again, one for one.
+        ("2,25 YTL", "2008-11-18", 2.25),
+        ("1,5 TL", "2016-11-18", 1.5),
+        ("4.10 TL", "2020-02-19", 4.1),  # a dot before kuruş, as sol writes it
+        ("15,00 ₺", "2023-09-01", 15),
+    ],
+)
+def test_an_amount_as_written_becomes_lira_of_today(written, on, lira):
+    assert prices.written_lira(written, on) == lira
+
+
+def test_an_amount_of_no_known_shape_is_refused_not_guessed():
+    for written in ("1 milyon lira", "on beş lira", "15", "3,750 TL"):
+        with pytest.raises(ValueError):
+            prices.written_lira(written, "2016-01-01")
 
 
 # The home page's price box, as served on 2026-12-08: the student prices

@@ -30,7 +30,12 @@ The file's earlier list holds student prices from before the oldest update
 the site lists: job/prices_earlier.json, picked by hand from news and
 university reports, each with its link and source kind. Only those dated
 before the first update read for their meal are copied, so a point picked by
-hand never stands beside or over an announcement's number.
+hand never stands beside or over an announcement's number. A point keeps the
+amount as its source writes it (as_written); the number in lira of today is
+worked out here, so an old-lira amount ("1.500.000 TL", before 2005) cannot
+be copied in a million times too large. A point whose source gives no date of
+the change, only a date the price applied on (by) or a school year, is
+marked approximate.
 
 The site's home page is a second source. Its box "Yemekhane Bilgilendirme ve
 Tarifeler" lists the prices the cafeteria charges now, and on 2026-12-08 it
@@ -209,15 +214,43 @@ def updates(items):
     return out
 
 
+# "1.500.000 TL", "2,25 YTL", "4.10 TL", "3,75 lira", "15,00 ₺": groups of
+# three digits are thousands, one or two digits after the mark are kuruş.
+WRITTEN = re.compile(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d{1,2}))? ?(TL|YTL|lira|₺)")
+NEW_LIRA = "2005-01-01"  # one new lira (YTL, later TL again) for 1,000,000 old
+# Dates whose source gives no date of the change itself.
+APPROXIMATE = ("by", "school_year")
+
+
+def written_lira(text, on):
+    """The amount in lira of today that a source wrote as text on the ISO date on.
+
+    Before 2005 "TL" and "lira" are the old lira; YTL is always the new one."""
+    m = WRITTEN.fullmatch(text)
+    if not m:
+        raise ValueError(f"an amount of no known shape: {text!r}")
+    value = int(m[1].replace(".", "")) + int((m[2] or "0").ljust(2, "0")) / 100
+    if on < NEW_LIRA and m[3] != "YTL":
+        value /= 1_000_000
+    return int(value) if value == int(value) else round(value, 2)
+
+
 def earlier(points, updates):
-    """The points dated before the first student update read for their meal, oldest first."""
+    """The points dated before the first student update read for their meal, oldest first,
+    each with its amount in lira of today and, when its date is not one of the change, approximate."""
     first = {}
     for u in updates:
         if u["audience"] == "student" and "prices" in u:
             for p in u["prices"]:
                 first[p["meal"]] = min(first.get(p["meal"], u["from"]), u["from"])
     kept = [p for p in points if p["meal"] not in first or p["from"] < first[p["meal"]]]
-    return sorted(kept, key=lambda p: (p["from"], p["meal"]))
+    out = []
+    for p in sorted(kept, key=lambda p: (p["from"], p["meal"])):
+        amount = written_lira(p["as_written"], p["from"])
+        if p["date_basis"] in APPROXIMATE:
+            p = p | {"approximate": True}
+        out.append({"meal": p["meal"], "amount": amount} | {k: v for k, v in p.items() if k != "meal"})
+    return out
 
 
 def document(get, listed, previous, sleep=time.sleep, clock=time.monotonic, curated=EARLIER):
