@@ -1,6 +1,81 @@
 {
  "earlier": [
   {
+   "amount": 4.5,
+   "approximate": true,
+   "as_written": "4.5 YTL",
+   "campus": "Kilyos",
+   "date_basis": "by",
+   "from": "2008-11-17",
+   "meal": "lunch",
+   "meal_named": false,
+   "published": "2008-11-18",
+   "quote": "Boğaziçi Üniversitesi Kilyos yerleşkesi öğrencilerinin protestoları rektörden karşılık buldu. ... dün (17 Kasım) rektör ve yardımcılarıyla görüştü. ... rektörlük 4.5 YTL olan yemekhane fiyatları 2.25 YTL’ye düşürdü. ... Merkez kampüsünde yemekhane fiyatı zamlı haliyle duruyor.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazicililer-yemek-ucretlerini-dusurttu-sirada-ulasim-ucretleri-var-110915"
+  },
+  {
+   "amount": 2.25,
+   "as_written": "2.25 YTL",
+   "campus": "Kilyos",
+   "date_basis": "decided",
+   "from": "2008-11-17",
+   "meal": "lunch",
+   "meal_named": false,
+   "published": "2008-11-18",
+   "quote": "Boğaziçi Üniversitesi Kilyos yerleşkesi öğrencilerinin protestoları rektörden karşılık buldu. ... dün (17 Kasım) rektör ve yardımcılarıyla görüştü. ... rektörlük 4.5 YTL olan yemekhane fiyatları 2.25 YTL’ye düşürdü. ... Merkez kampüsünde yemekhane fiyatı zamlı haliyle duruyor.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazicililer-yemek-ucretlerini-dusurttu-sirada-ulasim-ucretleri-var-110915"
+  },
+  {
+   "amount": 1.5,
+   "approximate": true,
+   "as_written": "1.50 TL",
+   "date_basis": "by",
+   "from": "2015-09-19",
+   "meal": "lunch",
+   "published": "2015-09-19",
+   "quote": "bazıları güncellenmiş olabilir çünkü elimizdeki liste güncel bir liste değil ... 10 Boğaziçi Üniversitesi Öğle Yemeği Ücreti: 1.50 TL",
+   "source": "blog",
+   "url": "https://universitelininyasami.blogspot.com/2015/09/hangi-universitede-yemekhane-fiyatlar.html"
+  },
+  {
+   "amount": 1.3,
+   "approximate": true,
+   "as_written": "1.30 TL",
+   "date_basis": "by",
+   "from": "2016-05-25",
+   "meal": "lunch",
+   "published": "2016-05-25",
+   "quote": "There is a cafeteria on South that offers breakfast, lunch and dinner for the cost of one swipe of your BU card (around 1.30 TL) ... There are also dining halls on the North and South Campuses which cost 1.50TL per meal for students",
+   "source": "guide",
+   "url": "https://yabangee.com/university-guide-bogazici-university/"
+  },
+  {
+   "amount": 1,
+   "approximate": true,
+   "as_written": "1 TL",
+   "date_basis": "by",
+   "from": "2016-11-18",
+   "meal": "breakfast",
+   "published": "2016-11-18",
+   "quote": "Türkiye’nin gözde üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz yemeği veriyor. ... Boğaziçi Üniversitesi: Kahvaltı: 1 TL; öğle yemeği: 1,5 TL; akşam: 1,5 TL.",
+   "source": "news",
+   "url": "https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899"
+  },
+  {
+   "amount": 1.5,
+   "approximate": true,
+   "as_written": "1,5 TL",
+   "date_basis": "by",
+   "from": "2016-11-18",
+   "meal": "dinner",
+   "published": "2016-11-18",
+   "quote": "Türkiye’nin gözde üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz yemeği veriyor. ... Boğaziçi Üniversitesi: Kahvaltı: 1 TL; öğle yemeği: 1,5 TL; akşam: 1,5 TL.",
+   "source": "news",
+   "url": "https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899"
+  },
+  {
    "amount": 1.5,
    "approximate": true,
    "as_written": "1,5 TL",
@@ -11,6 +86,30 @@
    "quote": "Türkiye’nin gözde üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz yemeği veriyor. ... Boğaziçi Üniversitesi: Kahvaltı: 1 TL; öğle yemeği: 1,5 TL; akşam: 1,5 TL.",
    "source": "news",
    "url": "https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899"
+  },
+  {
+   "amount": 1.5,
+   "approximate": true,
+   "as_written": "1,5 TL",
+   "date_basis": "school_year",
+   "from": "2017-09-01",
+   "meal": "breakfast",
+   "period": "2017-2018",
+   "quote": "Üniversitemizde 1,5 TLye kahvaltı ve 2,5 TLye öğlen ve akşam yemekleri sunulduğu dikkate alındığında (Sayıştay, Boğaziçi Üniversitesi Sosyal Tesis 2017 Yılı Denetim Raporu, Eylül 2018, s. 100: kamu idaresi cevabı)",
+   "source": "report",
+   "url": "https://www.sayistay.gov.tr/reports/download/835-bogazici-universitesi"
+  },
+  {
+   "amount": 2.5,
+   "approximate": true,
+   "as_written": "2,5 TL",
+   "date_basis": "school_year",
+   "from": "2017-09-01",
+   "meal": "dinner",
+   "period": "2017-2018",
+   "quote": "Üniversitemizde 1,5 TLye kahvaltı ve 2,5 TLye öğlen ve akşam yemekleri sunulduğu dikkate alındığında (Sayıştay, Boğaziçi Üniversitesi Sosyal Tesis 2017 Yılı Denetim Raporu, Eylül 2018, s. 100: kamu idaresi cevabı)",
+   "source": "report",
+   "url": "https://www.sayistay.gov.tr/reports/download/835-bogazici-universitesi"
   },
   {
    "amount": 2.5,
@@ -26,6 +125,28 @@
    "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
   },
   {
+   "amount": 2.5,
+   "as_written": "2,50 lira",
+   "date_basis": "decided",
+   "from": "2018-08-08",
+   "meal": "breakfast",
+   "published": "2018-08-28",
+   "quote": "Boğaziçi Üniversitesi Yönetim Kurulunun 8 Ağustos tarihli, 2018/19 sayılı toplantısında aldığı karara göre, geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu. ... Geçen yılki zamlarla birlikte kahvaltı 1 liradan 2,50 liraya; diğer öğünler de 1,50 liradan 3,75 liraya çıkmış oldu.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
+  },
+  {
+   "amount": 3.75,
+   "as_written": "3,75 lira",
+   "date_basis": "decided",
+   "from": "2018-08-08",
+   "meal": "dinner",
+   "published": "2018-08-28",
+   "quote": "Boğaziçi Üniversitesi Yönetim Kurulunun 8 Ağustos tarihli, 2018/19 sayılı toplantısında aldığı karara göre, geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu. ... Geçen yılki zamlarla birlikte kahvaltı 1 liradan 2,50 liraya; diğer öğünler de 1,50 liradan 3,75 liraya çıkmış oldu.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
+  },
+  {
    "amount": 3.75,
    "as_written": "3,75 lira",
    "date_basis": "decided",
@@ -35,6 +156,28 @@
    "quote": "Boğaziçi Üniversitesi Yönetim Kurulunun 8 Ağustos tarihli, 2018/19 sayılı toplantısında aldığı karara göre, geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu.",
    "source": "news",
    "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
+  },
+  {
+   "amount": 2.6,
+   "as_written": "2.60 TL",
+   "date_basis": "published",
+   "from": "2020-02-19",
+   "meal": "breakfast",
+   "published": "2020-02-19",
+   "quote": "Açıklamaya göre sabah kahvaltısının fiyatı 0.10 TL artarak 2.60 TL, öğlen ve akşam yemeklerinin fiyatı ise 0.35 TL artarak 4.10 TL oldu.",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/turkiye/bogazici-universitesinde-yemekhane-zamlarina-tepki-280848"
+  },
+  {
+   "amount": 4.1,
+   "as_written": "4.10 TL",
+   "date_basis": "published",
+   "from": "2020-02-19",
+   "meal": "dinner",
+   "published": "2020-02-19",
+   "quote": "Açıklamaya göre sabah kahvaltısının fiyatı 0.10 TL artarak 2.60 TL, öğlen ve akşam yemeklerinin fiyatı ise 0.35 TL artarak 4.10 TL oldu.",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/turkiye/bogazici-universitesinde-yemekhane-zamlarina-tepki-280848"
   },
   {
    "amount": 4.1,
@@ -48,6 +191,28 @@
    "url": "https://haber.sol.org.tr/turkiye/bogazici-universitesinde-yemekhane-zamlarina-tepki-280848"
   },
   {
+   "amount": 5,
+   "as_written": "5 TL",
+   "date_basis": "effective",
+   "from": "2022-09-01",
+   "meal": "breakfast",
+   "published": "2022-08-18",
+   "quote": "Zamlara göre kahvaltı fiyatı 2,60 TL'den 5 TL'ye, öğle ve akşam yemekleri de 4,10 TL'den 7,50 TL'ye çıktı.",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/haber/bogazici-universitesinde-yemekhane-zammi-eylemi-345663"
+  },
+  {
+   "amount": 7.5,
+   "as_written": "7,50 TL",
+   "date_basis": "effective",
+   "from": "2022-09-01",
+   "meal": "dinner",
+   "published": "2022-08-18",
+   "quote": "Zamlara göre kahvaltı fiyatı 2,60 TL'den 5 TL'ye, öğle ve akşam yemekleri de 4,10 TL'den 7,50 TL'ye çıktı.",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/haber/bogazici-universitesinde-yemekhane-zammi-eylemi-345663"
+  },
+  {
    "amount": 7.5,
    "as_written": "7,50 TL",
    "date_basis": "effective",
@@ -57,6 +222,26 @@
    "quote": "Zamlara göre kahvaltı fiyatı 2,60 TL'den 5 TL'ye, öğle ve akşam yemekleri de 4,10 TL'den 7,50 TL'ye çıktı.",
    "source": "news",
    "url": "https://haber.sol.org.tr/haber/bogazici-universitesinde-yemekhane-zammi-eylemi-345663"
+  },
+  {
+   "amount": 10,
+   "as_written": "10,00 ₺",
+   "date_basis": "effective",
+   "from": "2023-09-01",
+   "meal": "breakfast",
+   "quote": "Öğrenci Yemek Ücretleri, 01.09.2023- 31.12.2023 Tarihleri Arasında: Kahvaltı 10,00 ₺, Öğle Yemeği 15,00 ₺, Akşam Yemeği 15,00 ₺ (Sağlık Kültür ve Spor Daire Başkanlığı 2023 Yılı Faaliyet Raporu, s. 12)",
+   "source": "report",
+   "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf"
+  },
+  {
+   "amount": 15,
+   "as_written": "15,00 ₺",
+   "date_basis": "effective",
+   "from": "2023-09-01",
+   "meal": "dinner",
+   "quote": "Öğrenci Yemek Ücretleri, 01.09.2023- 31.12.2023 Tarihleri Arasında: Kahvaltı 10,00 ₺, Öğle Yemeği 15,00 ₺, Akşam Yemeği 15,00 ₺ (Sağlık Kültür ve Spor Daire Başkanlığı 2023 Yılı Faaliyet Raporu, s. 12)",
+   "source": "report",
+   "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf"
   },
   {
    "amount": 15,
