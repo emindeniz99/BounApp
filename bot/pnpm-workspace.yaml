@@ -1,6 +1,0 @@
-# pnpm 12 stops an install while a dependency's build script waits for a
-# decision. esbuild and workerd (from wrangler) take their binaries from
-# platform packages; their install scripts only check or copy them.
-allowBuilds:
-  esbuild: false
-  workerd: false
