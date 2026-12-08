@@ -1,16 +1,17 @@
 // İETT 59RK and 59HS on Kampüs, beside the mekik: the next planned buses
 // from the student's end of each line, today's notices above them, and the
-// route links. Planned times only, and the card says so: İETT cancels trips
+// route links. A round button flips a line to the other terminal's buses,
+// and the choice stays per line. Planned times only, and the card says so: İETT cancels trips
 // that a timetable still lists. Nothing shows while iett.json does not exist.
-import { CalendarClock, ExternalLink, Megaphone } from "lucide-react"
+import { ArrowLeftRight, CalendarClock, ExternalLink, Megaphone } from "lucide-react"
 import { use } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type IettLine, iett } from "../lib/api"
 import { dayMonthYear } from "../lib/dates"
 import { hhmm } from "../lib/hours"
-import { dayType, nextPlanned, noticesOn, pickDirection, plannedOn, titleCase, towards } from "../lib/iett"
-import { usePrefs } from "../lib/prefs"
+import { dayType, nextPlanned, noticesOn, otherDirection, pickDirection, plannedOn, titleCase, towards } from "../lib/iett"
+import { setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
 import { Fold } from "./Fold"
 import { hint } from "./Load"
@@ -19,6 +20,20 @@ import { tapTarget } from "./target"
 
 const caption = css({ textStyle: "caption", color: "muted" })
 const mark = css({ ml: "0.5", textStyle: "label-sm", color: "muted" })
+/** As a calendar row's "+": a 44px button around a 30px round tile. */
+const swap = css({
+  display: "grid",
+  placeItems: "center",
+  width: "44px",
+  height: "44px",
+  my: "-2",
+  mr: "-7px", // the tile's edge lines up with the link above
+  flexShrink: "0",
+  rounded: "full",
+  color: "accent",
+  cursor: "pointer",
+  "& > span": { display: "grid", placeItems: "center", width: "30px", height: "30px", rounded: "full", bg: "surface-2" },
+})
 
 export function IettSection() {
   const t = useStrings()
@@ -45,10 +60,11 @@ export function IettSection() {
 
 function LineCard({ line }: { line: IettLine }) {
   const t = useStrings()
-  const { campus } = usePrefs()
+  const { campus, iettFrom } = usePrefs()
   const now = useNow()
-  const direction = pickDirection(line, campus)
+  const direction = pickDirection(line, campus, iettFrom[line.code])
   if (!direction) return null
+  const back = otherDirection(line, direction)
   const today = plannedOn(direction, now.weekday)
   const next = nextPlanned(direction, now.weekday, now.minute)
   const tomorrow = plannedOn(direction, (now.weekday + 1) % 7)[0]
@@ -57,23 +73,32 @@ function LineCard({ line }: { line: IettLine }) {
 
   return (
     <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "3" })}`}>
-      <div className={css({ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "3" })}>
-        <div className={css({ display: "flex", flexDirection: "column", gap: "1", minWidth: "0" })}>
+      <div className={css({ display: "flex", flexDirection: "column", gap: "1" })}>
+        <div className={css({ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "3" })}>
           <h3 className={css({ textStyle: "body-lg", fontWeight: "800" })}>{line.code}</h3>
-          <p className={css({ textStyle: "label-sm", color: "muted" })}>
+          <a
+            href={line.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t.iettOpen(line.code)}
+            className={`${css({ display: "flex", alignItems: "center", gap: "1", flexShrink: "0", textStyle: "label-sm", color: "accent" })} ${tapTarget}`}
+          >
+            iett.istanbul
+            <ExternalLink size={14} aria-hidden />
+          </a>
+        </div>
+        <div className={css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
+          <p className={css({ textStyle: "label-sm", color: "muted", minWidth: "0" })}>
             {titleCase(direction.from)} → {titleCase(towards(line, direction))}
           </p>
+          {back && (
+            <button type="button" aria-label={t.iettSwap(titleCase(back.from))} className={swap} onClick={() => setPrefs({ iettFrom: { ...iettFrom, [line.code]: back.from } })}>
+              <span>
+                <ArrowLeftRight size={16} aria-hidden />
+              </span>
+            </button>
+          )}
         </div>
-        <a
-          href={line.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={t.iettOpen(line.code)}
-          className={`${css({ display: "flex", alignItems: "center", gap: "1", flexShrink: "0", textStyle: "label-sm", color: "accent" })} ${tapTarget}`}
-        >
-          iett.istanbul
-          <ExternalLink size={14} aria-hidden />
-        </a>
       </div>
       {notices.map((n) => (
         <p key={n} className={hint}>

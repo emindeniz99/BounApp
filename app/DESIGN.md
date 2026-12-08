@@ -486,7 +486,10 @@ Pills (chips, the campus button, the active tab) are fully round.
 - İETT: on Kampüs under the mekik, a `hint` first saying the times are
   planned and to check İETT for cancellations, then one `card` per line
   (59RK, 59HS): the code, the direction from the student's campus (from
-  Sarıtepe on Kilyos), a link to the line on iett.istanbul, today's İETT
+  Sarıtepe on Kilyos) with a swap button after it (a 44px button around a
+  30px `surface-2` tile with an `accent` arrow, as a calendar row's "+")
+  that shows the other terminal's buses and is remembered per line, a link
+  to the line on iett.istanbul, today's İETT
   notices in a `hint`, and the next three times as in the mekik card. A
   marked time shows its letter in `muted` and İETT's own note for it below.
   It stays off Bugün: the mekik shows there only once a student picks a
