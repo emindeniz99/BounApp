@@ -506,6 +506,19 @@ Pills (chips, the campus button, the active tab) are fully round.
   that audience, and only when the data job read it (`src/lib/prices.ts`);
   otherwise that audience gets the announcement's link in a `Links` card,
   never an older price.
+- Ramadan hours: on a day of Ramadan (Diyanet's dates, `src/lib/ramadan.ts`)
+  whose hours announcement the data job read, Bugün follows the announced
+  windows. The hero adds "Sahur" before dawn, and dinner becomes "İftar ve
+  akşam" with the evening window, in the hero and in the meal list. Sahur
+  has no menu of its own, so while it is served or next the list opens the
+  day's first meal. Under the hero a `card` "Ramazan saatleri" (a moon icon
+  in `accent`, headed as the announcement card) lists the windows in
+  `body-md` with tabular figures, the campuses when the announcement names
+  them, and where sahur can be taken away, in the announcement's terms, in
+  `label-sm` `muted`; then the announcement's date as an underlined
+  `label-sm` `muted` link, as the prices' source. An announcement the job
+  could not read gets the card with a note and its link, and the usual
+  hours stay. Outside Ramadan nothing waits for `ramadan.json`.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.

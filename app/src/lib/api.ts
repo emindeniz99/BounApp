@@ -68,6 +68,23 @@ export type PriceUpdate = {
   problem?: string
 }
 export type Prices = { source: string; updates: PriceUpdate[] }
+/** ramadan.json: every Ramadan hours announcement the data job read, newest first. Times are
+ * Istanbul "HH:MM"; ramadan is that Ramadan's first and last day of fasting (Diyanet). campuses as the
+ * announcement names them, absent when it names none. One the job could not read has a problem and no hours. */
+export type RamadanWindow = { start: string; end: string }
+export type RamadanAnnouncement = {
+  id: string
+  url: string
+  title: string
+  date: string
+  ramadan?: { first_day: string; last_day: string }
+  hours?: { sahur: RamadanWindow; iftar: RamadanWindow; lunch?: RamadanWindow }
+  campuses?: string[]
+  kiosk_closes?: string
+  sahur_package?: ("dinner" | "kiosk")[]
+  problem?: string
+}
+export type Ramadan = { source: string; announcements: RamadanAnnouncement[] }
 /** events.json: university events that end today or later, by start. Times are Istanbul
  * time with their offset ("2026-12-02T19:30:00+03:00"); a language is present only where
  * the calendar has the event in it, and end only where the calendar's end is not before the start. */
@@ -133,6 +150,7 @@ export const shuttle = () => load<Shuttle>("shuttle.json")
 export const iett = () => load<Iett>("iett.json")
 export const announcements = () => load<Announcements>("announcements.json")
 export const prices = () => load<Prices>("prices.json")
+export const ramadan = () => load<Ramadan>("ramadan.json")
 export const events = () => load<Events>("events.json")
 
 /** A dish's catalog entry, whichever of its ids a day file uses. */
