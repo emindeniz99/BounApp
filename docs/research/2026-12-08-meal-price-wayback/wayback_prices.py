@@ -27,6 +27,13 @@ only the cafeteria, SKS and main sites, fetches only from those hosts, waits
 6 seconds between requests and also keeps bare amounts ("2,50") in a table
 that names a fee.
 
+Run 2 read 29 captures and found no price: archive.org refused GitHub's
+runners after about one request a minute, so most of the run was waiting.
+Run 3, this version, waits 35 seconds between requests, skips captures
+runs 1 and 2 read, and reads only FOCUS: the front pages of the cafeteria
+and SKS sites (today's cafeteria front page carries the price table), then
+any main-site page about meals, then the old SKS site's pages.
+
 Writes OUT_DIR/cdx.json (the queries and the candidate URLs),
 OUT_DIR/fetches.json (one line per fetch) and OUT_DIR/snippets.json (each
 distinct snippet once, with every capture that showed it).
@@ -49,7 +56,7 @@ CDX = "https://web.archive.org/cdx/search/cdx"
 UA = "boun.app research (https://boun.app; one-off archive search)"
 FETCH_CAP = 400
 LINKED_CAP = 60  # of FETCH_CAP, for documents linked from fetched pages
-SLEEP = 6
+SLEEP = 35
 MAX_BYTES = 4_000_000
 DEADLINE = 48 * 60  # seconds after start; the job's timeout is 60 minutes
 START = time.monotonic()
@@ -77,8 +84,22 @@ QUERIES = [
     ("yemekhane-bogazici", "yemekhane.bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, DISHES]}),
     ("sks-boun", "sks.boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS]}),
     ("sks-bogazici", "sks.bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS]}),
-    ("boun-main", "boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, MEAL_FILTER]}),
+    ("boun-services", "boun.edu.tr/services/*", {"filter": [OK, PAGES, NO_ASSETS]}),
+    ("bogazici-services", "bogazici.edu.tr/services/*", {"filter": [OK, PAGES, NO_ASSETS]}),
+    ("boun-kampus-yasami", "boun.edu.tr/tr_TR/Content/Kampus_Yasami/*", {"filter": [OK, PAGES, NO_ASSETS]}),
     ("bogazici-main", "bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, MEAL_FILTER]}),
+    # Refused or reset in runs 1 and 2; last, so its failure costs nothing else.
+    ("boun-main", "boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, MEAL_FILTER]}),
+]
+# (URL pattern, pace) in order: round i of a pattern comes at i * pace. A
+# round is one capture per URL per half year.
+FOCUS = [
+    (re.compile(r"(?i)^https?://yemekhane\.(boun|bogazici)\.edu\.tr(:\d+)?/?$"), 1),
+    (re.compile(r"(?i)^https?://(www\.)?sks\.(boun|bogazici)\.edu\.tr(:\d+)?/?$"), 1),
+    (re.compile(r"(?i)//(www\.)?(boun|bogazici)\.edu\.tr(:\d+)?/(?!.*(KampusYemekKantin|yemek_listesi\.pdf))"
+                r".*(yemek|kantin|kafeterya|cafeteria|dining|meal|food)"), 1),
+    (re.compile(r"(?i)//(www\.)?sks\.boun\.edu\.tr(:\d+)?/(anasayfa|index)\.aspx\?(menu=33(&duyuru=48)?)?$"), 2),
+    (re.compile(r"(?i)KampusYemekKantin"), 4),
 ]
 # Run 1's subdomain-wide queries found nothing on other hosts worth a
 # fetch, so only these hosts are fetched.
@@ -137,7 +158,7 @@ def elapsed():
 def get(url, timeout=120, tries=4, limit=MAX_BYTES + 1):
     """(status, content type, final URL, body); status 0 when it never answered."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    wait, error = 30, ""  # archive.org refuses connections for a while when asked too fast
+    wait, error = 60, ""  # archive.org refuses connections for a while when asked too fast
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -195,20 +216,39 @@ def plan(rows):
     Round i takes each URL's i-th half year. Score 3 and 2 URLs interleave,
     score 2 at half the pace; score 1 comes after both.
     """
+    done = already_read()
     versions = {}
     for r in rows:
-        s = score(r["original"])
-        if s == 0:
+        group = next((g for g, (pattern, _) in enumerate(FOCUS) if pattern.search(r["original"])), None)
+        if group is None or score(r["original"]) == 0:
             continue
-        per_url = versions.setdefault(r["urlkey"], {"score": s, "halves": {}})
+        if (norm(r["original"]), half(r["timestamp"])) in done:
+            continue
+        per_url = versions.setdefault(r["urlkey"], {"group": group, "halves": {}})
         per_url["halves"].setdefault(half(r["timestamp"]), (r["timestamp"], r["original"]))
     ranked = []
     for key, v in sorted(versions.items()):
         for i, (ts, original) in enumerate(sorted(v["halves"].values())):
-            pace = {3: i, 2: 2 * i, 1: 1000 + i}[v["score"]]
-            ranked.append((pace, -v["score"], key, ts, original))
+            ranked.append((i * FOCUS[v["group"]][1], v["group"], key, ts, original))
     ranked.sort()
-    return [(-s, key, ts, original) for _, s, key, ts, original in ranked]
+    return [(3, key, ts, original) for _, _, key, ts, original in ranked]
+
+
+def norm(url):
+    """A URL without scheme, port and www., to match captures across runs."""
+    parts = urllib.parse.urlsplit(url)
+    host = re.sub(r"^www\.|:\d+$", "", parts.netloc.lower())
+    return f"{host}{parts.path.rstrip('/')}?{parts.query}"
+
+
+def already_read():
+    """(URL, half year) of every capture earlier runs read, from results/run-*/fetches.json."""
+    done = set()
+    for f in Path(__file__).parent.glob("results/run-*/fetches.json"):
+        for e in json.loads(f.read_text(encoding="utf-8"))["fetches"]:
+            if e.get("status") == 200:
+                done.add((norm(e["url"]), half(e.get("captured") or e["timestamp"])))
+    return done
 
 
 class Text(html.parser.HTMLParser):
@@ -374,7 +414,7 @@ def main(out):
         except Exception as e:  # noqa: BLE001 (one failed query must not hide the others)
             listing[name] = {"pattern": pattern, "error": str(e)}
             print(f"{name}: {e}", flush=True)
-        time.sleep(15)
+        time.sleep(40)
     Path(out, "cdx.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # One plan over all queries; a URL two queries found counts once.
