@@ -3,7 +3,7 @@
 // midnight sorted to the morning costs them a wait in the cold.
 import { describe, expect, test } from "vitest"
 import type { IettLine } from "./api"
-import { dayType, nextPlanned, noticesOn, pickDirection, plannedOn, titleCase, towards } from "./iett"
+import { dayType, nextPlanned, noticesOn, otherDirection, pickDirection, plannedOn, titleCase, towards } from "./iett"
 
 const MONDAY = 1
 const SATURDAY = 6
@@ -83,6 +83,37 @@ describe("pickDirection", () => {
   test("on Kilyos: the buses that leave Sarıtepe", () => {
     expect(pickDirection(rk, "kilyos")?.from).toBe("SARITEPE KAMPÜSÜ")
     expect(towards(rk, pickDirection(rk, "kilyos")!)).toBe("BOĞAZİÇİ ÜNİVERSİTESİ KAMPÜSÜ")
+  })
+})
+
+// The swap button: a student on the main campus who is at Sarıtepe needs the
+// buses that leave Sarıtepe, so a flipped line must give that terminal's own
+// times, not the same list under swapped names.
+describe("a direction the student chose", () => {
+  test("flipping gives the other terminal's departures and destination", () => {
+    const usual = pickDirection(rk, "kuzey")!
+    const flipped = pickDirection(rk, "kuzey", otherDirection(rk, usual)!.from)!
+    expect(flipped.from).toBe("SARITEPE KAMPÜSÜ")
+    expect(towards(rk, flipped)).toBe("BOĞAZİÇİ ÜNİVERSİTESİ KAMPÜSÜ")
+    expect(nextPlanned(flipped, MONDAY, at(6))).toEqual([
+      { minute: at(6, 10), in: 10 },
+      { minute: at(6, 45), in: 45 },
+    ])
+    expect(nextPlanned(flipped, MONDAY, at(6))).not.toEqual(nextPlanned(usual, MONDAY, at(6)))
+  })
+
+  test("flipping twice comes back, so the button never strands a line on one side", () => {
+    const usual = pickDirection(hs, "guney")!
+    expect(otherDirection(hs, otherDirection(hs, usual)!)).toBe(usual)
+  })
+
+  test("the choice beats the campus default, on Kilyos too", () => {
+    expect(pickDirection(rk, "kilyos", "BOĞAZİÇİ ÜNİVERSİTESİ KAMPÜSÜ")?.from).toBe("BOĞAZİÇİ ÜNİVERSİTESİ KAMPÜSÜ")
+  })
+
+  test("a terminal İETT no longer lists falls back to the campus default instead of an empty card", () => {
+    expect(pickDirection(rk, "kuzey", "ESKİ DURAK")?.from).toBe("BOĞAZİÇİ ÜNİVERSİTESİ KAMPÜSÜ")
+    expect(pickDirection(rk, "kilyos", "ESKİ DURAK")?.from).toBe("SARITEPE KAMPÜSÜ")
   })
 })
 
