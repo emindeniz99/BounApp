@@ -470,16 +470,20 @@ function PriceSource({ current }: { current: CurrentPrices }) {
 }
 
 /** One bar per price, oldest first, every value printed at its bar's end, so
- * no value hides behind a hover; each row opens the announcement it came from. */
+ * no value hides behind a hover; each row opens the announcement it came from,
+ * or the news article or report for a row from before the announcements, which
+ * names its source kind after the price. */
 function PriceHistory({ points }: { points: PricePoint[] }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const max = Math.max(...points.map((p) => p.amount))
+  const since = monthYear(points[0]?.from ?? "", lang)
+  const announced = points.find((p) => !p.source)
   return (
     <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1", px: "4", py: "3" })}`}>
       <figcaption className={css({ display: "flex", flexDirection: "column", gap: "0.5", pb: "1" })}>
         <span className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</span>
-        <span className={caption}>{t.priceHistoryNote(monthYear(points[0]?.from ?? "", lang))}</span>
+        <span className={caption}>{points[0]?.source && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}</span>
       </figcaption>
       <ol>
         {points.map((p) => (
@@ -488,13 +492,14 @@ function PriceHistory({ points }: { points: PricePoint[] }) {
               href={p.url}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${monthYear(p.from, lang)}: ${lira(p.amount, lang)}`}
+              aria-label={`${monthYear(p.from, lang)}: ${lira(p.amount, lang)}${p.source ? ` (${t.priceSources[p.source]})` : ""}`}
               className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
             >
               <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums" })}>{shortMonthYear(p.from, lang)}</span>
               <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
                 <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `calc((100% - 56px) * ${p.amount / max})` }} />
                 <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
+                {p.source && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{t.priceSources[p.source]}</span>}
               </span>
             </a>
           </li>

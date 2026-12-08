@@ -208,3 +208,35 @@ def test_only_price_updates_are_read():
         {"id": "6742", "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi"},
     ]
     assert [(audience, a["id"]) for audience, a in prices.updates(items)] == [("student", "6742")]
+
+
+def test_a_point_picked_by_hand_never_stands_beside_or_over_an_announcement():
+    # The announcements are the university's own record; a news article about
+    # the same period may be wrong or late. 6702 (30 ₺ from 2024-09-01) is the
+    # first lunch read, so a point on or after that date is dropped, not merged.
+    point = {"meal": "lunch", "date_basis": "effective", "source": "news", "url": "https://example.org/a", "quote": "x"}
+    curated = [
+        point | {"amount": 25, "from": "2024-09-01"},
+        point | {"amount": 45, "from": "2025-03-01"},
+        point | {"amount": 15, "from": "2023-09-01"},
+    ]
+    doc, _ = prices.document(Site(), listing(), None, sleep=lambda s: None, curated=curated)
+    assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [("2023-09-01", 15)]
+    lunch = [(u["from"], by_meal(u)["lunch"]) for u in doc["updates"] if u["audience"] == "student"]
+    assert ("2024-09-01", 30) in lunch and ("2024-09-01", 25) not in lunch
+
+
+def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
+    # A reader must be able to open what a number rests on, and the app marks
+    # a row by its source kind, so neither may be missing.
+    for p in prices.EARLIER:
+        assert p["url"].startswith("https://") and p["quote"].strip()
+        assert p["source"] in ("news", "report")
+        assert p["source"] != "news" or "published" in p  # an article's date, to find it again
+    # Today every point predates the oldest announcement, so all of them reach
+    # prices.json, oldest first, and the lunch line runs on into the announcements.
+    doc, _ = document(Site())
+    assert doc["earlier"] == sorted(prices.EARLIER, key=lambda p: p["from"])
+    assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [
+        ("2018-08-08", 3.75), ("2020-02-19", 4.1), ("2022-09-01", 7.5), ("2023-09-01", 15),
+    ]

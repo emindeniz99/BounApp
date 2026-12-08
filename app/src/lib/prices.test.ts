@@ -70,6 +70,27 @@ test("the student lunch history runs oldest first from the date each price appli
   expect(studentHistory(null, "lunch")).toEqual([])
 })
 
+test("prices from before the announcements lead the history and keep their source kind", () => {
+  // The 2026-12-08 file adds job/prices_earlier.json's points (2018-2023). A
+  // reader must tell a news report from the cafeteria's own announcement, so
+  // every earlier point carries its kind and no announcement carries one.
+  const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
+  const lunch = studentHistory(withEarlier, "lunch")
+  expect(lunch.map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2018-08-08", 3.75, "news"],
+    ["2020-02-19", 4.1, "news"],
+    ["2022-09-01", 7.5, "news"],
+    ["2023-09-01", 15, "report"],
+    ["2024-09-01", 30, undefined],
+    ["2025-02-01", 40, undefined],
+    ["2025-09-05", 50, undefined],
+    ["2026-02-01", 60, undefined],
+    ["2026-07-01", 75, undefined],
+  ])
+  for (const p of lunch) expect(p.url.startsWith("https://yemekhane.bogazici.edu.tr/tr/announcements/")).toBe(!p.source)
+  expect(studentHistory(withEarlier, "breakfast").every((p) => !p.source)).toBe(true) // no breakfast point was picked
+})
+
 test("lira shows kuruş only when there are any", () => {
   expect(lira(75, "tr")).toBe("75 ₺")
   expect(lira(65.5, "tr")).toBe("65,50 ₺")

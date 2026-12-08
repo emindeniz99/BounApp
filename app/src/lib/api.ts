@@ -67,7 +67,19 @@ export type PriceUpdate = {
   prices?: { meal?: "breakfast" | "lunch" | "dinner"; group?: string; amount: number }[]
   problem?: string
 }
-export type Prices = { source: string; updates: PriceUpdate[] }
+/** A student price from before the oldest announcement, picked by hand: news or a university report,
+ * never dated on or after an announcement read for its meal (job/prices_earlier.json). */
+export type EarlierPrice = {
+  meal: "breakfast" | "lunch" | "dinner"
+  amount: number
+  from: string
+  date_basis: "effective" | "decided" | "published"
+  source: "news" | "report"
+  url: string
+  published?: string
+  quote: string
+}
+export type Prices = { source: string; updates: PriceUpdate[]; earlier?: EarlierPrice[] }
 /** ramadan.json: every Ramadan hours announcement the data job read, newest first. Times are
  * Istanbul "HH:MM"; ramadan is that Ramadan's first and last day of fasting (Diyanet). campuses as the
  * announcement names them, absent when it names none. One the job could not read has a problem and no hours. */

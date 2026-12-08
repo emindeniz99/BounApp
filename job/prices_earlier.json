@@ -1,0 +1,44 @@
+{
+  "about": "Student meal prices from before the oldest price announcement the cafeteria's site lists, picked by hand from news and university reports. Research and the points left out: docs/research/2026-12-08-meal-price-history.md. prices.py copies the ones dated before the first announcement it read for the same meal into prices.json's earlier; an announcement always wins. from is the date the source states (date_basis says which kind); published is a news article's date; quote is the sentence or table row the price rests on.",
+  "points": [
+    {
+      "meal": "lunch",
+      "amount": 3.75,
+      "from": "2018-08-08",
+      "date_basis": "decided",
+      "source": "news",
+      "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263",
+      "published": "2018-08-28",
+      "quote": "Boğaziçi Üniversitesi Yönetim Kurulunun 8 Ağustos tarihli, 2018/19 sayılı toplantısında aldığı karara göre, geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu."
+    },
+    {
+      "meal": "lunch",
+      "amount": 4.1,
+      "from": "2020-02-19",
+      "date_basis": "published",
+      "source": "news",
+      "url": "https://haber.sol.org.tr/turkiye/bogazici-universitesinde-yemekhane-zamlarina-tepki-280848",
+      "published": "2020-02-19",
+      "quote": "öğlen ve akşam yemeklerinin fiyatı ise 0.35 TL artarak 4.10 TL oldu"
+    },
+    {
+      "meal": "lunch",
+      "amount": 7.5,
+      "from": "2022-09-01",
+      "date_basis": "effective",
+      "source": "news",
+      "url": "https://haber.sol.org.tr/haber/bogazici-universitesinde-yemekhane-zammi-eylemi-345663",
+      "published": "2022-08-18",
+      "quote": "Zamlara göre kahvaltı fiyatı 2,60 TL'den 5 TL'ye, öğle ve akşam yemekleri de 4,10 TL'den 7,50 TL'ye çıktı."
+    },
+    {
+      "meal": "lunch",
+      "amount": 15,
+      "from": "2023-09-01",
+      "date_basis": "effective",
+      "source": "report",
+      "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf",
+      "quote": "Öğrenci Yemek Ücretleri, 01.09.2023- 31.12.2023 Tarihleri Arasında: Kahvaltı 10,00 ₺, Öğle Yemeği 15,00 ₺, Akşam Yemeği 15,00 ₺ (Sağlık Kültür ve Spor Daire Başkanlığı 2023 Yılı Faaliyet Raporu, s. 12)"
+    }
+  ]
+}

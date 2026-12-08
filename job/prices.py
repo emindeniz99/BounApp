@@ -25,13 +25,23 @@ One with prices is never fetched again. One without is fetched again only
 while it is the newest for its audience, and that newest one failing is a
 failure of the source: the app then shows its link, never older numbers as
 the current ones, and job/health.py opens an issue after three runs.
+
+The file's earlier list holds student prices from before the oldest update
+the site lists: job/prices_earlier.json, picked by hand from news and
+university reports, each with its link and source kind. Only those dated
+before the first update read for their meal are copied, so a point picked by
+hand never stands beside or over an announcement's number.
 """
 
 import datetime
+import json
 import re
 import time
+from pathlib import Path
 
 from job import announcements
+
+EARLIER = json.loads(Path(__file__).with_name("prices_earlier.json").read_text(encoding="utf-8"))["points"]
 
 MEALS = {"kahvaltı": "breakfast", "öğle yemeği": "lunch", "akşam yemeği": "dinner"}
 # A date the text says the prices apply from: "01 Temmuz 2026 tarihi
@@ -180,8 +190,19 @@ def updates(items):
     return out
 
 
-def document(get, listed, previous, sleep=time.sleep, clock=time.monotonic):
-    """(prices.json document, [errors]) from announcements.json and the last prices.json."""
+def earlier(points, updates):
+    """The points dated before the first student update read for their meal, oldest first."""
+    first = {}
+    for u in updates:
+        if u["audience"] == "student" and "prices" in u:
+            for p in u["prices"]:
+                first[p["meal"]] = min(first.get(p["meal"], u["from"]), u["from"])
+    kept = [p for p in points if p["meal"] not in first or p["from"] < first[p["meal"]]]
+    return sorted(kept, key=lambda p: (p["from"], p["meal"]))
+
+
+def document(get, listed, previous, sleep=time.sleep, clock=time.monotonic, curated=EARLIER):
+    """(prices.json document, [errors]) from announcements.json, the last prices.json and the points picked by hand."""
     # By id and audience: one title could name both audiences.
     known = {(u["id"], u["audience"]): u for u in (previous or {}).get("updates", [])}
     newest = announcements.price_announcements(listed["announcements"])
@@ -208,4 +229,4 @@ def document(get, listed, previous, sleep=time.sleep, clock=time.monotonic):
         if problem := out.get((update_id, audience), {}).get("problem"):
             errors.append(ValueError(f"price announcement {update_id} ({audience}) gives no prices: {problem}"))
     items = sorted(out.values(), key=lambda u: (u["date"], int(u["id"]), u["audience"]), reverse=True)
-    return {"source": announcements.SITEMAP, "updates": items}, errors
+    return {"source": announcements.SITEMAP, "updates": items, "earlier": earlier(curated, items)}, errors

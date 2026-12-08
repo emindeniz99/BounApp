@@ -503,6 +503,10 @@ Pills (chips, the campus button, the active tab) are fully round.
   row per change, oldest first, each opening its announcement: the month in
   `label-sm` `muted`, a 12px `bar` from a shared zero, the price at its end
   in `label-md`. Every price is printed, so nothing hides behind a hover.
+  Rows from before the oldest announcement come from news or a university
+  report (prices.json `earlier`): they open that source and carry its kind
+  after the price in `caption` `muted` ("haber", "rapor"), and the caption
+  under the title says they may miss a change.
   Staff and guests sit behind a fold, one row per line of the announcement's
   table with its Turkish label as written and the price in tabular figures.
   A number shows only for the announcement the cafeteria last published for
