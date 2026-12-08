@@ -367,7 +367,8 @@ Pills (chips, the campus button, the active tab) are fully round.
   corner, its 30px circle on `surface` so it reads on any photo. The dish
   the other menu serves in its place is the tile's last row, as the
   list's sub row: the leaf (or the category icon) and "Vegan: " in the
-  text, in `label-sm`, with its own "+". A dish without a photo gets an
+  text, in `label-sm`, the heart for a favorite after the name's last word,
+  and its own "+". A dish without a photo gets an
   `accent-soft` frame with its category icon (30px, `accent`); a dimmed dish
   a `surface-2` frame with a `muted` icon, or its photo in grey. Photos
   load lazily as 480px copies (`public/photos/thumb/`, made by

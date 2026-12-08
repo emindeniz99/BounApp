@@ -1,6 +1,6 @@
 // A meal's list view marks the dishes the student starred, as the photo tiles
 // do: a student scanning the list for a favorite must not have to switch to
-// photos to find it. Rendered to HTML with the real day file of 2026-12-08
+// photos to find it, and the photo view marks the same dishes. Rendered to HTML with the real day file of 2026-12-08
 // (lib/fixtures) behind a stubbed fetch.
 import { readFileSync } from "node:fs"
 import { createElement } from "react"
@@ -14,11 +14,11 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
-async function render(lang: "tr" | "en", favorites: string[]): Promise<string> {
+async function render(lang: "tr" | "en", favorites: string[], mealView: "list" | "photos" = "list"): Promise<string> {
   vi.resetModules()
   const files: Record<string, string> = { "/api/v2/days/2026/2026-12-08.json": DAY }
   vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(files[url] ?? "", { status: files[url] ? 200 : 404 })))
-  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, favorites, mealView: "list" }), setItem: () => {} })
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, favorites, mealView }), setItem: () => {} })
   // no useSyncExternalStore on the server
   vi.doMock("../lib/prefs", async (original) => {
     const prefs = await original<typeof import("../lib/prefs")>()
@@ -61,4 +61,19 @@ test("a favorite saved under another spelling is marked on a sub row too, labell
   expect(row(html, "Zy.Dolma", "en")).toMatch(/>Vegan: <\/span>/)
   expect(row(html, "Zy.Dolma", "en")).toMatch(/aria-label="In favorites"/)
   expect(row(html, "Etli Karışık Dolma", "en")).not.toContain("In favorites")
+})
+
+test("the photo view marks a favorite on a tile's sub row, as the list does", async () => {
+  // The tile's last row is the vegan dish served in place of the standard one.
+  // A student who starred it and switched to photos lost the heart there, so
+  // the two views disagreed on the same dish.
+  const favorites = ["Zy. Dolma", "Mercimek Köfte"]
+  const photos = await render("en", favorites, "photos")
+  expect(row(photos, "Zy.Dolma", "en")).toMatch(/>Vegan: <\/span>/) // the sub row, not a tile of its own
+  expect(row(photos, "Zy.Dolma", "en")).toMatch(/<span class="white-space_nowrap">Zy\.Dolma<svg[^>]*role="img"[^>]*aria-label="In favorites"/)
+  expect(row(photos, "Etli Karışık Dolma", "en")).not.toContain("In favorites")
+  // Every heart the list shows, the tiles show, and no more.
+  const hearts = (html: string) => html.match(/aria-label="In favorites"/g)?.length ?? 0
+  expect(hearts(photos)).toBe(2)
+  expect(hearts(photos)).toBe(hearts(await render("en", favorites, "list")))
 })

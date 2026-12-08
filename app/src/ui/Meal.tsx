@@ -418,10 +418,13 @@ const inlineMark = css({ display: "inline", verticalAlign: "-2px", ml: "1" })
 /** A tile's last row: the dish the other menu serves in its place, as the list's sub row. */
 function SubRow(props: { entry: Entry } & RowProps) {
   const t = useStrings()
+  const { favorites } = usePrefs()
   const { onTray, onOpen } = props
   const d = describe({ ...props, sub: true }, t)
   if (!d) return null
-  const { id, side, name, dimmed, picked, found, Icon, prefix, detail, reason } = d
+  const { id, side, dish, name, dimmed, picked, found, Icon, prefix, detail, reason } = d
+  const favorite = isFavorite(favorites, dish.name)
+  const cut = name.lastIndexOf(" ") + 1
 
   return (
     <div className={css({ display: "flex", alignItems: "flex-start", mx: "3", borderTop: "1px solid token(colors.line)" })} data-dimmed={dimmed ? "" : undefined}>
@@ -433,7 +436,12 @@ function SubRow(props: { entry: Entry } & RowProps) {
               {side === "alt" ? <Leaf size={14} aria-hidden className={css({ display: "inline", verticalAlign: "-2px", mr: "1" })} /> : <Icon size={13} aria-hidden className={css({ display: "inline", verticalAlign: "-2px", mr: "1" })} />}
               {prefix}
             </span>
-            {name}
+            {name.slice(0, cut)}
+            {/* the heart stays with the last word, as on the tile's name and the list's sub row */}
+            <span className={css({ whiteSpace: "nowrap" })}>
+              {name.slice(cut)}
+              {favorite && <Heart size={13} role="img" aria-label={t.inFavorites} fill="currentColor" className={`${leafMark} ${inlineMark}`} />}
+            </span>
           </span>
           <Detail dimmed={dimmed} reason={reason} detail={detail} found={found} />
         </span>
