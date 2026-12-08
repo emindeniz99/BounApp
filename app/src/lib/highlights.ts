@@ -25,11 +25,12 @@
 // dinners of the MEAL_DAYS days before; then the soup, if there is room.
 // Rarity alone does not tell a dessert from a salad: a meal has three
 // extras, a drink, then fruit, yoghurt, a salad or a dessert, and each
-// salad is as rare as each dessert, so 57 of the 180 meals from 2026-10-02
-// to 2026-12-31 had two rare extras and the rarer was often the salad, or a
-// drink new to the menu (Soğuk Çay). EXTRA_WORDS, reviewed over the 200
-// extras of 2025-10-03 to 2026-12-31, names a dessert first, then any other
-// extra (salads, meze, çiğ köfte); drinks, fruit and yoghurt never.
+// salad is as rare as each dessert, so 50 of the 180 meals from 2026-10-02
+// to 2026-12-31 had two rare extras, and in 16 of them the rarer was not a
+// dessert. A drink can be rare too (Kefir, in one meal). EXTRA_WORDS,
+// reviewed over the 200 extras of 2025-10-03 to 2026-12-31, names a dessert
+// first, then any other extra (salads, meze, çiğ köfte); drinks, fruit and
+// yoghurt never.
 //
 // Dishes are counted by dishKey (lib/favorites.ts), the app's one dish
 // identity, so "Zy. Barbunya" and "Zeytinyağlı Barbunya" are one dish.
