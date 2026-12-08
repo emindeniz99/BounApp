@@ -1,5 +1,5 @@
 {
-  "about": "Student meal prices from before the oldest price announcement the cafeteria's site lists, picked by hand from news, reports (the university's, or an audit quoting its reply), a guide and a blog; source names the kind. A point for one campus names it in campus, and meal_named false says the source does not name the meal. Research and the points left out: docs/research/2026-12-08-meal-price-history.md. prices.py turns as_written into amount and copies the points dated before the first announcement it read for the same meal into prices.json's earlier; an announcement always wins. as_written is the amount as the source writes it (TL, YTL, lira or ₺; before 2005 one old lira is a millionth of today's). from is the date the source states, and date_basis says which kind: effective, decided or published are dates of the change or close to it; by means the source shows the price applied on from and gives no day it began (when a source names only the month of a change, from is that month's last day); school_year means the source names the school year in period, not a date, and from is then 1 September of period's first year, a key to order the rows that no source gives. published is a news article's date; quote is the sentence or table row the price rests on.",
+  "about": "Student meal prices from before the oldest price announcement the cafeteria's site lists, picked by hand from news, reports (the university's, or an audit quoting its reply), a guide, a blog and the Internet Archive's copies of the cafeteria's own page; source names the kind. A point for one campus names it in campus, and meal_named false says the source does not name the meal. Research and the points left out: docs/research/2026-12-08-meal-price-history.md. prices.py turns as_written into amount and copies the points dated before the first announcement it read for the same meal into prices.json's earlier; an announcement always wins. as_written is the amount as the source writes it (TL, YTL, lira or ₺; before 2005 one old lira is a millionth of today's). from is the date the source states, and date_basis says which kind: effective, decided or published are dates of the change or close to it; by means the source shows the price applied on from and gives no day it began (when a source names only the month of a change, from is that month's last day); school_year means the source names the school year in period, not a date, and from is then 1 September of period's first year, a key to order the rows that no source gives. published is a news article's date; quote is the sentence or table row the price rests on.",
   "points": [
     {
       "meal": "lunch",
@@ -242,6 +242,33 @@
       "source": "report",
       "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf",
       "quote": "Öğrenci Yemek Ücretleri, 01.09.2023- 31.12.2023 Tarihleri Arasında: Kahvaltı 10,00 ₺, Öğle Yemeği 15,00 ₺, Akşam Yemeği 15,00 ₺ (Sağlık Kültür ve Spor Daire Başkanlığı 2023 Yılı Faaliyet Raporu, s. 12)"
+    },
+    {
+      "meal": "breakfast",
+      "as_written": "15,00 ₺",
+      "from": "2024-05-22",
+      "date_basis": "by",
+      "source": "archive",
+      "url": "https://web.archive.org/web/20240522235114/https://yemekhane.bogazici.edu.tr/",
+      "quote": "Öğrenci Yemek Fiyatları: Kahvaltı 15,00 ₺, Öğle Yemeği 20,00 ₺, Akşam Yemeği 20,00 ₺"
+    },
+    {
+      "meal": "lunch",
+      "as_written": "20,00 ₺",
+      "from": "2024-05-22",
+      "date_basis": "by",
+      "source": "archive",
+      "url": "https://web.archive.org/web/20240522235114/https://yemekhane.bogazici.edu.tr/",
+      "quote": "Öğrenci Yemek Fiyatları: Kahvaltı 15,00 ₺, Öğle Yemeği 20,00 ₺, Akşam Yemeği 20,00 ₺"
+    },
+    {
+      "meal": "dinner",
+      "as_written": "20,00 ₺",
+      "from": "2024-05-22",
+      "date_basis": "by",
+      "source": "archive",
+      "url": "https://web.archive.org/web/20240522235114/https://yemekhane.bogazici.edu.tr/",
+      "quote": "Öğrenci Yemek Fiyatları: Kahvaltı 15,00 ₺, Öğle Yemeği 20,00 ₺, Akşam Yemeği 20,00 ₺"
     }
   ]
 }

@@ -188,9 +188,10 @@
               "news",
               "report",
               "guide",
-              "blog"
+              "blog",
+              "archive"
             ],
-            "description": "news: a news article. report: a university report (an annual activity report), or an audit report quoting the university's reply (Sayıştay). guide: a guide for students, such as one for exchange students. blog: a blog post."
+            "description": "news: a news article. report: a university report (an annual activity report), or an audit report quoting the university's reply (Sayıştay). guide: a guide for students, such as one for exchange students. blog: a blog post. archive: the Internet Archive's copy of the cafeteria's own page; url is that copy, its timestamp the capture's."
           },
           "campus": {
             "type": "string",

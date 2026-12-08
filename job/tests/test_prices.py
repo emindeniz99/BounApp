@@ -236,8 +236,9 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
     # a row by its source kind, so neither may be missing.
     for p in prices.EARLIER:
         assert p["url"].startswith("https://") and p["quote"].strip()
-        assert p["source"] in ("news", "report", "guide", "blog")
-        assert p["source"] == "report" or "published" in p  # an article's or a post's date, to find it again
+        assert p["source"] in ("news", "report", "guide", "blog", "archive")
+        # An article's or a post's date, to find it again; an archived copy's URL carries its capture time.
+        assert p["source"] in ("report", "archive") or "published" in p
         assert "amount" not in p  # worked out from as_written, never typed in twice
     # Today every point predates the oldest announcement, so all of them reach
     # prices.json, oldest first, and each meal's line runs on into the announcements.
@@ -252,10 +253,11 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
         ("2017-08-31", 2.5, "news"),  # art-izan: the rise came in August 2017, no day given
         ("2017-09-01", 2.5, "news"),
         ("2018-08-08", 3.75, "news"), ("2020-02-19", 4.1, "news"), ("2022-09-01", 7.5, "news"), ("2023-09-01", 15, "report"),
+        ("2024-05-22", 20, "archive"),  # the cafeteria page by May 2024; the 30 ₺ announcement starts 2024-09-01
     ]
     assert meal("breakfast") == [
         ("2016-11-18", 1, "news"), ("2017-09-01", 1.5, "report"), ("2018-08-08", 2.5, "news"),
-        ("2020-02-19", 2.6, "news"), ("2022-09-01", 5, "news"), ("2023-09-01", 10, "report"),
+        ("2020-02-19", 2.6, "news"), ("2022-09-01", 5, "news"), ("2023-09-01", 10, "report"), ("2024-05-22", 15, "archive"),
     ]
 
 
