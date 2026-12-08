@@ -20,16 +20,19 @@ export function currentPrices(prices: Prices | null, doc: Announcements | null):
   })
 }
 
-export type PricePoint = { from: string; amount: number; url: string }
+/** source is set for a point that is not an announcement: news or a university report. */
+export type PricePoint = { from: string; amount: number; url: string; source?: "news" | "report" }
 
-/** How one meal's student price changed: each read update's price from the date it applied, oldest first. */
+/** How one meal's student price changed, oldest first: the points from before the oldest
+ * announcement (prices.json earlier, each with its source kind), then each read update's
+ * price from the date it applied. The job keeps earlier points before every announcement. */
 export function studentHistory(prices: Prices | null, meal: "breakfast" | "lunch" | "dinner"): PricePoint[] {
-  return (prices?.updates ?? [])
-    .flatMap((u) => {
-      const p = u.audience === "student" && u.from ? u.prices?.find((x) => x.meal === meal) : undefined
-      return p && u.from ? [{ from: u.from, amount: p.amount, url: u.url }] : []
-    })
-    .sort((a, b) => a.from.localeCompare(b.from))
+  const earlier = (prices?.earlier ?? []).filter((p) => p.meal === meal).map(({ from, amount, url, source }) => ({ from, amount, url, source }))
+  const announced = (prices?.updates ?? []).flatMap((u) => {
+    const p = u.audience === "student" && u.from ? u.prices?.find((x) => x.meal === meal) : undefined
+    return p && u.from ? [{ from: u.from, amount: p.amount, url: u.url }] : []
+  })
+  return [...earlier, ...announced].sort((a, b) => a.from.localeCompare(b.from))
 }
 
 /** "65 ₺", "65,50 ₺" / "65.50 ₺": kuruş only when there are any. */
