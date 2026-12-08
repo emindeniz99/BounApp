@@ -40,6 +40,68 @@
    "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf"
   }
  ],
+ "site": {
+  "staff": [
+   {
+    "first_seen": "2026-12-08",
+    "prices": [
+     {
+      "amount": 90,
+      "group": "≤ 79.800 ₺"
+     },
+     {
+      "amount": 115,
+      "group": "79.801 ₺ - 97.000 ₺"
+     },
+     {
+      "amount": 145,
+      "group": "97.001 ₺ ve Üstü Maaş Alanlar"
+     },
+     {
+      "amount": 145,
+      "group": "Yarı Zamanlı Akademik Personel"
+     },
+     {
+      "amount": 145,
+      "group": "Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli"
+     },
+     {
+      "amount": 275,
+      "group": "Sürekli İşçi"
+     },
+     {
+      "amount": 350,
+      "group": "İkinci Yemek ve Tabldot Misafir"
+     }
+    ]
+   }
+  ],
+  "student": [
+   {
+    "first_seen": "2026-12-08",
+    "prices": [
+     {
+      "amount": 70,
+      "meal": "breakfast"
+     },
+     {
+      "amount": 85,
+      "meal": "lunch"
+     },
+     {
+      "amount": 85,
+      "meal": "dinner"
+     }
+    ],
+    "stated": {
+     "from": "2026-10-15",
+     "quote": "Student Meal Fees (as of 15.10.2026): Breakfast 70,00 ₺, Lunch 85,00 ₺, Dinner in the evening 85,00 ₺",
+     "url": "https://kurumsalveri.bogazici.edu.tr/tr/pages/231-student-food-insecurity-and-hunger/1311"
+    }
+   }
+  ],
+  "url": "https://yemekhane.bogazici.edu.tr/tr"
+ },
  "source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements",
  "updates": [
   {
