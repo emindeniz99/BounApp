@@ -471,3 +471,13 @@ prices; it gives no amount.
 - art-izan's 2 TL breakfast (August 2017) stays out of the app. The owner
   judged one source against three not reliable enough to show; the conflict
   is recorded in the section above.
+
+## 2026-12-08 the 20 ₺ row, from the fourth Wayback run
+
+The fourth Wayback run (2026-12-08-meal-price-wayback.md, run 4) found the
+cafeteria's front page showing breakfast 15 ₺ and lunch and dinner 20 ₺ on
+2024-05-22, and still on 2024-08-01. The previous version the archive
+lists, 2023-11-25, showed 15 ₺ lunch. That dates the 20 ₺ above, which
+until now had no date, so job/prices_earlier.json gains three points "by
+2024-05-22" with a new source kind, archive, shown as "arşiv". The file now
+holds 27 points (12 lunch, 7 breakfast, 8 dinner).
