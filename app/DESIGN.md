@@ -516,7 +516,8 @@ Pills (chips, the campus button, the active tab) are fully round.
   `earlier`): they open that source and carry its kind after the price in
   `caption` `muted` ("haber", "rapor", "rehber", "blog"), with the campus
   when the price is one campus's ("haber · Kilyos"), and the caption under
-  the toggle says they may miss a change, are approximate and may disagree.
+  the toggle, one line, says they are approximate and some may be missing
+  ("Eylül 2024 öncesi satırlar yaklaşık, eksik olabilir.").
   Staff and guests sit behind a fold, one row per line of the announcement's
   table with its Turkish label as written and the price in tabular figures.
   A number shows only for the announcement the cafeteria last published for

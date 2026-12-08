@@ -595,11 +595,6 @@ function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
   const announcedAt = points.findIndex((p) => !p.source)
   const announced = points[announcedAt]
   const earlier = first?.source !== undefined && first.source !== "site"
-  const site = points.some((p) => p.source === "site")
-  const byRows = points.some((p) => p.approximate === "by")
-  const yearRow = points.find((p) => p.period)?.period
-  const campus = points.find((p) => p.campus)
-  const dinner = points.some((p) => p.dinner !== undefined || p.only)
   const folded = points.length > HISTORY_OPEN && announcedAt > 0 ? points.slice(0, announcedAt) : []
   const row = (p: PricePoint) => {
     const when = p.period ? schoolYear(p.period) : p.approximate ? `≈ ${shortMonthYear(p.from, lang)}` : shortMonthYear(p.from, lang)
@@ -631,11 +626,7 @@ function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
   return (
     <>
       <p className={css({ textStyle: "caption", color: "muted", pb: "1" })}>
-        {earlier && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
-        {(byRows || yearRow) && ` ${t.priceHistoryNoteApprox(byRows, yearRow && schoolYear(yearRow))}`}
-        {campus?.campus && ` ${t.priceHistoryNoteCampus(campus.campus, points.some((p) => p.campus && p.unnamedMeal))}`}
-        {dinner && ` ${t.priceHistoryNoteDinner}`}
-        {site && ` ${t.priceHistoryNoteSite}`}
+        {earlier && announced ? t.priceHistoryNoteEarlier(monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
       </p>
       {folded.length > 0 && (
         <Fold label={t.priceHistoryOlder(folded.length, folded[0]?.from.slice(0, 4) ?? "", folded.at(-1)?.from.slice(0, 4) ?? "")} hiddenUntilFound>
