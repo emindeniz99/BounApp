@@ -248,7 +248,9 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
     meal = lambda m: [(p["from"], p["amount"], p["source"]) for p in doc["earlier"] if p["meal"] == m]
     assert meal("lunch") == [
         ("2008-11-17", 4.5, "news"), ("2008-11-17", 2.25, "news"),  # Kilyos only, before and after the cut
-        ("2015-09-19", 1.5, "blog"), ("2016-05-25", 1.3, "guide"), ("2016-11-18", 1.5, "news"), ("2017-09-01", 2.5, "news"),
+        ("2015-09-19", 1.5, "blog"), ("2016-05-25", 1.3, "guide"), ("2016-11-18", 1.5, "news"),
+        ("2017-08-31", 2.5, "news"),  # art-izan: the rise came in August 2017, no day given
+        ("2017-09-01", 2.5, "news"),
         ("2018-08-08", 3.75, "news"), ("2020-02-19", 4.1, "news"), ("2022-09-01", 7.5, "news"), ("2023-09-01", 15, "report"),
     ]
     assert meal("breakfast") == [
