@@ -53,6 +53,8 @@ test("the lunch history lists every change oldest first, each row naming a sourc
   const html = await render("en", "6742")
   const rows = [...html.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1])
   expect(rows).toEqual([
+    "In force in November 2016: 1.50 ₺ (news, approximate date)",
+    "2017–18 school year: 2.50 ₺ (news, approximate date)",
     "August 2018: 3.75 ₺ (news)",
     "February 2020: 4.10 ₺ (news)",
     "September 2022: 7.50 ₺ (news)",
@@ -64,7 +66,31 @@ test("the lunch history lists every change oldest first, each row naming a sourc
     "July 2026: 75 ₺",
   ])
   expect(html).toContain("From 1 July 2026")
-  expect(html).toContain("Rows before September 2024 come from news and university reports and may miss a change.")
+  expect(html).toContain("Since 2016. Rows before September 2024 come from news and university reports and may miss a change.")
+})
+
+test("a row whose source gives no date of the change is labelled approximate, in Turkish and English", async () => {
+  // The owner accepts such rows only if nobody can take their month for the month the price changed.
+  const tr = await render("tr", "6742")
+  expect(tr).toMatch(/aria-label="Kasım 2016 tarihinde geçerli: 1,50 ₺ \(haber, yaklaşık tarih\)"[^>]*>.*?>≈ Kas 2016<\/span>/)
+  expect(tr).toMatch(/aria-label="2017–18 öğretim yılı: 2,50 ₺ \(haber, yaklaşık tarih\)"[^>]*>.*?>2017–18<\/span>/)
+  expect(tr).toContain("≈ işaretli satırda ücretin o ay geçerli olduğu biliniyor, ne zaman başladığı bilinmiyor. “2017–18” satırı bir öğretim yılı, kaynak tarih vermiyor.")
+  const en = await render("en", "6742")
+  expect(en).toMatch(/>≈ Nov 2016<\/span>/)
+  expect(en).toContain("A row marked ≈ shows a month the price is known to have applied in, not when it began. The “2017–18” row is a school year; the source gives no date.")
+  // A row with a stated date carries no approximate mark.
+  expect(en).toMatch(/aria-label="August 2018: 3.75 ₺ \(news\)"[^>]*>.*?>Aug 2018<\/span>/)
+})
+
+test("past eight rows the ones from before the announcements fold away but stay in the page", async () => {
+  // Eleven rows on a phone push the staff prices off screen; the folded rows
+  // stay findable, and the announcements stay in view.
+  const html = await render("tr", "6742")
+  expect(html).toMatch(/aria-expanded="false"[^>]*>Daha eski: 2016–2023 \(6\)/)
+  const panel = html.slice(html.indexOf("Daha eski"), html.indexOf("aria-label=\"Eylül 2024: 30 ₺\""))
+  expect([...panel.matchAll(/aria-label="([^"]+)"/g)].length).toBe(6)
+  expect(panel).toMatch(/<div[^>]*hidden=/) // closed, yet in the page
+  expect(await render("en", "6742")).toMatch(/>Older: 2016–2023 \(6\)/)
 })
 
 test("a row from the news is marked as such and opens the article, not an announcement", async () => {
@@ -75,7 +101,7 @@ test("a row from the news is marked as such and opens the article, not an announ
   expect(row?.[2]).toMatch(/>haber<\/span>/)
   const announced = html.match(/<a[^>]*aria-label="Eylül 2024: 30 ₺"[^>]*>(.*?)<\/a>/)
   expect(announced?.[1]).not.toMatch(/haber|rapor/)
-  expect(html).toContain("Ağustos 2018 itibarıyla. Eylül 2024 öncesi satırlar haber ve üniversite raporlarından")
+  expect(html).toContain("2016 itibarıyla. Eylül 2024 öncesi satırlar haber ve üniversite raporlarından")
 })
 
 test("a newer announcement the job has not read gives its link and no old number", async () => {

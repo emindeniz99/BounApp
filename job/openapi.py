@@ -186,8 +186,10 @@ def paths(schema_files):
             "audience is the current one when announcements.json's prices names the same id, unless site's newest "
             "table is newer (its stated from, else its first_seen, after the update's from) and gives other "
             "amounts. earlier holds student "
-            "prices from before the oldest announcement (since 2018), picked by hand from news and university "
-            "reports, each with its source kind, link and quote; none is dated on or after an announcement. "
+            "prices from before the oldest announcement (since 2016), picked by hand from news and university "
+            "reports, each with its source kind, link, quote and the amount as the source wrote it (as_written); "
+            "none is dated on or after an announcement. One whose source gives only a date the price applied on "
+            "(date_basis by) or a school year (school_year, with period) is marked approximate. "
             "site holds the price tables on the cafeteria's home page, which give no date: per audience every "
             "table read, newest first, each with first_seen (the day the job first read it) and, where a "
             "university page states one, the date it applies from (stated). " + FRESH,

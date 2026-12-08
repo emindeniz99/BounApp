@@ -486,48 +486,76 @@ function PriceSource({ current }: { current: CurrentPrices }) {
   )
 }
 
+/** More rows than this fold the ones from before the announcements behind "Daha eski". */
+const HISTORY_OPEN = 8
+
+/** "2017-2018" -> "2017–18". */
+const schoolYear = (period: string) => `${period.slice(0, 4)}–${period.slice(7)}`
+
 /** One bar per price, oldest first, every value printed at its bar's end, so
  * no value hides behind a hover; each row opens the announcement it came from,
  * or, naming its source kind after the price, the news article or report for a
  * row from before the announcements, or the cafeteria's home page for a row
- * from its price table. */
+ * from its price table. A row whose source gives no date of the change says so:
+ * "≈ Kas 2016" (known to apply then) or "2017–18" (a school year).
+ *
+ * The scale is linear from zero: lunch went from 1,50 ₺ to 85 ₺, and the bars
+ * should show that as 57 times, which a log scale would hide. The smallest bar
+ * keeps 2px so it stays visible, and every value is printed beside it. Past
+ * HISTORY_OPEN rows, the rows from before the announcements fold away; the
+ * fold keeps them in the page (hidden until found), so find-in-page reaches them. */
 function PriceHistory({ points }: { points: PricePoint[] }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const max = Math.max(...points.map((p) => p.amount))
-  const since = monthYear(points[0]?.from ?? "", lang)
-  const announced = points.find((p) => !p.source)
-  const earlier = points[0]?.source === "news" || points[0]?.source === "report"
+  const first = points[0]
+  const since = !first ? "" : first.period ? schoolYear(first.period) : first.approximate ? first.from.slice(0, 4) : monthYear(first.from, lang)
+  const announcedAt = points.findIndex((p) => !p.source)
+  const announced = points[announcedAt]
+  const earlier = first?.source === "news" || first?.source === "report"
   const site = points.some((p) => p.source === "site")
+  const byRows = points.some((p) => p.approximate === "by")
+  const yearRow = points.find((p) => p.period)?.period
+  const folded = points.length > HISTORY_OPEN && announcedAt > 0 ? points.slice(0, announcedAt) : []
+  const row = (p: PricePoint) => {
+    const when = p.period ? schoolYear(p.period) : p.approximate ? `≈ ${shortMonthYear(p.from, lang)}` : shortMonthYear(p.from, lang)
+    const spoken = p.period ? t.priceRowYear(schoolYear(p.period)) : p.approximate ? t.priceRowBy(monthYear(p.from, lang)) : monthYear(p.from, lang)
+    const notes = [p.source && t.priceSources[p.source], p.approximate && t.priceApprox].filter(Boolean).join(", ")
+    return (
+      <li key={`${p.from} ${p.source ?? ""}`}>
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${spoken}: ${lira(p.amount, lang)}${notes ? ` (${notes})` : ""}`}
+          className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
+        >
+          <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>
+          <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
+            <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `max(2px, calc((100% - 56px) * ${p.amount / max}))` }} />
+            <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
+            {p.source && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{t.priceSources[p.source]}</span>}
+          </span>
+        </a>
+      </li>
+    )
+  }
   return (
     <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1", px: "4", py: "3" })}`}>
       <figcaption className={css({ display: "flex", flexDirection: "column", gap: "0.5", pb: "1" })}>
         <span className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</span>
         <span className={caption}>
           {earlier && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
+          {(byRows || yearRow) && ` ${t.priceHistoryNoteApprox(byRows, yearRow && schoolYear(yearRow))}`}
           {site && ` ${t.priceHistoryNoteSite}`}
         </span>
       </figcaption>
-      <ol>
-        {points.map((p) => (
-          <li key={`${p.from} ${p.source ?? ""}`}>
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${monthYear(p.from, lang)}: ${lira(p.amount, lang)}${p.source ? ` (${t.priceSources[p.source]})` : ""}`}
-              className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
-            >
-              <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums" })}>{shortMonthYear(p.from, lang)}</span>
-              <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
-                <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `calc((100% - 56px) * ${p.amount / max})` }} />
-                <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
-                {p.source && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{t.priceSources[p.source]}</span>}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      {folded.length > 0 && (
+        <Fold label={t.priceHistoryOlder(folded.length, folded[0]?.from.slice(0, 4) ?? "", folded.at(-1)?.from.slice(0, 4) ?? "")} hiddenUntilFound>
+          <ol>{folded.map(row)}</ol>
+        </Fold>
+      )}
+      <ol>{points.slice(folded.length).map(row)}</ol>
     </figure>
   )
 }

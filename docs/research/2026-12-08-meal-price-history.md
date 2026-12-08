@@ -7,6 +7,10 @@ The app's price history starts with announcement 6702 (30 ₺ from
 2024-09-01), the oldest price announcement the cafeteria's site still lists.
 This note collects what other sources say about the years before it.
 
+A second pass the same day, at the end of this note, looked back to 2000 and
+added two points whose date is approximate (1,50 ₺ by November 2016 and
+2,50 ₺ in the 2017-2018 school year). The first pass below is left as it was.
+
 ## Result
 
 Four earlier changes have a date a source states and a source you can open.
@@ -103,3 +107,120 @@ site carries it, so prices.json still ends at 75 ₺ (announcement 6742).
   2026-12-08 against copies of the same PDFs downloaded that day.
 - `job/prices_earlier.json`: the four points in the app, with the quote each
   rests on.
+
+## 2026-12-08 second pass: 2000 to 2018
+
+The owner asked to take the history back toward 2000 and accepted points
+whose date is approximate (a school year, "by" a date), as long as they are
+sourced and marked as approximate. No price may be invented or
+interpolated.
+
+### Result
+
+The history now starts in 2016. Nothing usable was found for 2000 to 2015:
+the only older Boğaziçi price found (2008) is for one campus and does not
+name the meal, and the university's reports of 2006 to 2016 give no price.
+
+| When | As written | ₺ today | Meal | Date basis | Source kind | Source | In the app |
+|---|---|---|---|---|---|---|---|
+| by 2016-11-18 | 1,5 TL | 1,50 | lunch (breakfast 1 TL, dinner 1,5 TL) | by: a list of prices on the article's date, not news of a change | news | [Milliyet, 2016-11-18](https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899) | yes, approximate, "≈ Kas 2016" |
+| school year 2017-2018 | 2,5 lira | 2,50 | "yemekhane ücreti" (lunch and dinner) | school_year: "geçen yıl" in August 2018 | news | [bianet, 2018-08-28](https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263) | yes, approximate, "2017–18" |
+
+Quotes the two rows rest on:
+
+- Milliyet, 2016-11-18, "Devlette 1.5 TL vakıfta 10 TL": "Türkiye’nin gözde
+  üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz
+  yemeği veriyor." and, in its list, "Boğaziçi Üniversitesi: Kahvaltı: 1 TL;
+  öğle yemeği: 1,5 TL; akşam: 1,5 TL."
+- bianet, 2018-08-28: "geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50
+  zamla 3,75 lira oldu" and "2016-2017 döneminde de yemek ücretleri 1,5
+  liradan 2,5 liraya yükseltilmişti."
+
+A university document backs the 2,50 ₺ row. The Court of Accounts
+(Sayıştay) audit report on Boğaziçi for 2017, dated Eylül 2018, quotes the
+university's reply in its part on the social facilities (report page 100,
+PDF page 116): "Üniversitemizde 1,5 TLye kahvaltı ve 2,5 TLye öğlen ve akşam
+yemekleri sunulduğu dikkate alındığında". The reply has no date of its own,
+so it confirms the amount, not the school year; the row keeps bianet as its
+source and this report stays here.
+[Sayıştay 2017 report](https://www.sayistay.gov.tr/reports/download/835-bogazici-universitesi).
+
+### Every point found in this pass
+
+| When | As written | ₺ today | What it is | Source | Kind | Used |
+|---|---|---|---|---|---|---|
+| 2008-11-17 (meeting), published 2008-11-18 | "4.5 YTL olan yemekhane fiyatları 2.25 YTL'ye" | 4,50 to 2,25 | the Kilyos campus cafeteria after a protest; the meal is not named; "Merkez kampüsünde yemekhane fiyatı zamlı haliyle duruyor", with no amount | [bianet](https://bianet.org/haber/bogazicililer-yemek-ucretlerini-dusurttu-sirada-ulasim-ucretleri-var-110915) | news | no: one campus, no meal, no price for the main campus |
+| fall 2014 | "1.50 lira" | 1,50 | an exchange student's review on studyabroad101.com | read only as a search-result snippet | review | no: not opened, not a source of record |
+| 2015-09-19 | "1.50 TL" | 1,50 | "Öğle Yemeği Ücreti" in a list of 15 universities, which the post itself calls not current ("elimizdeki liste güncel bir liste değil") | [universitelininyasami.blogspot.com](https://universitelininyasami.blogspot.com/2015/09/hangi-universitede-yemekhane-fiyatlar.html) | blog | no: says it may be out of date |
+| 2016-05-25 | "around 1.30 TL" | about 1,30 | "breakfast, lunch and dinner for the cost of one swipe of your BU card", South campus cafeteria | [Yabangee university guide](https://yabangee.com/university-guide-bogazici-university/) | guide | no: "around", and it conflicts with 1,5 TL |
+| 2016-11-18 | 1,5 TL | 1,50 | lunch, see above | Milliyet | news | yes |
+| 2017-2018 | 2,5 lira | 2,50 | see above | bianet | news | yes |
+| 2017 audit, reply in 2018 | 2,5 TL | 2,50 | lunch and dinner, from the university's reply | Sayıştay 2017 | audit report | backs the 2,50 ₺ row |
+
+Not Boğaziçi, but the one old-lira meal price seen: bianet,
+[2002-03-28](https://bianet.org/haber/zamli-yemeklerinizi-yemezler-8813),
+on Ankara, ODTÜ and Hacettepe ("850 bin liradan 1 milyon 250 bin liraya").
+It is the example the job's tests use for the old-lira conversion
+(850.000 old lira is 0,85 ₺).
+
+### Conflicts
+
+- Milliyet gives 1,5 TL in November 2016, inside the 2016-2017 school year
+  in which bianet puts the rise to 2,5. Both hold if the rise came in spring
+  2017 or at the start of 2017-2018. The app shows 1,50 ₺ as known in
+  November 2016 and 2,50 ₺ for 2017-2018, and claims no date for the rise.
+- Yabangee's "around 1.30 TL" (May 2016) against 1,5 TL in Milliyet
+  (November 2016) and the 2015 blog. News beats a guide, and "around" is not
+  an amount, so 1,50 ₺ stays.
+- Breakfast: Milliyet gives 1 TL in November 2016, the Sayıştay reply 1,5 TL
+  later. Not a conflict (it rose with lunch), and the app shows lunch only.
+
+### Format: approximate dates
+
+job/prices_earlier.json now keeps each amount as written (`as_written`), and
+job/prices.py works out the lira of today: before 2005 one old lira is a
+millionth of a lira, a YTL (2005 to 2008) is one lira. Two date bases were
+added. `by`: the source shows the price applied on `from`; when it began is
+unknown. `school_year`: the source names a school year, kept in `period`
+("2017-2018"); `from` is then 1 September of its first year, a key that
+orders the rows and that no source gives. prices.json marks both with
+`approximate: true`. The app labels them "≈ Kas 2016" and "2017–18", says
+so in the history's note, and folds the rows from before the announcements
+behind "Daha eski" when the list is longer than eight rows.
+
+### Searched and not found, or blocked
+
+- University annual reports ("İdare Faaliyet Raporu") 2006, 2007, 2009 to
+  2014, and the SKS unit reports 2010 to 2014: they describe the cafeterias
+  (capacity, meals a day, meal scholarships) and give no price. No PDF is
+  listed for 2008, and no unit reports before 2010. `older_prices.py` beside
+  this note prints any line pairing a meal with a lira amount.
+- Sayıştay audit reports on Boğaziçi for 2013 to 2022 and 2024: only the
+  2017 report has a price (above). No 2023 report turned up in search.
+- "Sayılarla Boğaziçi" 2009, 2010 and 2012 (arastirma.bogazici.edu.tr): HTTP
+  404. The SKS report PDFs under the old sgdb.bogazici.edu.tr/sites paths:
+  HTTP 404.
+- Old university pages found by search, webbirimi.boun.edu.tr/kampusyasami
+  and butest.boun.edu.tr: the names no longer resolve, or the proxy answered
+  502. tanitim.bogazici.edu.tr's "Yemek Hizmetleri" page has no price.
+- ÖSYM guides of 2005, 2006 and 2009 (osym.gov.tr/Eklenti): HTTP 404.
+- News searches (Turkish and English) for 2000 to 2015: "yemekhane zam",
+  "yemek ücreti", "yemekhane boykotu", "milyon lira", "YTL", "kuruş", and
+  university comparison lists. Found bianet's 2008 Kilyos article and its
+  2002 article on Ankara universities; Hürriyet Daily News on the 2011
+  Starbucks occupation ("to protest campus food prices", no amount); BirGün
+  2018-10-01 ("yüzde yüze ulaşan zamlar", no amount). Nothing else gave a
+  Boğaziçi amount before 2016.
+- Blocked or unreadable: konyaninsesi.com.tr (HTTP 403, a 2016-era
+  comparison); thattimeinturkey.wordpress.com (a 2014 student blog, now
+  private); web.archive.org and archive.today (blocked by the proxy, not
+  tried again). bianet answered curl with HTTP 403, so its articles were read
+  with the session's page-reading tool, as in the first pass.
+
+### Files
+
+- `2026-12-08-meal-price-history/older_prices.py`: downloads the reports
+  listed above and prints each line that gives a meal a lira amount. Run
+  with `python3 -I older_prices.py NEW_EMPTY_DIR`; needs `pdftotext`.
+  Checked on 2026-12-08 against copies of the same PDFs downloaded that day.
+- `job/prices_earlier.json`: the six points in the app, each with its quote.

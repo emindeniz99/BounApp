@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/prices.schema.json",
   "title": "Cafeteria meal prices",
-  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id, and site's newest table is not newer with other amounts. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news and university reports (job/prices_earlier.json): each says which kind of source it comes from and links it, and none is dated on or after the first announcement read for its meal. site holds the price tables on the cafeteria's home page, which carry no date: every table read, per audience, newest first.",
+  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id, and site's newest table is not newer with other amounts. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news and university reports (job/prices_earlier.json): each says which kind of source it comes from, links it and quotes it, keeps the amount as the source wrote it, and none is dated on or after the first announcement read for its meal. A point whose source gives no date of the change (a date the price applied on, or a school year) is marked approximate. site holds the price tables on the cafeteria's home page, which carry no date: every table read, per audience, newest first.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -127,13 +127,14 @@
     },
     "earlier": {
       "type": "array",
-      "description": "Student prices from before the oldest price announcement the site lists, oldest first. Not announcements: each comes from news or a university report, named in source and linked in url. A point is kept only while it is dated before the first update read for its meal, so an announcement always wins. Changes no source dates are left out, so this list may miss a change.",
+      "description": "Student prices from before the oldest price announcement the site lists, oldest first. Not announcements: each comes from news or a university report, named in source and linked in url. A point is kept only while it is dated before the first update read for its meal, so an announcement always wins. Changes no source mentions are missing, so this list may miss a change; approximate marks a point whose date is not that of the change.",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "meal",
           "amount",
+          "as_written",
           "from",
           "date_basis",
           "source",
@@ -151,20 +152,36 @@
           "amount": {
             "type": "number",
             "exclusiveMinimum": 0,
-            "description": "Turkish lira (TRY) per meal."
+            "description": "Turkish lira (TRY) of today per meal, worked out from as_written: before 2005 one old lira is a millionth of a lira, one YTL (2005 to 2008) is one lira."
+          },
+          "as_written": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The amount as the source writes it, with its unit (\"1,5 TL\", \"4.10 TL\", \"2,25 YTL\", \"1.500.000 TL\")."
           },
           "from": {
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "description": "The date the source gives; date_basis says what kind of date it is."
+            "description": "The date the source gives; date_basis says what kind of date it is. For school_year, 1 September of period's first year: a key that orders the rows, not a date any source gives."
           },
           "date_basis": {
             "enum": [
               "effective",
               "decided",
-              "published"
+              "published",
+              "by",
+              "school_year"
             ],
-            "description": "effective: the source says the price applies from this date. decided: the date of the university's decision. published: the source's own date, when it gives no other; the price applied by then."
+            "description": "effective: the source says the price applies from this date. decided: the date of the university's decision. published: the source's own date, when it reports the change and gives no other date; the price applied by then. by: the source shows the price applied on this date (a list of prices, not news of a change); when it began is unknown. school_year: the source names the school year in period, not a date."
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{4}$",
+            "description": "With school_year: the school year the source names, \"2017-2018\"."
+          },
+          "approximate": {
+            "const": true,
+            "description": "Present when date_basis is by or school_year: from is not the date the price began, so a reader should not take the row's month as that of a change."
           },
           "source": {
             "enum": [
@@ -188,7 +205,54 @@
             "minLength": 1,
             "description": "The sentence or table row, in Turkish, that the price rests on."
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "date_basis": {
+                  "const": "school_year"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "period"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "period"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "date_basis": {
+                  "enum": [
+                    "by",
+                    "school_year"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "approximate"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "approximate"
+                ]
+              }
+            }
+          }
+        ]
       }
     },
     "site": {
