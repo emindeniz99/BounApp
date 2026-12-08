@@ -63,6 +63,27 @@ def outcome(url, items=None, errors=()):
     return out
 
 
+def fetch_once(get):
+    """get, keeping each URL's body for the rest of the run.
+
+    announcements.py reads a new announcement's page, then prices.py reads a
+    price update's page and ramadan.py an hours announcement's page again (and
+    prices.py twice when a title names students and staff). The university's
+    server should see each page once per run. A POST (form) is sent every
+    time, and a request that fails is not kept, so a later step tries it again.
+    """
+    bodies = {}
+
+    def once(url, *args, **kw):
+        if args or kw.get("form") is not None:  # iett.py passes its form by position
+            return get(url, *args, **kw)
+        if url not in bodies:
+            bodies[url] = get(url, **kw)
+        return bodies[url]
+
+    return once
+
+
 def count_failures(sources, old, run_at):
     """Give each failing source failed_runs (in a row, this run included) and
     failing_since (run_at of the first of them), carried over from the last
@@ -207,7 +228,7 @@ def run_ramadan(store, get, sleep):
 
 def run(data, get=None, now=None, sleep=time.sleep):
     """Write every file into data; returns the status document."""
-    get = get or net.get
+    get = fetch_once(get or net.get)
     now = now or datetime.datetime.now(datetime.UTC)
     today = now.astimezone(TURKEY).date()
     store = Store(data)

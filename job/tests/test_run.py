@@ -5,12 +5,13 @@ are never touched, a broken source costs only its own files, a run with
 nothing new changes nothing, and a quiet failure is impossible.
 """
 
+import collections
 import datetime
 import json
 
 import pytest
 
-from job import announcements, events, films, menu, net, run
+from job import announcements, events, films, iett, menu, net, run
 from job.files import dump
 from job.tests.fakes import NOW, Site, announcement_sitemap, fixture
 
@@ -231,6 +232,54 @@ def test_ramadan_hours_are_a_source_of_their_own_and_a_bad_page_fails_only_them(
     assert {name for name, s in status["sources"].items() if not s["ok"]} == {"ramadan"}
     assert status["sources"]["ramadan"]["error"].startswith("ValueError: Ramadan announcement 6734 gives no hours")
     assert "hours" not in read(tmp_path / "unread", "ramadan.json")["announcements"][0]
+
+
+def test_a_run_requests_each_page_once(tmp_path):
+    # announcements.py reads a new announcement's page; prices.py then read a
+    # price update's page again and ramadan.py an hours announcement's. The
+    # cafeteria's server saw each new one twice per run. İETT's timetable and
+    # Wikidata are POSTs to one URL with a different form each, so they repeat.
+    site = Site()
+
+    def get(url, form=None, headers=None):
+        if url == announcements.SITEMAP:
+            site.calls.append(url)
+            return announcement_sitemap(("8981", "6973", "6742", "6734"))
+        if url.endswith("/6734"):
+            site.calls.append(url)
+            return fixture("announcement_6734.html")
+        return site(url, form, headers)
+
+    status = go(tmp_path, get)
+    assert all(s["ok"] for s in status["sources"].values()), status
+    gets = collections.Counter(u for u in site.calls if u not in (iett.TIMES, films.SPARQL))
+    assert {u: n for u, n in gets.items() if n > 1} == {}
+    # The one read served all three files.
+    pages = [u for u in gets if "/tr/announcements/" in u]
+    assert sorted(u.rsplit("/", 1)[1] for u in pages) == ["6734", "6742", "6973", "8981"]
+    assert [u["id"] for u in read(tmp_path, "prices.json")["updates"] if "prices" in u] == ["6973", "6742"]
+    assert "hours" in read(tmp_path, "ramadan.json")["announcements"][0]
+
+
+def test_only_successful_gets_are_kept_for_the_run():
+    # A POST's answer depends on its form (iett.py passes it by position), and
+    # a failed request must be tried again by the next step that needs it.
+    calls = []
+
+    def get(url, form=None, headers=None):
+        calls.append(url)
+        if url.endswith("/down"):
+            raise OSError("connection reset")
+        return f"{url} {form}".encode()
+
+    once = run.fetch_once(get)
+    assert once("https://x/page") == once("https://x/page") == b"https://x/page None"
+    assert once("https://x/times", {"hCode": "59RK"}) != once("https://x/times", {"hCode": "59HS"})
+    assert once("https://x/times", form={"hCode": "59RK"}) == once("https://x/times", form={"hCode": "59RK"})
+    for _ in range(2):
+        with pytest.raises(OSError):
+            once("https://x/down")
+    assert collections.Counter(calls) == {"https://x/page": 1, "https://x/times": 4, "https://x/down": 2}
 
 
 def test_events_are_a_source_of_their_own_and_an_empty_calendar_is_not_a_failure(tmp_path):
