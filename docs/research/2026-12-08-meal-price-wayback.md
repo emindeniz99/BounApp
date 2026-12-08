@@ -8,6 +8,12 @@ web.archive.org.
 
 ## Result
 
+Run 5 ([below](#run-5)) read every capture the index holds of the old
+main site's monthly menu page and its sheets (2005 to 2011), the 2005
+cafeteria audit page and the 2010 meal scholarship PDF: 83 captures, none
+with a price. No capture read in the five runs shows a student price
+older than the 2020-01-01 capture below.
+
 Run 4 ([below](#run-4)) read 19 more front-page captures, 2020-09 to
 2024-08, and found one price the app lacks: breakfast 15 ₺, lunch and
 dinner 20 ₺, on the page by 2024-05-22. It also read 54 captures of the
@@ -75,9 +81,11 @@ Each run's listing, fetch log and snippets are under
 | 2 | [47999762440](https://github.com/emindeniz99/BounApp/actions/runs/47999762440) | 5 of 6 | 572 | 29 | 0 |
 | 3 | [48006702826](https://github.com/emindeniz99/BounApp/actions/runs/48006702826) | 9 of 9 | 143 | 6 (1 more never answered) | 2, the table above |
 | 4 | [48103144106](https://github.com/emindeniz99/BounApp/actions/runs/48103144106) | 11 of 16 (1 failed, 4 not asked) | 77 | 77 | 8, see [Run 4](#run-4) |
+| 5 | [48139629034](https://github.com/emindeniz99/BounApp/actions/runs/48139629034) | 5 of 5 | 83 | 83 | 0, see [Run 5](#run-5) |
 
 Run 2 read four captures that run 1 had read, so runs 1 to 3 read 61
-distinct captures. Run 4 read 77 that no earlier run had read: 138 in all.
+distinct captures. Run 4 read 77 that no earlier run had read, and run 5
+83 more: 221 in all.
 
 URL prefixes asked: `yemekhane.boun.edu.tr/*`, `yemekhane.bogazici.edu.tr/*`,
 `sks.boun.edu.tr/*` (covers `www.sks`), `sks.bogazici.edu.tr/*`,
@@ -136,7 +144,7 @@ these URLs first would answer most of the open questions:
 
 The owner then approved one more run. Run 4 read targets 1 and 3 in full
 and target 2 in part; what it left unread is listed at the end of its
-section.
+section. Run 5 read the rest of target 2.
 
 ## Run 4
 
@@ -230,6 +238,60 @@ a "by 2024-05-22" date for all three meals.
   cap was this run's mistake: the job ended after 160 minutes, with 180 of
   its 340 unused.
 
+Run 5 asked all of these.
+
+## Run 5
+
+Run 5 ([48139629034](https://github.com/emindeniz99/BounApp/actions/runs/48139629034),
+results in [results/run-5/](2026-12-08-meal-price-wayback/results/run-5/))
+asked the CDX index only for the four pages run 4 left unasked and for the
+English prefix that answered 503, and kept only rows for those pages. This
+time the index could take up to 240 minutes: each query was asked in turn,
+and after a round with refusals the unanswered ones were asked again after
+2, then 4 minutes (the wait doubles up to 15). It needed 18 minutes. Four
+queries answered on the first ask; the sheet prefix answered 503 twice and
+then answered. The script then read one capture of each page per year, then
+every other capture, 60 seconds apart. archive.org refused none of the 83
+requests, and all were read in 128 minutes.
+
+### Read and no price found
+
+- `www.boun.edu.tr/services/yemek_listesi.html`: all 43 distinct captures,
+  2005-04-07 to 2011-07-10, on boun.edu.tr with and without `www.`. 25 of
+  them hold under 200 characters of text: to 2008-10 (and once in 2009-03)
+  the page was a frameset that loads the sheets below, and the 2006-08-25
+  and 2011-07-10 captures are near-empty. The other 18, from 2008-12-05 to
+  2011-06-23, hold the menu itself, 2,200 to 48,000 characters.
+- Its sheets, `yemek_listesi_files/sheet001`, `sheet002` and `sheet003`
+  (`.htm` and `.html`): all 37 captures, 2005-04-07 to 2009-03-06, 86 to
+  9,900 characters each.
+- `www.boun.edu.tr/government/yemekhane_denetleme.html`: both captures,
+  2005-02-28 and 2005-04-07, about 2,200 characters each.
+- `boun.edu.tr/government/rules/yemekbursu.pdf`: the one capture,
+  2010-11-20. The PDF reader got 624 characters of text from its 72 KB, so
+  part of it may be unread (see [Limitations](#limitations)).
+
+None of these holds an amount with a currency, or a bare "2,50" amount
+next to a meal word with a fee word in the same table. The script keeps no
+page text, so this rests on its price search alone (see
+[Limitations](#limitations)).
+
+### Asked and found nothing
+
+- `bogazici.edu.tr/en-US/Content/`, kept to URLs with a meal word: answered
+  with no rows. With run 4's three empty answers, none of the four English
+  prefixes holds a page with a meal word in its URL.
+
+### Asked and not read
+
+Nothing. Every capture of every target was read.
+
+### Names check
+
+The run kept no snippet, and its `cdx.json` and `fetches.json` list only
+the target URLs above, so the committed results hold no names, e-mail
+addresses or phone numbers. Nothing was removed.
+
 ## Limitations
 
 - A capture shows the page on that day. It does not say when a price
@@ -242,22 +304,27 @@ a "by 2024-05-22" date for all three meals.
   capture's text length is in `fetches.json`, so a page read with no
   snippet can be told apart from one that failed.
 - The PDF reader is crude (text in Flate streams). It read text from every
-  PDF here, but a PDF with CID fonts would give nothing.
+  PDF here, but a PDF with CID fonts would give nothing, and run 5 got
+  only 624 characters from the 72 KB `yemekbursu.pdf`.
 - The snippets are archived web content, read with `python3 -I`, and
   checked by hand for names before this note used them; none contains one.
 
 ## Files
 
 - [wayback_prices.py](2026-12-08-meal-price-wayback/wayback_prices.py): the
-  search, as run 4 ran it. Runs 1 to 3 ran the version in commit 077a3a8.
+  search, as run 5 ran it. Run 4 ran the version in commit 9829cbc, runs 1
+  to 3 the version in commit 077a3a8.
 - [workflow.yml](2026-12-08-meal-price-wayback/workflow.yml): the workflow
   that ran runs 1 to 3 on pushes to `research/wayback-meal-prices` and
   committed `results/run-N/` back to that branch.
 - [workflow-4.yml](2026-12-08-meal-price-wayback/workflow-4.yml): run 4's
   workflow, from the branch `research/wayback-meal-prices-4`, with a
-  340-minute job that writes `results/run-4/`. Both workflows are kept
-  here, outside `.github/workflows/`, so they do not run from master.
-- `results/run-1/` to `run-4/`: `cdx.json` (queries and candidate URLs;
-  run 4 lists every capture of each target page), `fetches.json` (one
+  340-minute job that writes `results/run-4/`.
+- [workflow-5.yml](2026-12-08-meal-price-wayback/workflow-5.yml): run 5's
+  workflow, from the branch `research/wayback-meal-prices-5`, the same job
+  writing `results/run-5/`. All three workflows are kept here, outside
+  `.github/workflows/`, so they do not run from master.
+- `results/run-1/` to `run-5/`: `cdx.json` (queries and candidate URLs;
+  runs 4 and 5 list every capture of each target page), `fetches.json` (one
   entry per fetch), `snippets.json` (each snippet once with every capture
   that showed it), `run.txt`.

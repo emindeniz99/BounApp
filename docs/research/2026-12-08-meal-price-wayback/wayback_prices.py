@@ -2,40 +2,36 @@
 
 Used for docs/research/2026-12-08-meal-price-wayback.md. The session that
 wrote it cannot reach web.archive.org, so this runs once on GitHub's runners
-(.github/workflows/research-wayback-prices-4.yml on a research branch) and
+(.github/workflows/research-wayback-prices-5.yml on a research branch) and
 commits what it found.
 
     python3 -I wayback_prices.py OUT_DIR
 
-Runs 1 to 3 asked the CDX index for whole sites and URL prefixes. Run 1's
-subdomain listing put URLs with people's names into a commit, and
-archive.org refused GitHub's runners after about one request a minute, so
-those runs read 6 to 30 captures each. Run 4, this version, asks the index
-only for the exact pages the note's "next targets" list names (or a narrow
-prefix under one of them), keeps only rows for those pages, waits 60
-seconds between requests and reads in this order, so a timeout leaves the
-most wanted pages read:
+Runs 1 to 3 asked the CDX index for whole sites and URL prefixes; run 1's
+subdomain listing put URLs with people's names into a commit. Run 4 asked
+only for exact pages, but gave the index 40 minutes while archive.org
+refused requests, so its last four targets were never asked. Run 5, this
+version, asks only for those four and one English prefix that answered 503:
 
-    a. The main site's "Yemek ve Kantin" page (tr_TR and tr-TR, both
-       domains, and an English page about food if the index has one): one
-       capture per quarter from 2014-10 to 2019-12, then one per half year
-       to 2023, nearest to mid-2017 first.
-    b. Every distinct capture of the cafeteria front pages,
-       yemekhane.boun.edu.tr/ (2020 to 2023) and yemekhane.bogazici.edu.tr/
-       (2023-11 to 2024-08), that no earlier run read.
-    c. The old main site, 2000 to 2011: campus/cafeteria/,
-       campus/repairs/kafeterya.html, services/yemek_listesi.html (one a
-       year), its yemek_listesi_files/sheet00N pages (one per sheet a year),
-       government/yemekhane_denetleme.html, government/rules/yemekbursu.pdf.
-    d. With time left, more Turkish "Yemek ve Kantin" captures from 2016 to
-       2018, one a month, nearest to mid-2017 first.
+    1. www.boun.edu.tr/services/yemek_listesi.html (2005 to 2011)
+    2. its yemek_listesi_files/sheet00N.htm(l) pages
+    3. www.boun.edu.tr/government/yemekhane_denetleme.html
+    4. www.boun.edu.tr/government/rules/yemekbursu.pdf
+    5. bogazici.edu.tr/en-US/Content/, kept to URLs with a meal word
+
+It keeps only rows for those pages. The index gets most of the run: each
+query is retried in turn, with a growing wait (2 to 15 minutes) after a
+round with refusals, until every query has answered or 240 minutes have
+passed. Then it reads, 60 seconds apart: one capture of each page per year
+first, then every other distinct capture no earlier run read. A capture
+archive.org refused is tried once more at the end.
 
 Keeps only text around a price (TL, YTL, ₺, lira, kuruş) that has a meal
 word nearby, with e-mail addresses, phone numbers and names after a title
-removed. No page is saved. Writes OUT_DIR/cdx.json (each query and the
-captures it listed of the target pages), OUT_DIR/fetches.json (one entry
-per fetch) and OUT_DIR/snippets.json (each distinct snippet once, with
-every capture that showed it), rewritten after every fetch so a run cut
+removed. No page is saved. Writes OUT_DIR/cdx.json (each query, every
+attempt, and the captures it listed of the target pages), OUT_DIR/fetches.json
+(one entry per fetch) and OUT_DIR/snippets.json (each distinct snippet once,
+with every capture that showed it), rewritten after every fetch so a run cut
 short still leaves what it read.
 """
 
@@ -58,41 +54,30 @@ FETCH_CAP = 320
 LINKED_CAP = 15  # of FETCH_CAP, for fee documents linked from fetched pages
 SLEEP = 60  # seconds between requests: archive.org refused runners asking faster
 MAX_BYTES = 4_000_000
-CDX_DEADLINE = 40 * 60
+CDX_DEADLINE = 240 * 60  # no index attempt starts later
+CDX_WAIT, CDX_WAIT_MAX = 120, 900  # seconds after a round with refusals, doubling
 DEADLINE = 315 * 60  # no fetch starts later; the step stops at 330 minutes, the job at 340
 START = time.monotonic()
 
 OK = "statuscode:200"
 FOOD_EN = r"original:(?i).*(yemek|kantin|food|cafeteria|dining|meal|restaurant).*"
+SHEET = r"original:(?i).*/yemek_listesi_files/sheet\d+\.html?"
 
 # (group, name, url, extra CDX parameters, rows kept). Without matchType the
 # index matches the URL exactly; it ignores "www." and the scheme.
-KANTIN = "Content/Kampus_Yasami/KampusYemekKantin"
 QUERIES = [
-    ("a-tr", "boun-tr_TR", f"boun.edu.tr/tr_TR/{KANTIN}", {}, None),
-    ("a-tr", "boun-tr-TR", f"boun.edu.tr/tr-TR/{KANTIN}", {}, None),
-    ("a-tr", "bogazici-tr_TR", f"bogazici.edu.tr/tr_TR/{KANTIN}", {}, None),
-    ("a-tr", "bogazici-tr-TR", f"bogazici.edu.tr/tr-TR/{KANTIN}", {}, None),
-    # The English page's path is not known; ask the English content pages
-    # for meal words in the URL and keep only those rows.
-    ("a-en", "boun-en_US", "boun.edu.tr/en_US/Content/", {"matchType": "prefix", "filter": FOOD_EN}, FOOD_EN),
-    ("a-en", "boun-en-US", "boun.edu.tr/en-US/Content/", {"matchType": "prefix", "filter": FOOD_EN}, FOOD_EN),
-    ("a-en", "bogazici-en_US", "bogazici.edu.tr/en_US/Content/", {"matchType": "prefix", "filter": FOOD_EN}, FOOD_EN),
-    ("a-en", "bogazici-en-US", "bogazici.edu.tr/en-US/Content/", {"matchType": "prefix", "filter": FOOD_EN}, FOOD_EN),
-    ("b", "yemekhane-boun", "yemekhane.boun.edu.tr/", {}, None),
-    ("b", "yemekhane-bogazici", "yemekhane.bogazici.edu.tr/", {}, None),
-    ("c", "campus-cafeteria", "boun.edu.tr/campus/cafeteria/", {"matchType": "prefix"}, None),
-    ("c", "repairs-kafeterya", "boun.edu.tr/campus/repairs/kafeterya.html", {}, None),
     ("c", "yemek-listesi", "boun.edu.tr/services/yemek_listesi.html", {}, None),
-    ("c", "yemek-listesi-sheets", "boun.edu.tr/services/yemek_listesi_files/sheet", {"matchType": "prefix"}, None),
+    ("c", "yemek-listesi-sheets", "boun.edu.tr/services/yemek_listesi_files/sheet",
+     {"matchType": "prefix", "filter": SHEET}, SHEET),
     ("c", "yemekhane-denetleme", "boun.edu.tr/government/yemekhane_denetleme.html", {}, None),
     ("c", "yemekbursu", "boun.edu.tr/government/rules/yemekbursu.pdf", {}, None),
+    # The English page's path is not known; ask the English content pages
+    # for meal words in the URL and keep only those rows. Run 4 got 503 here.
+    ("a-en", "bogazici-en-US", "bogazici.edu.tr/en-US/Content/", {"matchType": "prefix", "filter": FOOD_EN}, FOOD_EN),
 ]
 # Date ranges per group, inclusive, as CDX timestamps.
-RANGES = {"a-tr": ("20141001", "20231231"), "a-en": ("20141001", "20231231"),
-          "yemekhane-boun": ("20200101", "20231231"), "yemekhane-bogazici": ("20231101", "20240831"),
-          "c": ("2000", "20111231"), "d": ("20160101", "20181231")}
-EN_CAP = 40  # captures of English pages, in case the filter finds several
+RANGES = {"a-en": ("20141001", "20231231"), "c": ("2000", "20241231")}
+EN_CAP = 20  # captures of English pages, in case the filter finds several
 HOSTS = re.compile(r"(?i)^(www\.)?(yemekhane\.)?(boun|bogazici)\.edu\.tr(:80|:443)?$")
 FIELDS = ["urlkey", "timestamp", "original", "mimetype", "digest", "length"]
 DOC_EXT = re.compile(r"(?i)\.(pdf|docx?|xlsx?)(\?.*)?$")
@@ -164,9 +149,10 @@ def cdx(pattern, extra):
         for v in value if isinstance(value, list) else [value]:
             params.append((key, v))
     url = f"{CDX}?{urllib.parse.urlencode(params)}"
-    status, kind, _, body = get(url, timeout=240, tries=3, limit=50_000_000)
+    # One try: main() retries the whole list in turn with its own waits.
+    status, kind, _, body = get(url, timeout=240, tries=1, limit=50_000_000)
     if status != 200:
-        raise RuntimeError(f"CDX answered {status} {kind}")
+        raise RuntimeError(f"CDX answered {status} {kind}", status)
     rows = json.loads(body or b"[]")
     return url, [dict(zip(FIELDS, r)) for r in rows[1:]]  # the first row is the header
 
@@ -193,20 +179,8 @@ def in_range(ts, key):
     return lo <= ts[:len(lo)] and ts[:len(hi)] <= hi
 
 
-def quarter(ts):
-    return f"{ts[:4]}q{(int(ts[4:6]) - 1) // 3 + 1}"
-
-
 def half(ts):
     return ts[:4] + ("a" if ts[4:6] <= "06" else "b")
-
-
-def months_from_mid_2017(period):
-    """Distance in months from 2017-07 to the middle of a period key."""
-    year = int(period[:4])
-    rest = period[4:]
-    month = {"q1": 2, "q2": 5, "q3": 8, "q4": 11, "a": 4, "b": 10}.get(rest) or int(rest)
-    return abs(year * 12 + month - (2017 * 12 + 7))
 
 
 def first_per(rows, key):
@@ -218,53 +192,35 @@ def first_per(rows, key):
 
 
 def plan(rows_by_query):
-    """[(group, timestamp, original)] in fetch order: a, b, c, then d."""
+    """[(group, timestamp, original)] in fetch order.
+
+    year: one capture of each target page per year, in the order of QUERIES.
+    en: English pages with a meal word, one per page and half year.
+    rest: every other distinct capture of the target pages, oldest first.
+    """
     done = already_read()
     fresh = {name: [r for r in rows if (norm(r["original"]), r["timestamp"]) not in done]
              for name, rows in rows_by_query.items()}
     group_of = {name: group for group, name, *_ in QUERIES}
+    page = lambda r: norm(r["original"])  # noqa: E731 (sheet001.htm and .html stay apart)
 
-    # a: one Turkish capture per period; English ones per page and period.
-    def period(r):
-        return quarter(r["timestamp"]) if r["timestamp"] < "20200101" else half(r["timestamp"])
-
-    tr = [r for n, rows in fresh.items() if group_of[n] == "a-tr" for r in rows if in_range(r["timestamp"], "a-tr")]
-    en = [r for n, rows in fresh.items() if group_of[n] == "a-en" for r in rows if in_range(r["timestamp"], "a-en")
-          and HOSTS.match(urllib.parse.urlsplit(r["original"]).netloc)]
-    a = [(months_from_mid_2017(p), 0, r) for p, r in first_per(tr, period).items()]
-    a += [(months_from_mid_2017(p), 1, r) for (p, _), r in
-          first_per(en, lambda r: (period(r), r["urlkey"].replace("en-us", "en_us"))).items()]
-    a.sort(key=lambda x: (x[0], x[1], x[2]["timestamp"]))
-    en_left = EN_CAP
-    order = []
-    for _, lang, r in a:
-        if lang == 1:
-            if en_left == 0:
-                continue
-            en_left -= 1
-        order.append(("a", r["timestamp"], r["original"]))
-
-    # b: every capture not read before, oldest first.
-    b = [r for n in ("yemekhane-boun", "yemekhane-bogazici") for r in fresh.get(n, []) if in_range(r["timestamp"], n)]
-    order += [("b", r["timestamp"], r["original"]) for r in sorted(b, key=lambda r: r["timestamp"])]
-
-    # c: the old main site, in the order the note lists it.
-    for name in ("campus-cafeteria", "repairs-kafeterya", "yemek-listesi", "yemek-listesi-sheets",
-                 "yemekhane-denetleme", "yemekbursu"):
-        rows = [r for r in fresh.get(name, []) if in_range(r["timestamp"], "c")]
-        if name == "yemek-listesi":
-            rows = list(first_per(rows, lambda r: r["timestamp"][:4]).values())
-        elif name == "yemek-listesi-sheets":
-            sheet = lambda r: re.search(r"(?i)sheet(\d+)", r["original"]).group(1)  # noqa: E731
-            rows = [r for r in rows if re.search(r"(?i)/yemek_listesi_files/sheet\d+\.html?$", r["original"])]
-            rows = list(first_per(rows, lambda r: (r["timestamp"][:4], sheet(r))).values())
-        order += [("c", r["timestamp"], r["original"]) for r in sorted(rows, key=lambda r: r["timestamp"])]
-
-    # d: more Turkish captures around 2017, one a month, if time is left.
-    taken = {ts for _, ts, _ in order}
-    d = [r for r in tr if in_range(r["timestamp"], "d") and r["timestamp"] not in taken]
-    d = sorted(first_per(d, lambda r: r["timestamp"][:6]).items(), key=lambda x: (months_from_mid_2017(x[0]), x[0]))
-    order += [("d", r["timestamp"], r["original"]) for _, r in d]
+    year, rest, en = [], [], []
+    for _, name, *_ in QUERIES:
+        rows = fresh.get(name, [])
+        if group_of[name] == "a-en":
+            rows = [r for r in rows if in_range(r["timestamp"], "a-en")
+                    and HOSTS.match(urllib.parse.urlsplit(r["original"]).netloc)]
+            picked = first_per(rows, lambda r: (half(r["timestamp"]), page(r))).values()
+            en += sorted(picked, key=lambda r: r["timestamp"])[:EN_CAP]
+            continue
+        rows = [r for r in rows if in_range(r["timestamp"], "c")]
+        firsts = first_per(rows, lambda r: (r["timestamp"][:4], page(r))).values()
+        year += sorted(firsts, key=lambda r: r["timestamp"])
+        taken = {id(r) for r in firsts}
+        rest += [r for r in rows if id(r) not in taken]
+    order = [("year", r["timestamp"], r["original"]) for r in year]
+    order += [("en", r["timestamp"], r["original"]) for r in en]
+    order += [("rest", r["timestamp"], r["original"]) for r in sorted(rest, key=lambda r: r["timestamp"])]
     return order
 
 
@@ -423,13 +379,36 @@ def write(out, summary, fetches, found):
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    listing, rows_by_query = {}, {}
-    for group, name, pattern, extra, keep in QUERIES:
-        if elapsed() > CDX_DEADLINE:
-            listing[name] = {"pattern": pattern, "error": "skipped: CDX queries took 40 minutes"}
-            continue
-        try:
-            url, found = cdx(pattern, extra)
+    listing = {name: {"group": group, "pattern": pattern, "attempts": []}
+               for group, name, pattern, *_ in QUERIES}
+    rows_by_query = {}
+
+    def save_listing():
+        Path(out, "cdx.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # Ask every query in turn; after a round with refusals, wait (2, 4, 8,
+    # then 15 minutes) and ask the unanswered ones again, until all have
+    # answered or CDX_DEADLINE has passed.
+    pending, wait = list(QUERIES), CDX_WAIT
+    while pending and elapsed() < CDX_DEADLINE:
+        failed = []
+        for q in pending:
+            group, name, pattern, extra, keep = q
+            if elapsed() >= CDX_DEADLINE:
+                failed.append(q)
+                continue
+            try:
+                url, found = cdx(pattern, extra)
+            except Exception as e:  # noqa: BLE001 (one failed query must not hide the others)
+                listing[name]["attempts"].append({"t": round(elapsed()), "error": str(e.args[0])})
+                print(f"{name}: {e.args[0]} ({elapsed():.0f}s)", flush=True)
+                # A 4xx other than 429 will not change on a retry.
+                status = e.args[1] if len(e.args) > 1 else 0
+                if not (400 <= status < 500 and status != 429):
+                    failed.append(q)
+                save_listing()
+                time.sleep(SLEEP)
+                continue
             # A prefix query keeps only rows for the pages asked about.
             if keep:
                 found = [r for r in found if re.fullmatch(keep.removeprefix("original:"), r["original"])]
@@ -437,20 +416,27 @@ def main(out):
             per_url = {}
             for r in found:
                 per_url.setdefault(r["original"], []).append(r["timestamp"])
-            listing[name] = {"group": group, "query": url, "rows": len(found),
-                             "urls": {u: sorted(ts) for u, ts in sorted(per_url.items())}}
+            listing[name]["attempts"].append({"t": round(elapsed()), "status": 200})
+            listing[name].update(query=url, rows=len(found),
+                                 urls={u: sorted(ts) for u, ts in sorted(per_url.items())})
             print(f"{name}: {len(found)} versions of {len(per_url)} URLs ({elapsed():.0f}s)", flush=True)
-        except Exception as e:  # noqa: BLE001 (one failed query must not hide the others)
-            listing[name] = {"group": group, "pattern": pattern, "error": str(e)}
-            print(f"{name}: {e}", flush=True)
-        time.sleep(SLEEP)
-    Path(out, "cdx.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
+            save_listing()
+            time.sleep(SLEEP)
+        pending = failed
+        if pending and elapsed() < CDX_DEADLINE:
+            pause = min(wait, max(0, CDX_DEADLINE - elapsed()))
+            print(f"{len(pending)} queries unanswered; waiting {pause:.0f}s", flush=True)
+            time.sleep(pause)
+            wait = min(wait * 2, CDX_WAIT_MAX)
+    for _, name, *_ in pending:
+        listing[name]["error"] = "not answered before the index deadline"
+    save_listing()
 
     order = plan(rows_by_query)
-    planned = {g: sum(1 for x in order if x[0] == g) for g in "abcd"}
+    planned = {g: sum(1 for x in order if x[0] == g) for g in ("year", "en", "rest")}
     print(f"plan: {len(order)} captures {planned}, fetching at most {FETCH_CAP}", flush=True)
 
-    fetches, found, linked, queued_docs = [], {}, [], set()
+    fetches, found, linked, queued_docs, retried = [], {}, [], set(), set()
     queue = list(order)
     budget, docs_used = FETCH_CAP, 0
     summary = {"planned": len(order), "planned_by_group": planned}
@@ -492,6 +478,11 @@ def main(out):
             entry["note"] = "too large, not read"
         elif status == 0:
             entry["error"] = kind
+        # A capture archive.org refused or never answered gets one more try at the end.
+        if (status == 0 or status == 429 or status >= 500) and not parent and (ts, url) not in retried:
+            retried.add((ts, url))
+            queue.append(("retry", ts, url))
+            entry["note"] = "tried again at the end"
         fetches.append(entry)
         summary.update(fetched=len(fetches), read=sum(1 for e in fetches if e["status"] == 200),
                        left=len(queue) + len(linked))
