@@ -11,13 +11,14 @@ import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type AcademicEvent, academicYear, academicYears, announcements, cinema, prices } from "../lib/api"
+import { type AcademicEvent, type RamadanAnnouncement, academicYear, academicYears, announcements, cinema, prices, ramadan } from "../lib/api"
 import { type ScreeningDay, academicYearOf, nextMonth, screeningDays, splitCalendar } from "../lib/campus"
-import { dateRange, dayMonthYear, daysBetween, longDate, monthYear, shortMonthYear } from "../lib/dates"
+import { type Clock, addDays, dateRange, dayMonthYear, daysBetween, longDate, monthYear, shortMonthYear, weekdayOf } from "../lib/dates"
 import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
-import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
+import { HOURS_SOURCE, MEALS, type Slot, campus, serving } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { type CurrentPrices, type PricePoint, currentPrices, lira, mainMealHistory, studentHistory, studentTiles } from "../lib/prices"
+import { hoursOn, inForce, nearAnnouncement, ramadanDay, ramadanNear } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
 import { AddEventMenu, SubscribeMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
@@ -326,33 +327,66 @@ function Program({ days, today, onOpen }: { days: ScreeningDay[]; today: string;
   )
 }
 
-function Hours() {
+/** The cafeteria hours of the student's campus. On a day of Ramadan, and the evening before the
+ * first fast, the announced windows where the data job read them (lib/ramadan.ts, as on Bugün). */
+export function Hours() {
   const t = useStrings()
   const { campus: id, lang } = usePrefs()
   const now = useNow()
+  return (
+    <section className={section}>
+      <h2 className={h2}>
+        {t.hoursTitle} · {campus(id).name[lang]}
+      </h2>
+      {ramadanNear(now.date) ? (
+        // the status line, the five-row table and both sources, measured at 390px wide
+        <Load skeleton={<Skeleton height="330px" />}>
+          <RamadanHoursTable now={now} />
+        </Load>
+      ) : (
+        <HoursTable now={now} />
+      )}
+    </section>
+  )
+}
+
+function RamadanHoursTable({ now }: { now: Clock }) {
+  return <HoursTable now={now} announcement={nearAnnouncement(use(ramadan()), now.date)} />
+}
+
+function HoursTable({ now, announcement: a }: { now: Clock; announcement?: RamadanAnnouncement }) {
+  const t = useStrings()
+  const { campus: id, lang } = usePrefs()
   const c = campus(id)
-  const weekend = now.weekday === 0 || now.weekday === 6
-  const today = windows(id, now.weekday)
+  const today = hoursOn(id, now.date, a)
   const state = serving(today, now.minute)
+  // On the evening before the first fast, once the day's service is over, the table turns to
+  // tomorrow's hours, as Bugün's meal list does, so tonight's sahur shows before it opens.
+  const date = a && !inForce(a, now.date) && state.state === "over" ? addDays(now.date, 1) : now.date
+  const weekend = [0, 6].includes(weekdayOf(date))
   const columns = [
-    { key: "weekday", label: t.weekdays, day: c.weekday, current: !weekend },
-    { key: "weekend", label: t.weekend, day: c.weekend, current: weekend },
+    { key: "weekday", label: t.weekdays, day: ramadanDay(c.weekday, a, id, date) ?? c.weekday, current: !weekend },
+    { key: "weekend", label: t.weekend, day: ramadanDay(c.weekend, a, id, date) ?? c.weekend, current: weekend },
   ] as const
+  // A day with a sahur window has the Ramadan hours: its dinner is the evening (iftar) window.
+  const ramadanHours = columns.some((col) => col.day.sahur)
+  const slots: readonly Slot[] = ramadanHours ? ["sahur", ...MEALS] : MEALS
+  const name = (m: Slot, sahur: boolean) => (m === "dinner" && sahur ? t.ramadan.iftar : t.meals[m])
   const status =
     Object.keys(today).length === 0
       ? t.noService
       : state.state === "open"
-        ? `${t.now}: ${t.meals[state.meal]}, ${t.closesAt(state.window[1])}`
+        ? `${t.now}: ${name(state.meal, !!today.sahur)}, ${t.closesAt(state.window[1])}`
         : state.state === "next"
-          ? `${t.next}: ${t.meals[state.meal]}, ${t.startsAt(state.window[0])}`
+          ? `${t.next}: ${name(state.meal, !!today.sahur)}, ${t.startsAt(state.window[0])}`
           : t.over
   const cell = css({ py: "3", px: "3", textAlign: "start", fontVariantNumeric: "tabular-nums", "&[data-current]": { bg: "accent-soft", color: "accent", fontWeight: "700" } })
+  const source = css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })
+  // The announcement is the source of the windows it changed; one the job could not read is its link and a note.
+  const announced = inForce(a, date) && (ramadanHours || !a.hours) ? a : undefined
 
   return (
-    <section className={section}>
-      <h2 className={h2}>
-        {t.hoursTitle} · {c.name[lang]}
-      </h2>
+    <>
       <p className={css({ textStyle: "body-md", fontWeight: "600" })}>{status}</p>
       <table className={`${card} ${css({ width: "100%", borderCollapse: "separate", borderSpacing: "0", overflow: "hidden", textStyle: "label-md" })}`}>
         <thead>
@@ -361,15 +395,15 @@ function Hours() {
             {columns.map((col) => (
               <th key={col.key} scope="col" className={cell} data-current={col.current ? "" : undefined}>
                 {col.label}
-                {col.current && <span className={css({ display: "block", textStyle: "badge" })}>{t.today}</span>}
+                {col.current && <span className={css({ display: "block", textStyle: "badge" })}>{date === now.date ? t.today : t.tomorrow}</span>}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {MEALS.map((m) => (
+          {slots.map((m) => (
             <tr key={m}>
-              <th scope="row" className={cell}>{t.meals[m]}</th>
+              <th scope="row" className={cell}>{name(m, ramadanHours)}</th>
               {columns.map((col) => {
                 const w = col.day[m]
                 return (
@@ -382,10 +416,16 @@ function Hours() {
           ))}
         </tbody>
       </table>
-      <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={`${css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })} ${tapTarget}`}>
+      {announced && !announced.hours && <p className={caption}>{t.ramadan.unread}</p>}
+      {announced && (
+        <a href={announced.url} target="_blank" rel="noreferrer" className={`${source} ${tapTarget}`}>
+          {`${t.ramadan.title}: ${t.ramadan.source(dayMonthYear(announced.date, lang))}`}
+        </a>
+      )}
+      <a href={HOURS_SOURCE.url} target="_blank" rel="noreferrer" className={`${source} ${tapTarget}`}>
         {t.hoursSource(dayMonthYear(HOURS_SOURCE.checked, lang))}
       </a>
-    </section>
+    </>
   )
 }
 

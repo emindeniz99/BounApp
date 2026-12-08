@@ -1,0 +1,126 @@
+// Kampüs's cafeteria hours table must say what Bugün says. In Ramadan the
+// cafeteria opens before dawn and moves dinner to its iftar window, so a
+// student reading the table must see the sahur row and the announced evening
+// window, with the announcement as their source; outside Ramadan, or when no
+// announcement was read, the usual table must stand rather than a guess.
+// Rendered to HTML with the job's ramadan.json (lib/fixtures, 2026-12-08)
+// behind a stubbed fetch, at fixed dates, never the phone's clock.
+import { readFileSync } from "node:fs"
+import { createElement } from "react"
+import { prerender } from "react-dom/static"
+import { afterEach, expect, test, vi } from "vitest"
+import type { Ramadan } from "../lib/api"
+import type { Clock } from "../lib/dates"
+
+const DOC = readFileSync(new URL("../lib/fixtures/ramadan-2026-12-08.json", import.meta.url), "utf8")
+const at = (date: string, h: number, m = 0): Clock => ({ date, weekday: new Date(`${date}T12:00:00Z`).getUTCDay(), minute: h * 60 + m })
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.resetModules() // api.ts caches each file for the visit
+})
+
+type Rendered = { html: string; rows: string[][]; fetched: string[] }
+
+async function render(now: Clock, { lang = "tr", campus = "kuzey", ramadan = DOC }: { lang?: "tr" | "en"; campus?: string; ramadan?: string | null } = {}): Promise<Rendered> {
+  vi.resetModules() // a test may render twice
+  const fetched: string[] = []
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      fetched.push(url)
+      return url === "/api/v2/ramadan.json" && ramadan !== null ? new Response(ramadan) : new Response("", { status: 404 })
+    }),
+  )
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, campus }), setItem: () => {} })
+  vi.doMock("../lib/prefs", async (original) => {
+    const prefs = await original<typeof import("../lib/prefs")>()
+    return { ...prefs, usePrefs: () => prefs.getPrefs() } // no useSyncExternalStore on the server
+  })
+  vi.doMock("../lib/useNow", () => ({ useNow: () => now }))
+  const { Hours } = await import("./Campus")
+  const { prelude } = await prerender(createElement(Hours))
+  const html = (await new Response(prelude).text()).replace(/<!-- -->/g, "")
+  // Each table row as its cells' text: the meal, then the weekday and the weekend windows.
+  const text = (cell: string) => cell.replace(/<[^>]+>/g, "")
+  const rows = [...html.matchAll(/<tr[^>]*>(.*?)<\/tr>/g)].map((r) => [...r[1]!.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map((c) => text(c[1]!)))
+  return { html, rows, fetched }
+}
+
+const USUAL_KUZEY = [
+  ["Öğün", "Hafta içiBugün", "Hafta sonu"],
+  ["Kahvaltı", "07:30–09:30", "08:30–10:00"],
+  ["Öğle", "11:30–14:30", "12:00–13:45"],
+  ["Akşam", "17:00–19:15", "17:30–19:30"],
+]
+
+test("2026-03-05, a Ramadan Thursday: sahur and the announced iftar window, from the announcement", async () => {
+  const { html, rows } = await render(at("2026-03-05", 17, 30))
+  expect(rows).toEqual([
+    ["Öğün", "Hafta içiBugün", "Hafta sonu"],
+    ["Sahur", "04:30–06:30", "04:30–06:30"],
+    ["Kahvaltı", "07:30–09:30", "08:30–10:00"],
+    ["Öğle", "11:30–14:30", "12:00–13:45"], // the announcement gives no lunch window
+    ["İftar ve akşam", "16:45–19:45", "16:45–19:45"],
+  ])
+  expect(html).toContain("Şimdi: İftar ve akşam, 19:45&#x27;te kapanıyor")
+  expect(html).toContain('href="https://yemekhane.bogazici.edu.tr/tr/announcements/ramazan-ayi-yemekhane-ve-kiosk-bufe-hizmet-sa/6734"')
+  expect(html).toContain("Ramazan saatleri: 17 Şubat 2026 tarihli duyuru")
+})
+
+test("at 16:50 the status follows the announcement: the usual hours would still call dinner next", async () => {
+  expect((await render(at("2026-03-05", 16, 50))).html).toContain("Şimdi: İftar ve akşam, 19:45&#x27;te kapanıyor")
+  expect((await render(at("2026-03-26", 16, 50))).html).toContain("Sonra: Akşam, 17:00&#x27;de başlıyor")
+})
+
+test("in English the rows read Suhoor and Iftar and dinner", async () => {
+  const { html, rows } = await render(at("2026-03-05", 4, 45), { lang: "en" })
+  expect(rows.map((r) => r[0])).toEqual(["Meal", "Suhoor", "Breakfast", "Lunch", "Iftar and dinner"])
+  expect(html).toContain("Now: Suhoor, closes at 06:30")
+  expect(html).toContain("Ramadan hours: Announcement of 17 February 2026, in Turkish")
+})
+
+test("2026-03-25, after Ramadan: the usual table, and ramadan.json is never fetched", async () => {
+  const { html, rows, fetched } = await render(at("2026-03-25", 17, 30))
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).toContain("Şimdi: Akşam, 19:15&#x27;te kapanıyor")
+  expect(html).not.toContain("tarihli duyuru")
+  expect(fetched).toEqual([])
+})
+
+test("a Ramadan without an announcement (2027 until one is published) keeps the usual hours", async () => {
+  const { html, rows, fetched } = await render(at("2027-02-10", 17, 30))
+  expect(fetched).toEqual(["/api/v2/ramadan.json"])
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).not.toContain("tarihli duyuru")
+})
+
+test("no ramadan.json yet (404) keeps the usual hours", async () => {
+  expect((await render(at("2026-03-05", 17, 30), { ramadan: null })).rows).toEqual(USUAL_KUZEY)
+})
+
+test("an announcement the job could not read: its link and a note, the usual hours kept", async () => {
+  const doc: Ramadan = JSON.parse(DOC)
+  const { hours: _, ...unread } = { ...doc.announcements[0]!, problem: "a line of no known shape" }
+  const { html, rows } = await render(at("2026-03-05", 17, 30), { ramadan: JSON.stringify({ ...doc, announcements: [unread] }) })
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).toContain("Ramazan saatleri duyuruda; okunamadığı için olağan saatler gösteriliyor.")
+  expect(html).toContain("Ramazan saatleri: 17 Şubat 2026 tarihli duyuru")
+})
+
+test("Hisar serves lunch only, so the announcement that names no campus leaves its table alone", async () => {
+  const { html, rows } = await render(at("2026-03-05", 12, 0), { campus: "hisar" })
+  expect(rows.map((r) => r[0])).toEqual(["Öğün", "Kahvaltı", "Öğle", "Akşam"])
+  expect(rows[2]).toEqual(["Öğle", "11:30–14:30", "Servis yok"])
+  expect(html).not.toContain("tarihli duyuru")
+})
+
+test("the evening before the first fast: once dinner is over the table turns to tomorrow's sahur", async () => {
+  const during = await render(at("2026-02-18", 18, 0))
+  expect(during.rows).toEqual(USUAL_KUZEY) // dinner is still the usual one tonight
+  const after = await render(at("2026-02-18", 20, 0))
+  expect(after.rows[0]).toEqual(["Öğün", "Hafta içiYarın", "Hafta sonu"])
+  expect(after.rows[1]).toEqual(["Sahur", "04:30–06:30", "04:30–06:30"])
+  expect(after.html).toContain("Bugünkü servis bitti")
+  expect(after.html).toContain("Ramazan saatleri: 17 Şubat 2026 tarihli duyuru")
+})

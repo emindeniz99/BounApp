@@ -10,10 +10,10 @@ import { useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
 import { type Academic, type RamadanAnnouncement, academicYear, announcements, cinema, ramadan } from "../lib/api"
 import { academicYearOf } from "../lib/campus"
-import { type Clock, addDays, dayMonthYear, daysBetween, longDate, weekdayOf } from "../lib/dates"
-import { type Day, MEALS, type Serving, type Slot, serving, windows } from "../lib/hours"
+import { type Clock, addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { type Day, MEALS, type Serving, type Slot, serving } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
-import { isRamadan, ramadanAnnouncement, ramadanDay } from "../lib/ramadan"
+import { hoursOn, inForce, nearAnnouncement, ramadanNear } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
 import { Load, Skeleton } from "../ui/Load"
 import { MealFold } from "../ui/MealFold"
@@ -27,13 +27,9 @@ const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" 
 
 export function Today() {
   const now = useNow()
-  // Only a Ramadan day, or the evening before one, can have other hours
-  // (lib/ramadan.ts), so the rest of the year nothing waits for ramadan.json.
-  const ramadanNear = isRamadan(now.date) || isRamadan(addDays(now.date, 1))
-
   return (
     <div className={stack}>
-      {ramadanNear ? (
+      {ramadanNear(now.date) ? (
         <Load skeleton={<Skeleton height="236px" />}>
           <RamadanServing now={now} />
         </Load>
@@ -55,22 +51,17 @@ export function Today() {
 }
 
 function RamadanServing({ now }: { now: Clock }) {
-  const doc = use(ramadan())
-  const announcement = ramadanAnnouncement(doc, now.date) ?? ramadanAnnouncement(doc, addDays(now.date, 1))
-  return <ServingNow now={now} announcement={announcement} />
+  return <ServingNow now={now} announcement={nearAnnouncement(use(ramadan()), now.date)} />
 }
 
 /** The hero, in Ramadan the announced hours, the new announcements, and the meals of the day shown. */
 function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanAnnouncement }) {
   const t = useStrings()
   const { campus, lang } = usePrefs()
-  const hoursOn = (date: string): Day => {
-    const usual = windows(campus, weekdayOf(date))
-    return ramadanDay(usual, announcement, campus, date) ?? usual
-  }
+  const windowsOn = (date: string): Day => hoursOn(campus, date, announcement)
   // A day with a sahur window has the Ramadan hours: its dinner is the evening (iftar) window.
-  const name = (date: string, m: Slot) => (m === "dinner" && hoursOn(date).sahur ? t.ramadan.iftar : t.meals[m])
-  const today = hoursOn(now.date)
+  const name = (date: string, m: Slot) => (m === "dinner" && windowsOn(date).sahur ? t.ramadan.iftar : t.meals[m])
+  const today = windowsOn(now.date)
   const state = serving(today, now.minute)
 
   // After the last meal the list turns to tomorrow's first one. Sahur has no
@@ -78,17 +69,16 @@ function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanA
   const tomorrow = addDays(now.date, 1)
   const firstMeal = (day: Day) => MEALS.find((m) => day[m])
   const shown = state.state === "over"
-    ? { date: tomorrow, meal: firstMeal(hoursOn(tomorrow)) }
+    ? { date: tomorrow, meal: firstMeal(windowsOn(tomorrow)) }
     : { date: now.date, meal: state.meal === "sahur" ? firstMeal(today) : state.meal }
   // Every meal of the day, in order; the one served now or next is open.
-  const hours = hoursOn(shown.date)
+  const hours = windowsOn(shown.date)
   const day = shown.date === now.date ? "" : shown.date === tomorrow ? `${t.tomorrow} · ` : `${longDate(shown.date, lang)} · `
-  const inForce = announcement?.ramadan && announcement.ramadan.first_day <= now.date && now.date <= announcement.ramadan.last_day
 
   return (
     <>
       <Hero state={state} hasService={Object.keys(today).length > 0} label={state.state === "over" ? "" : name(now.date, state.meal)} />
-      {inForce && <RamadanHours announcement={announcement} />}
+      {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
       <Load skeleton={null}>
         <News today={now.date} />
       </Load>

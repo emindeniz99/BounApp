@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import type { Ramadan, RamadanAnnouncement } from "./api"
 import { serving, windows } from "./hours"
-import { RAMADAN, isRamadan, ramadanAnnouncement, ramadanDay } from "./ramadan"
+import { RAMADAN, hoursOn, inForce, isRamadan, nearAnnouncement, ramadanAnnouncement, ramadanDay, ramadanNear } from "./ramadan"
 
 const DOC: Ramadan = JSON.parse(readFileSync(new URL("./fixtures/ramadan-2026-12-08.json", import.meta.url), "utf8"))
 const at = (h: number, m = 0) => h * 60 + m
@@ -102,6 +102,38 @@ describe("which campuses", () => {
   test("2026 named none: every campus that serves dinner, so not Hisar", () => {
     expect(day(DOC, "kilyos", "2026-03-05", THURSDAY).sahur).toEqual([at(4, 30), at(6, 30)])
     expect(day(DOC, "hisar", "2026-03-05", THURSDAY)).toEqual(windows("hisar", THURSDAY))
+  })
+})
+
+// Bugün and Kampüs both read the hours through these, so the two screens cannot disagree.
+describe("what Bugün and Kampüs share", () => {
+  test("ramadan.json is needed from the evening before the first fast to the last day, and not around them", () => {
+    expect(ramadanNear("2026-02-17")).toBe(false)
+    expect(ramadanNear("2026-02-18")).toBe(true) // tonight's sahur comes before tomorrow's breakfast
+    expect(ramadanNear("2026-03-19")).toBe(true)
+    expect(ramadanNear("2026-03-20")).toBe(false)
+    expect(ramadanNear("2026-12-08")).toBe(false)
+  })
+
+  test("the evening before the first fast follows tomorrow's announcement, which is not yet in force today", () => {
+    const a = nearAnnouncement(DOC, "2026-02-18")
+    expect(a?.id).toBe("6734")
+    expect(inForce(a, "2026-02-18")).toBe(false)
+    expect(inForce(a, "2026-02-19")).toBe(true)
+    // So the eve itself keeps its usual dinner; only the next day has sahur.
+    expect(hoursOn("kuzey", "2026-02-18", a)).toEqual(windows("kuzey", 3))
+    expect(hoursOn("kuzey", "2026-02-19", a).sahur).toEqual([at(4, 30), at(6, 30)])
+  })
+
+  test("a date's own weekday picks the usual windows under the announced ones", () => {
+    const a = nearAnnouncement(DOC, "2026-03-07")
+    expect(hoursOn("kuzey", "2026-03-07", a)).toEqual({ ...windows("kuzey", SATURDAY), sahur: [at(4, 30), at(6, 30)], dinner: [at(16, 45), at(19, 45)] })
+    expect(hoursOn("hisar", "2026-03-05", a)).toEqual(windows("hisar", THURSDAY))
+  })
+
+  test("no announcement at all: the usual hours", () => {
+    expect(nearAnnouncement(null, "2026-03-05")).toBeUndefined()
+    expect(hoursOn("kuzey", "2026-03-05", undefined)).toEqual(windows("kuzey", THURSDAY))
   })
 })
 

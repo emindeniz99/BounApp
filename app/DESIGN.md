@@ -531,7 +531,14 @@ Pills (chips, the campus button, the active tab) are fully round.
   `label-sm` `muted`; then the announcement's date as an underlined
   `label-sm` `muted` link, as the prices' source. An announcement the job
   could not read gets the card with a note and its link, and the usual
-  hours stay. Outside Ramadan nothing waits for `ramadan.json`.
+  hours stay. Kampüs's hours table follows the same windows: a "Sahur" row
+  first, dinner's row as "İftar ve akşam", the status line likewise, and
+  over the hours page's source a second `caption` link, "Ramazan saatleri:
+  17 Şubat 2026 tarihli duyuru". On the evening before the first fast,
+  once the day's service is over, the table turns to tomorrow's hours and
+  its badge says "Yarın". An unread announcement adds the note and the
+  link under the usual table. Outside Ramadan nothing waits for
+  `ramadan.json`.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.
