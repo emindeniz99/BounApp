@@ -67,8 +67,9 @@ function worker({
       return stores.delete(name)
     },
   }
-  const net = { online: true, served: new Map<string, string>() }
-  const fetch = async (r: string | Req) => {
+  const net = { online: true, served: new Map<string, string>(), cacheModes: new Map<string, string | undefined>() }
+  const fetch = async (r: string | Req, init?: { cache?: string }) => {
+    net.cacheModes.set(key(r), init?.cache)
     if (!net.online) throw new TypeError("Failed to fetch")
     const body = net.served.get(key(r))
     return new Response(body ?? "", { status: body === undefined ? 404 : 200 })
@@ -177,6 +178,18 @@ describe("service worker", () => {
     await w.lifecycle("install")
     w.net.served.set(`${ORIGIN}/menu/`, "new page")
     expect(await w.request("/menu/", { mode: "navigate" })).toBe("new page")
+  })
+
+  // GitHub Pages lets a browser keep a page 10 minutes, and a deploy takes the
+  // previous build's files away at once: a page from the HTTP cache can name
+  // scripts that are gone, and the app never starts. The worker asks the
+  // server instead (a 304 when nothing changed).
+  it("asks the server for a page rather than taking the browser's cached copy", async () => {
+    const w = worker()
+    await w.lifecycle("install")
+    w.net.served.set(`${ORIGIN}/campus/`, "page")
+    await w.request("/campus/", { mode: "navigate" })
+    expect(w.net.cacheModes.get(`${ORIGIN}/campus/`)).toBe("no-cache")
   })
 
   // The worker's scope is the whole site: the pages that are not the app's
