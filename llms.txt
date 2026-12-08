@@ -10,6 +10,7 @@ Answering questions:
 - The whole menu history (every day and dish) is in one file, `all.json` (about 1.1 MB). Prefer it, or a yearly CSV, to fetching many day files.
 - Freshness: the data job reads the university's pages at 05:31 and 10:31 Istanbul time and republishes the site; files may be cached for up to 10 minutes. The cafeteria publishes a month's menu ahead, so the files usually reach to the end of the current month.
 - There is one menu for all campuses; the app shows each campus's serving hours.
+- Ramadan: the cafeteria serves no separate iftar or sahur menu; the day files keep lunch and dinner. Its hours change for the month: `ramadan.json` has the sahur and evening (iftar) windows each Ramadan announcement gives.
 
 ## Menus
 
@@ -30,6 +31,7 @@ Answering questions:
 - [Events calendar](https://boun.app/api/v2/events.ics): the same events as iCalendar, Istanbul time; subscribe with `webcal://boun.app/api/v2/events.ics`
 - [Cafeteria announcements](https://boun.app/api/v2/announcements.json): the newest 50 announcements (closures, prices, services), in Turkish, and which of them has the newest prices for students and for staff
 - [Meal prices](https://boun.app/api/v2/prices.json): the prices of every cafeteria price announcement since 2024-08, in Turkish lira: students per meal, staff and guests per salary band or group, each with the date it applies from and its announcement; the newest of an audience is current when `announcements.json` `prices` names the same id. An announcement the job could not read has no numbers, only its link. `earlier` adds student prices from 2018 to 2024, before the oldest announcement, picked by hand from news and university reports; each names its source kind (`news` or `report`) and links it
+- [Ramadan hours](https://boun.app/api/v2/ramadan.json): the sahur and iftar (evening) windows of every cafeteria Ramadan hours announcement since 2024, newest first, each with the first and last day of fasting by Diyanet's calendar, the campuses named and where sahur can be taken away. An announcement the job could not read has no hours, only its link
 - [Announcements RSS](https://boun.app/api/v2/announcements.rss): the same announcements, one item each
 - [Academic calendar](https://boun.app/api/v2/academic.json): academic dates, past ones kept, back to 2014
 - [Academic calendar by year](https://boun.app/api/v2/academic/index.json): the academic years (September to August), each in its own file, `academic/2026-2027.json`

@@ -37,7 +37,7 @@ def test_every_published_json_schema_is_a_response():
     described = {f.removesuffix(".schema.json") for f in openapi.load()}
     # all.json, days/, cinema/ and the files named after their schema
     assert {"all", "day", "cinema", "dishes", "films", "academic", "academic-index", "events", "announcements",
-            "prices", "shuttle", "iett", "status"} == described
+            "prices", "ramadan", "shuttle", "iett", "status"} == described
     assert len(files) == len(described) + 1  # academic.json and academic/{year}.json share a schema
     ops = [op["get"]["operationId"] for op in DOC["paths"].values()]
     assert len(set(ops)) == len(ops)
@@ -69,6 +69,19 @@ SAMPLES = [
          "prices": [{"meal": "breakfast", "amount": 65}, {"meal": "lunch", "amount": 75}, {"meal": "dinner", "amount": 75}]},
         {"id": "6703", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6703", "title": "Personel",
          "date": "2024-08-02", "audience": "staff", "problem": "0 tables, not one"},
+    ]}),
+    ("Ramadan", "ramadan.schema.json", {"source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements", "announcements": [
+        {"id": "6734", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6734", "title": "Ramazan",
+         "date": "2026-02-17", "ramadan": {"first_day": "2026-02-19", "last_day": "2026-03-19"},
+         "hours": {"sahur": {"start": "04:30", "end": "06:30"}, "iftar": {"start": "16:45", "end": "19:45"}},
+         "kiosk_closes": "22:00", "sahur_package": ["dinner", "kiosk"]},
+        {"id": "6713", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6713", "title": "Ramazan",
+         "date": "2025-02-27", "ramadan": {"first_day": "2025-03-01", "last_day": "2025-03-29"},
+         "hours": {"sahur": {"start": "04:00", "end": "05:45"}, "iftar": {"start": "16:45", "end": "19:45"}},
+         "campuses": ["Kuzey", "Anadolu Hisarı"]},
+        {"id": "6693", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6693", "title": "Ramazan",
+         "date": "2024-03-08", "ramadan": {"first_day": "2024-03-11", "last_day": "2024-04-09"},
+         "problem": "a line of no known shape"},
     ]}),
 ]
 

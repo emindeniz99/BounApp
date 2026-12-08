@@ -3,7 +3,7 @@
 // keeps the university's Turkish name.
 import type { Animal } from "./lib/animal"
 import type { Category } from "./lib/api"
-import type { Meal } from "./lib/hours"
+import type { Slot } from "./lib/hours"
 import { atTime, hhmm } from "./lib/hours"
 import type { Kind } from "./lib/meal"
 import { usePrefs } from "./lib/prefs"
@@ -17,7 +17,7 @@ const list = (items: readonly (string | number)[], and: string) => (items.length
 
 const tr = {
   tabs: { today: "Bugün", menu: "Menü", campus: "Kampüs", more: "Daha" } satisfies Record<TabKey, string>,
-  meals: { breakfast: "Kahvaltı", lunch: "Öğle", dinner: "Akşam" } satisfies Record<Meal, string>,
+  meals: { breakfast: "Kahvaltı", lunch: "Öğle", dinner: "Akşam", sahur: "Sahur" } satisfies Record<Slot, string>,
   kinds: { standard: "Standart", vegan: "Vegan", vegetarian: "Vejetaryen" } satisfies Record<"standard" | Kind, string>,
   alsoOn: { vegan: "Vegan menüde de var", vegetarian: "Vejetaryen menüde de var" } satisfies Record<Kind, string>,
   notOn: { vegan: "Vegan menüde yok", vegetarian: "Vejetaryen menüde yok" } satisfies Record<Kind, string>,
@@ -41,6 +41,15 @@ const tr = {
   overHint: "Yarının ilk öğünü aşağıda.",
   noMenu: "Bu gün için menü yok",
   noService: "Bu kampüste bugün servis yok",
+  ramadan: {
+    title: "Ramazan saatleri",
+    iftar: "İftar ve akşam",
+    campuses: (names: string) => `${names} yemekhaneleri`,
+    // 6734: "akşam yemeği saatleri içerisinde yemekhanelerimizden; kiosk büfe kapanış saatine kadar ise kiosk büfeden"
+    package: (kiosk: string | undefined) => `Sahur paket olarak da alınabilir: akşam servisinde yemekhanelerden${kiosk ? `, kiosk büfe kapanana (${kiosk}) kadar kiosk büfeden` : ""}.`,
+    unread: "Ramazan saatleri duyuruda; okunamadığı için olağan saatler gösteriliyor.",
+    source: (date: string) => `${date} tarihli duyuru`,
+  },
   tonight: "SineBU bugün",
   days: "gün",
   dayLeft: (n: number) => (n === 0 ? "Bugün" : n === 1 ? "Yarın" : `${n} gün`),
@@ -130,6 +139,7 @@ const tr = {
   iettNotice: "İETT duyurusu:",
   iettAll: (n: number) => `Bugünün tüm saatleri (${n})`,
   iettOpen: (code: string) => `${code} hattı iett.istanbul'da`,
+  iettSwap: (from: string) => `Yönü çevir: ${from} kalkışlı seferler`,
   iettSource: (date: string) => `Kaynak: iett.istanbul, ${date} tarihinden beri aynı`,
   linksTitle: "Bağlantılar",
   links: {
@@ -177,7 +187,7 @@ const tr = {
   statusTitle: "Veri durumu",
   lastUpdate: (when: string, ago: string) => `Son güncelleme ${when} (${ago})`,
   ago: (m: number) => (m < 1 ? "az önce" : m < 60 ? `${m} dk önce` : m < 1440 ? `${Math.floor(m / 60)} sa önce` : `${Math.floor(m / 1440)} gün önce`),
-  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri", iett: "İETT saatleri", announcements: "Yemekhane duyuruları", prices: "Yemek ücretleri", events: "Etkinlikler", films: "Film bilgileri" } as Record<string, string>,
+  sources: { academic: "Akademik takvim", cinema: "SineBU programı", menu: "Yemek menüsü", dishes: "Yemek listesi", dish_pages: "Yemek sayfaları", shuttle: "Mekik saatleri", iett: "İETT saatleri", announcements: "Yemekhane duyuruları", prices: "Yemek ücretleri", ramadan: "Ramazan saatleri", events: "Etkinlikler", films: "Film bilgileri" } as Record<string, string>,
   sourceOk: (items?: number) => (items === undefined ? "Çalışıyor" : `Çalışıyor · ${items} kayıt`),
   sourceError: (error?: string) => (error ? `Hata: ${error}` : "Hata"),
   runLog: "Çalışma kaydı",
@@ -323,7 +333,7 @@ type Strings = typeof tr
 
 const en: Strings = {
   tabs: { today: "Today", menu: "Menu", campus: "Campus", more: "More" },
-  meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" },
+  meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", sahur: "Suhoor" },
   kinds: { standard: "Standard", vegan: "Vegan", vegetarian: "Vegetarian" },
   alsoOn: { vegan: "Also on the vegan menu", vegetarian: "Also on the vegetarian menu" },
   notOn: { vegan: "Not on the vegan menu", vegetarian: "Not on the vegetarian menu" },
@@ -347,6 +357,14 @@ const en: Strings = {
   overHint: "Tomorrow's first meal is below.",
   noMenu: "No menu for this day",
   noService: "No service on this campus today",
+  ramadan: {
+    title: "Ramadan hours",
+    iftar: "Iftar and dinner",
+    campuses: (names) => `${names} cafeterias`,
+    package: (kiosk) => `Suhoor can also be taken away as a package: from the cafeterias during the evening service${kiosk ? `, and from the kiosk until it closes at ${kiosk}` : ""}.`,
+    unread: "The Ramadan hours are in the announcement; it could not be read, so the usual hours are shown.",
+    source: (date) => `Announcement of ${date}, in Turkish`,
+  },
   tonight: "SineBU today",
   days: "days",
   dayLeft: (n) => (n === 0 ? "Today" : n === 1 ? "Tomorrow" : `${n} days`),
@@ -436,6 +454,7 @@ const en: Strings = {
   iettNotice: "İETT notice (in Turkish):",
   iettAll: (n) => `All of today's times (${n})`,
   iettOpen: (code) => `Line ${code} on iett.istanbul`,
+  iettSwap: (from) => `Swap direction: departures from ${from}`,
   iettSource: (date) => `Source: iett.istanbul, unchanged since ${date}`,
   linksTitle: "Links",
   links: {
@@ -483,7 +502,7 @@ const en: Strings = {
   statusTitle: "Data status",
   lastUpdate: (when, ago) => `Last update ${when} (${ago})`,
   ago: (m) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`),
-  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times", iett: "İETT times", announcements: "Cafeteria announcements", prices: "Meal prices", events: "Events", films: "Film details" },
+  sources: { academic: "Academic calendar", cinema: "SineBU program", menu: "Menus", dishes: "Dish list", dish_pages: "Dish pages", shuttle: "Shuttle times", iett: "İETT times", announcements: "Cafeteria announcements", prices: "Meal prices", ramadan: "Ramadan hours", events: "Events", films: "Film details" },
   sourceOk: (items) => (items === undefined ? "Working" : `Working · ${items} items`),
   sourceError: (error) => (error ? `Error: ${error}` : "Error"),
   runLog: "Run log",

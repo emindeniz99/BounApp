@@ -12,7 +12,7 @@ import pytest
 
 from job import announcements, events, films, menu, net, run
 from job.files import dump
-from job.tests.fakes import NOW, Site
+from job.tests.fakes import NOW, Site, announcement_sitemap, fixture
 
 
 @pytest.fixture(autouse=True)
@@ -203,6 +203,34 @@ def test_prices_are_a_source_of_their_own_and_a_bad_page_fails_only_them(tmp_pat
     assert status["sources"]["prices"]["error"].startswith("ValueError: price announcement 6742 (student) gives no prices")
     student = read(tmp_path, "prices.json")["updates"][1]
     assert student["id"] == "6742" and "prices" not in student
+
+
+def test_ramadan_hours_are_a_source_of_their_own_and_a_bad_page_fails_only_them(tmp_path):
+    # In December the site lists no Ramadan announcement among the fake's three: an empty file, no failure.
+    status = go(tmp_path)
+    assert status["sources"]["ramadan"] == {"ok": True, "url": announcements.SITEMAP, "items": 0}
+    assert read(tmp_path, "ramadan.json")["announcements"] == []
+
+    def with_ramadan(change=lambda page: page):
+        site = Site()
+
+        def get(url, form=None, headers=None):
+            if url == announcements.SITEMAP:
+                return announcement_sitemap(("8981", "6973", "6742", "6734"))
+            if url.endswith("/6734"):
+                return change(fixture("announcement_6734.html"))
+            return site(url, form, headers)
+
+        return get
+
+    status = go(tmp_path / "read", with_ramadan())
+    assert status["sources"]["ramadan"] == {"ok": True, "url": announcements.SITEMAP, "items": 1}
+    assert read(tmp_path / "read", "ramadan.json")["announcements"][0]["hours"]["sahur"] == {"start": "04:30", "end": "06:30"}
+    # The newest one unreadable fails this source alone, so the data-health issue names it.
+    status = go(tmp_path / "unread", with_ramadan(lambda page: page.replace(b"Sahur Servisi: 04:30", b"Sahur: 04:30")))
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"ramadan"}
+    assert status["sources"]["ramadan"]["error"].startswith("ValueError: Ramadan announcement 6734 gives no hours")
+    assert "hours" not in read(tmp_path / "unread", "ramadan.json")["announcements"][0]
 
 
 def test_events_are_a_source_of_their_own_and_an_empty_calendar_is_not_a_failure(tmp_path):

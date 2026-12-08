@@ -7,9 +7,12 @@ export const HOURS_SOURCE = { url: "https://yemekhane.bogazici.edu.tr/tr/pages/y
 
 export type Meal = "breakfast" | "lunch" | "dinner"
 export const MEALS: readonly Meal[] = ["breakfast", "lunch", "dinner"]
+/** What the cafeteria serves in a window: a meal, or in Ramadan also sahur, which has no menu of its own (lib/ramadan.ts). */
+export type Slot = "sahur" | Meal
+const SLOTS: readonly Slot[] = ["sahur", ...MEALS]
 
-type Window = readonly [start: number, end: number]
-type Day = Partial<Record<Meal, Window>>
+export type Window = readonly [start: number, end: number]
+export type Day = Partial<Record<Slot, Window>>
 
 const t = (h: number, m = 0) => h * 60 + m
 const BREAKFAST: Window = [t(7, 30), t(9, 30)]
@@ -40,19 +43,19 @@ export function windows(campusId: string, weekday: number): Day {
 }
 
 export type Serving =
-  | { state: "open"; meal: Meal; window: Window; left: number; progress: number }
-  | { state: "next"; meal: Meal; window: Window; startsIn: number }
+  | { state: "open"; meal: Slot; window: Window; left: number; progress: number }
+  | { state: "next"; meal: Slot; window: Window; startsIn: number }
   | { state: "over" }
 
 /** What a campus serves at `minute` on a day with these windows. */
 export function serving(day: Day, minute: number): Serving {
-  for (const meal of MEALS) {
+  for (const meal of SLOTS) {
     const w = day[meal]
     if (w && minute >= w[0] && minute < w[1]) {
       return { state: "open", meal, window: w, left: w[1] - minute, progress: (minute - w[0]) / (w[1] - w[0]) }
     }
   }
-  for (const meal of MEALS) {
+  for (const meal of SLOTS) {
     const w = day[meal]
     if (w && w[0] > minute) return { state: "next", meal, window: w, startsIn: w[0] - minute }
   }

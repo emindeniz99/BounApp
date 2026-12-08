@@ -187,6 +187,14 @@ def paths(schema_files):
             "prices from before the oldest announcement (since 2018), picked by hand from news and university "
             "reports, each with its source kind, link and quote; none is dated on or after an announcement. " + FRESH,
             "Prices"),
+        "/ramadan.json": json_file(
+            "getRamadan", "Cafeteria hours during Ramadan",
+            "The sahur and iftar (evening) windows in each Ramadan hours announcement of the cafeteria since "
+            "2024, newest first, with the first and last day of fasting of that Ramadan by Diyanet's calendar, "
+            "the campuses named, and where sahur can be taken away. There is no separate Ramadan menu: the day "
+            "files keep lunch and dinner. An announcement whose text is not of a known shape has no hours, only "
+            "its link and the reason. " + FRESH,
+            "Ramadan"),
         "/shuttle.json": json_file(
             "getShuttle", "Mekik (inter-campus shuttle) routes and departures",
             "Routes and departure times of the university's ring shuttles from mekik.bogazici.edu.tr, "

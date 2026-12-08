@@ -486,7 +486,10 @@ Pills (chips, the campus button, the active tab) are fully round.
 - İETT: on Kampüs under the mekik, a `hint` first saying the times are
   planned and to check İETT for cancellations, then one `card` per line
   (59RK, 59HS): the code, the direction from the student's campus (from
-  Sarıtepe on Kilyos), a link to the line on iett.istanbul, today's İETT
+  Sarıtepe on Kilyos) with a swap button after it (a 44px button around a
+  30px `surface-2` tile with an `accent` arrow, as a calendar row's "+")
+  that shows the other terminal's buses and is remembered per line, a link
+  to the line on iett.istanbul, today's İETT
   notices in a `hint`, and the next three times as in the mekik card. A
   marked time shows its letter in `muted` and İETT's own note for it below.
   It stays off Bugün: the mekik shows there only once a student picks a
@@ -510,6 +513,19 @@ Pills (chips, the campus button, the active tab) are fully round.
   that audience, and only when the data job read it (`src/lib/prices.ts`);
   otherwise that audience gets the announcement's link in a `Links` card,
   never an older price.
+- Ramadan hours: on a day of Ramadan (Diyanet's dates, `src/lib/ramadan.ts`)
+  whose hours announcement the data job read, Bugün follows the announced
+  windows. The hero adds "Sahur" before dawn, and dinner becomes "İftar ve
+  akşam" with the evening window, in the hero and in the meal list. Sahur
+  has no menu of its own, so while it is served or next the list opens the
+  day's first meal. Under the hero a `card` "Ramazan saatleri" (a moon icon
+  in `accent`, headed as the announcement card) lists the windows in
+  `body-md` with tabular figures, the campuses when the announcement names
+  them, and where sahur can be taken away, in the announcement's terms, in
+  `label-sm` `muted`; then the announcement's date as an underlined
+  `label-sm` `muted` link, as the prices' source. An announcement the job
+  could not read gets the card with a note and its link, and the usual
+  hours stay. Outside Ramadan nothing waits for `ramadan.json`.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.

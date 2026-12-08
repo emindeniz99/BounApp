@@ -45,3 +45,14 @@ test("choosing the view keeps the other choices", async () => {
   expect(prefs.favorites).toEqual(["ezogelin çorba"])
   expect(prefs.vegan).toBe(true)
 })
+
+// A student who flips 59HS to ride from Sarıtepe every evening must find it
+// flipped on the next visit, and only that line: 59RK keeps its own way.
+test("an İETT direction, once chosen, stays per line on the next visit", async () => {
+  expect((await visit()).getPrefs().iettFrom).toEqual({})
+  ;(await visit()).setPrefs({ iettFrom: { "59HS": "SARITEPE KAMPÜSÜ" } })
+  vi.resetModules()
+  const prefs = (await visit()).getPrefs()
+  expect(prefs.iettFrom["59HS"]).toBe("SARITEPE KAMPÜSÜ")
+  expect(prefs.iettFrom["59RK"]).toBeUndefined()
+})
