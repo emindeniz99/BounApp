@@ -68,12 +68,17 @@ export type PriceUpdate = {
   problem?: string
 }
 /** A student price from before the oldest announcement, picked by hand: news or a university report,
- * never dated on or after an announcement read for its meal (job/prices_earlier.json). */
+ * never dated on or after an announcement read for its meal (job/prices_earlier.json). approximate is
+ * set when the source gives no date of the change: by, a date the price applied on; school_year, the
+ * year in period, with from only ordering the rows. */
 export type EarlierPrice = {
   meal: "breakfast" | "lunch" | "dinner"
   amount: number
+  as_written: string
   from: string
-  date_basis: "effective" | "decided" | "published"
+  date_basis: "effective" | "decided" | "published" | "by" | "school_year"
+  period?: string
+  approximate?: true
   source: "news" | "report"
   url: string
   published?: string

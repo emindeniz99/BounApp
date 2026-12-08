@@ -71,12 +71,14 @@ test("the student lunch history runs oldest first from the date each price appli
 })
 
 test("prices from before the announcements lead the history and keep their source kind", () => {
-  // The 2026-12-08 file adds job/prices_earlier.json's points (2018-2023). A
+  // The 2026-12-08 file adds job/prices_earlier.json's points (2016-2023). A
   // reader must tell a news report from the cafeteria's own announcement, so
   // every earlier point carries its kind and no announcement carries one.
   const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
   const lunch = studentHistory(withEarlier, "lunch")
   expect(lunch.map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2016-11-18", 1.5, "news"],
+    ["2017-09-01", 2.5, "news"],
     ["2018-08-08", 3.75, "news"],
     ["2020-02-19", 4.1, "news"],
     ["2022-09-01", 7.5, "news"],
@@ -89,6 +91,33 @@ test("prices from before the announcements lead the history and keep their sourc
   ])
   for (const p of lunch) expect(p.url.startsWith("https://yemekhane.bogazici.edu.tr/tr/announcements/")).toBe(!p.source)
   expect(studentHistory(withEarlier, "breakfast").every((p) => !p.source)).toBe(true) // no breakfast point was picked
+})
+
+test("a point whose source gives no date of the change stays approximate, with its school year", () => {
+  // 1,50 ₺ is known only to apply in November 2016 and 2,50 ₺ only for the
+  // 2017-2018 school year; read as exact, the rows would invent two dates of change.
+  const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
+  const lunch = studentHistory(withEarlier, "lunch")
+  expect(lunch.slice(0, 3).map((p) => [p.amount, p.approximate, p.period])).toEqual([
+    [1.5, "by", undefined],
+    [2.5, "school_year", "2017-2018"],
+    [3.75, undefined, undefined],
+  ])
+  // Only points from the job's earlier list can be approximate: an announcement is dated by the cafeteria.
+  expect(lunch.filter((p) => p.approximate).every((p) => p.source === "news" || p.source === "report")).toBe(true)
+})
+
+test("a point picked by hand never becomes the current price, whatever its date", () => {
+  // Earlier points are news and reports: the job drops any dated on or after an
+  // announcement, and even one that slipped through must not stand in for the
+  // cafeteria's own announcement or its home page table.
+  const stray: Prices = {
+    ...withSite,
+    earlier: [{ meal: "lunch", amount: 99, as_written: "99 TL", from: "2027-01-01", date_basis: "by", approximate: true, source: "news", url: "https://example.org/x", quote: "x" }],
+  }
+  expect(currentPrices(stray, LISTED)[0]?.site?.table.prices.map((p) => p.amount)).toEqual([70, 85, 85])
+  const { site: _, ...noSite } = stray
+  expect(currentPrices(noSite, LISTED)[0]?.update?.prices.map((p) => p.amount)).toEqual([65, 75, 75])
 })
 
 test("lira shows kuruş only when there are any", () => {

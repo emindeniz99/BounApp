@@ -1,7 +1,33 @@
 {
  "earlier": [
   {
+   "amount": 1.5,
+   "approximate": true,
+   "as_written": "1,5 TL",
+   "date_basis": "by",
+   "from": "2016-11-18",
+   "meal": "lunch",
+   "published": "2016-11-18",
+   "quote": "Türkiye’nin gözde üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz yemeği veriyor. ... Boğaziçi Üniversitesi: Kahvaltı: 1 TL; öğle yemeği: 1,5 TL; akşam: 1,5 TL.",
+   "source": "news",
+   "url": "https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899"
+  },
+  {
+   "amount": 2.5,
+   "approximate": true,
+   "as_written": "2,5 lira",
+   "date_basis": "school_year",
+   "from": "2017-09-01",
+   "meal": "lunch",
+   "period": "2017-2018",
+   "published": "2018-08-28",
+   "quote": "geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu. ... 2016-2017 döneminde de yemek ücretleri 1,5 liradan 2,5 liraya yükseltilmişti.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
+  },
+  {
    "amount": 3.75,
+   "as_written": "3,75 lira",
    "date_basis": "decided",
    "from": "2018-08-08",
    "meal": "lunch",
@@ -12,6 +38,7 @@
   },
   {
    "amount": 4.1,
+   "as_written": "4.10 TL",
    "date_basis": "published",
    "from": "2020-02-19",
    "meal": "lunch",
@@ -22,6 +49,7 @@
   },
   {
    "amount": 7.5,
+   "as_written": "7,50 TL",
    "date_basis": "effective",
    "from": "2022-09-01",
    "meal": "lunch",
@@ -32,6 +60,7 @@
   },
   {
    "amount": 15,
+   "as_written": "15,00 ₺",
    "date_basis": "effective",
    "from": "2023-09-01",
    "meal": "lunch",

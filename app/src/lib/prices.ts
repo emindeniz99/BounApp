@@ -5,7 +5,7 @@
 // not read that one, or prices.json lags behind, the app shows the link, never
 // the older numbers as the current ones. The home page's table replaces it
 // only when it is newer and gives other amounts (currentPrices).
-import type { Announcement, Announcements, PriceUpdate, Prices, SiteTable } from "./api"
+import type { Announcement, Announcements, EarlierPrice, PriceUpdate, Prices, SiteTable } from "./api"
 
 export type Audience = PriceUpdate["audience"]
 
@@ -47,8 +47,25 @@ export function currentPrices(prices: Prices | null, doc: Announcements | null):
 }
 
 /** source is set for a point that is not an announcement: news, a university report, or the
- * cafeteria home page's table. */
-export type PricePoint = { from: string; amount: number; url: string; source?: "news" | "report" | "site" }
+ * cafeteria home page's table. approximate is set for an earlier point whose source gives no date of
+ * the change: "by" (the price applied in from's month, since when is unknown) or "school_year" (in
+ * period, "2017-2018"; from then only orders the rows). */
+export type PricePoint = {
+  from: string
+  amount: number
+  url: string
+  source?: "news" | "report" | "site"
+  approximate?: "by" | "school_year"
+  period?: string
+}
+
+function earlierPoint(p: EarlierPrice): PricePoint {
+  const point: PricePoint = { from: p.from, amount: p.amount, url: p.url, source: p.source }
+  if (p.approximate && p.date_basis === "school_year" && p.period) return { ...point, approximate: "school_year", period: p.period }
+  // An approximate point of a basis this app does not know yet still shows as approximate.
+  if (p.approximate) return { ...point, approximate: "by" }
+  return point
+}
 
 /** How one meal's student price changed, oldest first: the points from before the oldest
  * announcement (prices.json earlier, each with its source kind), then each read update's
@@ -57,7 +74,7 @@ export type PricePoint = { from: string; amount: number; url: string; source?: "
  * no announcement shows: not when it repeats the row before it, nor when the row after it is an
  * announcement of the same amount (the page gave the price before the announcement did). */
 export function studentHistory(prices: Prices | null, meal: "breakfast" | "lunch" | "dinner"): PricePoint[] {
-  const earlier = (prices?.earlier ?? []).filter((p) => p.meal === meal).map(({ from, amount, url, source }) => ({ from, amount, url, source }))
+  const earlier = (prices?.earlier ?? []).filter((p) => p.meal === meal).map(earlierPoint)
   const announced = (prices?.updates ?? []).flatMap((u) => {
     const p = u.audience === "student" && u.from ? u.prices?.find((x) => x.meal === meal) : undefined
     return p && u.from ? [{ from: u.from, amount: p.amount, url: u.url }] : []
