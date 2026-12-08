@@ -1,0 +1,59 @@
+# One-off research run, only on the research/wayback-meal-prices branch:
+# search the Wayback Machine for the cafeteria's meal prices from 2000 to
+# 2024 (docs/research/2026-12-08-meal-price-wayback/wayback_prices.py). The
+# session that writes the research cannot reach archive.org, so this job
+# reads it from GitHub's runners and commits the snippets it found (no page
+# is saved) back to the same branch. A push made with GITHUB_TOKEN starts no
+# workflow, so the commit does not run this again.
+name: research wayback prices
+
+on:
+  push:
+    branches: [research/wayback-meal-prices]
+    paths:
+      - .github/workflows/research-wayback-prices.yml
+      - docs/research/2026-12-08-meal-price-wayback/wayback_prices.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-wayback-prices
+  cancel-in-progress: false
+
+jobs:
+  search:
+    name: Search the Wayback Machine
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # commit the results to this branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # only the push step below gets the token
+          fetch-depth: 0 # the push step may need to merge a newer branch head
+      - name: Search and extract price snippets
+        env:
+          OUT: docs/research/2026-12-08-meal-price-wayback/results/run-${{ github.run_number }}
+        run: python3 -I docs/research/2026-12-08-meal-price-wayback/wayback_prices.py "$OUT"
+      - name: Commit the results to this branch
+        if: ${{ !cancelled() }}
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUT: docs/research/2026-12-08-meal-price-wayback/results/run-${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          test -d "$OUT" || exit 0
+          echo "$RUN_URL" > "$OUT/run.txt"
+          git add -- "$OUT"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "docs(research): wayback meal price snippets of run $GITHUB_RUN_ID"
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            pull -q --no-rebase --no-edit "$remote" "refs/heads/$BRANCH"
+          git push "$remote" "HEAD:refs/heads/$BRANCH"
