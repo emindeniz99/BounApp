@@ -40,19 +40,77 @@ async function render(lang: "tr" | "en", student: string, prices = PRICES): Prom
   return html.replace(/<!-- -->/g, "")
 }
 
+/** One series of the history as rendered: "main" (lunch and dinner) or "breakfast"; main comes first. */
+const panel = (html: string, series: "main" | "breakfast") => {
+  const start = html.indexOf(`data-series="${series}"`)
+  const end = series === "main" ? html.indexOf('data-series="breakfast"') : html.length
+  return html.slice(html.lastIndexOf("<div", start), end)
+}
+const rows = (html: string) => [...html.matchAll(/<a [^>]*aria-label="([^"]+)"/g)].map((m) => m[1])
+
 test("the current student prices show as numbers with the date they apply from", async () => {
+  // Lunch and dinner cost the same, so they share one tile: three tiles with
+  // two equal numbers read as three prices.
   const html = await render("tr", "6742")
-  expect(html).toMatch(/Kahvaltı<\/dt><dd[^>]*>65 ₺<\/dd>.*Öğle<\/dt><dd[^>]*>75 ₺<\/dd>.*Akşam<\/dt><dd[^>]*>75 ₺<\/dd>/)
+  expect(html).toMatch(/Kahvaltı<\/dt><dd[^>]*>65 ₺<\/dd>.*Öğle ve akşam<\/dt><dd[^>]*>75 ₺<\/dd>/)
+  expect(html).not.toMatch(/>Akşam<\/dt>/)
+  expect(await render("en", "6742")).toMatch(/Breakfast<\/dt><dd[^>]*>65 ₺<\/dd>.*Lunch and dinner<\/dt><dd[^>]*>75 ₺<\/dd>/)
   expect(html).toContain("1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli duyuru")
   // Staff and guests: their rows sit behind a closed fold, so no link stands in for them.
   expect(html).toMatch(/aria-expanded="false"[^>]*>Personel ve misafir/)
   expect(html).not.toContain("/x/6973")
 })
 
-test("the lunch history lists every change oldest first, each row naming a source that is not an announcement", async () => {
+test("a dinner price of its own gets its own tile", async () => {
+  const doc = JSON.parse(PRICES)
+  const update = doc.updates.find((u: { id: string; audience: string }) => u.id === "6742" && u.audience === "student")
+  update.prices = [{ meal: "breakfast", amount: 65 }, { meal: "lunch", amount: 75 }, { meal: "dinner", amount: 80 }]
+  const html = await render("tr", "6742", JSON.stringify(doc))
+  expect(html).toMatch(/Kahvaltı<\/dt><dd[^>]*>65 ₺<\/dd>.*Öğle<\/dt><dd[^>]*>75 ₺<\/dd>.*Akşam<\/dt><dd[^>]*>80 ₺<\/dd>/)
+  expect(html).not.toContain("Öğle ve akşam</dt>")
+  // And the history's lunch and dinner line prints it on its row instead of dropping it.
+  expect(rows(panel(html, "main")).at(-1)).toBe("Temmuz 2026: 75 ₺, akşam 80 ₺")
+  expect(panel(html, "main")).toContain("“akşam” yazan satırda akşam yemeğinin ücreti öğleninkinden farklı.")
+})
+
+test("the history opens on lunch and dinner, with breakfast one tap away", async () => {
+  // Most students eat lunch or dinner; breakfast is cheaper and has its own line.
+  const html = await render("tr", "6742")
+  expect(html).toContain(">Öğrenci yemek ücreti</figcaption>")
+  expect(html).toMatch(/aria-pressed="false"[^>]*>Kahvaltı<\/button>.*aria-pressed="true"[^>]*>Öğle ve akşam<\/button>/)
+  expect(panel(html, "main")).not.toMatch(/^<div[^>]*hidden/)
+  expect(panel(html, "breakfast")).toMatch(/^<div[^>]*hidden/)
+  expect(await render("en", "6742")).toContain(">Student meal prices</figcaption>")
+})
+
+test("the breakfast series shows breakfast's prices, not lunch's, with its own note and fold", async () => {
   const html = await render("en", "6742")
-  const rows = [...html.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1])
-  expect(rows).toEqual([
+  const breakfast = panel(html, "breakfast")
+  expect(rows(breakfast)).toEqual([
+    "In force in November 2016: 1 ₺ (news, approximate date)",
+    "2017–18 school year: 1.50 ₺ (report, approximate date)",
+    "August 2018: 2.50 ₺ (news)",
+    "February 2020: 2.60 ₺ (news)",
+    "September 2022: 5 ₺ (news)",
+    "September 2023: 10 ₺ (report)",
+    "September 2024: 20 ₺",
+    "February 2025: 30 ₺",
+    "September 2025: 40 ₺",
+    "February 2026: 50 ₺",
+    "July 2026: 65 ₺",
+  ])
+  expect(breakfast).toContain("Since 2016. Rows before September 2024 are not announcements")
+  expect(breakfast).toMatch(/>Older: 2016–2023 \(6\)/)
+  expect(breakfast).not.toContain("Kilyos")
+})
+
+test("the lunch and dinner history lists every change oldest first, each row naming a source that is not an announcement", async () => {
+  const html = await render("en", "6742")
+  expect(rows(panel(html, "main"))).toEqual([
+    "In force in November 2008: 4.50 ₺ (news, approximate date, Kilyos only, meal not named)",
+    "November 2008: 2.25 ₺ (news, Kilyos only, meal not named)",
+    "In force in September 2015: 1.50 ₺ (blog, approximate date)",
+    "In force in May 2016: 1.30 ₺ (guide, approximate date)",
     "In force in November 2016: 1.50 ₺ (news, approximate date)",
     "2017–18 school year: 2.50 ₺ (news, approximate date)",
     "August 2018: 3.75 ₺ (news)",
@@ -66,16 +124,31 @@ test("the lunch history lists every change oldest first, each row naming a sourc
     "July 2026: 75 ₺",
   ])
   expect(html).toContain("From 1 July 2026")
-  expect(html).toContain("Since 2016. Rows before September 2024 come from news and university reports and may miss a change.")
+  expect(panel(html, "main")).toContain(
+    "Since 2008. Rows before September 2024 are not announcements; each names its kind of source. A change may be missing, and older rows are approximate and may disagree.",
+  )
+})
+
+test("a row for one campus names it, and the note says the meal is not named", async () => {
+  // bianet 2008 priced the Kilyos cafeteria only; read as lunch for everyone, 4,50 ₺ would mislead.
+  const tr = panel(await render("tr", "6742"), "main")
+  expect(tr).toMatch(/aria-label="Kasım 2008 tarihinde geçerli: 4,50 ₺ \(haber, yaklaşık tarih, yalnız Kilyos, öğün belirtilmemiş\)"[^>]*>.*?>haber · Kilyos<\/span>/)
+  expect(tr).toContain("“Kilyos” satırları yalnız Kilyos yerleşkesinin ücreti; kaynak öğünü belirtmiyor.")
+  const en = panel(await render("en", "6742"), "main")
+  expect(en).toContain("Rows marked “Kilyos” give the price at the Kilyos campus only; the source does not name the meal.")
+  // A guide and a blog are marked as such, in both languages.
+  expect(tr).toMatch(/>rehber<\/span>/)
+  expect(tr).toMatch(/>blog<\/span>/)
+  expect(en).toMatch(/>guide<\/span>/)
 })
 
 test("a row whose source gives no date of the change is labelled approximate, in Turkish and English", async () => {
   // The owner accepts such rows only if nobody can take their month for the month the price changed.
-  const tr = await render("tr", "6742")
+  const tr = panel(await render("tr", "6742"), "main")
   expect(tr).toMatch(/aria-label="Kasım 2016 tarihinde geçerli: 1,50 ₺ \(haber, yaklaşık tarih\)"[^>]*>.*?>≈ Kas 2016<\/span>/)
   expect(tr).toMatch(/aria-label="2017–18 öğretim yılı: 2,50 ₺ \(haber, yaklaşık tarih\)"[^>]*>.*?>2017–18<\/span>/)
   expect(tr).toContain("≈ işaretli satırda ücretin o ay geçerli olduğu biliniyor, ne zaman başladığı bilinmiyor. “2017–18” satırı bir öğretim yılı, kaynak tarih vermiyor.")
-  const en = await render("en", "6742")
+  const en = panel(await render("en", "6742"), "main")
   expect(en).toMatch(/>≈ Nov 2016<\/span>/)
   expect(en).toContain("A row marked ≈ shows a month the price is known to have applied in, not when it began. The “2017–18” row is a school year; the source gives no date.")
   // A row with a stated date carries no approximate mark.
@@ -85,23 +158,23 @@ test("a row whose source gives no date of the change is labelled approximate, in
 test("past eight rows the ones from before the announcements fold away but stay in the page", async () => {
   // Eleven rows on a phone push the staff prices off screen; the folded rows
   // stay findable, and the announcements stay in view.
-  const html = await render("tr", "6742")
-  expect(html).toMatch(/aria-expanded="false"[^>]*>Daha eski: 2016–2023 \(6\)/)
-  const panel = html.slice(html.indexOf("Daha eski"), html.indexOf("aria-label=\"Eylül 2024: 30 ₺\""))
-  expect([...panel.matchAll(/aria-label="([^"]+)"/g)].length).toBe(6)
-  expect(panel).toMatch(/<div[^>]*hidden=/) // closed, yet in the page
-  expect(await render("en", "6742")).toMatch(/>Older: 2016–2023 \(6\)/)
+  const html = panel(await render("tr", "6742"), "main")
+  expect(html).toMatch(/aria-expanded="false"[^>]*>Daha eski: 2008–2023 \(10\)/)
+  const folded = html.slice(html.indexOf("Daha eski"), html.indexOf("aria-label=\"Eylül 2024: 30 ₺\""))
+  expect(rows(folded).length).toBe(10)
+  expect(folded).toMatch(/<div[^>]*hidden=/) // closed, yet in the page
+  expect(panel(await render("en", "6742"), "main")).toMatch(/>Older: 2008–2023 \(10\)/)
 })
 
 test("a row from the news is marked as such and opens the article, not an announcement", async () => {
   // Readers trust a row as the university's own word unless told otherwise.
-  const html = await render("tr", "6742")
+  const html = panel(await render("tr", "6742"), "main")
   const row = html.match(/<a[^>]*href="([^"]+)"[^>]*aria-label="Ağustos 2018: 3,75 ₺ \(haber\)"[^>]*>(.*?)<\/a>/)
   expect(row?.[1]).toBe("https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263")
   expect(row?.[2]).toMatch(/>haber<\/span>/)
   const announced = html.match(/<a[^>]*aria-label="Eylül 2024: 30 ₺"[^>]*>(.*?)<\/a>/)
   expect(announced?.[1]).not.toMatch(/haber|rapor/)
-  expect(html).toContain("2016 itibarıyla. Eylül 2024 öncesi satırlar haber ve üniversite raporlarından")
+  expect(html).toContain("2008 itibarıyla. Eylül 2024 öncesi satırlar duyuru değil, her biri kaynağının türünü yazar.")
 })
 
 test("a newer announcement the job has not read gives its link and no old number", async () => {
@@ -115,7 +188,7 @@ test("a newer table on the cafeteria's home page shows as current, naming the pa
   // The page charged 85 ₺ for lunch while the newest announcement said 75 ₺;
   // the line must say where the number comes from, not call it an announcement.
   const html = await render("tr", "6742", WITH_SITE)
-  expect(html).toMatch(/Kahvaltı<\/dt><dd[^>]*>70 ₺<\/dd>.*Öğle<\/dt><dd[^>]*>85 ₺<\/dd>.*Akşam<\/dt><dd[^>]*>85 ₺<\/dd>/)
+  expect(html).toMatch(/Kahvaltı<\/dt><dd[^>]*>70 ₺<\/dd>.*Öğle ve akşam<\/dt><dd[^>]*>85 ₺<\/dd>/)
   const source = html.match(/<a[^>]*href="([^"]+)"[^>]*>(15 Ekim 2026 itibarıyla · yemekhane sitesi)<svg/)
   expect(source?.[1]).toBe("https://yemekhane.bogazici.edu.tr/tr")
   expect(html).not.toContain("tarihli duyuru")
@@ -131,8 +204,9 @@ test("without a stated date the line says since when the page has shown the tabl
 })
 
 test("the home page's table adds a lunch row marked site, after the last announcement", async () => {
-  const rows = [...(await render("en", "6742", WITH_SITE)).matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1])
-  expect(rows.slice(-2)).toEqual(["July 2026: 75 ₺", "October 2026: 85 ₺ (site)"])
+  expect(rows(panel(await render("en", "6742", WITH_SITE), "main")).slice(-2)).toEqual(["July 2026: 75 ₺", "October 2026: 85 ₺ (site)"])
+  // The breakfast line gets the table's own breakfast price, not lunch's.
+  expect(rows(panel(await render("en", "6742", WITH_SITE), "breakfast")).slice(-2)).toEqual(["July 2026: 65 ₺", "October 2026: 70 ₺ (site)"])
   const html = await render("tr", "6742", WITH_SITE)
   const row = html.match(/<a[^>]*href="([^"]+)"[^>]*aria-label="Ekim 2026: 85 ₺ \(site\)"[^>]*>(.*?)<\/a>/)
   expect(row?.[1]).toBe("https://yemekhane.bogazici.edu.tr/tr")

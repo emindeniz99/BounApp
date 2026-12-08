@@ -4,6 +4,8 @@
 // the next shuttles on their route, the next planned İETT 59RK and 59HS
 // buses, and the university's sites. ?view=sinebu shows SineBU's archive instead,
 // ?view=sinebu-history its history in numbers and posters.
+import { Toggle } from "@base-ui/react/toggle"
+import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { CalendarX, ChartColumn, ChevronRight, ExternalLink, History } from "lucide-react"
 import { Suspense, lazy, use, useState } from "react"
 import { Link, useSearchParams } from "react-router"
@@ -15,7 +17,7 @@ import { dateRange, dayMonthYear, daysBetween, longDate, monthYear, shortMonthYe
 import { FEEDS, academicEvent, academicUid } from "../lib/calendar"
 import { HOURS_SOURCE, MEALS, campus, serving, windows } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
-import { type CurrentPrices, type PricePoint, currentPrices, lira, studentHistory } from "../lib/prices"
+import { type CurrentPrices, type PricePoint, currentPrices, lira, mainMealHistory, studentHistory, studentTiles } from "../lib/prices"
 import { useNow } from "../lib/useNow"
 import { AddEventMenu, SubscribeMenu } from "../ui/CalendarMenu"
 import { EventsSection } from "../ui/Events"
@@ -389,8 +391,9 @@ function Hours() {
 
 /** The current prices of each audience as numbers (lib/prices.ts): the newest
  * price announcement's, where the data job could read them, or the newer table
- * on the cafeteria's home page; else the announcement's link. Then how the
- * student lunch price changed. */
+ * on the cafeteria's home page; else the announcement's link. Students get
+ * one tile for lunch and dinner while the two cost the same. Then how the
+ * student prices changed, breakfast or lunch and dinner. */
 export function Prices() {
   const t = useStrings()
   const { lang } = usePrefs()
@@ -403,8 +406,9 @@ export function Prices() {
   const student = current.find((c) => c.audience === "student" && shown(c))
   const staff = current.find((c) => c.audience === "staff" && shown(c))
   const links = current.flatMap((c) => (c.announcement && !shown(c) ? [{ audience: c.audience, announcement: c.announcement }] : []))
-  const lunch = studentHistory(read, "lunch")
+  const series = { main: mainMealHistory(read), breakfast: studentHistory(read, "breakfast") }
   const studentPrices = student && shown(student)
+  const tiles = studentPrices ? studentTiles(studentPrices) : []
   const staffPrices = staff && shown(staff)
   return (
     <section className={section}>
@@ -412,10 +416,10 @@ export function Prices() {
       {student && studentPrices && (
         <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "3", p: "4" })}`}>
           <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceAudiences.student}</h3>
-          <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2" })}>
-            {studentPrices.map((p) => (
+          <dl className={css({ display: "grid", gap: "2" })} style={{ gridTemplateColumns: `repeat(${tiles.length}, 1fr)` }}>
+            {tiles.map((p) => (
               <div key={p.meal} className={css({ display: "flex", flexDirection: "column", gap: "0.5", bg: "surface-2", rounded: "lg", px: "3", py: "2" })}>
-                <dt className={css({ textStyle: "caption", color: "muted" })}>{p.meal ? t.meals[p.meal] : p.group}</dt>
+                <dt className={css({ textStyle: "caption", color: "muted" })}>{p.meal === "lunchDinner" ? t.lunchAndDinner : t.meals[p.meal]}</dt>
                 <dd className={css({ textStyle: "stat-sm" })}>{lira(p.amount, lang)}</dd>
               </div>
             ))}
@@ -423,7 +427,7 @@ export function Prices() {
           <PriceSource current={student} />
         </div>
       )}
-      {lunch.length > 1 && <PriceHistory points={lunch} />}
+      {(series.main.length > 1 || series.breakfast.length > 1) && <PriceHistory series={series} />}
       {staff && staffPrices && (
         <Fold label={t.priceAudiences.staff}>
           <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "2", px: "4", pt: "1", pb: "3" })}`}>
@@ -492,70 +496,113 @@ const HISTORY_OPEN = 8
 /** "2017-2018" -> "2017–18". */
 const schoolYear = (period: string) => `${period.slice(0, 4)}–${period.slice(7)}`
 
+type Series = "main" | "breakfast"
+
+/** Student prices over time, one series at a time behind a two-way toggle: "Öğle ve akşam" (the
+ * default; lunch's amounts, as every source gives dinner the same) or "Kahvaltı". Both series are in
+ * the page and the toggle hides one, so each keeps its own fold. Both share one linear scale from
+ * zero, so switching does not stretch breakfast's 70 ₺ to the length of lunch's 85 ₺. */
+function PriceHistory({ series }: { series: Record<Series, PricePoint[]> }) {
+  const t = useStrings()
+  const [shown, setShown] = useState<Series>("main")
+  const both = series.main.length > 1 && series.breakfast.length > 1
+  const active = both ? shown : series.main.length > 1 ? "main" : "breakfast"
+  const max = Math.max(...series.main.map((p) => p.amount), ...series.breakfast.map((p) => p.amount))
+  return (
+    <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "2", px: "4", py: "3" })}`}>
+      <figcaption className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</figcaption>
+      {both && (
+        <ToggleGroup aria-label={t.priceSeriesLabel} value={[active]} onValueChange={(v) => v[0] && setShown(v[0] as Series)} className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1", p: "1", bg: "surface-2", rounded: "full" })}>
+          {(["breakfast", "main"] as const).map((v) => (
+            <Toggle
+              key={v}
+              value={v}
+              className={`${css({ height: "32px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
+            >
+              {v === "main" ? t.lunchAndDinner : t.meals.breakfast}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+      )}
+      {(["main", "breakfast"] as const).map((s) => (
+        <div key={s} hidden={s !== active} data-series={s} className={css({ display: "flex", flexDirection: "column", gap: "1" })}>
+          {series[s].length > 1 && <PriceRows points={series[s]} max={max} />}
+        </div>
+      ))}
+    </figure>
+  )
+}
+
 /** One bar per price, oldest first, every value printed at its bar's end, so
  * no value hides behind a hover; each row opens the announcement it came from,
- * or, naming its source kind after the price, the news article or report for a
- * row from before the announcements, or the cafeteria's home page for a row
- * from its price table. A row whose source gives no date of the change says so:
- * "≈ Kas 2016" (known to apply then) or "2017–18" (a school year).
+ * or, naming its source kind after the price, the news article, report, guide
+ * or blog for a row from before the announcements, or the cafeteria's home page
+ * for a row from its price table. A row whose source gives no date of the
+ * change says so: "≈ Kas 2016" (known to apply then) or "2017–18" (a school
+ * year). A row for one campus names it ("Kilyos"), and in the lunch and dinner
+ * line a dinner price that differs from lunch's is printed on its row.
  *
  * The scale is linear from zero: lunch went from 1,50 ₺ to 85 ₺, and the bars
  * should show that as 57 times, which a log scale would hide. The smallest bar
  * keeps 2px so it stays visible, and every value is printed beside it. Past
  * HISTORY_OPEN rows, the rows from before the announcements fold away; the
  * fold keeps them in the page (hidden until found), so find-in-page reaches them. */
-function PriceHistory({ points }: { points: PricePoint[] }) {
+function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
   const t = useStrings()
   const { lang } = usePrefs()
-  const max = Math.max(...points.map((p) => p.amount))
   const first = points[0]
   const since = !first ? "" : first.period ? schoolYear(first.period) : first.approximate ? first.from.slice(0, 4) : monthYear(first.from, lang)
   const announcedAt = points.findIndex((p) => !p.source)
   const announced = points[announcedAt]
-  const earlier = first?.source === "news" || first?.source === "report"
+  const earlier = first?.source !== undefined && first.source !== "site"
   const site = points.some((p) => p.source === "site")
   const byRows = points.some((p) => p.approximate === "by")
   const yearRow = points.find((p) => p.period)?.period
+  const campus = points.find((p) => p.campus)
+  const dinner = points.some((p) => p.dinner !== undefined || p.only)
   const folded = points.length > HISTORY_OPEN && announcedAt > 0 ? points.slice(0, announcedAt) : []
   const row = (p: PricePoint) => {
     const when = p.period ? schoolYear(p.period) : p.approximate ? `≈ ${shortMonthYear(p.from, lang)}` : shortMonthYear(p.from, lang)
     const spoken = p.period ? t.priceRowYear(schoolYear(p.period)) : p.approximate ? t.priceRowBy(monthYear(p.from, lang)) : monthYear(p.from, lang)
-    const notes = [p.source && t.priceSources[p.source], p.approximate && t.priceApprox].filter(Boolean).join(", ")
+    const dinnerText = p.dinner !== undefined ? t.priceRowDinner(lira(p.dinner, lang)) : p.only ? t.priceRowDinnerOnly : undefined
+    const notes = [p.source && t.priceSources[p.source], p.approximate && t.priceApprox, p.campus && t.priceRowCampus(p.campus), p.unnamedMeal && t.priceRowUnnamedMeal]
+      .filter(Boolean)
+      .join(", ")
+    const marks = [p.source && t.priceSources[p.source], p.campus, dinnerText].filter(Boolean).join(" · ")
     return (
-      <li key={`${p.from} ${p.source ?? ""}`}>
+      <li key={`${p.from} ${p.source ?? ""} ${p.amount} ${p.only ?? ""}`}>
         <a
           href={p.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${spoken}: ${lira(p.amount, lang)}${notes ? ` (${notes})` : ""}`}
+          aria-label={`${spoken}: ${lira(p.amount, lang)}${dinnerText ? `, ${dinnerText}` : ""}${notes ? ` (${notes})` : ""}`}
           className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
         >
           <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>
           <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
             <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `max(2px, calc((100% - 56px) * ${p.amount / max}))` }} />
             <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
-            {p.source && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{t.priceSources[p.source]}</span>}
+            {marks && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{marks}</span>}
           </span>
         </a>
       </li>
     )
   }
   return (
-    <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1", px: "4", py: "3" })}`}>
-      <figcaption className={css({ display: "flex", flexDirection: "column", gap: "0.5", pb: "1" })}>
-        <span className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</span>
-        <span className={caption}>
-          {earlier && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
-          {(byRows || yearRow) && ` ${t.priceHistoryNoteApprox(byRows, yearRow && schoolYear(yearRow))}`}
-          {site && ` ${t.priceHistoryNoteSite}`}
-        </span>
-      </figcaption>
+    <>
+      <p className={css({ textStyle: "caption", color: "muted", pb: "1" })}>
+        {earlier && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
+        {(byRows || yearRow) && ` ${t.priceHistoryNoteApprox(byRows, yearRow && schoolYear(yearRow))}`}
+        {campus?.campus && ` ${t.priceHistoryNoteCampus(campus.campus, points.some((p) => p.campus && p.unnamedMeal))}`}
+        {dinner && ` ${t.priceHistoryNoteDinner}`}
+        {site && ` ${t.priceHistoryNoteSite}`}
+      </p>
       {folded.length > 0 && (
         <Fold label={t.priceHistoryOlder(folded.length, folded[0]?.from.slice(0, 4) ?? "", folded.at(-1)?.from.slice(0, 4) ?? "")} hiddenUntilFound>
           <ol>{folded.map(row)}</ol>
         </Fold>
       )}
       <ol>{points.slice(folded.length).map(row)}</ol>
-    </figure>
+    </>
   )
 }
