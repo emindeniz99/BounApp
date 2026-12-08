@@ -1,0 +1,96 @@
+{
+ "summary": {
+  "planned": 143,
+  "fetched": 7,
+  "left": 147,
+  "snippets": 2,
+  "seconds": 2908
+ },
+ "fetches": [
+  {
+   "timestamp": "20231125192349",
+   "url": "https://yemekhane.bogazici.edu.tr/",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 49244,
+   "score": 3,
+   "captured": "20231125192349",
+   "doc": "html",
+   "text_chars": 8774,
+   "snippets": 1
+  },
+  {
+   "timestamp": "20200101191415",
+   "url": "https://yemekhane.boun.edu.tr/",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 32411,
+   "score": 3,
+   "captured": "20200101191415",
+   "doc": "html",
+   "text_chars": 4886,
+   "snippets": 1
+  },
+  {
+   "timestamp": "20231130051123",
+   "url": "https://sks.bogazici.edu.tr/",
+   "status": 200,
+   "type": "text/html",
+   "bytes": 46366,
+   "score": 3,
+   "captured": "20231130051123",
+   "doc": "html",
+   "text_chars": 6537,
+   "snippets": 0
+  },
+  {
+   "timestamp": "20231130051123",
+   "url": "https://sks.boun.edu.tr/sites/sks.boun.edu.tr_2023/files/sks_fr2022.pdf",
+   "status": 0,
+   "type": "URLError: <urlopen error [Errno 111] Connection refused>",
+   "bytes": 0,
+   "score": 3,
+   "linked_from": "https://sks.bogazici.edu.tr/",
+   "captured": "20231130051123"
+  },
+  {
+   "timestamp": "20231130051123",
+   "url": "https://sks.boun.edu.tr/sites/sks.boun.edu.tr_2023/files/bursyonergesi_guncel.pdf",
+   "status": 200,
+   "type": "application/pdf",
+   "bytes": 236952,
+   "score": 3,
+   "linked_from": "https://sks.bogazici.edu.tr/",
+   "captured": "20240405101814",
+   "doc": "pdf",
+   "text_chars": 2180,
+   "snippets": 0
+  },
+  {
+   "timestamp": "20231130051123",
+   "url": "https://sks.boun.edu.tr/sites/sks.boun.edu.tr_2023/files/kamu_konutlari_yonetmeligi.pdf",
+   "status": 200,
+   "type": "application/pdf",
+   "bytes": 2006712,
+   "score": 3,
+   "linked_from": "https://sks.bogazici.edu.tr/",
+   "captured": "20240301091306",
+   "doc": "pdf",
+   "text_chars": 26965,
+   "snippets": 0
+  },
+  {
+   "timestamp": "20231130051123",
+   "url": "https://sks.boun.edu.tr/sites/sks.boun.edu.tr_2023/files/konut_tahsis_yonergesi.pdf",
+   "status": 200,
+   "type": "application/pdf",
+   "bytes": 680669,
+   "score": 3,
+   "linked_from": "https://sks.bogazici.edu.tr/",
+   "captured": "20240216185457",
+   "doc": "pdf",
+   "text_chars": 3088,
+   "snippets": 0
+  }
+ ]
+}
