@@ -256,6 +256,7 @@ function DishRow(props: { entry: Entry; sub: boolean } & RowProps) {
   if (!d) return null
   const { id, side, dish, name, dimmed, picked, found, Icon, prefix, detail, reason, leaf } = d
   const favorite = isFavorite(favorites, dish.name)
+  const cut = name.lastIndexOf(" ") + 1
 
   return (
     <div className={css({ display: "flex", alignItems: "center", gap: "1", "&[data-sub]": { pl: "50px", mt: "-1.5", pb: "1" } })} data-dimmed={dimmed ? "" : undefined} data-sub={sub ? "" : undefined}>
@@ -278,10 +279,14 @@ function DishRow(props: { entry: Entry; sub: boolean } & RowProps) {
             {/* one item, so a long name wraps after "Vegan:" instead of under it */}
             <span>
               {prefix && <span className={css({ color: side === "alt" ? "accent" : "muted", "[data-dimmed] &": { color: "muted" } })}>{prefix}</span>}
-              {name}
+              {name.slice(0, cut)}
+              {/* the marks stay with the last word, so they never sit alone on a line */}
+              <span className={css({ whiteSpace: "nowrap" })}>
+                {name.slice(cut)}
+                {leaf && <Leaf size={15} role="img" aria-label={leaf} className={`${leafMark} ${inlineMark}`} />}
+                {favorite && <Heart size={14} role="img" aria-label={t.inFavorites} fill="currentColor" className={`${leafMark} ${inlineMark}`} />}
+              </span>
             </span>
-            {leaf && <Leaf size={15} role="img" aria-label={leaf} className={leafMark} />}
-            {favorite && <Heart size={14} role="img" aria-label={t.inFavorites} fill="currentColor" className={leafMark} />}
             {isNew(id) && <span className={newBadge}>{t.newBadge}</span>}
           </span>
           <Detail dimmed={dimmed} reason={reason} detail={detail} found={found} />

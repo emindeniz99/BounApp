@@ -336,7 +336,8 @@ Pills (chips, the campus button, the active tab) are fully round.
   category and kcal. A favorite, main or sub row, carries a filled 14px
   heart in `accent` after its name (after the leaf, if any), labelled
   "Favorilerde" for screen readers, as on the photo tiles; other rows keep
-  no space for it.
+  no space for it. The leaf and the heart follow the name's last word,
+  never alone on a line.
 - Ingredient warning: on a dish the university labels vegan, when its own
   list names an animal product, a `label-sm` line in `fg` with a warning
   triangle: "İçindekilerde süt ürünü, yumurta var" (for a vegetarian label,

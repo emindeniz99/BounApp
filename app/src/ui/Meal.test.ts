@@ -30,18 +30,21 @@ async function render(lang: "tr" | "en", favorites: string[]): Promise<string> {
   return (await new Response(prelude).text()).replace(/<!-- -->/g, "")
 }
 
-/** The name line of the row that shows `name`: from the name to the end of its line. */
-function nameLine(html: string, name: string): string {
-  const at = html.indexOf(`${name}</span>`)
-  expect(at, `no row for ${name}`).toBeGreaterThan(-1)
-  // the name's span, then the marks after it, up to where the name line closes
-  return html.slice(at, html.indexOf("</span></span>", at + name.length + 7))
+/** The row of the dish shown as `name`: its open button, from its start to the row's tray button. */
+function row(html: string, name: string, lang: "tr" | "en"): string {
+  const tray = html.indexOf(`aria-label="${lang === "tr" ? "Tepsiye ekle" : "Add to tray"}: ${name}"`)
+  expect(tray, `no row for ${name}`).toBeGreaterThan(-1)
+  const start = html.lastIndexOf("<button", html.lastIndexOf("<button", tray) - 1)
+  return html.slice(start, tray)
 }
 
 test("a starred dish's row carries the heart, an unstarred dish's row does not", async () => {
   const html = await render("tr", ["Mercimek Köfte"])
-  expect(nameLine(html, "Mercimek Köfte")).toMatch(/<svg[^>]*role="img"[^>]*aria-label="Favorilerde"/)
-  expect(nameLine(html, "Mahluta Çorba")).not.toContain("Favorilerde")
+  expect(row(html, "Mercimek Köfte", "tr")).toMatch(/<svg[^>]*role="img"[^>]*aria-label="Favorilerde"/)
+  // after the leaf, held to the name's last word: as a mark of its own it sat
+  // alone on a line under a long name at 390px
+  expect(row(html, "Mercimek Köfte", "tr")).toMatch(/<span class="white-space_nowrap">Köfte<svg[^>]*lucide-leaf.*?<\/svg><svg[^>]*aria-label="Favorilerde"/)
+  expect(row(html, "Mahluta Çorba", "tr")).not.toContain("Favorilerde")
   expect(html.match(/aria-label="Favorilerde"/g)).toHaveLength(1)
 })
 
@@ -55,7 +58,7 @@ test("a favorite saved under another spelling is marked on a sub row too, labell
   // same dish (lib/favorites.ts isFavorite). Here it is the vegan dish under
   // the "Etli Karışık Dolma" it replaces, a sub row.
   const html = await render("en", ["Zy. Dolma"])
-  expect(html).toContain(">Vegan: </span>Zy.Dolma</span>")
-  expect(nameLine(html, "Zy.Dolma")).toMatch(/aria-label="In favorites"/)
-  expect(nameLine(html, "Etli Karışık Dolma")).not.toContain("In favorites")
+  expect(row(html, "Zy.Dolma", "en")).toMatch(/>Vegan: <\/span>/)
+  expect(row(html, "Zy.Dolma", "en")).toMatch(/aria-label="In favorites"/)
+  expect(row(html, "Etli Karışık Dolma", "en")).not.toContain("In favorites")
 })
