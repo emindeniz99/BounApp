@@ -459,3 +459,15 @@ prices; it gives no amount.
 ### Files
 
 - `job/prices_earlier.json`: 24 points (11 lunch, 6 breakfast, 7 dinner).
+
+## 2026-12-08 owner decisions after the fourth pass
+
+- Yabangee 2016: the row now rests on the guide's dining-hall sentence,
+  "1.50TL per meal for students", not on "around 1.30 TL". The owner
+  remembers one student price for every campus, and the guide hedges 1.30
+  with "around" and ties it to a card swipe at one South cafeteria. The row
+  quotes both sentences, so the 1.30 figure stays on record here and in
+  job/prices_earlier.json.
+- art-izan's 2 TL breakfast (August 2017) stays out of the app. The owner
+  judged one source against three not reliable enough to show; the conflict
+  is recorded in the section above.
