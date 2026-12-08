@@ -5,7 +5,8 @@
 // announcement is for, and only when the job read them; otherwise the usual
 // hours stand, with the announcement's link beside them.
 import type { Ramadan, RamadanAnnouncement } from "./api"
-import { type Day, campus as campusOf } from "./hours"
+import { addDays, weekdayOf } from "./dates"
+import { type Day, campus as campusOf, windows } from "./hours"
 
 /** Diyanet's Ramadan days: the first and the last day of fasting. The same table as
  * job/ramadan.py RAMADAN (ramadan.test.ts checks); here so that the app knows without
@@ -23,9 +24,25 @@ export const RAMADAN: readonly (readonly [first: string, last: string])[] = [
 
 export const isRamadan = (date: string) => RAMADAN.some(([first, last]) => first <= date && date <= last)
 
+/** Whether a screen needs ramadan.json on `date`: a day of Ramadan, or the evening before the first
+ * fast, when the next day's sahur is the next thing the cafeteria serves. The rest of the year
+ * nothing waits for the file. */
+export const ramadanNear = (date: string) => isRamadan(date) || isRamadan(addDays(date, 1))
+
 /** The announcement in force on a day: the newest one for the Ramadan that holds it. */
 export function ramadanAnnouncement(doc: Ramadan | null, date: string): RamadanAnnouncement | undefined {
-  return doc?.announcements.find((a) => a.ramadan && a.ramadan.first_day <= date && date <= a.ramadan.last_day)
+  return doc?.announcements.find((a) => inForce(a, date))
+}
+
+/** The announcement a screen follows on `date`: the one for this Ramadan, or on the evening before
+ * the first fast, the one for tomorrow's. */
+export function nearAnnouncement(doc: Ramadan | null, date: string): RamadanAnnouncement | undefined {
+  return ramadanAnnouncement(doc, date) ?? ramadanAnnouncement(doc, addDays(date, 1))
+}
+
+/** Whether `date` is a day of the Ramadan that `a` is for. */
+export function inForce(a: RamadanAnnouncement | undefined, date: string): a is RamadanAnnouncement {
+  return !!a?.ramadan && a.ramadan.first_day <= date && date <= a.ramadan.last_day
 }
 
 const minute = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
@@ -41,7 +58,13 @@ function covers(a: RamadanAnnouncement, campus: string, usual: Day): boolean {
 /** A campus's windows on `date` under announcement `a`: sahur added, dinner moved to the evening
  * window, lunch only if the announcement gives it. Undefined when its hours do not apply. */
 export function ramadanDay(usual: Day, a: RamadanAnnouncement | undefined, campus: string, date: string): Day | undefined {
-  if (!a?.hours || !a.ramadan || date < a.ramadan.first_day || date > a.ramadan.last_day || !covers(a, campus, usual)) return undefined
+  if (!inForce(a, date) || !a.hours || !covers(a, campus, usual)) return undefined
   const { sahur, iftar, lunch } = a.hours
   return { ...usual, sahur: span(sahur), dinner: span(iftar), ...(lunch && { lunch: span(lunch) }) }
+}
+
+/** A campus's windows on `date`: the announced ones where `a` applies (ramadanDay), the usual ones otherwise. */
+export function hoursOn(campus: string, date: string, a: RamadanAnnouncement | undefined): Day {
+  const usual = windows(campus, weekdayOf(date))
+  return ramadanDay(usual, a, campus, date) ?? usual
 }

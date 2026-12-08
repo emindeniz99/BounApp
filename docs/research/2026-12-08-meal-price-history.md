@@ -224,3 +224,80 @@ behind "Daha eski" when the list is longer than eight rows.
   with `python3 -I older_prices.py NEW_EMPTY_DIR`; needs `pdftotext`.
   Checked on 2026-12-08 against copies of the same PDFs downloaded that day.
 - `job/prices_earlier.json`: the six points in the app, each with its quote.
+
+## 2026-12-08 third pass: breakfast, dinner and the points left out
+
+The owner asked for breakfast prices (breakfast is cheaper; lunch and dinner
+cost the same), and then for the points the second pass left out, shown with
+their source and marked approximate. This pass re-read the sources already
+cited; it searched only to find the studyabroad101 review.
+
+### Breakfast
+
+Every amount below is stated for breakfast by its source.
+
+| From | As written | Date basis | Source | Kind |
+|---|---|---|---|---|
+| by 2016-11-18 | 1 TL | by | Milliyet 2016-11-18: "Kahvaltı: 1 TL" | news |
+| 2017-2018 | 1,5 TL | school_year | Sayıştay 2017 report, the university's reply: "1,5 TLye kahvaltı ve 2,5 TLye öğlen ve akşam yemekleri" | report |
+| 2018-08-08 | 2,50 lira | decided | bianet 2018-08-28: "kahvaltı 1 liradan 2,50 liraya; diğer öğünler de 1,50 liradan 3,75 liraya" | news |
+| 2020-02-19 | 2.60 TL | published | sol 2020-02-19: "sabah kahvaltısının fiyatı 0.10 TL artarak 2.60 TL" | news |
+| 2022-09-01 | 5 TL | effective | sol 2022-08-18: "kahvaltı fiyatı 2,60 TL'den 5 TL'ye" | news |
+| 2023-09-01 | 10,00 ₺ | effective | SKS 2023 report p. 12: "Kahvaltı 10,00 ₺" | report |
+
+How two of them are dated:
+
+- 1,5 TL. The reply carries no date. It prices breakfast at 1,5 TL beside
+  lunch and dinner at 2,5 TL, and bianet puts 2,5 in the year before August
+  2018 ("geçen yıl"), the school year the lunch row already uses. The reply
+  sits in the report on 2017, dated Eylül 2018, and another reply in the same
+  part cites January 2018, so it was most likely written in 2018, before the
+  August rise. The row is approximate. The quote was checked again in the
+  report's PDF (page 116) on this date.
+- 2,50 lira. In bianet the breakfast amount is the word of a student quoted
+  in the article ("Geçen yılki zamlarla birlikte ..."), not the article's
+  own. sol 2020 agrees: breakfast rose 0.10 TL to 2.60 TL, so it was 2.50
+  before. The row takes the date of the board decision, as the lunch row
+  does.
+
+bianet 2018 had not been read for breakfast before; the sol 2020 sentence's
+"ise" pointed to a breakfast clause, and it has one. The SKS 2023 table
+also gives the January to August 2023 prices; the app keeps one row per
+change, and sol 2022 already gives 5 TL from 2022-09-01.
+
+### Dinner
+
+Dinner rows were added where a source states dinner: Milliyet 2016 (1,5 TL),
+the Sayıştay reply (2,5 TL), bianet 2018 ("diğer öğünler", 3,75), sol 2020,
+sol 2022 and the SKS 2023 report. Each equals lunch on the same date, as do
+all five announcements and the home page table. The app shows one line,
+"Öğle ve akşam", and a test fails if that stops being true.
+
+### Points left out before, now in at the owner's request
+
+| From | As written | Basis | Note | Source | Kind |
+|---|---|---|---|---|---|
+| 2008-11-17 | 4.5 YTL | by | Kilyos only, meal not named | [bianet 2008-11-18](https://bianet.org/haber/bogazicililer-yemek-ucretlerini-dusurttu-sirada-ulasim-ucretleri-var-110915) | news |
+| 2008-11-17 | 2.25 YTL | decided | Kilyos only, meal not named; cut at the meeting of 17 November | same | news |
+| by 2015-09-19 | 1.50 TL | by | "Öğle Yemeği Ücreti"; the post says its list is not current | [blog](https://universitelininyasami.blogspot.com/2015/09/hangi-universitede-yemekhane-fiyatlar.html) | blog |
+| by 2016-05-25 | 1.30 TL | by | "around 1.30 TL", one swipe for breakfast, lunch or dinner | [Yabangee](https://yabangee.com/university-guide-bogazici-university/) | guide |
+
+The Kilyos rows sit in the lunch line because the meal is the main one by
+assumption; prices.json marks them with `campus` and `meal_named: false`,
+and the app labels them. The 2.25 YTL row is not marked approximate: its date
+is the date of the change, and the format ties `approximate` to the date
+basis. The article says the main campus kept its raised price and gives no
+amount for it.
+
+Yabangee's guide says two things. "Around 1.30 TL" is the price of one swipe
+in the South cafeteria; its food section says the North and South dining
+halls "cost 1.50TL per meal for students". The row uses 1.30 as asked and
+quotes both sentences.
+
+The studyabroad101 reviews (fall and summer 2014, "1.50 lira") were found
+through search, but the site answered HTTP 403 to the page-reading tool, so
+no review was opened or quoted, and no row was added.
+
+### Files
+
+- `job/prices_earlier.json`: 22 points (10 lunch, 6 breakfast, 6 dinner).

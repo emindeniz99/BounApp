@@ -7,6 +7,7 @@ gives a valid description, and that its schemas accept what the job publishes.
 import copy
 import json
 import re
+from pathlib import Path
 
 import jsonschema
 import pytest
@@ -41,6 +42,26 @@ def test_every_published_json_schema_is_a_response():
     assert len(files) == len(described) + 1  # academic.json and academic/{year}.json share a schema
     ops = [op["get"]["operationId"] for op in DOC["paths"].values()]
     assert len(set(ops)) == len(ops)
+
+
+def test_api_page_names_every_published_file():
+    # api/index.html is written by hand; announcements.json, events.json and
+    # shuttle.json were published with no row of their own there (the first
+    # two only named in other rows' text). openapi.json lists every file, so
+    # each must head a row of the page's Files table: a templated path
+    # ("/days/{year}/{date}.json") by its folder.
+    page = (Path(__file__).parents[2] / "api" / "index.html").read_text(encoding="utf-8")
+    files = page[page.index('<h2 id="files">'):page.index("</table>")]
+    table = "".join(re.findall(r"<tr><td>(.*?)</td>", files))  # the Path column
+    missing = []
+    for path in DOC["paths"]:
+        if path.startswith("/schema/"):
+            continue  # the schemas are named in the Schema column
+        name = path.removeprefix("/")
+        code = f"<code>{name.split('{')[0]}" if "{" in name else f"<code>{name}</code>"
+        if code not in table:
+            missing.append(name)
+    assert not missing
 
 
 def openapi_validator(name):
