@@ -69,7 +69,11 @@ SAMPLES = [
          "prices": [{"meal": "breakfast", "amount": 65}, {"meal": "lunch", "amount": 75}, {"meal": "dinner", "amount": 75}]},
         {"id": "6703", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6703", "title": "Personel",
          "date": "2024-08-02", "audience": "staff", "problem": "0 tables, not one"},
-    ]}),
+    ], "site": {"url": "https://yemekhane.bogazici.edu.tr/tr", "student": [
+        {"first_seen": "2026-12-08", "prices": [{"meal": "breakfast", "amount": 70}, {"meal": "lunch", "amount": 85},
+                                                {"meal": "dinner", "amount": 85}],
+         "stated": {"from": "2026-10-15", "url": "https://kurumsalveri.bogazici.edu.tr/tr/pages/x/1311", "quote": "as of 15.10.2026"}},
+    ], "staff": [{"first_seen": "2026-12-08", "prices": [{"group": "≤ 79.800 ₺", "amount": 90}]}]}}),
     ("Ramadan", "ramadan.schema.json", {"source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements", "announcements": [
         {"id": "6734", "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/x/6734", "title": "Ramazan",
          "date": "2026-02-17", "ramadan": {"first_day": "2026-02-19", "last_day": "2026-03-19"},

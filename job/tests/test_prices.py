@@ -7,6 +7,8 @@ content block: the students' 6702, 6711, 6724, 6730, 6742 and the staff's
 6703, 6712, 6732, 6973. Two of them (6703, 6712) must not give numbers.
 """
 
+import datetime
+
 import pytest
 
 from job import announcements, prices
@@ -240,3 +242,127 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
     assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [
         ("2018-08-08", 3.75), ("2020-02-19", 4.1), ("2022-09-01", 7.5), ("2023-09-01", 15),
     ]
+
+
+# The home page's price box, as served on 2026-12-08: the student prices
+# there (70, 85, 85 ₺) were in no announcement, so the app showed 75 ₺ for
+# lunch while the cafeteria charged 85 ₺.
+HOME = fixture("home_2026-12-08.html")
+DAY = TODAY.replace(day=8)
+
+
+def home(change=lambda p: p):
+    return lambda url: change(HOME.decode()).encode()
+
+
+def test_the_home_page_box_gives_both_tables_as_written():
+    found = prices.tariff(HOME.decode())
+    assert found["student"] == [{"meal": "breakfast", "amount": 70}, {"meal": "lunch", "amount": 85}, {"meal": "dinner", "amount": 85}]
+    assert found["staff"] == [
+        {"group": "≤ 79.800 ₺", "amount": 90},
+        {"group": "79.801 ₺ - 97.000 ₺", "amount": 115},
+        {"group": "97.001 ₺ ve Üstü Maaş Alanlar", "amount": 145},
+        {"group": "Yarı Zamanlı Akademik Personel", "amount": 145},
+        {"group": "Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli", "amount": 145},
+        {"group": "Sürekli İşçi", "amount": 275},
+        {"group": "İkinci Yemek ve Tabldot Misafir", "amount": 350},
+    ]
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda p: p.replace("<td>Akşam Yemeği</td>", "<td>Gece Yemeği</td>"), "no known meal"),
+        (lambda p: p.replace("<td>Akşam Yemeği</td>", "<td>Öğle Yemeği</td>"), "Öğle Yemeği twice"),
+        (lambda p: p.replace("85,00 ₺</strong></td>\n              </tr>\n                            <tr >\n                <td>Akşam",
+                             "85 ₺</strong></td>\n              </tr>\n                            <tr >\n                <td>Akşam"), "a table row of no known shape"),
+        (lambda p: p.replace('<td class="text-right"><strong class="v12-table-price ">70,00 ₺</strong></td>',
+                             '<td>70,00 ₺</td><td>60,00 ₺</td>'), "a table row of no known shape"),
+        (lambda p: p.replace("ÜCRET", "FİYAT", 1), "heading row"),
+        (lambda p: p.replace("<h3 class=\"v12-box-title\"> Öğrenci", "<h3 class=\"v12-box-title\"> Lisansüstü Öğrenci"), "no known audience"),
+        (lambda p: p.replace("<h3 class=\"v12-box-title\"> Personel", "<h3 class=\"v12-box-title\"> Öğrenci Kahvaltı ve Yemek Ücreti</h3><h3>Personel"), "two student tables"),
+        (lambda p: p.replace("</section>", "<p>Misafir kahvaltı 150,00 ₺</p></section>"), "an amount outside the tables"),
+        (lambda p: p.replace("v12-pricing-contact-section", "v12-pricing-section"), "0 price boxes"),
+        (lambda p: p.replace("<body>", '<body><section class="v12-pricing-contact-section"></section>'), "2 price boxes"),
+        (lambda p: p.replace("<td>Kahvaltı</td>", "<td><table><tr><td>Kahvaltı</td></tr></table></td>"), "a table inside a table"),
+    ],
+    ids=["unknown meal", "meal twice", "price without kuruş", "extra column", "heading row", "unknown audience",
+         "two student tables", "loose amount", "no box", "two boxes", "nested table"],
+)
+def test_a_home_page_box_off_its_shape_gives_no_numbers(change, message):
+    # The box is the cafeteria's current word, so a misread number would be
+    # shown as today's price: any shape not seen on 2026-12-08 gives none.
+    with pytest.raises(ValueError, match=message):
+        prices.tariff(change(HOME.decode()))
+
+
+def site(get, previous=None, day=DAY, stated=prices.STATED):
+    found, errors = prices.site(get, previous, day, stated)
+    if found:
+        validators()["prices.schema.json"].validate({"source": announcements.SITEMAP, "updates": [], "site": found})
+    return found, errors
+
+
+def test_a_home_page_table_records_the_day_first_read_and_the_date_a_university_page_states():
+    found, errors = site(home())
+    assert errors == []
+    assert found["url"] == "https://yemekhane.bogazici.edu.tr/tr"
+    [student], [staff] = found["student"], found["staff"]
+    assert student["first_seen"] == staff["first_seen"] == "2026-12-08"
+    # The home page gives no date; the university's SDG page says "as of
+    # 15.10.2026" for exactly these amounts, so the table carries that date
+    # with its link. The staff table has no stated date: none was found.
+    assert student["stated"]["from"] == "2026-10-15"
+    assert student["stated"]["url"].startswith("https://kurumsalveri.bogazici.edu.tr/")
+    assert "stated" not in staff
+
+
+def test_a_later_run_with_the_same_table_changes_nothing():
+    # first_seen is the day the job first read the table, never the day of
+    # this run, so the file stays byte for byte the same while the table does.
+    first, _ = site(home())
+    for later in (1, 40):
+        again, errors = site(home(), first, DAY + datetime.timedelta(days=later))
+        assert errors == [] and again == first
+
+
+def test_a_changed_table_is_added_in_front_and_the_old_one_kept():
+    # The lunch history must still show 85 ₺ after the next rise: the old
+    # table is the only record of it when no announcement carried it.
+    first, _ = site(home())
+    raised = home(lambda p: p.replace("85,00 ₺", "95,00 ₺"))
+    later = DAY + datetime.timedelta(days=60)
+    second, errors = site(raised, first, later)
+    assert errors == []
+    assert [(t["first_seen"], t["prices"][1]["amount"]) for t in second["student"]] == [("2027-02-06", 95), ("2026-12-08", 85)]
+    assert second["student"][1] == first["student"][0]  # stated date included
+    assert "stated" not in second["student"][0]  # 15.10.2026 was said of 70, 85, 85 only
+    assert second["staff"] == first["staff"]  # its table did not change
+
+
+def test_a_home_page_that_cannot_be_read_leaves_the_tables_as_they_were():
+    first, _ = site(home())
+    broken = home(lambda p: p.replace("<td>Akşam Yemeği</td>", "<td>Gece Yemeği</td>"))
+    again, errors = site(broken, first, DAY + datetime.timedelta(days=1))
+    assert again == first and "no known meal" in str(errors[0])
+    # Before any table was read there is nothing to keep: no site at all, so
+    # the app has only the announcements.
+    found, errors = site(broken)
+    assert found is None and "no known meal" in str(errors[0])
+
+
+def test_a_stated_date_is_attached_only_to_the_amounts_it_was_said_of():
+    stated = [{"audience": "student", "amounts": [70, 85, 85], "from": "2026-10-15", "url": "https://example.org/s", "quote": "x"},
+              {"audience": "staff", "amounts": [70, 85, 85], "from": "2026-10-01", "url": "https://example.org/t", "quote": "y"}]
+    found, _ = site(home(), stated=stated)
+    assert found["student"][0]["stated"] == {"from": "2026-10-15", "url": "https://example.org/s", "quote": "x"}
+    assert "stated" not in found["staff"][0]
+    # A date dropped from the curated file leaves the table: none is kept by habit.
+    again, _ = site(home(), found, stated=[])
+    assert "stated" not in again["student"][0]
+
+
+def test_reading_the_announcements_keeps_the_home_page_tables():
+    first, _ = site(home())
+    doc, _ = document(Site(), previous={"source": announcements.SITEMAP, "updates": [], "site": first})
+    assert doc["site"] == first

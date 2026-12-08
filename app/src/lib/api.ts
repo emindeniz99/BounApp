@@ -79,7 +79,16 @@ export type EarlierPrice = {
   published?: string
   quote: string
 }
-export type Prices = { source: string; updates: PriceUpdate[]; earlier?: EarlierPrice[] }
+/** One table of the cafeteria home page's price box, as the data job first read it on first_seen. The page
+ * gives no date; stated is one another university page gives for these amounts (job/prices_stated.json). */
+export type SiteTable = {
+  first_seen: string
+  prices: NonNullable<PriceUpdate["prices"]>
+  stated?: { from: string; url: string; quote: string }
+}
+/** The home page's tables: every one read per audience, newest first. */
+export type PriceSite = { url: string; student: SiteTable[]; staff: SiteTable[] }
+export type Prices = { source: string; updates: PriceUpdate[]; earlier?: EarlierPrice[]; site?: PriceSite }
 /** ramadan.json: every Ramadan hours announcement the data job read, newest first. Times are
  * Istanbul "HH:MM"; ramadan is that Ramadan's first and last day of fasting (Diyanet). campuses as the
  * announcement names them, absent when it names none. One the job could not read has a problem and no hours. */

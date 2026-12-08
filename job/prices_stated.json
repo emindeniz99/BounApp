@@ -1,0 +1,13 @@
+{
+  "about": "Dates from which a price table on the cafeteria's home page applies, picked by hand from a university page that states one, because the home page itself gives no date. prices.py attaches one to a home page table of prices.json's site only when the audience and every amount, in order, are the same, as stated. from is the date the source gives; quote is the heading and rows it rests on, as the source writes them; checked is the day the source was read.",
+  "tables": [
+    {
+      "audience": "student",
+      "amounts": [70, 85, 85],
+      "from": "2026-10-15",
+      "url": "https://kurumsalveri.bogazici.edu.tr/tr/pages/231-student-food-insecurity-and-hunger/1311",
+      "quote": "Student Meal Fees (as of 15.10.2026): Breakfast 70,00 ₺, Lunch 85,00 ₺, Dinner in the evening 85,00 ₺",
+      "checked": "2026-12-08"
+    }
+  ]
+}

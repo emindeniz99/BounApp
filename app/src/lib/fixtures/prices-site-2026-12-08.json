@@ -1,0 +1,314 @@
+{
+ "earlier": [
+  {
+   "amount": 3.75,
+   "date_basis": "decided",
+   "from": "2018-08-08",
+   "meal": "lunch",
+   "published": "2018-08-28",
+   "quote": "Boğaziçi Üniversitesi Yönetim Kurulunun 8 Ağustos tarihli, 2018/19 sayılı toplantısında aldığı karara göre, geçen yıl 2,5 lira olan yemekhane ücreti yüzde 50 zamla 3,75 lira oldu.",
+   "source": "news",
+   "url": "https://bianet.org/haber/bogazici-universitesi-nde-yemekhane-zammina-karsi-kampanya-200263"
+  },
+  {
+   "amount": 4.1,
+   "date_basis": "published",
+   "from": "2020-02-19",
+   "meal": "lunch",
+   "published": "2020-02-19",
+   "quote": "öğlen ve akşam yemeklerinin fiyatı ise 0.35 TL artarak 4.10 TL oldu",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/turkiye/bogazici-universitesinde-yemekhane-zamlarina-tepki-280848"
+  },
+  {
+   "amount": 7.5,
+   "date_basis": "effective",
+   "from": "2022-09-01",
+   "meal": "lunch",
+   "published": "2022-08-18",
+   "quote": "Zamlara göre kahvaltı fiyatı 2,60 TL'den 5 TL'ye, öğle ve akşam yemekleri de 4,10 TL'den 7,50 TL'ye çıktı.",
+   "source": "news",
+   "url": "https://haber.sol.org.tr/haber/bogazici-universitesinde-yemekhane-zammi-eylemi-345663"
+  },
+  {
+   "amount": 15,
+   "date_basis": "effective",
+   "from": "2023-09-01",
+   "meal": "lunch",
+   "quote": "Öğrenci Yemek Ücretleri, 01.09.2023- 31.12.2023 Tarihleri Arasında: Kahvaltı 10,00 ₺, Öğle Yemeği 15,00 ₺, Akşam Yemeği 15,00 ₺ (Sağlık Kültür ve Spor Daire Başkanlığı 2023 Yılı Faaliyet Raporu, s. 12)",
+   "source": "report",
+   "url": "https://mediastore.cc.bogazici.edu.tr/web/upload/sayfalar/570-saglik-kultur-ve-spor-daire-baskanligi-20260112-100819.pdf"
+  }
+ ],
+ "site": {
+  "staff": [
+   {
+    "first_seen": "2026-12-08",
+    "prices": [
+     {
+      "amount": 90,
+      "group": "≤ 79.800 ₺"
+     },
+     {
+      "amount": 115,
+      "group": "79.801 ₺ - 97.000 ₺"
+     },
+     {
+      "amount": 145,
+      "group": "97.001 ₺ ve Üstü Maaş Alanlar"
+     },
+     {
+      "amount": 145,
+      "group": "Yarı Zamanlı Akademik Personel"
+     },
+     {
+      "amount": 145,
+      "group": "Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli"
+     },
+     {
+      "amount": 275,
+      "group": "Sürekli İşçi"
+     },
+     {
+      "amount": 350,
+      "group": "İkinci Yemek ve Tabldot Misafir"
+     }
+    ]
+   }
+  ],
+  "student": [
+   {
+    "first_seen": "2026-12-08",
+    "prices": [
+     {
+      "amount": 70,
+      "meal": "breakfast"
+     },
+     {
+      "amount": 85,
+      "meal": "lunch"
+     },
+     {
+      "amount": 85,
+      "meal": "dinner"
+     }
+    ],
+    "stated": {
+     "from": "2026-10-15",
+     "quote": "Student Meal Fees (as of 15.10.2026): Breakfast 70,00 ₺, Lunch 85,00 ₺, Dinner in the evening 85,00 ₺",
+     "url": "https://kurumsalveri.bogazici.edu.tr/tr/pages/231-student-food-insecurity-and-hunger/1311"
+    }
+   }
+  ],
+  "url": "https://yemekhane.bogazici.edu.tr/tr"
+ },
+ "source": "https://yemekhane.bogazici.edu.tr/tr/site/announcements",
+ "updates": [
+  {
+   "audience": "staff",
+   "date": "2026-10-16",
+   "from": "2026-10-15",
+   "id": "6973",
+   "prices": [
+    {
+     "amount": 90,
+     "group": "≤ 79,800 ₺"
+    },
+    {
+     "amount": 115,
+     "group": "79,801 ₺ - 97,000 ₺"
+    },
+    {
+     "amount": 145,
+     "group": "97,001 ₺ ve Üstü Maaş Alanlar"
+    },
+    {
+     "amount": 145,
+     "group": "Yarı Zamanlı Akademik Personel"
+    },
+    {
+     "amount": 145,
+     "group": "Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli"
+    },
+    {
+     "amount": 275,
+     "group": "Sürekli İşçiler"
+    },
+    {
+     "amount": 350,
+     "group": "İkinci Yemek ve Tabldot Misafir Ücreti"
+    }
+   ],
+   "title": "Personel ve Misafir Yemek Ücretlerinin Güncellenmesi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/personel-ve-misafir-yemek-ucretlerinin-guncel/6973"
+  },
+  {
+   "audience": "student",
+   "date": "2026-06-30",
+   "from": "2026-07-01",
+   "id": "6742",
+   "prices": [
+    {
+     "amount": 65,
+     "meal": "breakfast"
+    },
+    {
+     "amount": 75,
+     "meal": "lunch"
+    },
+    {
+     "amount": 75,
+     "meal": "dinner"
+    }
+   ],
+   "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/ogrenci-yemek-ucretlerinin-guncellenmesi/6742"
+  },
+  {
+   "audience": "staff",
+   "date": "2026-01-29",
+   "from": "2026-02-01",
+   "id": "6732",
+   "prices": [
+    {
+     "amount": 75,
+     "group": "≤ 70,300₺"
+    },
+    {
+     "amount": 100,
+     "group": "70,301₺ - 85,500₺"
+    },
+    {
+     "amount": 125,
+     "group": "85,500₺ ve Üstü Maaş Alanlar"
+    },
+    {
+     "amount": 125,
+     "group": "Yarı Zamanlı Akademik Personel"
+    },
+    {
+     "amount": 125,
+     "group": "Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli"
+    },
+    {
+     "amount": 240,
+     "group": "Sürekli İşçiler"
+    },
+    {
+     "amount": 270,
+     "group": "İkinci Yemek ve Misafir Yemek"
+    },
+    {
+     "amount": 150,
+     "group": "Misafir Kahvaltı"
+    }
+   ],
+   "title": "Personel ve Misafir Yemek Ücretlerinin Güncellenmesi Hakkında",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/personel-ve-misafir-yemek-ucretlerinin-guncel/6732"
+  },
+  {
+   "audience": "student",
+   "date": "2026-01-28",
+   "from": "2026-02-01",
+   "id": "6730",
+   "prices": [
+    {
+     "amount": 50,
+     "meal": "breakfast"
+    },
+    {
+     "amount": 60,
+     "meal": "lunch"
+    },
+    {
+     "amount": 60,
+     "meal": "dinner"
+    }
+   ],
+   "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/ogrenci-yemek-ucretlerinin-guncellenmesi/6730"
+  },
+  {
+   "audience": "student",
+   "date": "2025-09-02",
+   "from": "2025-09-05",
+   "id": "6724",
+   "prices": [
+    {
+     "amount": 40,
+     "meal": "breakfast"
+    },
+    {
+     "amount": 50,
+     "meal": "lunch"
+    },
+    {
+     "amount": 50,
+     "meal": "dinner"
+    }
+   ],
+   "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/ogrenci-yemek-ucretlerinin-guncellenmesi/6724"
+  },
+  {
+   "audience": "staff",
+   "date": "2025-02-10",
+   "id": "6712",
+   "problem": "an amount in a row's label: 'Sözleşmeli Büyük Ölçekli Bilgi İşlem Personeli 105,00 ₺'",
+   "title": "Personel ve Misafir Yemek Ücretlerinin Güncellenmesi Hakkında",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/personel-ve-misafir-yemek-ucretlerinin-guncel/6712"
+  },
+  {
+   "audience": "student",
+   "date": "2025-01-30",
+   "from": "2025-02-01",
+   "id": "6711",
+   "prices": [
+    {
+     "amount": 30,
+     "meal": "breakfast"
+    },
+    {
+     "amount": 40,
+     "meal": "lunch"
+    },
+    {
+     "amount": 40,
+     "meal": "dinner"
+    }
+   ],
+   "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/ogrenci-yemek-ucretlerinin-guncellenmesi/6711"
+  },
+  {
+   "audience": "student",
+   "date": "2024-08-29",
+   "from": "2024-09-01",
+   "id": "6702",
+   "prices": [
+    {
+     "amount": 20,
+     "meal": "breakfast"
+    },
+    {
+     "amount": 30,
+     "meal": "lunch"
+    },
+    {
+     "amount": 30,
+     "meal": "dinner"
+    }
+   ],
+   "title": "Öğrenci Yemek Ücretlerinin Güncellenmesi Hakkında",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/ogrenci-yemek-ucretlerinin-guncellenmesi-hakk/6702"
+  },
+  {
+   "audience": "staff",
+   "date": "2024-08-02",
+   "id": "6703",
+   "problem": "0 tables, not one",
+   "title": "Personel Yemek Ücretlerinin Güncellenmesi Hakkında",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/announcements/personel-yemek-ucretlerinin-guncellenmesi-hak/6703"
+  }
+ ]
+}

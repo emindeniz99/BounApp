@@ -2,9 +2,9 @@
 // student budgets on it. The fixture is the prices.json the data job wrote
 // from the site's price announcements on 2026-12-07 (job/prices.py).
 import { readFileSync } from "node:fs"
-import { expect, test } from "vitest"
-import type { Announcement, Announcements, Prices } from "./api"
-import { currentPrices, lira, studentHistory } from "./prices"
+import { expect, test, vi } from "vitest"
+import type { Announcement, Announcements, Prices, SiteTable } from "./api"
+import { currentPrices, lira, siteFrom, studentHistory } from "./prices"
 
 const prices: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-07.json", import.meta.url), "utf8"))
 
@@ -43,7 +43,7 @@ test("an announcement newer than prices.json shows as a link, never with the old
     prices: { student: "7001", staff: "6973" },
   }
   const [student] = currentPrices(prices, newer)
-  expect(student?.announcement.id).toBe("7001")
+  expect(student?.announcement?.id).toBe("7001")
   expect(student?.update).toBeUndefined()
 })
 
@@ -96,4 +96,115 @@ test("lira shows kuruş only when there are any", () => {
   expect(lira(65.5, "tr")).toBe("65,50 ₺")
   expect(lira(65.5, "en")).toBe("65.50 ₺")
   expect(lira(1250, "tr")).toBe("1.250 ₺")
+})
+
+// The home page's price box (prices.json site, job/prices.py). On 2026-12-08 it
+// charged 70, 85, 85 ₺ to students while the newest announcement (6742) said
+// 65, 75, 75 ₺ from 2026-07-01, and the app showed the announcement's.
+const withSite: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-site-2026-12-08.json", import.meta.url), "utf8"))
+const site = withSite.site as NonNullable<Prices["site"]>
+const studentTable = (amounts: [number, number, number], first_seen: string, stated?: string): SiteTable => ({
+  first_seen,
+  prices: (["breakfast", "lunch", "dinner"] as const).map((meal, i) => ({ meal, amount: amounts[i] as number })),
+  ...(stated && { stated: { from: stated, url: "https://kurumsalveri.bogazici.edu.tr/x", quote: "as of" } }),
+})
+const withStudent = (...student: SiteTable[]): Prices => ({ ...withSite, site: { ...site, student } })
+
+test("a home page table newer than the announcement gives the current prices", () => {
+  // The page says 85 ₺ and a university page dates it 2026-10-15, after 6742's 2026-07-01.
+  const [student, staff] = currentPrices(withSite, LISTED)
+  expect(student?.announcement).toBeUndefined()
+  expect(student?.site?.url).toBe("https://yemekhane.bogazici.edu.tr/tr")
+  expect(student?.site?.table.prices.map((p) => p.amount)).toEqual([70, 85, 85])
+  expect(siteFrom(student?.site?.table as SiteTable)).toBe("2026-10-15")
+  // The page's staff table has 6973's amounts (it writes "79.800" for "79,800"): nothing new, the announcement stays.
+  expect(staff?.announcement?.id).toBe("6973")
+  expect(staff?.site).toBeUndefined()
+})
+
+test("a home page table with the announcement's amounts changes nothing", () => {
+  // Read later than 6742's date, but it says what 6742 says: the dated announcement is the better source.
+  const same = withStudent(studentTable([65, 75, 75], "2026-12-08"))
+  const [student] = currentPrices(same, LISTED)
+  expect(student?.announcement?.id).toBe("6742")
+  expect(student?.site).toBeUndefined()
+  expect(studentHistory(same, "lunch").some((p) => p.source === "site")).toBe(false)
+})
+
+test("without a home page table, as when the job could not read the box, the announcement stays current", () => {
+  // The job writes no site until it has read one table; numbers are never guessed in its place.
+  const { site: _, ...none } = withSite
+  const [student] = currentPrices(none, LISTED)
+  expect(student?.update?.prices.map((p) => p.amount)).toEqual([65, 75, 75])
+  expect(studentHistory(none, "lunch").at(-1)).toEqual({ from: "2026-07-01", amount: 75, url: expect.stringContaining("/6742") })
+})
+
+test("a newer announcement wins over an older home page table, and an unread one shows only its link", () => {
+  const announced: Prices = {
+    ...withSite,
+    updates: [
+      { id: "7001", url: "https://yemekhane.bogazici.edu.tr/tr/announcements/x/7001", title: "Öğrenci", date: "2027-01-28", audience: "student", from: "2027-02-01",
+        prices: [{ meal: "breakfast", amount: 80 }, { meal: "lunch", amount: 100 }, { meal: "dinner", amount: 100 }] },
+      ...withSite.updates,
+    ],
+  }
+  const newer: Announcements = { announcements: [a("7001", "2027-01-28", "Öğrenci Yemek Ücretlerinin Güncellenmesi"), ...LISTED.announcements], prices: { student: "7001", staff: "6973" } }
+  expect(currentPrices(announced, newer)[0]?.update?.prices[1]?.amount).toBe(100)
+  // The site's 85 ₺ stays in the history, between 6742's 75 ₺ and 7001's 100 ₺.
+  expect(studentHistory(announced, "lunch").slice(-3).map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2026-07-01", 75, undefined],
+    ["2026-10-15", 85, "site"],
+    ["2027-02-01", 100, undefined],
+  ])
+  // Posted after the table was dated but not read: a link, never the page's older numbers.
+  const [unread] = currentPrices(withSite, newer)
+  expect(unread?.announcement?.id).toBe("7001")
+  expect(unread?.update).toBeUndefined()
+  expect(unread?.site).toBeUndefined()
+})
+
+test("a table with no stated date counts from the day it was first read, and loses a tie", () => {
+  const undated = withStudent(studentTable([70, 85, 85], "2026-12-08"))
+  expect(currentPrices(undated, LISTED)[0]?.site?.table.first_seen).toBe("2026-12-08")
+  const tie = withStudent(studentTable([70, 85, 85], "2026-07-01"))
+  expect(currentPrices(tie, LISTED)[0]?.announcement?.id).toBe("6742")
+})
+
+test("every table the page has shown stays in the lunch history, and the newest is current", () => {
+  // The job adds a changed table in front and keeps the old one: 85 ₺ was never
+  // announced, so after the next rise the old table is its only record.
+  const raised = withStudent(studentTable([80, 95, 95], "2027-02-06"), studentTable([70, 85, 85], "2026-12-08", "2026-10-15"))
+  expect(currentPrices(raised, LISTED)[0]?.site?.table.prices[1]?.amount).toBe(95)
+  expect(studentHistory(raised, "lunch").slice(-3).map((p) => [p.from, p.amount, p.source, p.url])).toEqual([
+    ["2026-07-01", 75, undefined, expect.stringContaining("/6742")],
+    ["2026-10-15", 85, "site", "https://yemekhane.bogazici.edu.tr/tr"],
+    ["2027-02-06", 95, "site", "https://yemekhane.bogazici.edu.tr/tr"],
+  ])
+})
+
+test("a table the page showed before its announcement adds no row of its own", () => {
+  // Seen on 2027-01-25, then announced from 2027-02-01 with the same amounts: one change, one row.
+  const early = withStudent(studentTable([80, 95, 95], "2027-01-25"), studentTable([70, 85, 85], "2026-12-08", "2026-10-15"))
+  const announced: Prices = {
+    ...early,
+    updates: [{ id: "7001", url: "https://yemekhane.bogazici.edu.tr/tr/announcements/x/7001", title: "Öğrenci", date: "2027-01-28", audience: "student", from: "2027-02-01",
+      prices: [{ meal: "breakfast", amount: 80 }, { meal: "lunch", amount: 95 }, { meal: "dinner", amount: 95 }] }, ...early.updates],
+  }
+  expect(studentHistory(announced, "lunch").slice(-2).map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2026-10-15", 85, "site"],
+    ["2027-02-01", 95, undefined],
+  ])
+})
+
+test("which price is current follows from the files alone, never from the clock", () => {
+  // The app may run weeks after the last data run; the answer must not move with the phone's date.
+  const answers = ["2026-12-08T09:00:00+03:00", "2027-06-01T09:00:00+03:00"].map((now) => {
+    vi.useFakeTimers({ now: new Date(now) })
+    try {
+      return JSON.stringify([currentPrices(withSite, LISTED), studentHistory(withSite, "lunch")])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+  expect(answers[0]).toBe(answers[1])
 })

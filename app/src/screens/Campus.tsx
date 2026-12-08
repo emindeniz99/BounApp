@@ -387,8 +387,9 @@ function Hours() {
   )
 }
 
-/** The newest price announcement of each audience as numbers, where the data
- * job could read them (lib/prices.ts), else as its link; then how the
+/** The current prices of each audience as numbers (lib/prices.ts): the newest
+ * price announcement's, where the data job could read them, or the newer table
+ * on the cafeteria's home page; else the announcement's link. Then how the
  * student lunch price changed. */
 export function Prices() {
   const t = useStrings()
@@ -398,18 +399,21 @@ export function Prices() {
   const read = use(files[1])
   const current = currentPrices(read, listed)
   if (current.length === 0) return null
-  const student = current.find((c) => c.audience === "student" && c.update)
-  const staff = current.find((c) => c.audience === "staff" && c.update)
-  const links = current.filter((c) => !c.update)
+  const shown = (c: CurrentPrices) => c.site?.table.prices ?? c.update?.prices
+  const student = current.find((c) => c.audience === "student" && shown(c))
+  const staff = current.find((c) => c.audience === "staff" && shown(c))
+  const links = current.flatMap((c) => (c.announcement && !shown(c) ? [{ audience: c.audience, announcement: c.announcement }] : []))
   const lunch = studentHistory(read, "lunch")
+  const studentPrices = student && shown(student)
+  const staffPrices = staff && shown(staff)
   return (
     <section className={section}>
       <h2 className={h2}>{t.pricesTitle}</h2>
-      {student?.update && (
+      {student && studentPrices && (
         <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "3", p: "4" })}`}>
           <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceAudiences.student}</h3>
           <dl className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2" })}>
-            {student.update.prices.map((p) => (
+            {studentPrices.map((p) => (
               <div key={p.meal} className={css({ display: "flex", flexDirection: "column", gap: "0.5", bg: "surface-2", rounded: "lg", px: "3", py: "2" })}>
                 <dt className={css({ textStyle: "caption", color: "muted" })}>{p.meal ? t.meals[p.meal] : p.group}</dt>
                 <dd className={css({ textStyle: "stat-sm" })}>{lira(p.amount, lang)}</dd>
@@ -420,18 +424,18 @@ export function Prices() {
         </div>
       )}
       {lunch.length > 1 && <PriceHistory points={lunch} />}
-      {staff?.update && (
+      {staff && staffPrices && (
         <Fold label={t.priceAudiences.staff}>
           <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "2", px: "4", pt: "1", pb: "3" })}`}>
             <ul>
-              {staff.update.prices.map((p) => (
+              {staffPrices.map((p) => (
                 <li key={p.group} className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
                   <span className={css({ textStyle: "body-md" })}>{p.group}</span>
                   <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
                 </li>
               ))}
             </ul>
-            <p className={caption}>{t.pricesStaffNote}</p>
+            <p className={caption}>{staff.site ? t.pricesStaffNoteSite : t.pricesStaffNote}</p>
             <PriceSource current={staff} />
           </div>
         </Fold>
@@ -450,20 +454,33 @@ export function Prices() {
   )
 }
 
-/** "1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli duyuru", linking the announcement. */
+/** "1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli duyuru", linking the announcement; for the
+ * home page's table "15 Ekim 2026 itibarıyla · yemekhane sitesi" when a university page states the
+ * date, else "yemekhane sitesinde, 9 Aralık 2026 tarihinden beri", linking the page. */
 function PriceSource({ current }: { current: CurrentPrices }) {
   const t = useStrings()
   const { lang } = usePrefs()
-  const { announcement: a, update } = current
+  const { announcement: a, update, site } = current
+  const href = site?.url ?? a?.url
+  if (!href) return null
+  const stated = site?.table.stated
   return (
     <a
-      href={a.url}
+      href={href}
       target="_blank"
       rel="noreferrer"
       className={`${css({ display: "inline-flex", alignItems: "center", gap: "1.5", alignSelf: "flex-start", textStyle: "label-sm", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px", "& > svg": { flexShrink: "0" } })} ${tapTarget}`}
     >
-      {update?.from && `${t.pricesFrom(dayMonthYear(update.from, lang))} · `}
-      {t.priceAnnouncement(dayMonthYear(a.date, lang))}
+      {site
+        ? stated
+          ? `${t.pricesFrom(dayMonthYear(stated.from, lang))} · ${t.priceSite}`
+          : t.priceSiteSince(dayMonthYear(site.table.first_seen, lang))
+        : a && (
+            <>
+              {update?.from && `${t.pricesFrom(dayMonthYear(update.from, lang))} · `}
+              {t.priceAnnouncement(dayMonthYear(a.date, lang))}
+            </>
+          )}
       <ExternalLink size={14} aria-hidden />
     </a>
   )
@@ -471,23 +488,29 @@ function PriceSource({ current }: { current: CurrentPrices }) {
 
 /** One bar per price, oldest first, every value printed at its bar's end, so
  * no value hides behind a hover; each row opens the announcement it came from,
- * or the news article or report for a row from before the announcements, which
- * names its source kind after the price. */
+ * or, naming its source kind after the price, the news article or report for a
+ * row from before the announcements, or the cafeteria's home page for a row
+ * from its price table. */
 function PriceHistory({ points }: { points: PricePoint[] }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const max = Math.max(...points.map((p) => p.amount))
   const since = monthYear(points[0]?.from ?? "", lang)
   const announced = points.find((p) => !p.source)
+  const earlier = points[0]?.source === "news" || points[0]?.source === "report"
+  const site = points.some((p) => p.source === "site")
   return (
     <figure className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1", px: "4", py: "3" })}`}>
       <figcaption className={css({ display: "flex", flexDirection: "column", gap: "0.5", pb: "1" })}>
         <span className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceHistoryTitle}</span>
-        <span className={caption}>{points[0]?.source && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}</span>
+        <span className={caption}>
+          {earlier && announced ? t.priceHistoryNoteEarlier(since, monthYear(announced.from, lang)) : t.priceHistoryNote(since)}
+          {site && ` ${t.priceHistoryNoteSite}`}
+        </span>
       </figcaption>
       <ol>
         {points.map((p) => (
-          <li key={p.from}>
+          <li key={`${p.from} ${p.source ?? ""}`}>
             <a
               href={p.url}
               target="_blank"

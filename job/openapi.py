@@ -183,9 +183,14 @@ def paths(schema_files):
             "announcement labels them, each with the date the prices apply from and the announcement's link. "
             "Every update read since 2024-08 is kept, so the list is the price history. An announcement whose "
             "text is not of a known shape has no prices, only its link and the reason. The newest update of an "
-            "audience is the current one when announcements.json's prices names the same id. earlier holds student "
+            "audience is the current one when announcements.json's prices names the same id, unless site's newest "
+            "table is newer (its stated from, else its first_seen, after the update's from) and gives other "
+            "amounts. earlier holds student "
             "prices from before the oldest announcement (since 2018), picked by hand from news and university "
-            "reports, each with its source kind, link and quote; none is dated on or after an announcement. " + FRESH,
+            "reports, each with its source kind, link and quote; none is dated on or after an announcement. "
+            "site holds the price tables on the cafeteria's home page, which give no date: per audience every "
+            "table read, newest first, each with first_seen (the day the job first read it) and, where a "
+            "university page states one, the date it applies from (stated). " + FRESH,
             "Prices"),
         "/ramadan.json": json_file(
             "getRamadan", "Cafeteria hours during Ramadan",

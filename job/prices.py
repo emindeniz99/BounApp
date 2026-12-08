@@ -1,4 +1,4 @@
-"""Meal prices: prices.json, the numbers in the cafeteria's price announcements.
+"""Meal prices: prices.json, the numbers in the cafeteria's price announcements and on its home page.
 
 announcements.json names the announcements; a price update is one whose title
 says so (announcements.PRICE_UPDATE) for students or for staff. Its body there
@@ -31,9 +31,24 @@ the site lists: job/prices_earlier.json, picked by hand from news and
 university reports, each with its link and source kind. Only those dated
 before the first update read for their meal are copied, so a point picked by
 hand never stands beside or over an announcement's number.
+
+The site's home page is a second source. Its box "Yemekhane Bilgilendirme ve
+Tarifeler" lists the prices the cafeteria charges now, and on 2026-12-08 it
+gave student prices (70, 85, 85 ₺) that no announcement carries. Its shape,
+seen that day: one section, a heading per audience ("Öğrenci Kahvaltı ve
+Yemek Ücreti", "Personel ve Misafir Yemek Ücretleri"), each followed by one
+table whose heading row reads "ÜCRET" and whose rows hold a label and one
+price. Anything else, or an amount outside the tables, gives no numbers and
+fails the source "price_table". The page gives no date, so site keeps, per
+audience, every table it has read, newest first, each with first_seen, the
+Istanbul date of the run that first read it as it stands. A table is never
+overwritten: a changed one is added in front of it. A date a university page
+states for a table, picked by hand in job/prices_stated.json, is attached as
+stated when the audience and the amounts match.
 """
 
 import datetime
+import html.parser
 import json
 import re
 import time
@@ -42,6 +57,10 @@ from pathlib import Path
 from job import announcements
 
 EARLIER = json.loads(Path(__file__).with_name("prices_earlier.json").read_text(encoding="utf-8"))["points"]
+STATED = json.loads(Path(__file__).with_name("prices_stated.json").read_text(encoding="utf-8"))["tables"]
+HOME = f"{announcements.SITE}/tr"
+TARIFF = "v12-pricing-contact-section"  # the class of the home page's price box
+BOXES = {"student": re.compile(r"öğrenci kahvaltı ve yemek ücret\w*"), "staff": re.compile(r"personel ve misafir yemek ücret\w*")}
 
 MEALS = {"kahvaltı": "breakfast", "öğle yemeği": "lunch", "akşam yemeği": "dinner"}
 # A date the text says the prices apply from: "01 Temmuz 2026 tarihi
@@ -229,4 +248,176 @@ def document(get, listed, previous, sleep=time.sleep, clock=time.monotonic, cura
         if problem := out.get((update_id, audience), {}).get("problem"):
             errors.append(ValueError(f"price announcement {update_id} ({audience}) gives no prices: {problem}"))
     items = sorted(out.values(), key=lambda u: (u["date"], int(u["id"]), u["audience"]), reverse=True)
-    return {"source": announcements.SITEMAP, "updates": items, "earlier": earlier(curated, items)}, errors
+    doc = {"source": announcements.SITEMAP, "updates": items, "earlier": earlier(curated, items)}
+    if previous and "site" in previous:  # site() adds to it; the announcements never change it
+        doc["site"] = previous["site"]
+    return doc, errors
+
+
+class Tariff(html.parser.HTMLParser):
+    """The home page's price box: each heading with the tables after it, as rows of cells,
+    and the text in the box outside a heading or table."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.boxes = 0  # sections of the box's class on the page
+        self.headings = []  # [heading text, [table, ...]]; a table before any heading has heading None
+        self.loose = []
+        self.nested = False
+        self._depth = 0  # sections open inside the box; 0 is outside
+        self._heading = self._row = self._cell = None
+        self._tables = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "section":
+            if self._depth:
+                self._depth += 1
+            elif TARIFF in (dict(attrs).get("class") or "").split():
+                self.boxes += 1
+                self._depth = 1
+            return
+        if not self._depth:
+            return
+        if tag == "h3":
+            self._heading = []
+        elif tag == "table":
+            self.nested |= self._tables > 0
+            self._tables += 1
+            if not self.headings:
+                self.headings.append([None, []])
+            self.headings[-1][1].append([])
+        elif tag == "tr" and self._tables:
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = []
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self._depth:
+            self._depth -= 1
+        elif not self._depth:
+            return
+        elif tag == "h3" and self._heading is not None:
+            self.headings.append([" ".join("".join(self._heading).split()), []])
+            self._heading = None
+        elif tag in ("td", "th") and self._cell is not None:
+            self._row.append(" ".join("".join(self._cell).split()))
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            self.headings[-1][1][-1].append(self._row)
+            self._row = None
+        elif tag == "table" and self._tables:
+            self._tables -= 1
+
+    def handle_data(self, data):
+        if not self._depth:
+            return
+        if self._heading is not None:
+            self._heading.append(data)
+        elif self._cell is not None:
+            self._cell.append(data)
+        elif not self._tables:  # text between a table's cells is layout
+            self.loose.append(data)
+
+
+def tariff_rows(rows):
+    """[(label, amount)] from a table of the box; ValueError when it is not of the known shape."""
+    if not rows or [announcements.lower(c) for c in rows[0]] != ["", "ücret"]:
+        raise ValueError(f"a table whose heading row is not ' | ÜCRET': {' | '.join(rows[0]) if rows else 'no rows'!r}")
+    out = []
+    for row in rows[1:]:
+        m = PRICE_CELL.fullmatch(row[-1]) if len(row) == 2 else None
+        if not m or not row[0]:
+            raise ValueError(f"a table row of no known shape: {' | '.join(row)[:80]!r}")
+        if AMOUNT.search(row[0]):
+            raise ValueError(f"an amount in a row's label: {row[0][:80]!r}")
+        out.append((row[0], amount(m[1] or m[3], m[2] or m[4])))
+    if not out:
+        raise ValueError("a table with no prices")
+    return out
+
+
+def tariff_student(rows):
+    prices = {}
+    for label, price in rows:
+        meal = MEALS.get(announcements.lower(label))
+        if meal is None:
+            raise ValueError(f"a student row of no known meal: {label[:80]!r}")
+        if meal in prices:
+            raise ValueError(f"{label} twice")
+        prices[meal] = price
+    if len(prices) != len(MEALS):
+        raise ValueError(f"student prices for {', '.join(prices)}, not for all three meals")
+    return [{"meal": meal, "amount": prices[meal]} for meal in MEALS.values()]
+
+
+def tariff_staff(rows):
+    return [{"group": label, "amount": price} for label, price in rows]
+
+
+def tariff(page):
+    """{"student": [...], "staff": [...]} from the home page's price box, in the
+    shapes of an update's prices; ValueError when the box is not of the known shape."""
+    t = Tariff()
+    t.feed(page)
+    t.close()
+    if t.boxes != 1:
+        raise ValueError(f"{t.boxes} price boxes on {HOME}, not one")
+    if t.nested:
+        raise ValueError("a table inside a table")
+    for text in t.loose:
+        if AMOUNT.search(text):
+            raise ValueError(f"an amount outside the tables: {' '.join(text.split())[:80]!r}")
+    found = {}
+    for heading, tables in t.headings:
+        if heading and AMOUNT.search(heading):
+            raise ValueError(f"an amount in a heading: {heading[:80]!r}")
+        audience = next((a for a, p in BOXES.items() if heading and p.fullmatch(announcements.lower(heading))), None)
+        if audience is None:
+            if not tables:
+                continue  # a heading with no table, such as a contact card, holds no price
+            raise ValueError(f"a table under a heading of no known audience: {heading!r}")
+        if audience in found:
+            raise ValueError(f"two {audience} tables")
+        if len(tables) != 1:
+            raise ValueError(f"{len(tables)} tables under {heading!r}, not one")
+        rows = tariff_rows(tables[0])
+        found[audience] = tariff_student(rows) if audience == "student" else tariff_staff(rows)
+    if missing := [a for a in BOXES if a not in found]:
+        raise ValueError(f"no {' or '.join(missing)} table in the price box")
+    return found
+
+
+def with_stated(tables, audience, stated):
+    """The tables, each with the date a university page states for its amounts, where one does."""
+    out = []
+    for table in tables:
+        table = {k: v for k, v in table.items() if k != "stated"}
+        amounts = [p["amount"] for p in table["prices"]]
+        for s in stated:
+            if s["audience"] == audience and s["amounts"] == amounts:
+                table["stated"] = {k: s[k] for k in ("from", "url", "quote")}
+        out.append(table)
+    return out
+
+
+def site(get, previous, today, stated=STATED):
+    """(prices.json site, [errors]) from the home page and the last site.
+
+    A table that differs from the newest one kept for its audience is added in
+    front of it with first_seen today; nothing kept is changed or dropped. A
+    page that fails to load or to parse is reported and leaves site as it was
+    (None before the first read).
+    """
+    tables = {a: list((previous or {}).get(a, [])) for a in BOXES}
+    errors = []
+    try:
+        found = tariff(get(HOME).decode("utf-8", "replace"))
+    except Exception as e:  # reported with the source; tried again on the next run
+        errors.append(e)
+    else:
+        for audience, prices in found.items():
+            if not tables[audience] or tables[audience][0]["prices"] != prices:
+                tables[audience].insert(0, {"first_seen": today.isoformat(), "prices": prices})
+    if not all(tables.values()):
+        return previous, errors
+    return {"url": HOME, **{a: with_stated(tables[a], a, stated) for a in BOXES}}, errors
