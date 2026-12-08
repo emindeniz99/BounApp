@@ -139,6 +139,7 @@ const tr = {
   iettNotice: "İETT duyurusu:",
   iettAll: (n: number) => `Bugünün tüm saatleri (${n})`,
   iettOpen: (code: string) => `${code} hattı iett.istanbul'da`,
+  iettSwap: (from: string) => `Yönü çevir: ${from} kalkışlı seferler`,
   iettSource: (date: string) => `Kaynak: iett.istanbul, ${date} tarihinden beri aynı`,
   linksTitle: "Bağlantılar",
   links: {
@@ -451,6 +452,7 @@ const en: Strings = {
   iettNotice: "İETT notice (in Turkish):",
   iettAll: (n) => `All of today's times (${n})`,
   iettOpen: (code) => `Line ${code} on iett.istanbul`,
+  iettSwap: (from) => `Swap direction: departures from ${from}`,
   iettSource: (date) => `Source: iett.istanbul, unchanged since ${date}`,
   linksTitle: "Links",
   links: {

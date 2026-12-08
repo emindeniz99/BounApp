@@ -12,11 +12,18 @@ export const dayType = (weekday: number): DayType => (weekday === 6 ? "saturday"
 
 const SARITEPE = "SARITEPE"
 
-/** On Kilyos the bus home leaves Sarıtepe; from every other campus, the line's other end. */
-export function pickDirection(line: IettLine, campus: string): IettDirection | undefined {
+/** The terminal the student last chose to ride from wins while the line still
+ * has it; otherwise, on Kilyos the bus home leaves Sarıtepe, and from every
+ * other campus, the line's other end. */
+export function pickDirection(line: IettLine, campus: string, chosenFrom?: string): IettDirection | undefined {
+  const chosen = line.directions.find((d) => d.from === chosenFrom)
+  if (chosen) return chosen
   const fromKilyos = campus === "kilyos"
   return line.directions.find((d) => d.from.includes(SARITEPE) === fromKilyos) ?? line.directions[0]
 }
+
+/** The way back: the direction that leaves from the other terminal. */
+export const otherDirection = (line: IettLine, direction: IettDirection): IettDirection | undefined => line.directions.find((d) => d.from !== direction.from)
 
 /** The terminal a direction runs to. */
 export const towards = (line: IettLine, direction: IettDirection): string => line.terminals.find((t) => t !== direction.from) ?? ""
