@@ -82,7 +82,7 @@ export type EarlierPrice = {
   approximate?: true
   campus?: string
   meal_named?: false
-  source: "news" | "report" | "guide" | "blog"
+  source: "news" | "report" | "guide" | "blog" | "archive"
   url: string
   published?: string
   quote: string
