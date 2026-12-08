@@ -20,6 +20,13 @@ wrote it cannot reach web.archive.org, so this runs once on GitHub's runners
    meal word nearby, with e-mail addresses, phone numbers and names after
    a title removed. No page is saved.
 
+Run 1 (results/run-1) asked every subdomain and spent its fetches on
+research pages whose titles say "fiyat", and archive.org refused
+connections at one request every 1.5 seconds. Run 2, this version, asks
+only the cafeteria, SKS and main sites, fetches only from those hosts, waits
+6 seconds between requests and also keeps bare amounts ("2,50") in a table
+that names a fee.
+
 Writes OUT_DIR/cdx.json (the queries and the candidate URLs),
 OUT_DIR/fetches.json (one line per fetch) and OUT_DIR/snippets.json (each
 distinct snippet once, with every capture that showed it).
@@ -42,15 +49,17 @@ CDX = "https://web.archive.org/cdx/search/cdx"
 UA = "boun.app research (https://boun.app; one-off archive search)"
 FETCH_CAP = 400
 LINKED_CAP = 60  # of FETCH_CAP, for documents linked from fetched pages
-SLEEP = 1.5
+SLEEP = 6
 MAX_BYTES = 4_000_000
-DEADLINE = 47 * 60  # seconds after start; the job's timeout is 60 minutes
+DEADLINE = 48 * 60  # seconds after start; the job's timeout is 60 minutes
 START = time.monotonic()
 
 # Words in a URL that make it worth a look. ü appears as ü, %c3%bc or %fc.
 KEYWORDS = (r"yemek|(u|%c3%bc|%fc)cret|fiyat|tarife|beslenme|food|meal|cafeteria|dining|"
             r"kafeterya|catering|tabldot|sks|bucard|lokanta|restoran|kantin")
 KEYWORD_FILTER = f"original:(?i).*({KEYWORDS}).*"
+# For the main sites, meal words only: their fee pages are tuition and dorms.
+MEAL_FILTER = r"original:(?i).*(yemek|kantin|kafeterya|cafeteria|dining|food|meal|beslenme|tabldot|sks).*"
 ASSETS = r"(?i).*(\.(css|js|png|gif|jpe?g|ico|svg|woff2?|ttf|swf|flv|mp4|mp3|zip|rar)(\?.*)?$|/misc/|/modules/|/themes/|/sites/all/|/files/styles/).*"
 NO_ASSETS = f"!original:{ASSETS}"
 # Dish pages and monthly menus of the cafeteria sites: many, and the earlier
@@ -68,11 +77,12 @@ QUERIES = [
     ("yemekhane-bogazici", "yemekhane.bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, DISHES]}),
     ("sks-boun", "sks.boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS]}),
     ("sks-bogazici", "sks.bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS]}),
-    ("boun-main", "boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, KEYWORD_FILTER]}),
-    ("bogazici-main", "bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, KEYWORD_FILTER]}),
-    ("boun-subdomains", "boun.edu.tr", {"matchType": "domain", "filter": [OK, PAGES, NO_ASSETS, KEYWORD_FILTER, DISHES]}),
-    ("bogazici-subdomains", "bogazici.edu.tr", {"matchType": "domain", "filter": [OK, PAGES, NO_ASSETS, KEYWORD_FILTER, DISHES]}),
+    ("boun-main", "boun.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, MEAL_FILTER]}),
+    ("bogazici-main", "bogazici.edu.tr/*", {"filter": [OK, PAGES, NO_ASSETS, MEAL_FILTER]}),
 ]
+# Run 1's subdomain-wide queries found nothing on other hosts worth a
+# fetch, so only these hosts are fetched.
+HOSTS = re.compile(r"(?i)^(www\.)?((yemekhane|sks)\.)?(boun|bogazici)\.edu\.tr(:80|:443)?$")
 FIELDS = ["urlkey", "timestamp", "original", "mimetype", "digest", "length"]
 
 # URL scores, from the path and query only (the host of a cafeteria site
@@ -80,9 +90,11 @@ FIELDS = ["urlkey", "timestamp", "original", "mimetype", "digest", "length"]
 # front page of a cafeteria or SKS site, 1 anything else a query kept, or a
 # fee that is not for meals (tuition, dorms, sports). Excluded: personal
 # pages (a "~" path or people.*: private individuals), logins, searches, feeds.
-SCORE3 = re.compile(r"(?i)((u|%c3%bc|%fc)cret|fiyat|tarife|price|(?<![a-z])fees?\b|bucard)")
-SCORE2 = re.compile(r"(?i)(yemek|ogle|aksam|kahvalti|tabldot|beslenme|food|meal|dining|"
-                    r"cafeteria|kafeterya|duyuru|announcement|haber|news)")
+SCORE3 = re.compile(r"(?i)((u|%c3%bc|%fc)cret|fiyat|tarife|price|(?<![a-z])fees?\b|bucard|"
+                    r"yemek-servis|yemek-?hizmet|ogle|aksam|kahvalti(?!-menu)|kantin|duyuru|"
+                    r"anasayfa\.aspx|index\.aspx|yemekhaneler/|yemek_listesi)")
+SCORE2 = re.compile(r"(?i)(yemek|tabldot|beslenme|food|meal|dining|cafeteria|kafeterya|"
+                    r"announcement|haber|news)")
 DEMOTE = re.compile(r"(?i)(ogrenim|katki|katk%c4%b1|harc|tuition|egitim|yurt|dorm|konut|lojman|"
                     r"spor|sport|otopark|parking|kayit|registration|yabanci|international|lisansustu)")
 FRONT = re.compile(r"(?i)^(yemekhane|sks|www\.sks)\.")
@@ -98,6 +110,11 @@ MONEY = re.compile(
 FOOD = re.compile(r"(yemek|öğle|ogle|öğlen|akşam|aksam|kahvalt|öğrenc|ogrenc|tabldot|fiş|fis\b|"
                   r"yemek kart|menü|menu|yemekhane|kafeterya|lunch|dinner|breakfast|meal|"
                   r"student|cafeteria|tabla|abonman|kupon|porsiyon|çorba|corba)")
+# An amount without a currency ("2,50") counts when a meal word is just
+# before it and a fee word ("ücret", "fiyat", "TL") is in the same table.
+BARE = re.compile(r"(?<![\d.,])\d{1,3}(?:\.\d{3})*,\d{2}(?![\d.,])")
+MEAL_NEAR = re.compile(r"(öğle|ogle|akşam|aksam|kahvalt|öğrenc|ogrenc|yemek|tabldot|menü|lunch|dinner|breakfast|student)")
+FEE_NEAR = re.compile(r"(ücret|ucret|fiyat|tarife|tl\b|ytl|₺|price|fee)")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 PHONE = re.compile(r"(\+?90[\s-]*)?\(?0?\s*2\d{2}\)?[\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}"
                    r"|(dahili|dâhili|ext\.?|tel\.?|telefon|faks|fax)\s*:?\s*[\d\s/-]{3,}", re.I)
@@ -117,10 +134,10 @@ def elapsed():
     return time.monotonic() - START
 
 
-def get(url, timeout=120, tries=5, limit=MAX_BYTES + 1):
+def get(url, timeout=120, tries=4, limit=MAX_BYTES + 1):
     """(status, content type, final URL, body); status 0 when it never answered."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    wait, error = 10, ""
+    wait, error = 30, ""  # archive.org refuses connections for a while when asked too fast
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -134,7 +151,7 @@ def get(url, timeout=120, tries=5, limit=MAX_BYTES + 1):
             error = f"{type(e).__name__}: {e}"
         print(f"  retry {attempt + 1} after {error}; waiting {wait}s", flush=True)
         time.sleep(wait)
-        wait = min(wait * 2, 120)
+        wait = min(wait * 2, 240)
     return 0, error, url, b""
 
 
@@ -145,7 +162,7 @@ def cdx(pattern, extra):
         for v in value if isinstance(value, list) else [value]:
             params.append((key, v))
     url = f"{CDX}?{urllib.parse.urlencode(params)}"
-    status, kind, _, body = get(url, timeout=240, tries=2, limit=200_000_000)
+    status, kind, _, body = get(url, timeout=240, tries=3, limit=200_000_000)
     if status != 200:
         raise RuntimeError(f"CDX answered {status} {kind}")
     rows = json.loads(body or b"[]")
@@ -153,9 +170,9 @@ def cdx(pattern, extra):
 
 
 def score(url):
-    if SKIP.search(url):
-        return 0
     parts = urllib.parse.urlsplit(url)
+    if SKIP.search(url) or not HOSTS.match(parts.netloc):
+        return 0
     path = f"{parts.path}?{parts.query}"
     if DEMOTE.search(path):
         return 1
@@ -306,12 +323,19 @@ def snippets(text, url):
     text = re.sub(r"\s*\n\s*", " / ", text)
     page_is_food = bool(FOOD.search(urllib.parse.unquote(url).lower()))
     spans = []
-    for m in MONEY.finditer(text):
+    lower = text.lower()
+    hits = [m for m in MONEY.finditer(text)
+            if page_is_food or FOOD.search(lower[max(0, m.start() - CONTEXT):m.end() + CONTEXT])]
+    taken = {i for m in hits for i in range(m.start(), m.end())}
+    hits += [m for m in BARE.finditer(text)
+             if m.start() not in taken
+             and MEAL_NEAR.search(lower[max(0, m.start() - 120):m.start()])
+             and FEE_NEAR.search(lower[max(0, m.start() - 400):m.end() + 400])]
+    hits.sort(key=lambda m: m.start())
+    for m in hits:
         lo, hi = m.start(), m.end()
-        if not (page_is_food or FOOD.search(text[max(0, lo - CONTEXT):hi + CONTEXT].lower())):
-            continue
         a, b = max(0, lo - WIDTH), min(len(text), hi + WIDTH)
-        if spans and a <= spans[-1][1]:
+        if spans and a <= spans[-1][1] and b - spans[-1][0] <= 900:
             spans[-1][1] = b
             spans[-1][2].append(m.group(0))
         else:
@@ -350,7 +374,7 @@ def main(out):
         except Exception as e:  # noqa: BLE001 (one failed query must not hide the others)
             listing[name] = {"pattern": pattern, "error": str(e)}
             print(f"{name}: {e}", flush=True)
-        time.sleep(5)
+        time.sleep(15)
     Path(out, "cdx.json").write_text(json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # One plan over all queries; a URL two queries found counts once.
