@@ -8,6 +8,12 @@ web.archive.org.
 
 ## Result
 
+Run 4 ([below](#run-4)) read 19 more front-page captures, 2020-09 to
+2024-08, and found one price the app lacks: breakfast 15 ₺, lunch and
+dinner 20 ₺, on the page by 2024-05-22. It also read 54 captures of the
+main site's "Yemek ve Kantin" page from 2014 to 2023; none shows a price.
+The rest of this section covers runs 1 to 3.
+
 Two captures of the cafeteria's front page carry a student price table.
 Both agree with the dated points the app already has (job/prices_earlier.json),
 breakfast included, so nothing was added to it.
@@ -68,9 +74,10 @@ Each run's listing, fetch log and snippets are under
 | 1 | [47992979258](https://github.com/emindeniz99/BounApp/actions/runs/47992979258) | 5 of 8 | 722 | 30 (2 more were 404) | 1, a summer school fee table, not meals |
 | 2 | [47999762440](https://github.com/emindeniz99/BounApp/actions/runs/47999762440) | 5 of 6 | 572 | 29 | 0 |
 | 3 | [48006702826](https://github.com/emindeniz99/BounApp/actions/runs/48006702826) | 9 of 9 | 143 | 6 (1 more never answered) | 2, the table above |
+| 4 | [48103144106](https://github.com/emindeniz99/BounApp/actions/runs/48103144106) | 11 of 16 (1 failed, 4 not asked) | 77 | 77 | 8, see [Run 4](#run-4) |
 
-Run 2 read four captures that run 1 had read, so 61 distinct captures were
-read in all.
+Run 2 read four captures that run 1 had read, so runs 1 to 3 read 61
+distinct captures. Run 4 read 77 that no earlier run had read: 138 in all.
 
 URL prefixes asked: `yemekhane.boun.edu.tr/*`, `yemekhane.bogazici.edu.tr/*`,
 `sks.boun.edu.tr/*` (covers `www.sks`), `sks.bogazici.edu.tr/*`,
@@ -127,6 +134,102 @@ these URLs first would answer most of the open questions:
    distinct captures from 2014-10 to 2023-06. The two versions read (2017
    and 2024) had no price, so this ranks last.
 
+The owner then approved one more run. Run 4 read targets 1 and 3 in full
+and target 2 in part; what it left unread is listed at the end of its
+section.
+
+## Run 4
+
+Run 4 ([48103144106](https://github.com/emindeniz99/BounApp/actions/runs/48103144106),
+results in [results/run-4/](2026-12-08-meal-price-wayback/results/run-4/))
+asked the CDX index only for the exact pages above, or a narrow prefix
+under one of them, and kept only rows for those pages. It read them in the
+owner's order of interest: the "Yemek ve Kantin" page around 2017 first,
+then the cafeteria front pages, then the 2000 to 2011 pages. It waited 60
+seconds between requests. archive.org refused 13 of the 77 page requests
+once and answered each on the retry two minutes later, so every planned
+capture was read, in 118 minutes.
+
+### Student prices found
+
+All on the cafeteria's front page, in the same "Öğrenci Yemek Fiyatları"
+box runs 1 to 3 found. No capture states an effective date.
+
+| Capture (UTC) | Page | Breakfast | Lunch | Dinner |
+|---|---|---|---|---|
+| 2020-09-25 21:46 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20200925214647/https://yemekhane.boun.edu.tr/) | 2,60 ₺ | 4,10 ₺ | 4,10 ₺ |
+| 2021-08-01 10:01 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20210801100134/https://yemekhane.boun.edu.tr/) | 2,60 ₺ | 4,10 ₺ | 4,10 ₺ |
+| 2021-11-29 22:02 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20211129220248/https://yemekhane.boun.edu.tr/) | 2,60 ₺ | 4,10 ₺ | 4,10 ₺ |
+| 2022-03-07 17:31 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20220307173124/https://yemekhane.boun.edu.tr/) | 2,60 ₺ | 4,10 ₺ | 4,10 ₺ |
+| 2022-05-24 08:26 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20220524082619/https://yemekhane.boun.edu.tr/) | 2,60 ₺ | 4,10 ₺ | 4,10 ₺ |
+| 2022-10-05 14:25 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20221005142514/https://yemekhane.boun.edu.tr/) | 5,00 ₺ | 7,50 ₺ | 7,50 ₺ |
+| 2023-02-07 07:29 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230207072902/https://yemekhane.boun.edu.tr/) | 5,00 ₺ | 7,50 ₺ | 7,50 ₺ |
+| 2023-05-29 04:40 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230529044028/https://yemekhane.boun.edu.tr/) | 5,00 ₺ | 7,50 ₺ | 7,50 ₺ |
+| 2023-06-14 17:43 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230614174349/https://yemekhane.boun.edu.tr/) | 5,00 ₺ | 7,50 ₺ | 7,50 ₺ |
+| 2023-09-02 11:05 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230902110538/https://yemekhane.boun.edu.tr/) | 10,00 ₺ | 15,00 ₺ | 15,00 ₺ |
+| 2023-09-21 23:40 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230921234007/https://yemekhane.boun.edu.tr/) | 10,00 ₺ | 15,00 ₺ | 15,00 ₺ |
+| 2023-09-23 09:41 | [yemekhane.boun.edu.tr](https://web.archive.org/web/20230923094112/https://yemekhane.boun.edu.tr/) | 10,00 ₺ | 15,00 ₺ | 15,00 ₺ |
+| 2024-05-22 23:51 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240522235114/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-05-23 06:09 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240523060906/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-06-06 18:59 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240606185958/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-06-07 12:05 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240607120535/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-06-15 11:32 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240615113257/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-07-09 14:45 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240709144538/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+| 2024-08-01 00:29 | [yemekhane.bogazici.edu.tr](https://web.archive.org/web/20240801002905/https://yemekhane.bogazici.edu.tr/) | 15,00 ₺ | 20,00 ₺ | 20,00 ₺ |
+
+The box also lists staff prices by salary band and a guest price, which
+change at the same captures. This note does not use them.
+
+### How they fit job/prices_earlier.json
+
+- 2,60 ₺ and 4,10 ₺ (sol, published 2020-02-19): on the page from
+  2020-09-25 to 2022-05-24, the last capture before the rise.
+- 5 ₺ and 7,50 ₺ (sol, from 2022-09-01): on the page from 2022-10-05 to
+  2023-06-14.
+- 10 ₺ and 15 ₺ (SKS 2023 report, from 2023-09-01): on the page by
+  2023-09-02, the day after the report's date, and still on 2023-11-25
+  (run 3).
+- 15 ₺ breakfast and 20 ₺ lunch and dinner: not in the file. The index
+  lists no other version of the front page between 2023-11-25 (15 ₺ lunch)
+  and 2024-05-22 (20 ₺), so the rise came between those days. CDX
+  `collapse=digest` hides a capture whose content equals the one before
+  it, so an unchanged capture inside that gap would not show. The 30 ₺
+  announcement (6702) starts 2024-09-01; the page still showed 20 ₺ on
+  2024-08-01. This dates the 20 ₺ that ari24 reported ("20 ₺'den 30 ₺'ye")
+  with no date, and fits the ÖTK post's "2024 yılının başında".
+
+Every other capture agrees with the file, so 20 ₺ is the one new point:
+a "by 2024-05-22" date for all three meals.
+
+### Read and no price found
+
+- The main site's "Kampüs Yaşamı, Yemek ve Kantin" page: 54 captures, one
+  per quarter from 2014-10-18 to 2019-10-04, one per half year from
+  2020-01-13 to 2023-12-01, and 25 more from 2016 to 2018, at most one a
+  month (tr_TR and tr-TR, www.boun.edu.tr and www.bogazici.edu.tr). Each
+  holds 14,000 to 17,300 characters of text (the 2021-01-08 capture 6,452), and none
+  holds an amount with a currency. The page did not carry the prices in
+  2017.
+- `www.boun.edu.tr/campus/cafeteria/` (2000-08-17) and the `menu.gif` it
+  links (2000-09-01, an image).
+- `campus/repairs/kafeterya.html` (2000-09-01 and 2001-11-20), 953
+  characters each.
+
+### Asked and not read
+
+- An English version of the "Yemek ve Kantin" page. Prefix queries for
+  `en_US/Content/` and `en-US/Content/` on both domains, kept to URLs with a
+  meal word, found no rows on three; the fourth (`bogazici.edu.tr/en-US`)
+  was refused, then answered 503 twice. An English page with no meal word in its URL
+  would not show.
+- `services/yemek_listesi.html` (2005 to 2011), its
+  `yemek_listesi_files/sheet00N` pages, `government/yemekhane_denetleme.html`
+  and `government/rules/yemekbursu.pdf`. archive.org refused the CDX index
+  at least once on 9 of the 12 queries before them, and the retries used up the 40
+  minutes the script gave the index, so these four were never asked. That
+  cap was this run's mistake: the job ended after 160 minutes, with 180 of
+  its 340 unused.
+
 ## Limitations
 
 - A capture shows the page on that day. It does not say when a price
@@ -146,12 +249,15 @@ these URLs first would answer most of the open questions:
 ## Files
 
 - [wayback_prices.py](2026-12-08-meal-price-wayback/wayback_prices.py): the
-  search, as run 3 ran it.
+  search, as run 4 ran it. Runs 1 to 3 ran the version in commit 077a3a8.
 - [workflow.yml](2026-12-08-meal-price-wayback/workflow.yml): the workflow
-  that ran it on pushes to `research/wayback-meal-prices` and committed
-  `results/run-N/` back to that branch. It is kept here, outside
-  `.github/workflows/`, so it does not run from master; a fourth run would
-  copy it back on a research branch.
-- `results/run-1/` to `run-3/`: `cdx.json` (queries and candidate URLs),
-  `fetches.json` (one entry per fetch), `snippets.json` (each snippet once
-  with every capture that showed it), `run.txt`.
+  that ran runs 1 to 3 on pushes to `research/wayback-meal-prices` and
+  committed `results/run-N/` back to that branch.
+- [workflow-4.yml](2026-12-08-meal-price-wayback/workflow-4.yml): run 4's
+  workflow, from the branch `research/wayback-meal-prices-4`, with a
+  340-minute job that writes `results/run-4/`. Both workflows are kept
+  here, outside `.github/workflows/`, so they do not run from master.
+- `results/run-1/` to `run-4/`: `cdx.json` (queries and candidate URLs;
+  run 4 lists every capture of each target page), `fetches.json` (one
+  entry per fetch), `snippets.json` (each snippet once with every capture
+  that showed it), `run.txt`.
