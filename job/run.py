@@ -12,6 +12,7 @@ the 2019-2026 archive. The job writes there:
 - events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
 - prices.json                 meal prices from the price announcements (prices.py)
+- ramadan.json                Ramadan hours from their announcements (ramadan.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source; a failing source also
                               counts its failed runs in a row (job/health.py
@@ -34,7 +35,7 @@ import os
 import sys
 import time
 
-from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, prices, shuttle
+from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, prices, ramadan, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
@@ -185,6 +186,16 @@ def run_prices(store, get, sleep):
     return outcome(announcements.SITEMAP, sum("prices" in u for u in doc["updates"]), [failure(e) for e in errors])
 
 
+def run_ramadan(store, get, sleep):
+    """The announcements with hours; a page that fails, or a newest one without hours, is reported."""
+    listed = store.read("announcements.json")
+    if listed is None:
+        raise RuntimeError("announcements.json could not be read")
+    doc, errors = ramadan.document(get, listed, store.read("ramadan.json"), sleep)
+    store.write("ramadan.json", doc, "ramadan.schema.json")
+    return outcome(announcements.SITEMAP, sum("hours" in a for a in doc["announcements"]), [failure(e) for e in errors])
+
+
 def run(data, get=None, now=None, sleep=time.sleep):
     """Write every file into data; returns the status document."""
     get = get or net.get
@@ -225,6 +236,10 @@ def run(data, get=None, now=None, sleep=time.sleep):
         sources["prices"] = run_prices(store, get, sleep)
     except Exception as e:
         sources["prices"] = outcome(announcements.SITEMAP, errors=[failure(e)])
+    try:
+        sources["ramadan"] = run_ramadan(store, get, sleep)
+    except Exception as e:
+        sources["ramadan"] = outcome(announcements.SITEMAP, errors=[failure(e)])
     try:
         if days is None:
             raise RuntimeError("the day files could not be read")
