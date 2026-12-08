@@ -301,3 +301,161 @@ no review was opened or quoted, and no row was added.
 ### Files
 
 - `job/prices_earlier.json`: 22 points (10 lunch, 6 breakfast, 6 dinner).
+
+## 2026-12-08 fourth pass: checking every point, and 2017
+
+The owner asked whether every figure made it in, to confirm them and to
+look harder at 2017. This pass reopened every source in
+`job/prices_earlier.json`, searched again for 2016 to 2018, and tried to
+narrow the 2020 and 2024 gaps.
+
+### Every point checked again
+
+Each of the 22 points still matches its source: the quote is on the page,
+and the amount and date agree. No point changed.
+
+| Source | Points | Read with | Result |
+|---|---|---|---|
+| bianet 2008-11-18 (Kilyos) | 4.5 YTL, 2.25 YTL | page-reading tool | matches; page dated 18.11.2008 16:25 |
+| universitelininyasami blog 2015-09-19 | 1.50 TL lunch | page-reading tool | matches, caveat included |
+| Yabangee 2016-05-25 | 1.30 TL lunch | curl, text extracted | matches; both sentences present (see below) |
+| Milliyet 2016-11-18 | 1 TL breakfast, 1,5 TL lunch and dinner | page-reading tool | matches; dated 18.11.2016 02:30 |
+| Sayıştay 2017 report (Eylül 2018) | 1,5 TL breakfast, 2,5 TL dinner | PDF, pdftotext | matches on PDF page 116, printed page 100 |
+| bianet 2018-08-28 | 2,5 lira lunch (2017-2018), 2,50 breakfast, 3,75 lunch and dinner | page-reading tool | matches; dated 28.08.2018 10:53 |
+| sol 2020-02-19 | 2.60 TL breakfast, 4.10 TL lunch and dinner | page-reading tool | matches; dated 19.02.2020 20:09 |
+| sol 2022-08-18 | 5 TL breakfast, 7,50 TL lunch and dinner | page-reading tool | matches; dated 18.08.2022 16:57 |
+| SKS 2023 annual report | 10,00 ₺ breakfast, 15,00 ₺ lunch and dinner | PDF, pdftotext | matches on page 12 |
+
+Two small notes, neither a mismatch. The Sayıştay report's footer on page
+100 reads "Boğaziçi Üniversitesi Sosyal Tesis 2017 Yılı Sayıştay Düzenlilik
+Denetim Raporu", close to the name the quote gives. Yabangee now carries an
+editor's note, "Prices that are mentioned may have changed as of 2026",
+added after publication.
+
+### 2017: the rise came in August 2017
+
+An article in art-izan, published 2018-12-10, gives the month of the rise
+from 1,5 to 2,5 TL:
+
+> Ağustos 2017’de kahvaltı 1 TL, öğle ve akşam yemekleri 1.5 TL olan
+> yemekhane fiyatları, kahvaltı 2 TL, öğle ve akşam yemekleri 2.5 TL olacak
+> şekilde artmıştı.
+
+[art-izan, "Boğaziçi’nde Neler Oluyor?"](https://www.art-izan.org/toplum-siyaset/bogazici-nde-neler-oluyor/)
+
+Two points now rest on it, lunch and dinner at 2.5 TL from 2017-08-31 with
+date basis `by`. The article names the month, not the day, so `from` is the
+last day of that month: on that day the price was 2.5 TL. The app shows the
+row as "≈ Ağu 2017". The `about` text of `prices_earlier.json` now says that
+a source naming only a month gets `by` and the month's last day.
+
+Other sources agree with August 2017, and none gives a day:
+
+- bianet 2018-08-28 puts the rise in "2016-2017 döneminde"; a
+  September 2018 news story (below) puts it in "2017-2018 döneminde". August
+  falls between the two school years, so both fit.
+- The change.org petition, started 2018-08-16: "1 yıldan kısa bir süre
+  içinde yemeklere %150 zam yapıldı", which puts the first rise after
+  mid-August 2017.
+- Evrensel, 2018-08-28: "Bir yıldaki toplam zam yüzde 150’yi buldu."
+  ([evrensel](https://www.evrensel.net/haber/360165/bogazici-universitesinde-zamlara-karsi-imza-kampanyasi))
+- T24 in January 2020 called that rise the third in two and a half years.
+- Milliyet still gave 1,5 TL in November 2016.
+
+The 2,5 TL school-year rows (bianet, Sayıştay) stay as they were.
+
+### Breakfast in 2017-2018: art-izan disagrees
+
+art-izan says breakfast went from 1 TL to 2 TL in August 2017. Three other
+sources say 1,5 TL:
+
+- the university's reply in the Sayıştay 2017 report: "1,5 TLye kahvaltı";
+- haberetkin, 2018-09-18: "2017-2018 döneminde yemekhane ücretleri kahvaltı
+  1 TL’den 1.5TL’ye, öğle ve akşam yemekleri ise 1.5 TL’den 2.5 TL’ye
+  çıkmıştı." and, for 2018, "Yemekhane kahvaltı ücretleri 1.5 TL’den 2.5
+  TL’ye"
+  ([haberetkin](https://haberetkin.com/bogazici-universitesine-bagli-karma-yurtlarda-kadin-erkek-ayrimi.html));
+- sosyalistgundem, 2018-09-25: "Kahvaltı ücreti 1,50 TL’den 2,50 TL’ye".
+
+A university document beats news, and three sources beat one, so no 2 TL
+breakfast point was added. The haberetkin story carries the same headline as
+a BirGün article that answered HTTP 403; this note uses
+haberetkin only to back rows that rest on other sources.
+
+### Yabangee: which sentence the row should rest on
+
+The guide, published 2016-05-25 by an exchange student, says two things:
+
+- under "Campus": "There is a cafeteria on South that offers breakfast,
+  lunch and dinner for the cost of one swipe of your BU card (around 1.30
+  TL)";
+- under "Food": "There are also dining halls on the North and South
+  Campuses which cost 1.50TL per meal for students, consisting of a main
+  dish, fruit/drink/dessert, rice/bulgur/pasta, and soup."
+
+Recommendation: rest the row on the second sentence, 1.50TL. It describes
+the fixed student menu that the app's lunch line tracks, and it names the
+dining halls of both campuses. The first sentence hedges with "around" and
+describes one cafeteria on South. 1.50 also agrees with the 2015 blog and
+with Milliyet in November 2016. The row still uses 1.30; this pass did not
+change it.
+
+### 2020: date of the 4,10 ₺ rise
+
+No source this pass could open gives both the date and the amount. What
+narrows it:
+
+- Boğaziçi Kayyum Tarihçesi (bogazicikayyumtarihcesi.com), a dated timeline
+  of events at the university, has an entry dated 2020-01-27: "Boğaziçi
+  Üniversitesi Yönetim Kurulu, 22 Ocak 2020 günü yaptığı toplantıda okul
+  yemekhanelerinde öğrenciye verilen yemek fiyatlarına zam yapılmasına
+  karar verdi." Its source link is the T24 article that answers 403. Its
+  entry of 2020-02-26 gives the amount: "öğün fiyatının 4 lira 10 kuruşa
+  yükselmesine". The two entries are separate, and neither ties the
+  decision to the amount.
+- Evrensel, 2020-02-26: "Son zamla birlikte öğün fiyatı 4 lira 10 kuruşa
+  yükseldi."
+  ([evrensel](https://www.evrensel.net/haber/398226/bogazici-universitesinde-yemekhane-boykotu))
+- The Wayback capture of 2020-01-01 still shows 3,75 ₺, and sol 2020-02-19
+  says the university announced the rise "bahar eğitim döneminin
+  başlangıcında".
+
+The 4,10 ₺ row stays at 2020-02-19 (published). If someone can read the T24
+article, a `decided` point at 2020-01-22 would replace it.
+
+### 2024: the 20 ₺ lunch price
+
+Nothing new. Search found the BÜ ÖTK post (X, read only as a search title),
+Boğaziçi TV's post of the September 2024 prices (X, title only) and a
+BirGün article (HTTP 403). A T24 article titled "Cebimizdeki 5 liraya göz
+dikiliyor", which may concern a 15 to 20 ₺ rise, answered as T24 does. The
+2024 front-page captures listed in the Wayback note remain the best lead.
+
+### 2014 to 2016
+
+Nothing new with a price. The timeline above records a cafeteria boycott on
+2016-03-01 in support of subcontracted workers protesting their own meal
+prices; it gives no amount.
+
+### Searched and not found, or blocked
+
+- Searches in Turkish and English: "Boğaziçi yemekhane zam 2017", "1,5
+  TL'den 2,5 TL'ye", "üniversite yemekhane fiyatları 2017", "Ağustos 2017",
+  "yüzde 67 zam", "kahvaltı 1,5 TL öğle 2,5 TL", ÖTK, yönetim kurulu
+  kararı, sendika.org, Evrensel, exchange-student reports. University
+  comparison lists from posta, CNN Türk (both 2022) and egitimsistem (2013)
+  do not list Boğaziçi.
+- HTTP 403, stopped there: t24.com.tr (not retried), birgun.net,
+  halktv.com.tr, eksisozluk.com (not retried).
+- studyabroad101 reviews of 2014: the site answered 403 in the third pass. A
+  search result pointed to the same reviews on a herokuapp.com host run by
+  the same site; this pass did not open it, since it would bypass the block.
+- HTTP 404: the scholarship office's 2016-2017 report
+  (bursofisi.bogazici.edu.tr) and the 2017 "Kurumsal Mali Durum ve
+  Beklentiler Raporu" (sgdb.bogazici.edu.tr); a Frankfurt UAS exchange
+  report on Boğaziçi.
+- web.archive.org: not used; the Wayback note covers it.
+
+### Files
+
+- `job/prices_earlier.json`: 24 points (11 lunch, 6 breakfast, 7 dinner).
