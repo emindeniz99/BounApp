@@ -1,7 +1,8 @@
 # Publishes boun.app: the site files of master, the v2 data branch served
 # at /api/v2 (plus all.json, made from it here), and the app (app/) built
 # over the root, where it replaces the classic index.html (still in git)
-# and its service workers, and adds /beta/ redirects. Needs the
+# and its service workers, and adds /beta/ redirects. The assets/ files of
+# the latest app builds before it stay published too. Needs the
 # repository's Pages source set to "GitHub Actions" (Settings > Pages);
 # until then the deploy job fails.
 name: Deploy site
@@ -101,6 +102,21 @@ jobs:
       - name: Note a missing app
         if: ${{ steps.app.outcome != 'success' }}
         run: echo "::warning::the app did not build; the site is published with the classic page at the root"
+      # Each deploy replaces the whole site, yet a page from the build before
+      # it can still be open or in a browser's cache (GitHub Pages allows 10
+      # minutes) and asks for that build's assets/ files; without them the
+      # app does not start. So the files of the latest 30 app builds are
+      # downloaded from the live site and published again, listed in
+      # assets/kept.json (job/keep_assets.py says how). Like the app, this
+      # cannot hold back the data.
+      - name: Keep the files of earlier app builds
+        id: keep
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 -m job.keep_assets "$RUNNER_TEMP/site" https://boun.app
+      - name: Note earlier builds' files that were not kept
+        if: ${{ steps.keep.outcome != 'success' }}
+        run: echo "::warning::job/keep_assets.py failed; pages loaded before this deploy may not find their files"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site

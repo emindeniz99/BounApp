@@ -166,9 +166,14 @@ async function networkFirst(event) {
 }
 
 // Every tab's page is the same index.html, so one cached copy serves them all.
+// "no-cache" asks the server whether the browser's copy is still current
+// (GitHub Pages answers 304 if so) instead of taking a copy up to 10 minutes
+// old, which can name files a deploy since then took away. Passing it keeps
+// the request's redirect mode ("manual"), so a redirect (/menu to /menu/)
+// still goes back to the browser to follow, and its credentials.
 async function page(req) {
   try {
-    return await fetch(req)
+    return await fetch(req, { cache: "no-cache" })
   } catch (err) {
     const hit = await caches.open(SHELL).then((cache) => cache.match(new URL("index.html", ROOT).href, MATCH))
     if (hit) return hit

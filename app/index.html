@@ -47,6 +47,35 @@
         document.documentElement.dataset.theme = "light"
       }
     </script>
+    <script>
+      // A page from before a deploy can name /assets/ files the deploy took
+      // away (the HTTP cache keeps a page 10 minutes, a tab stays open for
+      // days; .github/workflows/pages.yml keeps the latest builds' files,
+      // not all). Then the app never starts, or a tab's screen never loads
+      // (vite:preloadError). Fetch the page fresh and reload, once per build
+      // of the page: the reload brings another build or nothing happens
+      // again, so it cannot loop. Offline, or without storage, do nothing.
+      ;(function () {
+        function recover() {
+          try {
+            var entry = document.querySelector('script[type="module"][src]')
+            var build = entry ? entry.src : ""
+            if (navigator.onLine === false || sessionStorage.getItem("boun.app:recovered") === build) return
+            sessionStorage.setItem("boun.app:recovered", build)
+          } catch (e) {
+            return
+          }
+          fetch(location.href, { cache: "reload" }).then(function () { location.reload() }, function () {})
+        }
+        addEventListener("error", function (event) {
+          var el = event.target
+          var src = el && (el.tagName === "SCRIPT" ? el.src : el.tagName === "LINK" ? el.href : "")
+          var url = src && new URL(src, location.href)
+          if (url && url.origin === location.origin && url.pathname.indexOf("/assets/") === 0) recover()
+        }, true)
+        addEventListener("vite:preloadError", recover)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"><div class="about">
