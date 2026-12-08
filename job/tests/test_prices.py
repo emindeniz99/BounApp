@@ -236,19 +236,80 @@ def test_every_point_picked_by_hand_names_its_source_kind_and_links_it():
     # a row by its source kind, so neither may be missing.
     for p in prices.EARLIER:
         assert p["url"].startswith("https://") and p["quote"].strip()
-        assert p["source"] in ("news", "report")
-        assert p["source"] != "news" or "published" in p  # an article's date, to find it again
+        assert p["source"] in ("news", "report", "guide", "blog")
+        assert p["source"] == "report" or "published" in p  # an article's or a post's date, to find it again
         assert "amount" not in p  # worked out from as_written, never typed in twice
     # Today every point predates the oldest announcement, so all of them reach
-    # prices.json, oldest first, and the lunch line runs on into the announcements.
+    # prices.json, oldest first, and each meal's line runs on into the announcements.
     doc, _ = document(Site())
     assert [{k: v for k, v in p.items() if k not in ("amount", "approximate")} for p in doc["earlier"]] == sorted(
-        prices.EARLIER, key=lambda p: p["from"]
+        prices.EARLIER, key=lambda p: (p["from"], p["meal"])
     )
-    assert [(p["from"], p["amount"]) for p in doc["earlier"]] == [
-        ("2016-11-18", 1.5), ("2017-09-01", 2.5),
-        ("2018-08-08", 3.75), ("2020-02-19", 4.1), ("2022-09-01", 7.5), ("2023-09-01", 15),
+    meal = lambda m: [(p["from"], p["amount"], p["source"]) for p in doc["earlier"] if p["meal"] == m]
+    assert meal("lunch") == [
+        ("2008-11-17", 4.5, "news"), ("2008-11-17", 2.25, "news"),  # Kilyos only, before and after the cut
+        ("2015-09-19", 1.5, "blog"), ("2016-05-25", 1.3, "guide"), ("2016-11-18", 1.5, "news"), ("2017-09-01", 2.5, "news"),
+        ("2018-08-08", 3.75, "news"), ("2020-02-19", 4.1, "news"), ("2022-09-01", 7.5, "news"), ("2023-09-01", 15, "report"),
     ]
+    assert meal("breakfast") == [
+        ("2016-11-18", 1, "news"), ("2017-09-01", 1.5, "report"), ("2018-08-08", 2.5, "news"),
+        ("2020-02-19", 2.6, "news"), ("2022-09-01", 5, "news"), ("2023-09-01", 10, "report"),
+    ]
+
+
+def test_breakfast_has_its_own_line_and_is_never_read_off_lunch():
+    # Breakfast costs less than lunch and moved on its own (2,50 to 2,60 ₺ in
+    # 2020 while lunch went 3,75 to 4,10), so a breakfast point must quote a
+    # source that states the breakfast amount, never lunch's number.
+    doc, _ = document(Site())
+    lunch = {p["from"]: p["amount"] for p in doc["earlier"] if p["meal"] == "lunch" and not p.get("campus")}
+    breakfast = [p for p in doc["earlier"] if p["meal"] == "breakfast"]
+    assert breakfast
+    for p in breakfast:
+        assert "kahvaltı" in p["quote"].lower(), p["url"]
+        assert p["amount"] < lunch[p["from"]], p  # every source dated so far prices breakfast below lunch
+
+
+def test_lunch_and_dinner_cost_the_same_wherever_a_source_gives_both():
+    # The app shows one line, "Öğle ve akşam", with lunch's numbers. That is
+    # only true while every source that prices both meals gives them the same
+    # amount: announcements, home page tables and the points picked by hand.
+    doc, _ = document(Site())
+    pairs = [by_meal(u) for u in doc["updates"] if u["audience"] == "student" and "prices" in u]
+    pairs += [{p["meal"]: p["amount"] for p in t["prices"]} for t in (doc.get("site") or {}).get("student", [])]
+    earlier = {}
+    for p in doc["earlier"]:
+        earlier.setdefault(p["from"], {}).setdefault(p["meal"], set()).add(p["amount"])
+    pairs += [{m: a.pop() for m, a in meals.items() if len(a) == 1} for meals in earlier.values()]
+    both = [p for p in pairs if "lunch" in p and "dinner" in p]
+    assert len(both) >= 10  # five announcements and five dated earlier points
+    assert all(p["lunch"] == p["dinner"] for p in both), [p for p in both if p["lunch"] != p["dinner"]]
+
+
+def test_an_earlier_breakfast_point_never_overrides_a_breakfast_announcement():
+    # 6702 gives breakfast 20 ₺ from 2024-09-01; a news point for the same day
+    # or later is dropped, even though no lunch point stands in its way.
+    point = {"meal": "breakfast", "date_basis": "effective", "source": "news", "url": "https://example.org/a", "quote": "kahvaltı", "published": "2024-08-20"}
+    curated = [point | {"as_written": "25 TL", "from": "2024-09-01"}, point | {"as_written": "10 TL", "from": "2023-09-01"}]
+    doc, _ = prices.document(Site(), listing(), None, sleep=lambda s: None, curated=curated)
+    assert [(p["meal"], p["from"], p["amount"]) for p in doc["earlier"]] == [("breakfast", "2023-09-01", 10)]
+
+
+def test_a_price_for_one_campus_or_of_no_named_meal_says_so():
+    # bianet 2008 gives Kilyos's cafeteria price and says the main campus kept
+    # its own, unnamed one; the meal is not named either. Shown as plain lunch
+    # rows they would read as the price every student paid for lunch.
+    doc, _ = document(Site())
+    kilyos = [p for p in doc["earlier"] if p.get("campus")]
+    assert [(p["as_written"], p["campus"], p["meal_named"], p.get("approximate")) for p in kilyos] == [
+        ("4.5 YTL", "Kilyos", False, True),  # known to apply up to the meeting, since when unknown
+        ("2.25 YTL", "Kilyos", False, None),  # decided at the meeting of 17 November 2008: a date of the change
+    ]
+    assert all("Kilyos" in p["quote"] for p in kilyos)
+    check = validators()["prices.schema.json"]
+    for broken in ({"campus": ""}, {"meal_named": True}, {"source": "forum"}):
+        with pytest.raises(jsonschema.ValidationError):
+            check.validate(doc | {"earlier": [kilyos[0] | broken]})
 
 
 def test_a_point_whose_source_gives_no_date_of_the_change_is_marked_approximate():

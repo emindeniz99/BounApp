@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/prices.schema.json",
   "title": "Cafeteria meal prices",
-  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id, and site's newest table is not newer with other amounts. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news and university reports (job/prices_earlier.json): each says which kind of source it comes from, links it and quotes it, keeps the amount as the source wrote it, and none is dated on or after the first announcement read for its meal. A point whose source gives no date of the change (a date the price applied on, or a school year) is marked approximate. site holds the price tables on the cafeteria's home page, which carry no date: every table read, per audience, newest first.",
+  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id, and site's newest table is not newer with other amounts. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news, reports, a guide and a blog (job/prices_earlier.json): each says which kind of source it comes from, links it and quotes it, keeps the amount as the source wrote it, and none is dated on or after the first announcement read for its meal. A point whose source gives no date of the change (a date the price applied on, or a school year) is marked approximate. site holds the price tables on the cafeteria's home page, which carry no date: every table read, per audience, newest first.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -127,7 +127,7 @@
     },
     "earlier": {
       "type": "array",
-      "description": "Student prices from before the oldest price announcement the site lists, oldest first. Not announcements: each comes from news or a university report, named in source and linked in url. A point is kept only while it is dated before the first update read for its meal, so an announcement always wins. Changes no source mentions are missing, so this list may miss a change; approximate marks a point whose date is not that of the change.",
+      "description": "Student prices from before the oldest price announcement the site lists, oldest first. Not announcements: each comes from news, a report, a guide or a blog, named in source and linked in url; one campus only when campus is set. A point is kept only while it is dated before the first update read for its meal, so an announcement always wins. Changes no source mentions are missing, so this list may miss a change; approximate marks a point whose date is not that of the change.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -186,9 +186,20 @@
           "source": {
             "enum": [
               "news",
-              "report"
+              "report",
+              "guide",
+              "blog"
             ],
-            "description": "news: a news article. report: a university report (an annual activity report)."
+            "description": "news: a news article. report: a university report (an annual activity report), or an audit report quoting the university's reply (Sayıştay). guide: a guide for students, such as one for exchange students. blog: a blog post."
+          },
+          "campus": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Present when the source gives the price of one campus's cafeteria only (\"Kilyos\"); absent, the source names no campus or the main one."
+          },
+          "meal_named": {
+            "const": false,
+            "description": "Present when the source does not name the meal (\"yemekhane fiyatları\"); meal is then the main meal, lunch, by assumption."
           },
           "url": {
             "type": "string",
@@ -203,7 +214,7 @@
           "quote": {
             "type": "string",
             "minLength": 1,
-            "description": "The sentence or table row, in Turkish, that the price rests on."
+            "description": "The sentence or table row the price rests on, as the source writes it (Turkish, or English for an English guide)."
           }
         },
         "allOf": [
