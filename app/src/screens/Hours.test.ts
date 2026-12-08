@@ -124,3 +124,23 @@ test("the evening before the first fast: once dinner is over the table turns to 
   expect(after.html).toContain("Bugünkü servis bitti")
   expect(after.html).toContain("Ramazan saatleri: 17 Şubat 2026 tarihli duyuru")
 })
+
+test("the evening is when the day's last service closes: the table turns at dinner's end, not before", async () => {
+  // Bugün turns to tomorrow by the same rule; a fixed clock hour would show
+  // tomorrow's hours while tonight's dinner is still being served.
+  const last = await render(at("2026-02-18", 19, 14))
+  expect(last.rows[0]).toEqual(["Öğün", "Hafta içiBugün", "Hafta sonu"])
+  expect(last.rows.map((r) => r[0])).not.toContain("Sahur")
+  const closed = await render(at("2026-02-18", 19, 15))
+  expect(closed.rows[0]).toEqual(["Öğün", "Hafta içiYarın", "Hafta sonu"])
+  expect(closed.rows[1]).toEqual(["Sahur", "04:30–06:30", "04:30–06:30"])
+})
+
+test("two days before the first fast the evening keeps today's usual table: only the eve looks ahead", async () => {
+  // The next service then is the usual breakfast, so a sahur row would send a student out before dawn for nothing.
+  const { html, rows, fetched } = await render(at("2026-02-17", 20, 0))
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).not.toContain("Yarın")
+  expect(html).not.toContain("Ramazan saatleri")
+  expect(fetched).toEqual([])
+})
