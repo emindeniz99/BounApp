@@ -11,7 +11,7 @@ export type Photo = {
   file: string
   width: number
   height: number
-  /** The dish's name as the menu writes it, and in English where known. */
+  /** The dish group's name in Turkish and English, as job/dish_groups.json gives it. */
   name: string
   name_en?: string
   /** The photo's own page, which carries its full licence and history. */
@@ -52,7 +52,7 @@ export function photos(): Promise<Photos> {
 /**
  * The photo for a dish name, whatever its spelling or case: the entry under
  * this spelling, else one under any spelling of the same dish. A group can
- * hold two photos ("Kuru Fasülye Yemeği" has its own), so the spelling wins.
+ * hold two photos, so the spelling's own wins.
  */
 export function photoOf(p: Photos, name: string): Photo | undefined {
   const exact = p.photos[nameKey(name)]

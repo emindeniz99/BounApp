@@ -135,3 +135,22 @@ describe("photos.json and the dish groups", () => {
     }
   })
 })
+
+// The credits list (Daha > Fotoğraflar) titles each photo by the names in
+// photos.json. A dish is shown by its group's name everywhere else, so a
+// photo named otherwise reads as a different dish; when the groups file
+// renames or merges a group, these names must follow.
+describe("photos.json names", () => {
+  type Group = { tr: string; en: string; names: string[] }
+  const groups: Group[] = JSON.parse(readFileSync(new URL("../../../job/dish_groups.json", import.meta.url), "utf8")).groups
+  const groupOf = new Map(groups.flatMap((g) => g.names.map((n) => [spellingKey(n), g] as const)))
+
+  test("each photo belongs to a dish group and carries that group's Turkish and English name", () => {
+    for (const [key, p] of entries) {
+      const g = groupOf.get(spellingKey(key))
+      expect(g, key).toBeDefined()
+      expect(p.name_en, key).toBe(g!.en)
+      expect(p.name, key).toBe(g!.tr)
+    }
+  })
+})
