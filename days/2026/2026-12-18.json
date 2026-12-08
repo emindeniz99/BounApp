@@ -1,11 +1,34 @@
 {
  "date": "2026-12-18",
  "dishes": {
+  "1044": {
+   "category": "extra",
+   "ingredients": [
+    "Toz Krema",
+    "Labne Peynir",
+    "Un",
+    "Şeker",
+    "Kakao",
+    "Nescafe",
+    "Ovalex",
+    "Yumurta",
+    "Kabartma Tozu"
+   ],
+   "kcal": 251,
+   "name": "Tiramisu",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tiramisu/1044"
+  },
   "1690": {
    "category": "extra",
    "ingredients": [],
    "name": "Sivri Biber",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sivri-biber/1690"
+  },
+  "1732": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Ice Tea",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
   },
   "1743": {
    "category": "extra",
@@ -124,6 +147,23 @@
    "name": "İç Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
   },
+  "592": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 276,
+   "name": "Sade Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
   "697": {
    "category": "extra",
    "ingredients": [
@@ -180,6 +220,20 @@
    "name": "Tereyağı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tereyagi/879"
   },
+  "897": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Göğüs Fileto",
+    "Patates",
+    "Kırmızı Toz Biber",
+    "Karabiber",
+    "Tuz",
+    "Kekik"
+   ],
+   "kcal": 320,
+   "name": "Tavuk Izgara",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-izgara/897"
+  },
   "919": {
    "category": "soup",
    "ingredients": [],
@@ -205,6 +259,13 @@
    ]
   },
   "dinner": {
+   "package": [
+    "897",
+    "592",
+    "1732",
+    "65",
+    "1044"
+   ],
    "standard": [
     "472",
     "20",

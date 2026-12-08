@@ -108,6 +108,12 @@
    "name": "Ekşili Köfte",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/eksili-kofte/151"
   },
+  "1575": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kuruyemiş",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
+  },
   "1640": {
    "category": "extra",
    "ingredients": [],
@@ -138,11 +144,23 @@
    "name": "Simit",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/simit/1769"
   },
+  "1834": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Tavuklu Sezar Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuklu-sezar-salata/1834"
+  },
   "1862": {
    "category": "extra",
    "ingredients": [],
    "name": "Snickers Pasta",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/snickers-pasta/1862"
+  },
+  "1925": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Sebzeli Tavuk",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-tavuk/1925"
   },
   "3": {
    "category": "extra",
@@ -217,6 +235,12 @@
    "ingredients": [],
    "name": "Brokoli Salatası",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-salatasi/607"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
   },
   "72": {
    "category": "extra",
@@ -299,6 +323,13 @@
    ]
   },
   "dinner": {
+   "package": [
+    "1925",
+    "313",
+    "3",
+    "72",
+    "1575"
+   ],
    "standard": [
     "1144",
     "131",
@@ -318,6 +349,13 @@
    ]
   },
   "lunch": {
+   "package": [
+    "1834",
+    "53",
+    "384",
+    "65",
+    "1862"
+   ],
    "standard": [
     "90",
     "151",

@@ -18,11 +18,54 @@
    "name": "Mantar Tantuni",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-tantuni/1670"
   },
+  "1690": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Sivri Biber",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sivri-biber/1690"
+  },
+  "1732": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Ice Tea",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1743": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısır Gevreği+Süt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1770": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soslu Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-zeytin/1770"
+  },
+  "1793": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Misket Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
+  },
   "1935": {
    "category": "side",
    "ingredients": [],
    "name": "İç Pilav",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilav/1935"
+  },
+  "207": {
+   "category": "extra",
+   "ingredients": [
+    "Biber",
+    "Patlıcan",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 360,
+   "name": "Karışık Kızartma",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karisik-kizartma/207"
   },
   "31": {
    "category": "soup",
@@ -105,6 +148,35 @@
    "name": "İç Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
   },
+  "589": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Eti",
+    "Mantar",
+    "Patates",
+    "Salça",
+    "Domates",
+    "Çarliston Biber",
+    "Kuru Soğan",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 169,
+   "name": "Tavuklu Mantar Sote",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuklu-mantar-sote/589"
+  },
+  "592": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 276,
+   "name": "Sade Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  },
   "65": {
    "category": "extra",
    "ingredients": [],
@@ -116,10 +188,99 @@
    "ingredients": [],
    "name": "Soda",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "84": {
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Sıvı Şanti",
+    "Karamel",
+    "Şeker",
+    "Un",
+    "Kabartma Tozu",
+    "Vanilya",
+    "Yumurta"
+   ],
+   "kcal": 300,
+   "name": "Trileçe",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/trilece/84"
+  },
+  "867": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Bal",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bal/867"
+  },
+  "870": {
+   "category": "extra",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "name": "Yumurta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "871": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Domates",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates/871"
+  },
+  "873": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Siyah Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "875": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Pişi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pisi/875"
+  },
+  "879": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Tereyağı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tereyagi/879"
+  },
+  "919": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/corba/919"
   }
  },
  "meals": {
+  "breakfast": {
+   "standard": [
+    "870",
+    "207",
+    "919",
+    "875",
+    "1770",
+    "873",
+    "1690",
+    "871",
+    "1793",
+    "867",
+    "879",
+    "1743"
+   ]
+  },
   "dinner": {
+   "package": [
+    "589",
+    "592",
+    "1732",
+    "72",
+    "84"
+   ],
    "standard": [
     "31",
     "314",

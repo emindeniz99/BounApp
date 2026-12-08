@@ -63,6 +63,18 @@
    "name": "Portakallı Kereviz",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-kereviz/1157"
   },
+  "119": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Nohut",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 339,
+   "name": "Nohutlu Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohutlu-pirinc-pilavi/119"
+  },
   "136": {
    "category": "extra",
    "ingredients": [
@@ -93,6 +105,28 @@
    "name": "Rus Salatası",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/rus-salatasi/1458"
   },
+  "1520": {
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Dana Eti",
+    "Ekmek",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Yumurta",
+    "Maydanoz",
+    "Kimyon",
+    "Karabiber"
+   ],
+   "name": "İnegöl Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/inegol-kofte/1520"
+  },
+  "1575": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kuruyemiş",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
+  },
   "1640": {
    "category": "extra",
    "ingredients": [],
@@ -116,6 +150,12 @@
    "ingredients": [],
    "name": "Mısır Gevreği+Süt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1761": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
   },
   "1958": {
    "category": "side",
@@ -223,6 +263,35 @@
    "name": "Fesleğen Soslu Makarna",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/feslegen-soslu-makarna/428"
   },
+  "436": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Püre Patates",
+    "Mantar",
+    "Sıvıyağ",
+    "Soğan",
+    "Tuz"
+   ],
+   "kcal": 415,
+   "name": "Çoban Kavurma",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/coban-kavurma/436"
+  },
+  "48": {
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Soğan",
+    "Karabiber",
+    "Maydanoz"
+   ],
+   "kcal": 266,
+   "name": "Soslu Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-makarna/48"
+  },
   "56": {
    "category": "side",
    "ingredients": [
@@ -250,6 +319,12 @@
    "kcal": 151,
    "name": "Havuç Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuc-corba/639"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
   },
   "8": {
    "category": "soup",
@@ -329,6 +404,13 @@
    ]
   },
   "dinner": {
+   "package": [
+    "1520",
+    "48",
+    "3",
+    "136",
+    "1761"
+   ],
    "standard": [
     "8",
     "1037",
@@ -347,6 +429,13 @@
    ]
   },
   "lunch": {
+   "package": [
+    "436",
+    "119",
+    "378",
+    "65",
+    "1575"
+   ],
    "standard": [
     "639",
     "381",

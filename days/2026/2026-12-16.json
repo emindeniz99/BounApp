@@ -80,6 +80,18 @@
    "name": "Salçalı Buğday Çorbası",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salcali-bugday-corbasi/1282"
   },
+  "1402": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Et Döner Sandviç",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/et-doner-sandvic/1402"
+  },
+  "1495": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyveli Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyveli-yogurt/1495"
+  },
   "1526": {
    "category": "main",
    "ingredients": [
@@ -154,6 +166,22 @@
    "ingredients": [],
    "name": "Misket Peynir",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
+  },
+  "1913": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Soslu Hindi Sote",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-hindi-sote/1913"
+  },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
   },
   "378": {
    "category": "extra",
@@ -231,6 +259,12 @@
    "name": "Sade Pirinç Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
   },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
   "72": {
    "category": "extra",
    "ingredients": [],
@@ -294,6 +328,12 @@
    ]
   },
   "dinner": {
+   "package": [
+    "1402",
+    "3",
+    "65",
+    "72"
+   ],
    "standard": [
     "578",
     "112",
@@ -311,6 +351,13 @@
    ]
   },
   "lunch": {
+   "package": [
+    "1913",
+    "778",
+    "3",
+    "1495",
+    "1067"
+   ],
    "standard": [
     "1282",
     "1526",

@@ -62,6 +62,12 @@
    "name": "Kıbrıs Tatlısı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kibris-tatlisi/1473"
   },
+  "1511": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyveli Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyveli-yogurt/1511"
+  },
   "1523": {
    "category": "soup",
    "ingredients": [
@@ -178,6 +184,19 @@
    "kcal": 151,
    "name": "Etsiz Nohut",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-nohut/243"
+  },
+  "281": {
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Nişasta",
+    "Fındık İçi",
+    "Vanilya"
+   ],
+   "kcal": 260,
+   "name": "Keşkül",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/keskul/281"
   },
   "3": {
    "category": "extra",
@@ -367,7 +386,7 @@
     "48",
     "3",
     "1761",
-    "1473"
+    "281"
    ],
    "standard": [
     "1523",
@@ -390,7 +409,8 @@
    "package": [
     "1786",
     "378",
-    "1761"
+    "1761",
+    "1511"
    ],
    "standard": [
     "10",

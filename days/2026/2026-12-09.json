@@ -132,7 +132,7 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/citir-tavuk-sebze-garnitur/1922"
   },
   "1944": {
-   "category": "main",
+   "category": "extra",
    "ingredients": [],
    "name": "Ton Balıklı Salata",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ton-balikli-salata/1944"
@@ -255,6 +255,12 @@
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
   },
+  "777": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Soslu Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-kofte/777"
+  },
   "870": {
    "category": "extra",
    "ingredients": [
@@ -321,10 +327,11 @@
   },
   "dinner": {
    "package": [
-    "1944",
-    "427",
+    "777",
+    "592",
     "72",
-    "1007"
+    "1007",
+    "427"
    ],
    "standard": [
     "1",
@@ -345,6 +352,7 @@
   "lunch": {
    "package": [
     "1922",
+    "1944",
     "97",
     "72",
     "1761",

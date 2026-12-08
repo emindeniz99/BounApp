@@ -22,6 +22,39 @@
    "name": "Roka Salata",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/roka-salata/1256"
   },
+  "1501": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Salça",
+    "Ketçap",
+    "Sıvıyağ",
+    "Şili Biber",
+    "Domates",
+    "Nişasta",
+    "Tuz",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Toz Şeker",
+    "Karabiber",
+    "Kırmızı Toz Biber"
+   ],
+   "kcal": 355,
+   "name": "Sweet Chili Soslu Tavuk",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sweet-chili-soslu-tavuk/1501"
+  },
+  "1575": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kuruyemiş",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
+  },
+  "1621": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Fesleğen Soslu Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/feslegen-soslu-kofte/1621"
+  },
   "1688": {
    "category": "extra",
    "ingredients": [],
@@ -39,6 +72,18 @@
    "ingredients": [],
    "name": "Mısır Gevreği+Süt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1759": {
+   "category": "side",
+   "ingredients": [],
+   "name": "Kremalı Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-makarna/1759"
+  },
+  "1761": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
   },
   "1769": {
    "category": "extra",
@@ -166,6 +211,13 @@
    "name": "Melek Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/melek-pilavi/53"
   },
+  "568": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 100,
+   "name": "Gazoz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gazoz/568"
+  },
   "651": {
    "category": "extra",
    "ingredients": [
@@ -203,6 +255,12 @@
    "kcal": 465,
    "name": "Meksika Soslu Tavuk",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meksika-soslu-tavuk/717"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
   },
   "85": {
    "category": "soup",
@@ -308,6 +366,13 @@
    ]
   },
   "dinner": {
+   "package": [
+    "1501",
+    "1715",
+    "568",
+    "72",
+    "1761"
+   ],
    "standard": [
     "33",
     "717",
@@ -325,6 +390,13 @@
    ]
   },
   "lunch": {
+   "package": [
+    "1621",
+    "1759",
+    "1907",
+    "384",
+    "1575"
+   ],
    "standard": [
     "85",
     "467",

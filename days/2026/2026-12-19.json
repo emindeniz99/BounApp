@@ -1,6 +1,12 @@
 {
  "date": "2026-12-19",
  "dishes": {
+  "1161": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kemalpaşa Tatlı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kemalpasa-tatli/1161"
+  },
   "1184": {
    "category": "soup",
    "ingredients": [
@@ -16,6 +22,12 @@
    "kcal": 116,
    "name": "Şefin Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-corba/1184"
+  },
+  "1194": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Tavuk Döner Sandviç",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner-sandvic/1194"
   },
   "1266": {
    "category": "main",
@@ -55,11 +67,57 @@
    "name": "Halka Tatlısı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/halka-tatlisi/1606"
   },
+  "1632": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Labne Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/labne-peynir/1632"
+  },
+  "1645": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Portakal Dilim",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakal-dilim/1645"
+  },
+  "1654": {
+   "category": "side",
+   "ingredients": [],
+   "name": "Peynirli Paçanga Böreği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/peynirli-pacanga-boregi/1654"
+  },
   "1732": {
    "category": "extra",
    "ingredients": [],
    "name": "Ice Tea",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1743": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısır Gevreği+Süt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1761": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
+  },
+  "294": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Fileto",
+    "Yumurta",
+    "Galeta Unu",
+    "Un",
+    "Sıvıyağ",
+    "Karabiber",
+    "Tuz",
+    "Sarımsak"
+   ],
+   "kcal": 611,
+   "name": "Çıtır Tavuk",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/citir-tavuk/294"
   },
   "3": {
    "category": "extra",
@@ -84,6 +142,13 @@
    "kcal": 155,
    "name": "Süzme Mercimek Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/suzme-mercimek-corba/36"
+  },
+  "378": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 105,
+   "name": "Kola",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kola/378"
   },
   "380": {
    "category": "extra",
@@ -182,15 +247,94 @@
    "name": "Domates Soslu Makarna",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates-soslu-makarna/611"
   },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
   "72": {
    "category": "extra",
    "ingredients": [],
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "870": {
+   "category": "extra",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "name": "Yumurta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "872": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Beyaz Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/beyaz-peynir/872"
+  },
+  "873": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Siyah Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "874": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yeşil Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-zeytin/874"
+  },
+  "880": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Salatalık",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salatalik/880"
+  },
+  "885": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Patates Kızartması",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-kizartmasi/885"
+  },
+  "917": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Tahin-Pekmez",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tahin-pekmez/917"
+  },
+  "919": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/corba/919"
   }
  },
  "meals": {
+  "breakfast": {
+   "standard": [
+    "870",
+    "919",
+    "885",
+    "1654",
+    "873",
+    "874",
+    "1645",
+    "880",
+    "872",
+    "1632",
+    "917",
+    "1743"
+   ]
+  },
   "dinner": {
+   "package": [
+    "294",
+    "611",
+    "378",
+    "1761",
+    "65"
+   ],
    "standard": [
     "36",
     "1520",
@@ -211,6 +355,11 @@
    ]
   },
   "lunch": {
+   "package": [
+    "1194",
+    "3",
+    "1161"
+   ],
    "standard": [
     "1184",
     "500",
