@@ -495,18 +495,24 @@ Pills (chips, the campus button, the active tab) are fully round.
   It stays off Bugün: the mekik shows there only once a student picks a
   route, and İETT has no such choice to earn the room.
 - Meal prices: on Kampüs under the cafeteria hours, "Yemek ücretleri". The
-  students' `card` holds three `surface-2` tiles (Kahvaltı, Öğle, Akşam): the
+  students' `card` holds `surface-2` tiles: Kahvaltı and "Öğle ve akşam"
+  while lunch and dinner cost the same, else Kahvaltı, Öğle and Akşam; the
   meal in `caption` `muted`, the price in `stat-sm` ("75 ₺"). Under them a
   `label-sm` `muted` underlined link says since when and opens the
   announcement ("1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli
-  duyuru"). Then the student lunch price over time: a `card` with one 44px
-  row per change, oldest first, each opening its announcement: the month in
-  `label-sm` `muted`, a 12px `bar` from a shared zero, the price at its end
-  in `label-md`. Every price is printed, so nothing hides behind a hover.
-  Rows from before the oldest announcement come from news or a university
-  report (prices.json `earlier`): they open that source and carry its kind
-  after the price in `caption` `muted` ("haber", "rapor"), and the caption
-  under the title says they may miss a change.
+  duyuru"). Then "Öğrenci yemek ücreti" over time: a `card` with a two-way
+  toggle under the title, styled as Menü's view toggle at 32px ("Kahvaltı",
+  "Öğle ve akşam", the latter first shown), then one 44px row per change,
+  oldest first, each opening its announcement: the month in `label-sm`
+  `muted`, a 12px `bar` from a zero and a scale both series share, the price
+  at its end in `label-md`. Every price is printed, so nothing hides behind a
+  hover. The lunch and dinner line uses lunch's prices; a row where dinner
+  differs prints "akşam 80 ₺" after it. Rows from before the oldest
+  announcement come from news, a report, a guide or a blog (prices.json
+  `earlier`): they open that source and carry its kind after the price in
+  `caption` `muted` ("haber", "rapor", "rehber", "blog"), with the campus
+  when the price is one campus's ("haber · Kilyos"), and the caption under
+  the toggle says they may miss a change, are approximate and may disagree.
   Staff and guests sit behind a fold, one row per line of the announcement's
   table with its Turkish label as written and the price in tabular figures.
   A number shows only for the announcement the cafeteria last published for

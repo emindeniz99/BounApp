@@ -27,8 +27,8 @@ failure of the source: the app then shows its link, never older numbers as
 the current ones, and job/health.py opens an issue after three runs.
 
 The file's earlier list holds student prices from before the oldest update
-the site lists: job/prices_earlier.json, picked by hand from news and
-university reports, each with its link and source kind. Only those dated
+the site lists: job/prices_earlier.json, picked by hand from news, reports,
+a guide and a blog, each with its link and source kind. Only those dated
 before the first update read for their meal are copied, so a point picked by
 hand never stands beside or over an announcement's number. A point keeps the
 amount as its source writes it (as_written); the number in lira of today is

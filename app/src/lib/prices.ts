@@ -46,21 +46,28 @@ export function currentPrices(prices: Prices | null, doc: Announcements | null):
   })
 }
 
-/** source is set for a point that is not an announcement: news, a university report, or the
+/** source is set for a point that is not an announcement: news, a report, a guide, a blog, or the
  * cafeteria home page's table. approximate is set for an earlier point whose source gives no date of
  * the change: "by" (the price applied in from's month, since when is unknown) or "school_year" (in
- * period, "2017-2018"; from then only orders the rows). */
+ * period, "2017-2018"; from then only orders the rows). campus and unnamedMeal come from the earlier
+ * point (one campus's price; a source that names no meal). In the lunch and dinner line (mainMealHistory)
+ * dinner is the row's dinner price when it differs from amount (lunch's), and only "dinner" marks a
+ * dinner price with no lunch price beside it. */
 export type PricePoint = {
   from: string
   amount: number
   url: string
-  source?: "news" | "report" | "site"
+  source?: EarlierPrice["source"] | "site"
   approximate?: "by" | "school_year"
   period?: string
+  campus?: string
+  unnamedMeal?: true
+  dinner?: number
+  only?: "dinner"
 }
 
 function earlierPoint(p: EarlierPrice): PricePoint {
-  const point: PricePoint = { from: p.from, amount: p.amount, url: p.url, source: p.source }
+  const point: PricePoint = { from: p.from, amount: p.amount, url: p.url, source: p.source, ...(p.campus && { campus: p.campus }), ...(p.meal_named === false && { unnamedMeal: true }) }
   if (p.approximate && p.date_basis === "school_year" && p.period) return { ...point, approximate: "school_year", period: p.period }
   // An approximate point of a basis this app does not know yet still shows as approximate.
   if (p.approximate) return { ...point, approximate: "by" }
@@ -92,6 +99,38 @@ export function studentHistory(prices: Prices | null, meal: "breakfast" | "lunch
     const before = all[i - 1]
     const after = all[i + 1]
     return before?.amount !== p.amount && !(after && !after.source && after.amount === p.amount)
+  })
+}
+
+/** Where a row comes from: an announcement, a point picked by hand, or the home page's table. */
+const origin = (p: PricePoint) => (p.source === "site" ? "site" : p.source ? "earlier" : "announcement")
+
+/** Lunch and dinner as one line, "Öğle ve akşam", with lunch's amounts: every source so far gives both
+ * the same price. Should one ever differ, nothing is hidden: a lunch row keeps the other dinner amount
+ * (dinner), and a dinner price with no lunch row on its date and of its origin gets a row of its own
+ * (only: "dinner"). Two points picked by hand for one date pair up whatever their sources: the Sayıştay
+ * reply gives dinner for the school year bianet gives lunch. */
+export function mainMealHistory(prices: Prices | null): PricePoint[] {
+  const lunch = studentHistory(prices, "lunch")
+  const dinner = studentHistory(prices, "dinner")
+  const pair = (l: PricePoint, d: PricePoint) => l.from === d.from && origin(l) === origin(d)
+  const rows = lunch.map((l) => {
+    const d = dinner.find((x) => pair(l, x))
+    return d && d.amount !== l.amount ? { ...l, dinner: d.amount } : l
+  })
+  const alone = dinner.filter((d) => !lunch.some((l) => pair(l, d))).map((d): PricePoint => ({ ...d, only: "dinner" }))
+  return [...rows, ...alone].sort((a, b) => a.from.localeCompare(b.from))
+}
+
+/** The current student prices as tiles: breakfast, then one "lunch and dinner" tile while the two cost
+ * the same, else a tile each, so a dinner price of its own is never folded into lunch's. */
+export type PriceTile = { meal: "breakfast" | "lunch" | "dinner" | "lunchDinner"; amount: number }
+export function studentTiles(prices: NonNullable<PriceUpdate["prices"]>): PriceTile[] {
+  const amount = (meal: string) => prices.find((p) => p.meal === meal)?.amount
+  const same = amount("lunch") !== undefined && amount("lunch") === amount("dinner")
+  return prices.flatMap((p): PriceTile[] => {
+    if (!p.meal || (same && p.meal === "dinner")) return []
+    return [{ meal: same && p.meal === "lunch" ? "lunchDinner" : p.meal, amount: p.amount }]
   })
 }
 

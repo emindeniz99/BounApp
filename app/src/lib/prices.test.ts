@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs"
 import { expect, test, vi } from "vitest"
 import type { Announcement, Announcements, Prices, SiteTable } from "./api"
-import { currentPrices, lira, siteFrom, studentHistory } from "./prices"
+import { currentPrices, lira, mainMealHistory, siteFrom, studentHistory, studentTiles } from "./prices"
 
 const prices: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-07.json", import.meta.url), "utf8"))
 
@@ -70,13 +70,18 @@ test("the student lunch history runs oldest first from the date each price appli
   expect(studentHistory(null, "lunch")).toEqual([])
 })
 
+const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
+
 test("prices from before the announcements lead the history and keep their source kind", () => {
-  // The 2026-12-08 file adds job/prices_earlier.json's points (2016-2023). A
-  // reader must tell a news report from the cafeteria's own announcement, so
-  // every earlier point carries its kind and no announcement carries one.
-  const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
+  // The 2026-12-08 file adds job/prices_earlier.json's points (2008-2023). A
+  // reader must tell a news report, a guide or a blog from the cafeteria's own
+  // announcement, so every earlier point carries its kind and no announcement carries one.
   const lunch = studentHistory(withEarlier, "lunch")
   expect(lunch.map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2008-11-17", 4.5, "news"],
+    ["2008-11-17", 2.25, "news"],
+    ["2015-09-19", 1.5, "blog"],
+    ["2016-05-25", 1.3, "guide"],
     ["2016-11-18", 1.5, "news"],
     ["2017-09-01", 2.5, "news"],
     ["2018-08-08", 3.75, "news"],
@@ -90,30 +95,114 @@ test("prices from before the announcements lead the history and keep their sourc
     ["2026-07-01", 75, undefined],
   ])
   for (const p of lunch) expect(p.url.startsWith("https://yemekhane.bogazici.edu.tr/tr/announcements/")).toBe(!p.source)
-  expect(studentHistory(withEarlier, "breakfast").every((p) => !p.source)).toBe(true) // no breakfast point was picked
+})
+
+test("the breakfast line carries breakfast's own prices, not lunch's", () => {
+  // Breakfast is the cheaper meal and rose on its own steps (2,50 to 2,60 ₺ in
+  // 2020 while lunch went 3,75 to 4,10 ₺); a line built from lunch would show
+  // a student the wrong price for every year.
+  const breakfast = studentHistory(withEarlier, "breakfast")
+  expect(breakfast.map((p) => [p.from, p.amount, p.source])).toEqual([
+    ["2016-11-18", 1, "news"],
+    ["2017-09-01", 1.5, "report"],
+    ["2018-08-08", 2.5, "news"],
+    ["2020-02-19", 2.6, "news"],
+    ["2022-09-01", 5, "news"],
+    ["2023-09-01", 10, "report"],
+    ["2024-09-01", 20, undefined],
+    ["2025-02-01", 30, undefined],
+    ["2025-09-05", 40, undefined],
+    ["2026-02-01", 50, undefined],
+    ["2026-07-01", 65, undefined],
+  ])
+  const lunch = new Map(studentHistory(withEarlier, "lunch").map((p) => [p.from, p.amount]))
+  for (const p of breakfast) expect(p.amount).toBeLessThan(lunch.get(p.from) as number)
+})
+
+test("lunch and dinner cost the same wherever a source gives both, so one line shows them", () => {
+  // The app's "Öğle ve akşam" line prints lunch's amounts; it is only honest
+  // while every announcement, home page table and point picked by hand agrees.
+  for (const doc of [withEarlier, withSite]) {
+    const dinner = new Map(studentHistory(doc, "dinner").map((p) => [p.from, p.amount]))
+    const both = studentHistory(doc, "lunch").filter((p) => dinner.has(p.from))
+    expect(both.length).toBeGreaterThanOrEqual(10)
+    for (const p of both) expect([p.from, p.amount]).toEqual([p.from, dinner.get(p.from)])
+    // So the line is lunch's, with no dinner mark anywhere.
+    expect(mainMealHistory(doc)).toEqual(studentHistory(doc, "lunch"))
+  }
+})
+
+test("a dinner price that differs from lunch's stays visible in the lunch and dinner line", () => {
+  // Should the cafeteria ever price dinner apart, folding it into lunch's line
+  // would hide a price a student pays.
+  const update = (id: string, from: string, lunch: number, dinner: number) => ({
+    id, url: `https://yemekhane.bogazici.edu.tr/tr/announcements/x/${id}`, title: "Öğrenci", date: from, audience: "student" as const, from,
+    prices: [{ meal: "breakfast" as const, amount: 10 }, { meal: "lunch" as const, amount: lunch }, { meal: "dinner" as const, amount: dinner }],
+  })
+  const split: Prices = { source: "x", updates: [update("2", "2027-09-01", 100, 110), update("1", "2027-02-01", 90, 90)] }
+  expect(mainMealHistory(split).map((p) => [p.from, p.amount, p.dinner])).toEqual([
+    ["2027-02-01", 90, undefined],
+    ["2027-09-01", 100, 110],
+  ])
+  // A dinner price with no lunch price on its date gets a row of its own.
+  const dinnerOnly: Prices = {
+    source: "x",
+    updates: [],
+    earlier: [{ meal: "dinner", amount: 3, as_written: "3 TL", from: "2019-01-01", date_basis: "effective", source: "news", url: "https://example.org/d", published: "2019-01-01", quote: "akşam 3 TL" }],
+  }
+  expect(mainMealHistory(dinnerOnly)).toEqual([{ from: "2019-01-01", amount: 3, url: "https://example.org/d", source: "news", only: "dinner" }])
+})
+
+test("one tile for lunch and dinner while they cost the same, a tile each when they differ", () => {
+  // Three tiles with two equal numbers read as three prices; a merged tile over
+  // two different prices would hide one.
+  const tiles = (lunch: number, dinner: number) =>
+    studentTiles([{ meal: "breakfast", amount: 70 }, { meal: "lunch", amount: lunch }, { meal: "dinner", amount: dinner }]).map((t) => [t.meal, t.amount])
+  expect(tiles(85, 85)).toEqual([
+    ["breakfast", 70],
+    ["lunchDinner", 85],
+  ])
+  expect(tiles(85, 95)).toEqual([
+    ["breakfast", 70],
+    ["lunch", 85],
+    ["dinner", 95],
+  ])
 })
 
 test("a point whose source gives no date of the change stays approximate, with its school year", () => {
   // 1,50 ₺ is known only to apply in November 2016 and 2,50 ₺ only for the
   // 2017-2018 school year; read as exact, the rows would invent two dates of change.
-  const withEarlier: Prices = JSON.parse(readFileSync(new URL("fixtures/prices-2026-12-08.json", import.meta.url), "utf8"))
   const lunch = studentHistory(withEarlier, "lunch")
-  expect(lunch.slice(0, 3).map((p) => [p.amount, p.approximate, p.period])).toEqual([
+  expect(lunch.slice(4, 7).map((p) => [p.amount, p.approximate, p.period])).toEqual([
     [1.5, "by", undefined],
     [2.5, "school_year", "2017-2018"],
     [3.75, undefined, undefined],
   ])
+  // The blog and the guide give only a date their price applied on.
+  expect(lunch.filter((p) => p.source === "blog" || p.source === "guide").map((p) => p.approximate)).toEqual(["by", "by"])
   // Only points from the job's earlier list can be approximate: an announcement is dated by the cafeteria.
-  expect(lunch.filter((p) => p.approximate).every((p) => p.source === "news" || p.source === "report")).toBe(true)
+  expect(lunch.filter((p) => p.approximate).every((p) => p.source && p.source !== "site")).toBe(true)
+})
+
+test("a price for one campus, of a meal the source does not name, keeps both marks", () => {
+  // bianet 2008 gives Kilyos's price only and says the main campus kept another;
+  // unmarked, 4,50 ₺ would read as what every student paid for lunch.
+  const kilyos = studentHistory(withEarlier, "lunch").filter((p) => p.campus)
+  expect(kilyos.map((p) => [p.from, p.amount, p.campus, p.unnamedMeal, p.approximate])).toEqual([
+    ["2008-11-17", 4.5, "Kilyos", true, "by"],
+    ["2008-11-17", 2.25, "Kilyos", true, undefined],
+  ])
+  expect(studentHistory(withEarlier, "lunch").filter((p) => !p.campus).every((p) => !p.unnamedMeal)).toBe(true)
 })
 
 test("a point picked by hand never becomes the current price, whatever its date", () => {
   // Earlier points are news and reports: the job drops any dated on or after an
   // announcement, and even one that slipped through must not stand in for the
   // cafeteria's own announcement or its home page table.
+  const point = { as_written: "99 TL", from: "2027-01-01", date_basis: "by", approximate: true, source: "news", url: "https://example.org/x", quote: "x" } as const
   const stray: Prices = {
     ...withSite,
-    earlier: [{ meal: "lunch", amount: 99, as_written: "99 TL", from: "2027-01-01", date_basis: "by", approximate: true, source: "news", url: "https://example.org/x", quote: "x" }],
+    earlier: [{ ...point, meal: "lunch", amount: 99 }, { ...point, meal: "breakfast", amount: 9 }],
   }
   expect(currentPrices(stray, LISTED)[0]?.site?.table.prices.map((p) => p.amount)).toEqual([70, 85, 85])
   const { site: _, ...noSite } = stray
