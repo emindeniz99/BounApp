@@ -1,0 +1,190 @@
+{
+ "yemek-listesi": {
+  "group": "c",
+  "pattern": "boun.edu.tr/services/yemek_listesi.html",
+  "attempts": [
+   {
+    "t": 10,
+    "status": 200
+   }
+  ],
+  "query": "https://web.archive.org/cdx/search/cdx?url=boun.edu.tr%2Fservices%2Fyemek_listesi.html&output=json&fl=urlkey%2Ctimestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&collapse=digest&from=2000&to=2024&filter=statuscode%3A200&limit=20000",
+  "rows": 43,
+  "urls": {
+   "http://boun.edu.tr/services/yemek_listesi.html": [
+    "20100918171208",
+    "20101025214223",
+    "20101120094623"
+   ],
+   "http://boun.edu.tr:80/services/yemek_listesi.html": [
+    "20090201120533"
+   ],
+   "http://www.boun.edu.tr/services/yemek_listesi.html": [
+    "20060930010741",
+    "20070622045927",
+    "20081006222758"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi.html": [
+    "20050407122526",
+    "20060101212256",
+    "20060616101825",
+    "20060719160001",
+    "20060825212311",
+    "20061010034958",
+    "20061107212009",
+    "20061206205527",
+    "20070104184315",
+    "20070203043036",
+    "20070306105816",
+    "20070406175118",
+    "20070506205049",
+    "20070705151234",
+    "20070817220004",
+    "20070917185555",
+    "20071011001056",
+    "20071103095748",
+    "20071206144302",
+    "20080914102935",
+    "20081205061721",
+    "20090304223040",
+    "20090403094145",
+    "20090520171447",
+    "20090609124900",
+    "20090804230743",
+    "20090919185235",
+    "20091210135106",
+    "20100122072428",
+    "20100214091439",
+    "20100310215343",
+    "20100413124426",
+    "20100505031300",
+    "20110606051859",
+    "20110623073706",
+    "20110710151614"
+   ]
+  }
+ },
+ "yemek-listesi-sheets": {
+  "group": "c",
+  "pattern": "boun.edu.tr/services/yemek_listesi_files/sheet",
+  "attempts": [
+   {
+    "t": 143,
+    "error": "CDX answered 503 text/html"
+   },
+   {
+    "t": 733,
+    "error": "CDX answered 503 text/html"
+   },
+   {
+    "t": 1053,
+    "status": 200
+   }
+  ],
+  "query": "https://web.archive.org/cdx/search/cdx?url=boun.edu.tr%2Fservices%2Fyemek_listesi_files%2Fsheet&output=json&fl=urlkey%2Ctimestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&collapse=digest&from=2000&to=2024&filter=statuscode%3A200&limit=20000&matchType=prefix&filter=original%3A%28%3Fi%29.%2A%2Fyemek_listesi_files%2Fsheet%5Cd%2B%5C.html%3F",
+  "rows": 37,
+  "urls": {
+   "http://www.boun.edu.tr/services/yemek_listesi_files/sheet001.htm": [
+    "20060930010748"
+   ],
+   "http://www.boun.edu.tr/services/yemek_listesi_files/sheet001.html": [
+    "20070622045939",
+    "20081122094828"
+   ],
+   "http://www.boun.edu.tr/services/yemek_listesi_files/sheet002.htm": [
+    "20060930010820"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi_files/sheet001.htm": [
+    "20070318171453"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi_files/sheet001.html": [
+    "20050407212954",
+    "20050905074159",
+    "20060501010857",
+    "20060620014358",
+    "20061218201331",
+    "20070206143110",
+    "20070509072457",
+    "20070705003929",
+    "20070913115112",
+    "20071019054326",
+    "20071118192030",
+    "20080921213029",
+    "20090305200104"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi_files/sheet002.htm": [
+    "20070318171502"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi_files/sheet002.html": [
+    "20050407213726",
+    "20050828001650",
+    "20050903184746",
+    "20060501010819",
+    "20060620014607",
+    "20061219010325",
+    "20070220123326",
+    "20070509121339",
+    "20070602163245",
+    "20070703062805",
+    "20070817215825",
+    "20070913115229",
+    "20071012030346",
+    "20071111192557",
+    "20080918111243",
+    "20081104054032",
+    "20090306085801"
+   ],
+   "http://www.boun.edu.tr:80/services/yemek_listesi_files/sheet003.html": [
+    "20090305200113"
+   ]
+  }
+ },
+ "yemekhane-denetleme": {
+  "group": "c",
+  "pattern": "boun.edu.tr/government/yemekhane_denetleme.html",
+  "attempts": [
+   {
+    "t": 271,
+    "status": 200
+   }
+  ],
+  "query": "https://web.archive.org/cdx/search/cdx?url=boun.edu.tr%2Fgovernment%2Fyemekhane_denetleme.html&output=json&fl=urlkey%2Ctimestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&collapse=digest&from=2000&to=2024&filter=statuscode%3A200&limit=20000",
+  "rows": 2,
+  "urls": {
+   "http://www.boun.edu.tr:80/government/yemekhane_denetleme.html": [
+    "20050228144604",
+    "20050407192021"
+   ]
+  }
+ },
+ "yemekbursu": {
+  "group": "c",
+  "pattern": "boun.edu.tr/government/rules/yemekbursu.pdf",
+  "attempts": [
+   {
+    "t": 400,
+    "status": 200
+   }
+  ],
+  "query": "https://web.archive.org/cdx/search/cdx?url=boun.edu.tr%2Fgovernment%2Frules%2Fyemekbursu.pdf&output=json&fl=urlkey%2Ctimestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&collapse=digest&from=2000&to=2024&filter=statuscode%3A200&limit=20000",
+  "rows": 1,
+  "urls": {
+   "http://boun.edu.tr/government/rules/yemekbursu.pdf": [
+    "20101120105842"
+   ]
+  }
+ },
+ "bogazici-en-US": {
+  "group": "a-en",
+  "pattern": "bogazici.edu.tr/en-US/Content/",
+  "attempts": [
+   {
+    "t": 548,
+    "status": 200
+   }
+  ],
+  "query": "https://web.archive.org/cdx/search/cdx?url=bogazici.edu.tr%2Fen-US%2FContent%2F&output=json&fl=urlkey%2Ctimestamp%2Coriginal%2Cmimetype%2Cdigest%2Clength&collapse=digest&from=2000&to=2024&filter=statuscode%3A200&limit=20000&matchType=prefix&filter=original%3A%28%3Fi%29.%2A%28yemek%7Ckantin%7Cfood%7Ccafeteria%7Cdining%7Cmeal%7Crestaurant%29.%2A",
+  "rows": 0,
+  "urls": {}
+ }
+}
