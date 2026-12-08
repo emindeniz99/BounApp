@@ -183,7 +183,9 @@ def paths(schema_files):
             "announcement labels them, each with the date the prices apply from and the announcement's link. "
             "Every update read since 2024-08 is kept, so the list is the price history. An announcement whose "
             "text is not of a known shape has no prices, only its link and the reason. The newest update of an "
-            "audience is the current one when announcements.json's prices names the same id. " + FRESH,
+            "audience is the current one when announcements.json's prices names the same id. earlier holds student "
+            "prices from before the oldest announcement (since 2018), picked by hand from news and university "
+            "reports, each with its source kind, link and quote; none is dated on or after an announcement. " + FRESH,
             "Prices"),
         "/shuttle.json": json_file(
             "getShuttle", "Mekik (inter-campus shuttle) routes and departures",

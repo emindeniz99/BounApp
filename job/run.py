@@ -11,7 +11,8 @@ the 2019-2026 archive. The job writes there:
 - iett.json                   İETT 59RK and 59HS planned departures (iett.py)
 - events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
-- prices.json                 meal prices from the price announcements (prices.py)
+- prices.json                 meal prices from the price announcements (prices.py), and
+                              earlier student prices picked by hand (prices_earlier.json)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source; a failing source also
                               counts its failed runs in a row (job/health.py
