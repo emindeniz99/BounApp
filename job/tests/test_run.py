@@ -347,3 +347,25 @@ def test_a_failing_source_counts_its_runs_in_a_row_and_forgets_them_on_recovery(
     }
     go(tmp_path, broken)
     assert read(tmp_path, "status.json")["sources"]["academic"]["failed_runs"] == 1
+
+
+def test_the_home_page_price_table_is_a_source_of_its_own(tmp_path):
+    # job/health.py opens an issue for a source that fails three runs in a
+    # row, so a home page whose box can no longer be read must fail a source
+    # by name, and only that one: the announcements' prices still get written.
+    status = go(tmp_path)
+    assert status["sources"]["price_table"] == {"ok": True, "url": "https://yemekhane.bogazici.edu.tr/tr", "items": 10}
+    site = read(tmp_path, "prices.json")["site"]
+    assert [t["first_seen"] for t in site["student"] + site["staff"]] == ["2026-12-07", "2026-12-07"]
+    before = files(tmp_path)["prices.json"]
+
+    fake = Site()
+
+    def changed_box(url, form=None, headers=None):
+        page = fake(url, form, headers)
+        return page.replace("<td>Kahvaltı</td>".encode(), "<td>Sabah Kahvaltısı</td>".encode()) if url == "https://yemekhane.bogazici.edu.tr/tr" else page
+
+    status = go(tmp_path, changed_box)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"price_table"}
+    assert status["sources"]["price_table"]["error"] == "ValueError: a student row of no known meal: 'Sabah Kahvaltısı'"
+    assert files(tmp_path)["prices.json"] == before  # the tables read before stay as they were

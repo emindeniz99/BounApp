@@ -2,13 +2,58 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/prices.schema.json",
   "title": "Cafeteria meal prices",
-  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news and university reports (job/prices_earlier.json): each says which kind of source it comes from and links it, and none is dated on or after the first announcement read for its meal.",
+  "description": "File prices.json: the prices in every price announcement of yemekhane.bogazici.edu.tr the job has read since 2024-08, newest announcement first, so the file is also the price history. An update keeps what was read the first time. One whose text is not of a known shape has no prices, only its link and the reason: the numbers are never guessed. The newest update of an audience is the current one only when announcements.json's prices names the same id, and site's newest table is not newer with other amounts. earlier adds student prices from before the oldest announcement the site lists, picked by hand from news and university reports (job/prices_earlier.json): each says which kind of source it comes from and links it, and none is dated on or after the first announcement read for its meal. site holds the price tables on the cafeteria's home page, which carry no date: every table read, per audience, newest first.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "source",
     "updates"
   ],
+  "$defs": {
+    "prices": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Students: one price per meal, breakfast, lunch, dinner. Staff and guests: one price per row of the table (in an announcement or on the home page), a salary band or a group, with its label as written.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "meal"
+            ]
+          },
+          {
+            "required": [
+              "group"
+            ]
+          }
+        ],
+        "properties": {
+          "meal": {
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner"
+            ]
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The row's label in Turkish, as the announcement or the home page writes it (\"≤ 79,800 ₺\" is a monthly salary band; \"Misafir Kahvaltı\" is a guest's breakfast)."
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Turkish lira (TRY) per meal."
+          }
+        }
+      }
+    }
+  },
   "properties": {
     "source": {
       "type": "string",
@@ -71,47 +116,7 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
           "prices": {
-            "type": "array",
-            "minItems": 1,
-            "description": "Students: one price per meal, breakfast, lunch, dinner. Staff and guests: one price per row of the announcement's table, a salary band or a group, with its label as written.",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "amount"
-              ],
-              "oneOf": [
-                {
-                  "required": [
-                    "meal"
-                  ]
-                },
-                {
-                  "required": [
-                    "group"
-                  ]
-                }
-              ],
-              "properties": {
-                "meal": {
-                  "enum": [
-                    "breakfast",
-                    "lunch",
-                    "dinner"
-                  ]
-                },
-                "group": {
-                  "type": "string",
-                  "minLength": 1,
-                  "description": "The row's label in Turkish, as the announcement writes it (\"≤ 79,800 ₺\" is a monthly salary band; \"Misafir Kahvaltı\" is a guest's breakfast)."
-                },
-                "amount": {
-                  "type": "number",
-                  "exclusiveMinimum": 0,
-                  "description": "Turkish lira (TRY) per meal."
-                }
-              }
-            }
+            "$ref": "#/$defs/prices"
           },
           "problem": {
             "type": "string",
@@ -183,6 +188,120 @@
             "minLength": 1,
             "description": "The sentence or table row, in Turkish, that the price rests on."
           }
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "student",
+        "staff"
+      ],
+      "description": "The tables of the cafeteria home page's box \"Yemekhane Bilgilendirme ve Tarifeler\", the prices the cafeteria shows as charged now. A table is added in front when the page's differs from the newest one kept, so each list is that table's history; none is changed or dropped. A page that cannot be read leaves site as it was (status.json source price_table fails). Which is current: the newest of the newest read announcement (by from) and the newest table (by stated.from, else first_seen), the announcement when both give the same amounts.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "student": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "first_seen",
+              "prices"
+            ],
+            "properties": {
+              "first_seen": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The Istanbul date of the data run that first read this table as it stands. It stays while the table is unchanged; the table may have been on the page before it."
+              },
+              "prices": {
+                "$ref": "#/$defs/prices"
+              },
+              "stated": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from",
+                  "url",
+                  "quote"
+                ],
+                "description": "A date the table applies from, stated by another university page (the home page gives none), picked by hand (job/prices_stated.json) and attached only when its amounts are this table's.",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The heading and rows the date rests on, as that page writes them."
+                  }
+                }
+              }
+            }
+          },
+          "description": "Students' table, newest first; prices as an update's, one per meal."
+        },
+        "staff": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "first_seen",
+              "prices"
+            ],
+            "properties": {
+              "first_seen": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The Istanbul date of the data run that first read this table as it stands. It stays while the table is unchanged; the table may have been on the page before it."
+              },
+              "prices": {
+                "$ref": "#/$defs/prices"
+              },
+              "stated": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from",
+                  "url",
+                  "quote"
+                ],
+                "description": "A date the table applies from, stated by another university page (the home page gives none), picked by hand (job/prices_stated.json) and attached only when its amounts are this table's.",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The heading and rows the date rests on, as that page writes them."
+                  }
+                }
+              }
+            }
+          },
+          "description": "Staff and guests' table, newest first; prices as an update's, one per row, labelled as the page writes them."
         }
       }
     }

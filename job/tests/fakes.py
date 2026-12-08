@@ -9,8 +9,9 @@ on 2026-12-07.
 İETT: 59RK's and 59HS's route pages (trimmed to the hidden inputs and the
 notes), timetables and notices as served on 2026-12-07 around 19:00.
 Announcements: the sitemap of 2026-12-07 cut to the three announcements
-saved as pages. Events: the four event lists as served on 2026-12-07 for the
-job's window (2025-12-07 to 2027-06-05). Films: SineBU's editor page of
+saved as pages. Home page: as served on 2026-12-08, trimmed to its price
+box. Events: the four event lists as served on 2026-12-07 for the job's
+window (2025-12-07 to 2027-06-05). Films: SineBU's editor page of
 2026-12-07 trimmed to the article, and Wikidata's answer of the same day to
 the films query, cut to the program's films and two other films by their
 directors. TMDB is never called here: the whole-run tests run without a token.
@@ -22,7 +23,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from job import academic, announcements, cinema, events, films, iett, menu, shuttle
+from job import academic, announcements, cinema, events, films, iett, menu, prices, shuttle
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = datetime.datetime(2026, 12, 7, 3, 0, tzinfo=datetime.UTC)  # 06:00 in Istanbul
@@ -111,6 +112,8 @@ class Site:
             return fixture("sinebu_editor_2026-12-07.html")
         if url == announcements.SITEMAP:
             return announcement_sitemap()
+        if url == prices.HOME:
+            return fixture("home_2026-12-08.html")
         if url.startswith(announcements.SITE + "/tr/announcements/"):
             return ANNOUNCEMENTS[url.rsplit("/", 1)[1]]
         raise AssertionError(f"unexpected URL {url}")

@@ -11,8 +11,9 @@ the 2019-2026 archive. The job writes there:
 - iett.json                   İETT 59RK and 59HS planned departures (iett.py)
 - events.json                 upcoming university events (events.py)
 - announcements.json          cafeteria announcements (announcements.py)
-- prices.json                 meal prices from the price announcements (prices.py), and
-                              earlier student prices picked by hand (prices_earlier.json)
+- prices.json                 meal prices from the price announcements and the home page's
+                              price table (prices.py), and earlier student prices picked
+                              by hand (prices_earlier.json)
 - ramadan.json                Ramadan hours from their announcements (ramadan.py)
 - dishes.json                 catalog rebuilt from every day file (dishes.py)
 - status.json                 this run, per source; a failing source also
@@ -177,14 +178,21 @@ def run_announcements(store, get, today, sleep):
     return outcome(announcements.SITEMAP, len(doc["announcements"]), [failure(e) for e in errors])
 
 
-def run_prices(store, get, sleep):
-    """The updates with prices; a page that fails, or a newest update without prices, is reported."""
+def run_prices(store, get, today, sleep):
+    """The updates with prices, then the home page's price table: two sources.
+    A page that fails, a newest update without prices, or a home page whose
+    table cannot be read, is reported under its own source."""
     listed = store.read("announcements.json")
     if listed is None:
         raise RuntimeError("announcements.json could not be read")
     doc, errors = prices.document(get, listed, store.read("prices.json"), sleep)
+    site, site_errors = prices.site(get, doc.get("site"), today)
+    if site:
+        doc["site"] = site
     store.write("prices.json", doc, "prices.schema.json")
-    return outcome(announcements.SITEMAP, sum("prices" in u for u in doc["updates"]), [failure(e) for e in errors])
+    rows = None if site_errors else sum(len(site[a][0]["prices"]) for a in prices.BOXES)
+    return (outcome(announcements.SITEMAP, sum("prices" in u for u in doc["updates"]), [failure(e) for e in errors]),
+            outcome(prices.HOME, rows, [failure(e) for e in site_errors]))
 
 
 def run_ramadan(store, get, sleep):
@@ -234,9 +242,11 @@ def run(data, get=None, now=None, sleep=time.sleep):
     except Exception as e:
         sources["announcements"] = outcome(announcements.SITEMAP, errors=[failure(e)])
     try:
-        sources["prices"] = run_prices(store, get, sleep)
-    except Exception as e:
-        sources["prices"] = outcome(announcements.SITEMAP, errors=[failure(e)])
+        sources["prices"], sources["price_table"] = run_prices(store, get, today, sleep)
+    except Exception as e:  # prices.json was not written: neither source reached it
+        error = failure(e)
+        sources["prices"] = outcome(announcements.SITEMAP, errors=[error])
+        sources["price_table"] = outcome(prices.HOME, errors=[error])
     try:
         sources["ramadan"] = run_ramadan(store, get, sleep)
     except Exception as e:
