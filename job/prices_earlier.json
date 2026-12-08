@@ -1,5 +1,5 @@
 {
-  "about": "Student meal prices from before the oldest price announcement the cafeteria's site lists, picked by hand from news, reports (the university's, or an audit quoting its reply), a guide and a blog; source names the kind. A point for one campus names it in campus, and meal_named false says the source does not name the meal. Research and the points left out: docs/research/2026-12-08-meal-price-history.md. prices.py turns as_written into amount and copies the points dated before the first announcement it read for the same meal into prices.json's earlier; an announcement always wins. as_written is the amount as the source writes it (TL, YTL, lira or ₺; before 2005 one old lira is a millionth of today's). from is the date the source states, and date_basis says which kind: effective, decided or published are dates of the change or close to it; by means the source shows the price applied on from and says nothing of when it began; school_year means the source names the school year in period, not a date, and from is then 1 September of period's first year, a key to order the rows that no source gives. published is a news article's date; quote is the sentence or table row the price rests on.",
+  "about": "Student meal prices from before the oldest price announcement the cafeteria's site lists, picked by hand from news, reports (the university's, or an audit quoting its reply), a guide and a blog; source names the kind. A point for one campus names it in campus, and meal_named false says the source does not name the meal. Research and the points left out: docs/research/2026-12-08-meal-price-history.md. prices.py turns as_written into amount and copies the points dated before the first announcement it read for the same meal into prices.json's earlier; an announcement always wins. as_written is the amount as the source writes it (TL, YTL, lira or ₺; before 2005 one old lira is a millionth of today's). from is the date the source states, and date_basis says which kind: effective, decided or published are dates of the change or close to it; by means the source shows the price applied on from and gives no day it began (when a source names only the month of a change, from is that month's last day); school_year means the source names the school year in period, not a date, and from is then 1 September of period's first year, a key to order the rows that no source gives. published is a news article's date; quote is the sentence or table row the price rests on.",
   "points": [
     {
       "meal": "lunch",
@@ -74,6 +74,26 @@
       "url": "https://www.milliyet.com.tr/gundem/devlette-1-5-tl-vakifta-10-tl-2346899",
       "published": "2016-11-18",
       "quote": "Türkiye’nin gözde üniversitelerinden Boğaziçi Üniversitesi 1,5 TL ile İstanbul’da en ucuz yemeği veriyor. ... Boğaziçi Üniversitesi: Kahvaltı: 1 TL; öğle yemeği: 1,5 TL; akşam: 1,5 TL."
+    },
+    {
+      "meal": "lunch",
+      "as_written": "2.5 TL",
+      "from": "2017-08-31",
+      "date_basis": "by",
+      "source": "news",
+      "url": "https://www.art-izan.org/toplum-siyaset/bogazici-nde-neler-oluyor/",
+      "published": "2018-12-10",
+      "quote": "Ağustos 2017’de kahvaltı 1 TL, öğle ve akşam yemekleri 1.5 TL olan yemekhane fiyatları, kahvaltı 2 TL, öğle ve akşam yemekleri 2.5 TL olacak şekilde artmıştı."
+    },
+    {
+      "meal": "dinner",
+      "as_written": "2.5 TL",
+      "from": "2017-08-31",
+      "date_basis": "by",
+      "source": "news",
+      "url": "https://www.art-izan.org/toplum-siyaset/bogazici-nde-neler-oluyor/",
+      "published": "2018-12-10",
+      "quote": "Ağustos 2017’de kahvaltı 1 TL, öğle ve akşam yemekleri 1.5 TL olan yemekhane fiyatları, kahvaltı 2 TL, öğle ve akşam yemekleri 2.5 TL olacak şekilde artmıştı."
     },
     {
       "meal": "breakfast",
