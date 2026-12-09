@@ -1,24 +1,18 @@
-# Posts today's menu to t.me/BounApp (job/telegram.py). The bot token lives
-# in the "telegram" environment, which only master may use.
+# Posts today's menu, or today's cafeteria announcements, to t.me/BounApp
+# (job/telegram.py), by hand. The bot token lives in the "telegram"
+# environment, which only master may use.
 #
-# A manual run checks the bot and prints the message without sending,
-# unless "post" is ticked.
+# A run checks the bot and prints the message without sending, unless
+# "post" is ticked.
 #
-# Scheduled, Istanbul time: the menu at 11:15 (lunch and dinner) and 16:45
-# (dinner), as the channel has posted since 2019. Which cron fired picks the
-# meals. The channel gets only the menu: cafeteria announcements are posted
-# only by a manual run with "announcements" picked.
-#
-# GitHub starts a scheduled run when it can, not at the cron time: on
-# 2026-12-08 the 11:15 run started at 23:22 and the 16:45 run at 03:20. So a
-# scheduled run posts only inside a window after its time (--window) and
-# otherwise sends nothing; a manual run has no window.
+# The daily menu posts at 11:15 (lunch and dinner) and 16:45 (dinner),
+# Istanbul time, come from the Cloudflare Worker in notify/, which sends the
+# same text (job/notify.py). They left this workflow because GitHub starts a
+# scheduled run when it can: on 2026-12-08 the 11:15 run started at 23:22
+# and the 16:45 run at 03:20 the next night.
 name: telegram
 
 on:
-  schedule:
-    - cron: "15 8 * * *" # 11:15 Istanbul: lunch and dinner
-    - cron: "45 13 * * *" # 16:45 Istanbul: dinner
   workflow_dispatch:
     inputs:
       what:
@@ -62,14 +56,12 @@ jobs:
       - name: Post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          WHAT: ${{ github.event_name == 'schedule' && 'menu' || inputs.what }}
-          MEALS: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && 'dinner' || 'lunch,dinner') || inputs.meals }}
-          POST: ${{ github.event_name == 'schedule' || inputs.post }}
-          WINDOW: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && '16:30-19:30' || '11:00-13:30') || '' }}
+          WHAT: ${{ inputs.what }}
+          MEALS: ${{ inputs.meals }}
+          POST: ${{ inputs.post }}
         run: |
           set -euo pipefail
           args=(--meals "$MEALS")
           if [ "$WHAT" = announcements ]; then args=(--announcements); fi
           if [ "$POST" = true ]; then args+=(--post); fi
-          if [ -n "$WINDOW" ]; then args+=(--window "$WINDOW"); fi
           python -m job.telegram --data "$RUNNER_TEMP/data" "${args[@]}"
