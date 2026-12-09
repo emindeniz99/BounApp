@@ -8,6 +8,11 @@
 # (dinner), as the channel has posted since 2019. Which cron fired picks the
 # meals. The channel gets only the menu: cafeteria announcements are posted
 # only by a manual run with "announcements" picked.
+#
+# GitHub starts a scheduled run when it can, not at the cron time: on
+# 2026-12-08 the 11:15 run started at 23:22 and the 16:45 run at 03:20. So a
+# scheduled run posts only inside a window after its time (--window) and
+# otherwise sends nothing; a manual run has no window.
 name: telegram
 
 on:
@@ -60,9 +65,11 @@ jobs:
           WHAT: ${{ github.event_name == 'schedule' && 'menu' || inputs.what }}
           MEALS: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && 'dinner' || 'lunch,dinner') || inputs.meals }}
           POST: ${{ github.event_name == 'schedule' || inputs.post }}
+          WINDOW: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 13 * * *' && '16:30-19:30' || '11:00-13:30') || '' }}
         run: |
           set -euo pipefail
           args=(--meals "$MEALS")
           if [ "$WHAT" = announcements ]; then args=(--announcements); fi
           if [ "$POST" = true ]; then args+=(--post); fi
+          if [ -n "$WINDOW" ]; then args+=(--window "$WINDOW"); fi
           python -m job.telegram --data "$RUNNER_TEMP/data" "${args[@]}"
