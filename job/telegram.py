@@ -16,6 +16,11 @@ The alternative is the vegan menu's main dish when the standard menu has
 another one. A day or meal the data does not have posts nothing, as the
 old poster did.
 
+The daily posts at 11:15 (lunch and dinner) and 16:45 (dinner), Istanbul
+time, are sent by the Cloudflare Worker in notify/, with the text message()
+makes here (job/notify.py writes it out for each day). This command is the
+manual run, telegram.yml.
+
 Each dish is named by its display name in dishes.json ("Süzme Mercimek
 Çorbası" for the menu's "Süzme Mercimek Çorba"), as the app shows it; the
 day file keeps the menu's own spelling. Without dishes.json, or for a dish
