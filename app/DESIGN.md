@@ -400,7 +400,7 @@ Pills (chips, the campus button, the active tab) are fully round.
   ingredient chips, and three actions.
 - Dish photo: at the top of the sheet when the dish has one, a 3:2 frame
   (fixed, so nothing moves when the photo arrives) with tile radius 16px on
-  `surface-2`, the photo cropped to fill it. A "Temsili görsel" overline
+  `surface-2`, the photo cropped to fill it. A "Temsilî görsel" overline
   sits on the photo in a small `surface` box (radius 8px), so it reads on any
   photo; under it, the credit in `caption` `muted`: "Fotoğraf: author,
   licence · Wikimedia Commons" (or "· Flickr"), linking to the photo's page. A dish without
