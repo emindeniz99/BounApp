@@ -381,6 +381,7 @@
   "legacy:secmeliler/piyaz": "216",
   "legacy:secmeliler/portakalli-gazoz": "427",
   "legacy:secmeliler/profiterol": "75",
+  "legacy:secmeliler/puding": "557",
   "legacy:secmeliler/roka-salata": "1256",
   "legacy:secmeliler/roka-salatasi": "1256",
   "legacy:secmeliler/rus-salata": "1458",
@@ -6978,6 +6979,25 @@
    "name_en": "Courgettes with Garlic Yogurt",
    "times_served": 20,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kabak-tarator/556"
+  },
+  "557": {
+   "allergens": [
+    "milk"
+   ],
+   "category": "extra",
+   "display_name": "Puding",
+   "first_served": "2021-10-19",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Kakao",
+    "Nişasta"
+   ],
+   "last_served": "2026-12-16",
+   "name": "Puding",
+   "name_en": "Pudding",
+   "times_served": 14,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/puding/557"
   },
   "558": {
    "allergens": [
@@ -15294,15 +15314,6 @@
    "name": "Prenses Tatlısı",
    "name_en": "Princess Dessert",
    "times_served": 4
-  },
-  "legacy:secmeliler/puding": {
-   "category": "extra",
-   "display_name": "Puding",
-   "first_served": "2021-10-19",
-   "last_served": "2025-11-10",
-   "name": "Puding",
-   "name_en": "Pudding",
-   "times_served": 13
   },
   "legacy:secmeliler/revani": {
    "allergens": [
