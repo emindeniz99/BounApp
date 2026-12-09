@@ -500,7 +500,7 @@ export function Prices() {
 
 /** "1 Temmuz 2026 itibarıyla · 30 Haziran 2026 tarihli duyuru", linking the announcement; for the
  * home page's table "15 Ekim 2026 itibarıyla · yemekhane sitesi" when a university page states the
- * date, else "yemekhane sitesinde, 9 Aralık 2026 tarihinden beri", linking the page. */
+ * date, else "Yemekhane sitesinde, 9 Aralık 2026 tarihinden beri", linking the page. */
 function PriceSource({ current }: { current: CurrentPrices }) {
   const t = useStrings()
   const { lang } = usePrefs()

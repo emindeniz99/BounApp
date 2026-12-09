@@ -205,7 +205,7 @@ test("without a stated date the line says since when the page has shown the tabl
   const doc = JSON.parse(WITH_SITE)
   delete doc.site.student[0].stated
   const html = await render("tr", "6742", JSON.stringify(doc))
-  expect(html).toContain("yemekhane sitesinde, 8 Aralık 2026 tarihinden beri")
+  expect(html).toContain("Yemekhane sitesinde, 8 Aralık 2026 tarihinden beri")
   expect(await render("en", "6742", JSON.stringify(doc))).toContain("On the cafeteria website since 8 December 2026")
 })
 
