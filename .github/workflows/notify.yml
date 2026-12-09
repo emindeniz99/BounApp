@@ -1,0 +1,72 @@
+# Tests the menu notifier Worker (notify/) on every branch and pull request
+# that changes it, and deploys it to Cloudflare when such a change reaches
+# master. The deploy uses the "cloudflare" environment, which only master
+# may use; notify/README.md has the owner's one-time setup. The Worker's own
+# secrets are set in Cloudflare's dashboard, and a deploy keeps them.
+name: notify
+
+on:
+  push:
+    branches-ignore: [data]
+    paths: [notify/**, .github/workflows/notify.yml]
+  pull_request:
+    paths: [notify/**, .github/workflows/notify.yml]
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: notify
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: notify/.tool-versions
+          package-manager-cache: false
+      - name: Install pnpm and the dependencies
+        run: |
+          npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
+          pnpm install --frozen-lockfile
+      - run: pnpm test
+      - name: Bundle the Worker without uploading it
+        run: pnpm exec wrangler deploy --dry-run
+
+  deploy:
+    needs: test
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare
+    concurrency:
+      group: notify-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: notify
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: notify/.tool-versions
+          package-manager-cache: false # no cache in a deploying job
+      - name: Install pnpm and the dependencies
+        run: |
+          npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
+          pnpm install --frozen-lockfile
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy

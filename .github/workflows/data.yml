@@ -118,12 +118,12 @@ jobs:
     permissions:
       actions: write # enable this repo's workflows, nothing else
     steps:
-      - name: Re-enable the data and Telegram schedules
+      - name: Re-enable the data schedule
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for workflow in data.yml telegram.yml; do
+          for workflow in data.yml; do
             gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
           done
 

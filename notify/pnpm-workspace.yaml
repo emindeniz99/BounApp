@@ -1,0 +1,6 @@
+# pnpm 12 stops an install while a dependency's build script waits for a
+# decision. esbuild and workerd (from wrangler) ship prebuilt binaries as
+# optional dependencies; their install scripts only check or fetch them.
+allowBuilds:
+  esbuild: false
+  workerd: false

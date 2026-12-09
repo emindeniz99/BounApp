@@ -1,0 +1,16 @@
+{
+  "name": "boun-app-notify",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.27.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  }
+}

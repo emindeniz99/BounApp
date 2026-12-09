@@ -21,6 +21,11 @@ go by their dishes.json display names, as in the channel and the app. A tap
 opens https://boun.app/. A day or meal the data does not have sends nothing
 and makes no request.
 
+The daily pushes are sent at those times by the Cloudflare Worker in
+notify/, with the body menu_payloads() makes here (job/notify.py writes it
+out for each day), once the owner gives it the key. This command is the
+manual run, push.yml.
+
 The request is OneSignal's Create message API for push
 (https://documentation.onesignal.com/reference/push-notification, guide at
 https://documentation.onesignal.com/reference/create-message): POST
