@@ -29,12 +29,6 @@ data job runs at 05:31 and 10:31; the 16:45 post) posts each once. A day that ru
 loses that day's announcements; a second run on the same day posts them
 again. A first data run's backlog is never posted (announcements.fresh).
 
---window 11:00-13:30 posts only when the Istanbul time of day is inside that
-window, and otherwise prints why and sends nothing. The scheduled runs pass
-one: GitHub starts a scheduled run when it can, and on 2026-12-08 it started
-the 11:15 run at 23:22 and the 16:45 run at 03:20 the next night. A menu
-posted then is no use, and the night run posted the next day's dinner.
-
 Without --post it prints the message and checks that the bot can post to
 the channel, and sends nothing. The token comes from the environment
 (TELEGRAM_BOT_TOKEN) and is never printed: errors show Telegram's own
@@ -153,34 +147,19 @@ def check(token, chat):
     print(f"@{me['username']} can post in {chat}.")
 
 
-def now():
-    return datetime.datetime.now(ISTANBUL)
-
-
-def in_window(window, at):
-    """True when at's time of day is inside "HH:MM-HH:MM" (Istanbul)."""
-    start, end = (datetime.time.fromisoformat(t) for t in window.split("-"))
-    return start <= at.time() <= end
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--meals", default="lunch,dinner")
     parser.add_argument("--announcements", action="store_true", help="post today's new announcements, not the menu")
     parser.add_argument("--date", help="YYYY-MM-DD; default: today in Istanbul")
-    parser.add_argument("--window", help="HH:MM-HH:MM; post only inside this Istanbul time of day")
     parser.add_argument("--post", action="store_true", help="send; without it, check and print only")
     args = parser.parse_args(argv)
 
     meals = [m for m in args.meals.split(",") if m]
     if unknown := set(meals) - set(HEADINGS):
         parser.error(f"unknown meals: {', '.join(sorted(unknown))}")
-    at = now()
-    if args.window and not in_window(args.window, at):
-        print(f"{at:%Y-%m-%d %H:%M} Istanbul is outside {args.window}: too late to post, sending nothing.")
-        return 0
-    date = args.date or at.date().isoformat()
+    date = args.date or datetime.datetime.now(ISTANBUL).date().isoformat()
     if args.announcements:
         path = args.data / "announcements.json"
         doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
