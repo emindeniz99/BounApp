@@ -1,0 +1,21 @@
+// The boun.app menu notifier (README.md). Deployed by .github/workflows/notify.yml.
+// Its secrets, TELEGRAM_BOT_TOKEN and ONESIGNAL_REST_API_KEY, are set in
+// Cloudflare's dashboard, not here; a deploy keeps them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boun-app-notify",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "triggers": {
+    // UTC; Istanbul is UTC+3 all year. src/index.js maps each to its meals.
+    "crons": [
+      "15 8 * * *", // 11:15 Istanbul: lunch and dinner
+      "45 13 * * *" // 16:45 Istanbul: dinner
+    ]
+  },
+  // No fetch handler: the Worker needs no public URL.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Keep the run logs in the dashboard (Workers Logs).
+  "observability": { "enabled": true }
+}
