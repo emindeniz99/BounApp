@@ -1,0 +1,323 @@
+{
+ "about": "The sure decisions of the 2026-12-09 audit, as apply.py writes them into job/dish_groups.json. 'merges': each 'join' group's names go into the 'keep' group, after its own, so the kept group's key does not move; 'why' is added to the kept group's. 'drop_apart' lists 'apart' entries the merge overrules. 'moves': a name taken out of one group and put into another. 'add_apart': entries for job/dish_groups.json 'apart'. The evidence and the unsure cases are in docs/research/2026-12-09-dish-group-audit.md.",
+ "merges": [
+  {
+   "keep": "Etsiz Kuru Fasulye",
+   "join": ["Kuru Fasulye", "Kıymasız Kuru Fasulye"],
+   "why": "Kuru Fasulye (13 times, 2023-2026) and Kıymasız Kuru Fasulye (twice in 2022) were only ever the vegetarian menu's main, this meatless dish's place.",
+   "drop_apart": [["Kuru Fasulye", "Kuru Fasülye Yemeği"]]
+  },
+  {
+   "keep": "Etsiz Taze Fasulye",
+   "join": ["Kıymasız Taze Fasulye"],
+   "why": "Kıymasız Taze Fasulye was the vegetarian menu's main all three times, beside Kıymalı Taze Fasulye on the standard menu.",
+   "drop_apart": [["Kıymasız Taze Fasulye", "Etsiz Taze Fasulye"]]
+  },
+  {
+   "keep": "Patlıcan Musakkası",
+   "join": ["Etli Patlıcan Musakkası", "Kıymalı Patlıcan Musakkası"],
+   "why": "Patlıcan Musakkası's list has beef (dana eti 90 gr, 475 kcal); Etli and Kıymalı Patlıcan Musakkası were the standard menu's main once each."
+  },
+  {
+   "keep": "Karışık Musakka",
+   "join": ["Etli Karışık Musakka", "Kıymalı Karışık Musakka"],
+   "why": "Karışık Musakka's list has beef (475 kcal); Etli and Kıymalı Karışık Musakka are the same standard-menu main, three times each in 2022-2025, never on the same day."
+  },
+  {
+   "keep": "Etsiz Karışık Musakka",
+   "join": ["Kıymasız Karışık Musakka"],
+   "why": "Kıymasız Karışık Musakka was the vegetarian menu's main on 2022-06-23, beside Kıymalı Karışık Musakka on the standard menu."
+  },
+  {
+   "keep": "Etsiz Kabak Musakkası",
+   "join": ["Kabak Musakkası"],
+   "why": "Kabak Musakkası was the vegetarian menu's main in 2019, beside Etli Kabak Musakkası on the standard menu."
+  },
+  {
+   "keep": "Etli Patates Musakkası",
+   "join": ["Fırın Patates Musakkası"],
+   "why": "Fırın Patates Musakkası's list has beef (428 kcal) and it is the standard menu's main; a musakka is baked, so 'fırın' adds nothing."
+  },
+  {
+   "keep": "Etli Patlıcan Dolması",
+   "join": ["Kıymalı Kuru Patlıcan Dolması", "Etli Kuru Patlıcan Dolması"],
+   "why": "One recipe at 389 kcal: dried aubergines (kuru patlıcan 30 gr) stuffed with beef. Etli Patlıcan Dolması's list names kuru patlıcan; Kıymalı Kuru Patlıcan Dolması's is the same list with dana kıyma. Standard-menu mains, never on the same day."
+  },
+  {
+   "keep": "Etli Dolma",
+   "join": ["Etli Biber Dolması"],
+   "why": "Etli Dolma's list is peppers stuffed with beef (dolmalık biber 100 gr, dana eti); both standard-menu mains, never on the same day."
+  },
+  {
+   "keep": "Etsiz Dolma",
+   "join": ["Etsiz Biber Dolması"],
+   "why": "Etsiz Dolma is the vegetarian menu's twin of Etli Dolma, which is stuffed peppers; Etsiz Biber Dolması is the same vegetarian-menu main, 2021-2022."
+  },
+  {
+   "keep": "Etli Karışık Dolma",
+   "join": ["Kıymalı Karışık Dolma"],
+   "why": "Kıymalı Karışık Dolma is the standard menu's main with mince, three times in 2022-2024, never on a day with Etli Karışık Dolma."
+  },
+  {
+   "keep": "Etsiz Kabak Dolması",
+   "join": ["Kabak Dolması"],
+   "why": "Kabak Dolması was the vegetarian menu's main both times (2019, 2020), as Etsiz Kabak Dolması was (2021, 2022)."
+  },
+  {
+   "keep": "Arpa Şehriye Çorbası",
+   "join": ["Arpa Şehriyeli Çorba"],
+   "why": "The same soup at 95 kcal under a new name: Arpa Şehriye Çorbası until 2024-03, Arpa Şehriyeli Çorba from 2024-08."
+  },
+  {
+   "keep": "Şehriye Çorbası",
+   "join": ["Maydanozlu Şehriye Çorbası"],
+   "why": "Maydanozlu Şehriye Çorbası's list is Tel Şehriye Çorbası's at 95 kcal; the parsley is a garnish. Never on the same day."
+  },
+  {
+   "keep": "Mantar Çorbası",
+   "join": ["Kremalı Mantar Çorbası"],
+   "why": "Mantar Çorbası's list has cream already (krema 5 gr); Kremalı Mantar Çorbası's is the same, 107 kcal both."
+  },
+  {
+   "keep": "Buğday Çorbası",
+   "join": ["Salçalı Buğday Çorbası"],
+   "why": "The same ingredients under a new name: Buğday Çorbası until 2025-03, Salçalı Buğday Çorbası from 2025-04. Domatesli Buğday Çorbası is another soup."
+  },
+  {
+   "keep": "Tavuk Suyu Çorbası",
+   "join": ["Şehriyeli Tavuk Suyu Çorbası"],
+   "why": "Most Tavuk Suyu Çorbası lists have tel şehriye; Şehriyeli says so, once in 2026."
+  },
+  {
+   "keep": "Yayla Çorbası",
+   "join": ["Kekikli Yayla Çorbası"],
+   "why": "Kekikli Yayla Çorbası is Yayla Çorbası's list and 140 kcal with thyme for mint, once in 2024."
+  },
+  {
+   "keep": "Ayran Aşı Çorbası",
+   "join": ["Soğuk Ayran Aşı Çorbası"],
+   "why": "Ayran aşı is the cold summer soup: 34 of Ayran Aşı Çorbası's 40 servings were in June to September, and both lists are the same at 371 kcal, so 'soğuk' adds nothing."
+  },
+  {
+   "keep": "Soslu Makarna",
+   "join": ["Domates Soslu Makarna", "Domatesli Makarna"],
+   "why": "Domates Soslu Makarna has Soslu Makarna's list and 165 kcal: the sauce is tomato. Domatesli Makarna is the same. Soslu Makarna is at both meals of a day 44 times, so the one day with Soslu Makarna at lunch and Domates Soslu Makarna at dinner (2022-02-10) is no sign of two dishes."
+  },
+  {
+   "keep": "Kekik Soslu Makarna",
+   "join": ["Kekikli Makarna"],
+   "why": "Kekikli Makarna (6 times, 2025-2026) is the thyme pasta under a shorter name, never on a day with Kekik Soslu Makarna."
+  },
+  {
+   "keep": "Mantar Soslu Makarna",
+   "join": ["Mantarlı Makarna"],
+   "why": "Mantarlı Makarna (3 times in 2022) is the mushroom pasta under a shorter name."
+  },
+  {
+   "keep": "Köri Soslu Makarna",
+   "join": ["Körili Makarna"],
+   "why": "Körili Makarna (once, 2026) is the curry pasta under a shorter name."
+  },
+  {
+   "keep": "Mantarlı Tavuk Sote",
+   "join": ["Tavuklu Mantar Sote", "Mantar Soslu Tavuk Sote"],
+   "why": "Chicken and mushroom sauté in three word orders: the same ingredients (tavuk, mantar, patates, salça), standard-menu mains, never on the same day."
+  },
+  {
+   "keep": "Mantar Soslu Tavuk Şinitzel",
+   "join": ["Mantarlı Tavuk Şinitzel"],
+   "why": "Mantarlı Tavuk Şinitzel (once, 2021) is the schnitzel with mushroom sauce under a shorter name."
+  },
+  {
+   "keep": "Kremalı Mantar Soslu Tavuk",
+   "join": ["Kremalı Mantarlı Tavuk"],
+   "why": "Kremalı Mantar Soslu Tavuk in 2023 and Kremalı Mantarlı Tavuk in 2025-2026: the same lunch main under a shorter name."
+  },
+  {
+   "keep": "Vişneli Muhallebi",
+   "join": ["Vişne Soslu Muhallebi"],
+   "why": "Vişneli Muhallebi in 2021-2023 and Vişne Soslu Muhallebi in 2023-2024: milk pudding with sour cherry sauce."
+  },
+  {
+   "keep": "Sebzeli Mantar Sote",
+   "join": ["Mantarlı Sebze Sote"],
+   "why": "Mushroom and vegetable sauté in the other word order, the vegetarian menu's main."
+  },
+  {
+   "keep": "Sebzeli Patates Yemeği",
+   "join": ["Patatesli Sebze Yemeği", "Fırında Sebzeli Patates Yemeği"],
+   "why": "The vegetarian menu's potato and vegetable main in the other word order, and once with 'fırında'."
+  },
+  {
+   "keep": "Mantarlı Et Sote",
+   "join": ["Etli Mantar Sote"],
+   "why": "Beef and mushroom sauté in the other word order: the lists mostly agree, and the two names, both in use from 2022 to 2026, never shared a month."
+  },
+  {
+   "keep": "Tavuk Baget",
+   "join": ["Fırın Tavuk Baget", "Garnitürlü Fırın Baget"],
+   "why": "Tavuk Baget's list is Fırın Baget's (tavuk but 280 gr, 410 kcal): the drumsticks are baked. Garnitürlü names the garnish. Tavuk Baget Haşlama, boiled, is another dish."
+  },
+  {
+   "keep": "Tavuk Sarması",
+   "join": ["Garnitürlü Tavuk Sarması"],
+   "why": "Garnitürlü Tavuk Sarması has the same list and 333 kcal."
+  },
+  {
+   "keep": "Tavuk Sote",
+   "join": ["Garnitürlü Tavuk Sote"],
+   "why": "Garnitürlü names the garnish: twice in 2026, the standard menu's main."
+  },
+  {
+   "keep": "Hasanpaşa Köfte",
+   "join": ["Garnitürlü Hasanpaşa Köfte", "Püreli Hasanpaşa Köfte"],
+   "why": "Hasanpaşa köfte is köfte under mashed potato, so 'püreli' adds nothing, and 'garnitürlü' names the garnish. The three names took turns on the standard menu from 2019 to 2026 and shared a month once."
+  },
+  {
+   "keep": "Mücver",
+   "join": ["Fırın Mücver"],
+   "why": "Fırın Mücver was the vegetarian menu's main three times in 2022, Mücver's place."
+  },
+  {
+   "keep": "Sebze Graten",
+   "join": ["Fırın Sebze Graten"],
+   "why": "A gratin is baked; 'fırın' adds nothing."
+  },
+  {
+   "keep": "Sebze Türlüsü",
+   "join": ["Fırında Sebze Türlüsü"],
+   "why": "Fırında Sebze Türlüsü was the vegetarian menu's main once, in 2022, Sebze Türlüsü's place."
+  },
+  {
+   "keep": "Soslu Hindi Sote",
+   "join": ["Hindi Sote"],
+   "why": "Both on the takeaway menu from 2026-10 to 2026-12, never on the same day."
+  },
+  {
+   "keep": "Etsiz Mantı",
+   "join": ["Mantı"],
+   "why": "Mantı was the vegetarian menu's main all eight times (2025), Etsiz Mantı's place. Vegan Mantı is another dish."
+  },
+  {
+   "keep": "Patates Yemeği",
+   "join": ["Etsiz Patates Yemeği"],
+   "why": "Patates Yemeği is a vegetarian-menu main; Etsiz says so."
+  },
+  {
+   "keep": "Karnabahar Yemeği",
+   "join": ["Kıymasız Karnabahar"],
+   "why": "Kıymasız Karnabahar has Karnabahar Yemeği's 88 kcal and its place, the vegetarian menu's main."
+  },
+  {
+   "keep": "Turşu",
+   "join": ["Karışık Turşu"],
+   "why": "The pickles side is mixed pickles; Karışık says so."
+  },
+  {
+   "keep": "Soda",
+   "join": ["Sade Soda"],
+   "why": "Sade means plain: mineral water without a flavour."
+  },
+  {
+   "keep": "Çıtır Tavuk",
+   "join": ["Paneli Çıtır Tavuk"],
+   "why": "Çıtır tavuk is breaded; 'paneli' says so."
+  },
+  {
+   "keep": "Çoban Kavurma",
+   "join": ["Sebzeli Çoban Kavurma"],
+   "why": "Çoban Kavurma's list has peppers and tomato already."
+  },
+  {
+   "keep": "Yeşil Mercimekli Kuskus Salatası",
+   "join": ["Yeşil Mercimekli Kuskus", "Mercimekli Kuskus Salatası"],
+   "why": "One cold side in three spellings, 2025-2026, never on the same day."
+  },
+  {
+   "keep": "Sebze Sote",
+   "join": ["Karışık Sebze Sote"],
+   "why": "Sebze sote is mixed vegetables; Karışık Sebze Sote was the vegetarian menu's main once, Sebze Sote's place."
+  },
+  {
+   "keep": "Bahar Pilavı",
+   "join": ["Sebzeli Bahar Pilavı"],
+   "why": "Bahar pilavı is rice with spring vegetables; 'sebzeli' says so."
+  },
+  {
+   "keep": "Fırın Patates",
+   "join": ["Baharatlı Fırın Patates"],
+   "why": "The lunch side of roast potatoes, 2024-2025; the spices are named twice in 2025."
+  },
+  {
+   "keep": "Jülyen Kebap",
+   "join": ["Patatesli Jülyen Kebap"],
+   "why": "Jülyen Kebap's list has potato (patates 100 gr)."
+  },
+  {
+   "keep": "Kabak Beğendili Kebap",
+   "join": ["Kabak Beğendili Tas Kebabı"],
+   "why": "Kabak Beğendili Kebap's list is a tas kebabı, diced beef in tomato, on courgette beğendi."
+  },
+  {
+   "keep": "Etli Sinop Mantı",
+   "join": ["Soslu Etli Sinop Mantı", "Soslu Sinop Mantı"],
+   "why": "Sinop mantı is filled with meat and served with a sauce; the three names are one standard-menu main in 2026, never on the same day."
+  },
+  {
+   "keep": "Mısırlı Salata",
+   "join": ["Mısırlı Yeşil Salata"],
+   "why": "Mısırlı Salata's list is lettuce with corn (göbek 140 gr, mısır 10 gr): the green salad. Never on the same day."
+  },
+  {
+   "keep": "Tavuk Şiş",
+   "join": ["Fırın Tavuk Şiş"],
+   "why": "Fırın Tavuk Şiş until 2024-01 and Tavuk Şiş from 2024-08 list the same: chicken with potato, yogurt and tomato paste."
+  },
+  {
+   "keep": "Patlıcan Oturtma",
+   "join": ["Kıymalı Patlıcan Oturtma"],
+   "why": "Patlıcan Oturtma's list has beef too (dana eti 60 gr): oturtma is aubergine under mince. Both standard-menu mains, never on the same day."
+  },
+  {
+   "keep": "Kıymalı Yeşil Mercimek",
+   "join": ["Kıymalı Mercimek"],
+   "why": "Kıymalı Mercimek's list is green lentils (yeşil mercimek 50 gr) with 80 gr of beef, the recipe Kıymalı Yeşil Mercimek took over in 2022. Never on the same day."
+  },
+  {
+   "keep": "Yeşil Mercimek Salatası",
+   "join": ["Mercimek Salatası"],
+   "why": "A lentil salad is made with green lentils, and the menu leaves 'yeşil' out elsewhere too (Kıymalı Mercimek is yeşil mercimek by its list). Mercimek Salatası until 2022, Yeşil Mercimek Salatası from 2024."
+  },
+  {
+   "keep": "Mercimekli Bulgur Pilavı",
+   "join": ["Yeşil Mercimekli Bulgur Pilavı"],
+   "why": "Mercimekli Bulgur Pilavı's list names yeşil mercimek. Never on the same day."
+  },
+  {
+   "keep": "Etsiz Barbunya",
+   "join": ["Sıcak Barbunya"],
+   "why": "The same list and 255 kcal, and both only ever the vegetarian menu's main. Never on the same day."
+  },
+  {
+   "keep": "Sebzeli Pirinç Pilavı",
+   "join": ["Garnitürlü Pirinç Pilavı"],
+   "why": "The same list: rice with peas and carrots. Both standard-menu sides, never on the same day."
+  }
+ ],
+ "moves": [
+  {
+   "name": "Köri Soslu Piliç",
+   "from": "Köri Soslu Tavuk",
+   "to": "Köri Soslu Tavuk Sote",
+   "why": "Köri Soslu Piliç's list is this dish's: chicken 150 gr with potato and curry, 300 kcal."
+  }
+ ],
+ "about_replace": ["(2019-01 to 2026-12-07)", "(2019-01 to 2026-12-31, checked again in docs/research/2026-12-09-dish-group-audit.md)"],
+ "photos": {"drop": []},
+ "add_apart": [
+  {
+   "names": ["Köri Soslu Tavuk", "Köri Soslu Piliç"],
+   "why": "Köri Soslu Tavuk is chicken breast in cream at 210 kcal; Köri Soslu Piliç's list is the sauté with potato at 300 kcal, Köri Soslu Tavuk Sote."
+  }
+ ]
+}
