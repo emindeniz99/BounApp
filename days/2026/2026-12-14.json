@@ -144,12 +144,6 @@
    "name": "Simit",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/simit/1769"
   },
-  "1834": {
-   "category": "main",
-   "ingredients": [],
-   "name": "Tavuklu Sezar Salata",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuklu-sezar-salata/1834"
-  },
   "1862": {
    "category": "extra",
    "ingredients": [],
@@ -247,6 +241,12 @@
    "ingredients": [],
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "782": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Tavuk Döner/Garnitür",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-donergarnitur/782"
   },
   "870": {
    "category": "extra",
@@ -350,7 +350,7 @@
   },
   "lunch": {
    "package": [
-    "1834",
+    "782",
     "53",
     "384",
     "65",

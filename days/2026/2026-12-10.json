@@ -60,12 +60,6 @@
    "name": "Açma",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/acma/1640"
   },
-  "1708": {
-   "category": "side",
-   "ingredients": [],
-   "name": "Napoliten Soslu Spagetti",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/napoliten-soslu-spagetti/1708"
-  },
   "1743": {
    "category": "extra",
    "ingredients": [],
@@ -209,6 +203,24 @@
    "kcal": 155,
    "name": "Süzme Mercimek Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/suzme-mercimek-corba/36"
+  },
+  "360": {
+   "category": "side",
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ],
+   "kcal": 286,
+   "name": "Napoliten Soslu Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/napoliten-soslu-makarna/360"
   },
   "378": {
    "category": "extra",
@@ -387,7 +399,7 @@
    "standard": [
     "36",
     "130",
-    "1708",
+    "360",
     "592",
     "79",
     "72",

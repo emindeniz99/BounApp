@@ -1,6 +1,26 @@
 {
  "date": "2026-12-18",
  "dishes": {
+  "103": {
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Yoğurt",
+    "Çarliston Biber",
+    "Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Salça",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber",
+    "Sarımsak"
+   ],
+   "kcal": 498,
+   "name": "Kibrit Kebabı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kibrit-kebabi/103"
+  },
   "1044": {
    "category": "extra",
    "ingredients": [
@@ -17,6 +37,33 @@
    "kcal": 251,
    "name": "Tiramisu",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tiramisu/1044"
+  },
+  "126": {
+   "category": "main",
+   "ingredients": [
+    "Donuk Tavuk Döner",
+    "Patates",
+    "Tuz",
+    "Karabiber",
+    "Kırmızı Toz Biber",
+    "Pulbiber",
+    "Kekik"
+   ],
+   "kcal": 410,
+   "name": "Tavuk Döner",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner/126"
+  },
+  "1495": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyveli Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyveli-yogurt/1495"
+  },
+  "1575": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kuruyemiş",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
   },
   "1690": {
    "category": "extra",
@@ -93,6 +140,32 @@
    "name": "Bulgur Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
   },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
+  },
+  "30": {
+   "category": "soup",
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 161,
+   "name": "Şafak Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/safak-corba/30"
+  },
   "315": {
    "category": "main",
    "ingredients": [
@@ -115,6 +188,19 @@
    "kcal": 90,
    "name": "Limonata",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/limonata/384"
+  },
+  "448": {
+   "category": "extra",
+   "ingredients": [
+    "Kırmızı Lahana",
+    "Sirke",
+    "Limon",
+    "Sıvıyağ",
+    "Maydanoz"
+   ],
+   "kcal": 54,
+   "name": "Mor Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mor-salata/448"
   },
   "472": {
    "category": "soup",
@@ -147,6 +233,34 @@
    "name": "İç Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
   },
+  "53": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 350,
+   "name": "Melek Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/melek-pilavi/53"
+  },
+  "577": {
+   "category": "main",
+   "ingredients": [
+    "Bezelye",
+    "Patates",
+    "Havuç",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Domates",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 330,
+   "name": "Bezelye Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bezelye-yemegi/577"
+  },
   "592": {
    "category": "side",
    "ingredients": [
@@ -163,6 +277,28 @@
    "ingredients": [],
    "name": "Yoğurt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "665": {
+   "category": "side",
+   "ingredients": [
+    "Makarna Kalem Kesme",
+    "Süt",
+    "Un",
+    "Sıvıyağ",
+    "Tuz",
+    "Karabiber",
+    "Köri",
+    "Sarımsak"
+   ],
+   "kcal": 344,
+   "name": "Köri Soslu Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kori-soslu-makarna/665"
+  },
+  "69": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soda",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
   },
   "697": {
    "category": "extra",
@@ -281,6 +417,30 @@
     "22",
     "72",
     "384"
+   ]
+  },
+  "lunch": {
+   "package": [
+    "126",
+    "592",
+    "3",
+    "1575",
+    "1495"
+   ],
+   "standard": [
+    "30",
+    "103",
+    "665",
+    "53",
+    "1044",
+    "448",
+    "69"
+   ],
+   "vegan": [
+    "577",
+    "53",
+    "448",
+    "69"
    ]
   }
  },
