@@ -341,7 +341,6 @@
   "legacy:secmeliler/karamelli-latte-pasta": "1854",
   "legacy:secmeliler/kayisili-puding": "1801",
   "legacy:secmeliler/kazandibi": "102",
-  "legacy:secmeliler/kefir": "1760",
   "legacy:secmeliler/kemalpasa": "1161",
   "legacy:secmeliler/kemalpasa-tatli": "1161",
   "legacy:secmeliler/kereviz-salata": "legacy:secmeliler/kereviz-salatasi",
@@ -463,6 +462,7 @@
   "legacy:vejetaryenvegan/mantar-graten": "1058",
   "legacy:vejetaryenvegan/mantar-sote": "221",
   "legacy:vejetaryenvegan/mantar-tantuni": "1670",
+  "legacy:vejetaryenvegan/mantar-yemegi": "477",
   "legacy:vejetaryenvegan/mercimek-kofte": "264",
   "legacy:vejetaryenvegan/mercimek-yemegi": "226",
   "legacy:vejetaryenvegan/misirli-mucver": "1578",
@@ -1673,7 +1673,7 @@
    "last_served": "2026-12-28",
    "name": "Kuru Fasülye Yemeği",
    "name_en": "Meatless White Bean Stew",
-   "times_served": 197,
+   "times_served": 196,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuru-fasulye-yemegi/1224"
   },
   "124": {
@@ -3383,17 +3383,6 @@
    "times_served": 38,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-makarna/1759"
   },
-  "1760": {
-   "category": "extra",
-   "display_name": "Kefir",
-   "first_served": "2026-01-11",
-   "ingredients": [],
-   "last_served": "2026-12-16",
-   "name": "Kefir",
-   "name_en": "Kefir",
-   "times_served": 13,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kefir/1760"
-  },
   "1761": {
    "category": "extra",
    "display_name": "Grissini",
@@ -3402,7 +3391,7 @@
    "last_served": "2026-12-31",
    "name": "Grissini",
    "name_en": "Grissini",
-   "times_served": 24,
+   "times_served": 25,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
   },
   "1768": {
@@ -4473,7 +4462,7 @@
    "last_served": "2026-12-20",
    "name": "Sebzeli Makarna",
    "name_en": "Pasta with Vegetables",
-   "times_served": 49,
+   "times_served": 50,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-makarna/211"
   },
   "216": {
@@ -4739,10 +4728,10 @@
     "Tuz"
    ],
    "kcal": 151,
-   "last_served": "2026-12-11",
+   "last_served": "2026-12-17",
    "name": "Etsiz Nohut",
    "name_en": "Meatless Chickpea Stew",
-   "times_served": 211,
+   "times_served": 212,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-nohut/243"
   },
   "245": {
@@ -6620,6 +6609,28 @@
    "times_served": 8,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kabak-graten/476"
   },
+  "477": {
+   "allergens": [],
+   "category": "main",
+   "display_name": "Mantar Yemeği",
+   "first_served": "2019-12-21",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Domates",
+    "Salça",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Tuz"
+   ],
+   "kcal": 236,
+   "last_served": "2026-12-16",
+   "name": "Mantar Yemeği",
+   "name_en": "Mushroom Stew",
+   "times_served": 20,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-yemegi/477"
+  },
   "48": {
    "allergens": [
     "gluten"
@@ -8208,7 +8219,7 @@
    "last_served": "2026-12-29",
    "name": "Zerdeçallı Makarna",
    "name_en": "Pasta with Turmeric",
-   "times_served": 19,
+   "times_served": 18,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zerdecalli-makarna/778"
   },
   "78": {
@@ -14941,6 +14952,15 @@
    "name_en": "Kazandibi / Vegan Dessert",
    "times_served": 1
   },
+  "legacy:secmeliler/kefir": {
+   "category": "extra",
+   "display_name": "Kefir",
+   "first_served": "2026-01-11",
+   "last_served": "2026-05-31",
+   "name": "Kefir",
+   "name_en": "Kefir",
+   "times_served": 12
+  },
   "legacy:secmeliler/kereviz-salatasi": {
    "category": "extra",
    "display_name": "Kereviz Salatası",
@@ -16446,27 +16466,6 @@
    "name": "Kuru Patlıcan Dolma",
    "name_en": "Stuffed Dried Aubergines",
    "times_served": 1
-  },
-  "legacy:vejetaryenvegan/mantar-yemegi": {
-   "allergens": [],
-   "category": "main",
-   "display_name": "Mantar Yemeği",
-   "first_served": "2019-12-21",
-   "ingredients": [
-    "Mantar",
-    "Patates",
-    "Salça",
-    "Domates",
-    "Kuru Soğan",
-    "Sıvıyağ",
-    "Çarliston Biber",
-    "Tuz"
-   ],
-   "kcal": 236,
-   "last_served": "2026-09-28",
-   "name": "Mantar Yemeği",
-   "name_en": "Mushroom Stew",
-   "times_served": 19
   },
   "legacy:vejetaryenvegan/mantarli-karnabahar-graten": {
    "category": "main",

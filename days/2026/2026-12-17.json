@@ -1,21 +1,6 @@
 {
  "date": "2026-12-17",
  "dishes": {
-  "1224": {
-   "category": "main",
-   "ingredients": [
-    "Kuru Fasulye",
-    "Soğan",
-    "Domates",
-    "Çarliston",
-    "Sıvıyağ",
-    "Domates Salçası",
-    "Tuz"
-   ],
-   "kcal": 267,
-   "name": "Kuru Fasülye Yemeği",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuru-fasulye-yemegi/1224"
-  },
   "1256": {
    "category": "extra",
    "ingredients": [],
@@ -346,6 +331,23 @@
    "ingredients": [],
    "name": "Reçel",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/recel/947"
+  },
+  "994": {
+   "category": "main",
+   "ingredients": [
+    "Nohut",
+    "Soğan",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz",
+    "Pulbiber",
+    "Karabiber"
+   ],
+   "kcal": 151,
+   "name": "Nohut Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohut-yemegi/994"
   }
  },
  "meals": {
@@ -383,7 +385,7 @@
     "427"
    ],
    "vegan": [
-    "1224",
+    "994",
     "53",
     "651",
     "427"

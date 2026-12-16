@@ -143,11 +143,11 @@
    "name": "Mısır Gevreği+Süt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
   },
-  "1760": {
+  "1761": {
    "category": "extra",
    "ingredients": [],
-   "name": "Kefir",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kefir/1760"
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
   },
   "1769": {
    "category": "extra",
@@ -172,6 +172,22 @@
    "ingredients": [],
    "name": "Soslu Hindi Sote",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-hindi-sote/1913"
+  },
+  "211": {
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Bezelye",
+    "Havuç",
+    "Tuz",
+    "Karabiber",
+    "Maydanoz"
+   ],
+   "kcal": 225,
+   "name": "Sebzeli Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-makarna/211"
   },
   "3": {
    "category": "extra",
@@ -218,6 +234,22 @@
    "kcal": 354,
    "name": "Gökkuşağı Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gokkusagi-pilavi/396"
+  },
+  "477": {
+   "category": "extra",
+   "ingredients": [
+    "Mantar",
+    "Patates",
+    "Domates",
+    "Salça",
+    "Kuru Soğan",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Tuz"
+   ],
+   "kcal": 236,
+   "name": "Mantar Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-yemegi/477"
   },
   "557": {
    "category": "extra",
@@ -282,18 +314,6 @@
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
   },
-  "778": {
-   "category": "side",
-   "ingredients": [
-    "Makarna",
-    "Sıvıyağ",
-    "Zerdeçal",
-    "Tuz",
-    "Karabiber"
-   ],
-   "name": "Zerdeçallı Makarna",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zerdecalli-makarna/778"
-  },
   "870": {
    "category": "extra",
    "ingredients": [
@@ -341,7 +361,7 @@
   "dinner": {
    "package": [
     "1402",
-    "3",
+    "1761",
     "65",
     "72"
    ],
@@ -351,8 +371,8 @@
     "396",
     "389",
     "114",
-    "1760",
-    "1067"
+    "1067",
+    "3"
    ],
    "vegan": [
     "1224",
@@ -364,7 +384,7 @@
   "lunch": {
    "package": [
     "1913",
-    "778",
+    "211",
     "3",
     "1495",
     "557"
@@ -372,8 +392,8 @@
    "standard": [
     "1282",
     "1526",
-    "778",
     "592",
+    "211",
     "558",
     "378",
     "72"
@@ -381,8 +401,9 @@
    "vegan": [
     "1282",
     "1058",
-    "778",
+    "477",
     "592",
+    "211",
     "378",
     "72"
    ]
