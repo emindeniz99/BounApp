@@ -1,8 +1,8 @@
 # Dish group audit, 2026-12-09
 
 The owner found "Tavuklu Sebze Sote" and "Sebzeli Tavuk Sote" listed as two
-dishes when the cafeteria serves one. That pair is merged on its own branch
-(`feat/dish-photos-6`). This audit checks the rest of `job/dish_groups.json`
+dishes when the cafeteria serves one. That pair was merged on its own branch
+(`feat/dish-photos-6`, now in master). This audit checks the rest of `job/dish_groups.json`
 both ways: names that are one dish but sit in separate groups, and groups
 that join two dishes. Each case is judged by what the dish is: its
 ingredient list and kcal, the menu slot it fills, and when it was served.
@@ -16,15 +16,15 @@ the groups file.
 
 | | |
 |---|---|
-| Day files read | 2,598 (2019-01-01 to 2026-12-31, data branch at 366620b) |
+| Day files read | 2,583 (2019-01-01 to 2026-12-31, data branch at 8ef0754) |
 | Menu names served | 1,323 spellings, 1,276 spelling keys |
-| Groups in the file | 1,117 (every served name is listed except Magnolya, which the matcher joins to Magnolia) |
-| Candidate pairs across groups | 688 |
-| Name pairs inside groups | 180 |
+| Groups in the file | 1,116 (every served name is listed except Magnolya, which the matcher joins to Magnolia) |
+| Candidate pairs across groups | 684 |
+| Name pairs inside groups | 182 |
 | Sure merges | 60, which fold 71 groups into 60 others |
 | Sure splits | 1 (one name moves to another group) |
 | Unsure, for the owner | 19 questions below |
-| Groups after the decisions | 1,046 (one fewer once `feat/dish-photos-6` is in) |
+| Groups after the decisions | 1,045 |
 
 ## Method
 
@@ -72,8 +72,11 @@ No web search was needed; the Turkish dish names used here are common ones.
 - Photos are keyed by spelling too, and `photoOf` finds a group's photo for
   any spelling. `apply.py` renames each photo to its group's Turkish and
   English name, as `photos.test.ts` requires. Thirteen merges give a dish
-  two photos (Şehriye Çorbası three); the apply commit keeps the better one
-  of each pair and deletes the other's file and thumbnail.
+  a second photo. Seven of those are the same picture twice; for the other
+  six, `decisions.json` keeps the photo that matches the dish's own list.
+  `apply.py` removes the 13 extra entries and the 12 files and thumbnails
+  no entry uses any more (two entries shared one file). Şehriye Çorbası
+  keeps the two photos it had before.
 - History joins: `job/dishes.py` gathers every id of a dish key into one
   history, so times served and "last served" cover all the merged names.
   The highlight table (`app/src/lib/fixtures/highlights.txt`) shows it,
@@ -89,7 +92,7 @@ count meals; "std" is the standard menu, "veg" the vegetarian one.
 
 | keep | joins | same day | why |
 |---|---|---|---|
-| Etsiz Kuru Fasulye (197, 2019-2026, 267 kcal; veg 189, vegan 8) | Kuru Fasulye (13, 2023-2026; veg 13); Kıymasız Kuru Fasulye (2, 2022; veg 2) | 0 | Kuru Fasulye (13 times, 2023-2026) and Kıymasız Kuru Fasulye (twice in 2022) were only ever the vegetarian menu's main, this meatless dish's place. |
+| Etsiz Kuru Fasulye (196, 2019-2026, 267 kcal; veg 189, vegan 7) | Kuru Fasulye (13, 2023-2026; veg 13); Kıymasız Kuru Fasulye (2, 2022; veg 2) | 0 | Kuru Fasulye (13 times, 2023-2026) and Kıymasız Kuru Fasulye (twice in 2022) were only ever the vegetarian menu's main, this meatless dish's place. |
 | Etsiz Taze Fasulye (161, 2019-2026, 132 kcal; veg 157, vegan 4) | Kıymasız Taze Fasulye (3, 2022-2023; veg 3) | 0 | Kıymasız Taze Fasulye was the vegetarian menu's main all three times, beside Kıymalı Taze Fasulye on the standard menu. |
 | Patlıcan Musakkası (35, 2019-2025, 475 kcal; std 34, veg 1) | Etli Patlıcan Musakkası (1, 2026; std 1); Kıymalı Patlıcan Musakkası (1, 2023; std 1) | 0 | Patlıcan Musakkası's list has beef (dana eti 90 gr, 475 kcal); Etli and Kıymalı Patlıcan Musakkası were the standard menu's main once each. |
 | Karışık Musakka (15, 2019-2025, 475 kcal; std 15) | Etli Karışık Musakka (3, 2022; std 3); Kıymalı Karışık Musakka (3, 2022-2025; std 3) | 0 | Karışık Musakka's list has beef (475 kcal); Etli and Kıymalı Karışık Musakka are the same standard-menu main, three times each in 2022-2025, never on the same day. |
@@ -111,7 +114,7 @@ count meals; "std" is the standard menu, "veg" the vegetarian one.
 | Soslu Makarna (772, 2019-2026, 165 kcal; std 765, takeaway 9, vegan 3) | Domates Soslu Makarna (37, 2022-2026, 165 kcal; std 36, takeaway 4, vegan 3); Domatesli Makarna (3, 2019-2023, 178 kcal; std 3) | 2 | Domates Soslu Makarna has Soslu Makarna's list and 165 kcal: the sauce is tomato. Domatesli Makarna is the same. Soslu Makarna is at both meals of a day 44 times, so the one day with Soslu Makarna at lunch and Domates Soslu Makarna at dinner (2022-02-10) is no sign of two dishes. |
 | Kekik Soslu Makarna (30, 2022-2026, 184 kcal; std 29, takeaway 1) | Kekikli Makarna (6, 2025-2026; std 6) | 0 | Kekikli Makarna (6 times, 2025-2026) is the thyme pasta under a shorter name, never on a day with Kekik Soslu Makarna. |
 | Mantar Soslu Makarna (24, 2019-2026, 145 kcal; std 24) | Mantarlı Makarna (3, 2022; std 3) | 0 | Mantarlı Makarna (3 times in 2022) is the mushroom pasta under a shorter name. |
-| Köri Soslu Makarna (33, 2022-2026, 344 kcal; std 33) | Körili Makarna (1, 2026; std 1) | 0 | Körili Makarna (once, 2026) is the curry pasta under a shorter name. |
+| Köri Soslu Makarna (34, 2022-2026, 344 kcal; std 34) | Körili Makarna (1, 2026; std 1) | 0 | Körili Makarna (once, 2026) is the curry pasta under a shorter name. |
 | Mantarlı Tavuk Sote (15, 2019-2025, 300 kcal; std 15) | Tavuklu Mantar Sote (14, 2021-2026, 169 kcal; std 13, takeaway 1); Mantar Soslu Tavuk Sote (7, 2021-2024, 169 kcal; std 7) | 0 | Chicken and mushroom sauté in three word orders: the same ingredients (tavuk, mantar, patates, salça), standard-menu mains, never on the same day. |
 | Mantar Soslu Tavuk Şinitzel (7, 2022-2024; std 7) | Mantarlı Tavuk Şinitzel (1, 2021; std 1) | 0 | Mantarlı Tavuk Şinitzel (once, 2021) is the schnitzel with mushroom sauce under a shorter name. |
 | Kremalı Mantar Soslu Tavuk (3, 2023; std 3) | Kremalı Mantarlı Tavuk (3, 2025-2026; std 3) | 0 | Kremalı Mantar Soslu Tavuk in 2023 and Kremalı Mantarlı Tavuk in 2025-2026: the same lunch main under a shorter name. |
@@ -131,7 +134,7 @@ count meals; "std" is the standard menu, "veg" the vegetarian one.
 | Patates Yemeği (51, 2019-2026, 386 kcal; veg 51) | Etsiz Patates Yemeği (3, 2024-2026; veg 2, vegan 1) | 0 | Patates Yemeği is a vegetarian-menu main; Etsiz says so. |
 | Karnabahar Yemeği (101, 2019-2026, 88 kcal; veg 98, std 2, vegan 1) | Kıymasız Karnabahar (6, 2019-2021, 88 kcal; veg 6) | 0 | Kıymasız Karnabahar has Karnabahar Yemeği's 88 kcal and its place, the vegetarian menu's main. |
 | Turşu (327, 2019-2026, 55 kcal; std 327, vegan 6) | Karışık Turşu (11, 2021-2025; std 11) | 0 | The pickles side is mixed pickles; Karışık says so. |
-| Soda (856, 2019-2026; std 856, vegan 13) | Sade Soda (23, 2022-2026; std 23) | 1 | Sade means plain: mineral water without a flavour. |
+| Soda (857, 2019-2026; std 857, vegan 14) | Sade Soda (23, 2022-2026; std 23) | 1 | Sade means plain: mineral water without a flavour. |
 | Çıtır Tavuk (30, 2020-2026, 611 kcal; std 29, takeaway 1) | Paneli Çıtır Tavuk (1, 2024; std 1) | 0 | Çıtır tavuk is breaded; 'paneli' says so. |
 | Çoban Kavurma (21, 2019-2026, 332 kcal; std 20, takeaway 1) | Sebzeli Çoban Kavurma (1, 2023; std 1) | 0 | Çoban Kavurma's list has peppers and tomato already. |
 | Yeşil Mercimekli Kuskus Salatası (6, 2026; std 6) | Yeşil Mercimekli Kuskus (3, 2025-2026; std 3); Mercimekli Kuskus Salatası (4, 2025-2026; std 4, vegan 1) | 0 | One cold side in three spellings, 2025-2026, never on the same day. |
@@ -161,7 +164,7 @@ at 210 kcal. A new `apart` entry keeps the two from joining again. Six
 servings (2019-2020 and 2024) move from one history to the other; a
 favourite saved under "Köri Soslu Piliç" now marks the sauté.
 
-No other group joins two dishes. Of the 180 name pairs inside groups, 25
+No other group joins two dishes. Of the 182 name pairs inside groups, 25
 have lists or kcal that differ, or met on one day. Köri Soslu Piliç is the
 split. The rest are one dish written up on another card or portion
 (Kıymalı Ispanak at 240 and 146 kcal, Gendime and Kendime Çorbası), two
@@ -324,6 +327,8 @@ PYTHONPATH=. python docs/research/2026-12-09-dish-group-audit/apply.py --check
 ```
 
 `audit.py` printed: names served 1323, spelling keys 1276, groups served
-1117, groups in file 1117, unlisted 1, cross candidates 688, within pairs
-180. `table.py` must run before `apply.py`, since it reads the groups as
+1116, groups in file 1116, unlisted 1, cross candidates 684, within pairs
+182. The first run, on 2026-12-09 before the Tavuklu Sebze Sote merge,
+found 688 and 180. The data branch has since revised six December days;
+that changed some serving counts by one and no decision. `table.py` must run before `apply.py`, since it reads the groups as
 they were.
