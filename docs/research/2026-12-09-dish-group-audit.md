@@ -23,7 +23,7 @@ the groups file.
 | Name pairs inside groups | 182 |
 | Sure merges | 60, which fold 71 groups into 60 others |
 | Sure splits | 1 (one name moves to another group) |
-| Unsure, for the owner | 19 questions below |
+| Unsure | 19, all kept apart (owner, 2026-12-18) |
 | Groups after the decisions | 1,045 |
 
 ## Method
@@ -218,10 +218,14 @@ already keeps them apart, and nothing changes:
   list but is a regional soup of its own; Dövmeli Alaca; Cacık and Kuru
   Cacık.
 
-## Unsure: questions for the owner
+## Unsure: kept apart
 
-Each question gives both names with their servings. A is the audit's lean
-unless it says otherwise.
+Settled by the owner on 2026-12-18: none of these is merged. The owner
+read the pairs as different dishes, and set the rule for any later
+audit: a merge needs evidence that the dish is the same (the menus, the
+ingredient lists, what the dish is); a pair the evidence leaves unsure
+stays apart. The questions below are kept as the record of what was
+asked. A is the audit's lean unless it says otherwise.
 
 1. **Krutonlu soups.** Krutonlu Mercimek Çorbası (21, 2024-2026) and
    Mercimek Çorbası (303), both 155 kcal; Krutonlu Süzme Mercimek Çorbası
