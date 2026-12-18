@@ -313,7 +313,32 @@
   }
  ],
  "about_replace": ["(2019-01 to 2026-12-07)", "(2019-01 to 2026-12-31, checked again in docs/research/2026-12-09-dish-group-audit.md)"],
- "photos": {"drop": []},
+ "photos": {
+  "about": "Where a merge gives a dish a second photo, the entry to remove. Seven are the same picture twice (the same source page); for the other six the kept photo matches the dish's own list better.",
+  "drop": [
+   "maydanozlu şehriye çorbası",
+   "domates soslu makarna",
+   "sade soda",
+   "garnitürlü hasanpaşa köfte",
+   "kıymalı mercimek",
+   "tavuklu mantar sote",
+   "etli mantar sote",
+   "mantar çorba",
+   "etli dolma",
+   "fırın tavuk baget",
+   "mısırlı salata",
+   "etsiz barbunya",
+   "garnitürlü pirinç pilavı"
+  ],
+  "kept_because": {
+   "Mantar Çorbası": "kremalı mantar çorba: the mushrooms show; the other is a pale bowl.",
+   "Etli Dolma": "etli biber dolma: peppers stuffed with meat, the dish's list; the other is mostly vine leaves.",
+   "Tavuk Baget": "tavuk baget: drumsticks with potatoes, as the list has; the other is barbecue drumsticks.",
+   "Mısırlı Salata": "mısırlı yeşil salata: lettuce with corn, the list; the other is a corn and mayonnaise salad.",
+   "Etsiz Barbunya": "sıcak barbunya: beans with potato and carrot, the list; the other has neither.",
+   "Sebzeli Pirinç Pilavı": "sebzeli pirinç pilavı: the two are alike; the kept group's own stays."
+  }
+ },
  "add_apart": [
   {
    "names": ["Köri Soslu Tavuk", "Köri Soslu Piliç"],

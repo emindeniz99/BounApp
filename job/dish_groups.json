@@ -1,5 +1,5 @@
 {
- "about": "Which menu names are one dish as eaten, and the name to show for it: a judgment pass over every name the cafeteria has served (2019-01 to 2026-12-07), read with its category, kcal, ingredients and dates. job/names.py reads it: a name's spelling_key finds its group, and the group's key is the spelling_key of its first name. 'names' lists one spelling per spelling_key; spellings that differ only in case, spaces, '.', '+', '-', apostrophes or job/names.py SPELLINGS are the same name already. 'why' explains a merge that is not plainly a respelling; 'apart' records close names judged to be different dishes. Same dish only: similar but different dishes stay apart. A name not listed here is matched by job/dish_match.py and listed for the next pass. 'same_en' lists groups that share an English name on purpose, and why; any other English name belongs to one group only (job/tests/test_names.py checks it).",
+ "about": "Which menu names are one dish as eaten, and the name to show for it: a judgment pass over every name the cafeteria has served (2019-01 to 2026-12-31, checked again in docs/research/2026-12-09-dish-group-audit.md), read with its category, kcal, ingredients and dates. job/names.py reads it: a name's spelling_key finds its group, and the group's key is the spelling_key of its first name. 'names' lists one spelling per spelling_key; spellings that differ only in case, spaces, '.', '+', '-', apostrophes or job/names.py SPELLINGS are the same name already. 'why' explains a merge that is not plainly a respelling; 'apart' records close names judged to be different dishes. Same dish only: similar but different dishes stay apart. A name not listed here is matched by job/dish_match.py and listed for the next pass. 'same_en' lists groups that share an English name on purpose, and why; any other English name belongs to one group only (job/tests/test_names.py checks it).",
  "style": [
   "Turkish, Turkish title case (İ and I), every word capitalised except ve, ile, ya da, veya.",
   "No abbreviations: Zy., Z. and Zt. are Zeytinyağlı.",
@@ -212,8 +212,10 @@
    "tr": "Arpa Şehriye Çorbası",
    "en": "Orzo Soup",
    "names": [
-    "Arpa Şehriye Çorba"
-   ]
+    "Arpa Şehriye Çorba",
+    "Arpa Şehriyeli Çorba"
+   ],
+   "why": "The same soup at 95 kcal under a new name: Arpa Şehriye Çorbası until 2024-03, Arpa Şehriyeli Çorba from 2024-08."
   },
   {
    "tr": "Arpa Şehriyeli Pirinç Pilavı",
@@ -229,13 +231,6 @@
    "en": "Orzo Salad",
    "names": [
     "Arpa Şehriyeli Salata"
-   ]
-  },
-  {
-   "tr": "Arpa Şehriyeli Çorba",
-   "en": "Orzo Soup with Tomato Paste",
-   "names": [
-    "Arpa Şehriyeli Çorba"
    ]
   },
   {
@@ -257,8 +252,11 @@
    "en": "Ayran Aşı Soup (yogurt and wheat)",
    "names": [
     "Ayranaşı Çorba",
-    "Ayran Aşı Çorba"
-   ]
+    "Ayran Aşı Çorba",
+    "Soğuk Çorba",
+    "Soğuk Ayranaşı Çorba"
+   ],
+   "why": "Ayran aşı is the cold summer soup: 34 of Ayran Aşı Çorbası's 40 servings were in June to September, and both lists are the same at 371 kcal, so 'soğuk' adds nothing. Soğuk Çorba's list is ayran aşı's: yogurt, wheat and chickpeas, 371 kcal."
   },
   {
    "tr": "Ayva Tatlısı",
@@ -300,15 +298,10 @@
    "tr": "Bahar Pilavı",
    "en": "Spring Rice Pilaf",
    "names": [
-    "Bahar Pilavı"
-   ]
-  },
-  {
-   "tr": "Baharatlı Fırın Patates",
-   "en": "Spiced Roast Potatoes",
-   "names": [
-    "Baharatlı Fırın Patates"
-   ]
+    "Bahar Pilavı",
+    "Sebzeli Bahar Pilavı"
+   ],
+   "why": "Bahar pilavı is rice with spring vegetables; 'sebzeli' says so."
   },
   {
    "tr": "Bahçıvan Kebabı",
@@ -794,9 +787,10 @@
    "en": "Wheat Soup",
    "names": [
     "Buğday Çorba",
-    "Yağlı Buğday Çorba"
+    "Yağlı Buğday Çorba",
+    "Salçalı Buğday Çorbası"
    ],
-   "why": "Yağlı Buğday Çorba's lists are Buğday Çorba's gram for gram (wheat 15, chickpeas 5, tomato paste 7, flour 5); only the stated kcal differs (220 against 250). Never on one day."
+   "why": "Yağlı Buğday Çorba's lists are Buğday Çorba's gram for gram (wheat 15, chickpeas 5, tomato paste 7, flour 5); only the stated kcal differs (220 against 250). Never on one day. The same ingredients under a new name: Buğday Çorbası until 2025-03, Salçalı Buğday Çorbası from 2025-04. Domatesli Buğday Çorbası is another soup."
   },
   {
    "tr": "Buğdaylı Nohutlu Ispanak",
@@ -1062,13 +1056,6 @@
    ]
   },
   {
-   "tr": "Domates Soslu Makarna",
-   "en": "Pasta with Tomato Sauce",
-   "names": [
-    "Domates Soslu Makarna"
-   ]
-  },
-  {
    "tr": "Domates Soslu Spagetti",
    "en": "Spaghetti with Tomato Sauce",
    "names": [
@@ -1108,13 +1095,6 @@
    "en": "Couscous with Tomato",
    "names": [
     "Domatesli Kuskus"
-   ]
-  },
-  {
-   "tr": "Domatesli Makarna",
-   "en": "Pasta with Tomato",
-   "names": [
-    "Domatesli Makarna"
    ]
   },
   {
@@ -1420,13 +1400,6 @@
    ]
   },
   {
-   "tr": "Etli Biber Dolması",
-   "en": "Stuffed Peppers with Meat",
-   "names": [
-    "Etli Biber Dolma"
-   ]
-  },
-  {
    "tr": "Etli Dereotlu Bezelye",
    "en": "Peas with Meat and Dill",
    "names": [
@@ -1437,8 +1410,10 @@
    "tr": "Etli Dolma",
    "en": "Dolma with Meat",
    "names": [
-    "Etli Dolma"
-   ]
+    "Etli Dolma",
+    "Etli Biber Dolma"
+   ],
+   "why": "Etli Dolma's list is peppers stuffed with beef (dolmalık biber 100 gr, dana eti); both standard-menu mains, never on the same day."
   },
   {
    "tr": "Etli Güveç",
@@ -1475,8 +1450,10 @@
    "tr": "Etli Karışık Dolma",
    "en": "Mixed Dolma with Meat",
    "names": [
-    "Etli Karışık Dolma"
-   ]
+    "Etli Karışık Dolma",
+    "Kıymalı Karışık Dolma"
+   ],
+   "why": "Kıymalı Karışık Dolma is the standard menu's main with mince, three times in 2022-2024, never on a day with Etli Karışık Dolma."
   },
   {
    "tr": "Etli Karışık Güveç",
@@ -1486,31 +1463,10 @@
    ]
   },
   {
-   "tr": "Etli Karışık Musakka",
-   "en": "Mixed Moussaka with Meat",
-   "names": [
-    "Etli Karışık Musakka"
-   ]
-  },
-  {
    "tr": "Etli Kuru Fasulye",
    "en": "White Bean Stew with Meat",
    "names": [
     "Etli Kuru Fasulye"
-   ]
-  },
-  {
-   "tr": "Etli Kuru Patlıcan Dolması",
-   "en": "Stuffed Dried Aubergines with Meat",
-   "names": [
-    "Etli Kuru Patlıcan Dolma"
-   ]
-  },
-  {
-   "tr": "Etli Mantar Sote",
-   "en": "Mushroom Sauté with Meat",
-   "names": [
-    "Etli Mantar Sote"
    ]
   },
   {
@@ -1542,8 +1498,10 @@
    "tr": "Etli Patates Musakkası",
    "en": "Potato Moussaka with Meat",
    "names": [
-    "Etli Patates Musakka"
-   ]
+    "Etli Patates Musakka",
+    "Fırın Patates Musakka"
+   ],
+   "why": "Fırın Patates Musakkası's list has beef (428 kcal) and it is the standard menu's main; a musakka is baked, so 'fırın' adds nothing."
   },
   {
    "tr": "Etli Patates Oturtma",
@@ -1563,15 +1521,11 @@
    "tr": "Etli Patlıcan Dolması",
    "en": "Stuffed Aubergines with Meat",
    "names": [
-    "Etli Patlıcan Dolma"
-   ]
-  },
-  {
-   "tr": "Etli Patlıcan Musakkası",
-   "en": "Aubergine Moussaka with Meat",
-   "names": [
-    "Etli Patlıcan Musakka"
-   ]
+    "Etli Patlıcan Dolma",
+    "Kıymalı Kuru Patlıcan Dolma",
+    "Etli Kuru Patlıcan Dolma"
+   ],
+   "why": "One recipe at 389 kcal: dried aubergines (kuru patlıcan 30 gr) stuffed with beef. Etli Patlıcan Dolması's list names kuru patlıcan; Kıymalı Kuru Patlıcan Dolması's is the same list with dana kıyma. Standard-menu mains, never on the same day."
   },
   {
    "tr": "Etli Patlıcan Yemeği",
@@ -1591,8 +1545,11 @@
    "tr": "Etli Sinop Mantı",
    "en": "Sinop Mantı with Meat",
    "names": [
-    "Etli Sinop Mantı"
-   ]
+    "Etli Sinop Mantı",
+    "Soslu Etli Sinop Mantı",
+    "Soslu Sinop Mantı"
+   ],
+   "why": "Sinop mantı is filled with meat and served with a sauce; the three names are one standard-menu main in 2026, never on the same day."
   },
   {
    "tr": "Etli Taze Fasulye",
@@ -1621,8 +1578,10 @@
    "tr": "Etsiz Barbunya",
    "en": "Meatless Borlotti Beans",
    "names": [
-    "Etsiz Barbunya"
-   ]
+    "Etsiz Barbunya",
+    "Sıcak Barbunya"
+   ],
+   "why": "The same list and 255 kcal, and both only ever the vegetarian menu's main. Never on the same day."
   },
   {
    "tr": "Etsiz Bezelye",
@@ -1630,13 +1589,6 @@
    "names": [
     "Etsiz Bezelye",
     "Etsiz Bezelye Yemeği"
-   ]
-  },
-  {
-   "tr": "Etsiz Biber Dolması",
-   "en": "Meatless Stuffed Peppers",
-   "names": [
-    "Etsiz Biber Dolma"
    ]
   },
   {
@@ -1650,8 +1602,10 @@
    "tr": "Etsiz Dolma",
    "en": "Meatless Dolma",
    "names": [
-    "Etsiz Dolma"
-   ]
+    "Etsiz Dolma",
+    "Etsiz Biber Dolma"
+   ],
+   "why": "Etsiz Dolma is the vegetarian menu's twin of Etli Dolma, which is stuffed peppers; Etsiz Biber Dolması is the same vegetarian-menu main, 2021-2022."
   },
   {
    "tr": "Etsiz Fırın Patates",
@@ -1664,38 +1618,48 @@
    "tr": "Etsiz Kabak Dolması",
    "en": "Meatless Stuffed Courgettes",
    "names": [
-    "Etsiz Kabak Dolma"
-   ]
+    "Etsiz Kabak Dolma",
+    "Kabak Dolma"
+   ],
+   "why": "Kabak Dolması was the vegetarian menu's main both times (2019, 2020), as Etsiz Kabak Dolması was (2021, 2022)."
   },
   {
    "tr": "Etsiz Kabak Musakkası",
    "en": "Meatless Courgette Moussaka",
    "names": [
-    "Etsiz Kabak Musakka"
-   ]
+    "Etsiz Kabak Musakka",
+    "Kabak Musakka"
+   ],
+   "why": "Kabak Musakkası was the vegetarian menu's main in 2019, beside Etli Kabak Musakkası on the standard menu."
   },
   {
    "tr": "Etsiz Karışık Musakka",
    "en": "Meatless Mixed Moussaka",
    "names": [
-    "Etsiz Karışık Musakka"
-   ]
+    "Etsiz Karışık Musakka",
+    "Kıymasız Karışık Musakka"
+   ],
+   "why": "Kıymasız Karışık Musakka was the vegetarian menu's main on 2022-06-23, beside Kıymalı Karışık Musakka on the standard menu."
   },
   {
    "tr": "Etsiz Kuru Fasulye",
    "en": "Meatless White Bean Stew",
    "names": [
     "Etsiz Kuru Fasulye",
-    "Kuru Fasülye Yemeği"
+    "Kuru Fasülye Yemeği",
+    "Kuru Fasulye",
+    "Kıymasız Kuru Fasulye"
    ],
-   "why": "Kuru Fasülye Yemeği lists no meat, the same ingredients and the same 267 kcal."
+   "why": "Kuru Fasülye Yemeği lists no meat, the same ingredients and the same 267 kcal. Kuru Fasulye (13 times, 2023-2026) and Kıymasız Kuru Fasulye (twice in 2022) were only ever the vegetarian menu's main, this meatless dish's place."
   },
   {
    "tr": "Etsiz Mantı",
    "en": "Meatless Mantı (dumplings)",
    "names": [
-    "Etsiz Mantı"
-   ]
+    "Etsiz Mantı",
+    "Mantı"
+   ],
+   "why": "Mantı was the vegetarian menu's main all eight times (2025), Etsiz Mantı's place. Vegan Mantı is another dish."
   },
   {
    "tr": "Etsiz Nohut",
@@ -1722,13 +1686,6 @@
    ]
   },
   {
-   "tr": "Etsiz Patates Yemeği",
-   "en": "Meatless Potato Stew",
-   "names": [
-    "Etsiz Patates Yemeği"
-   ]
-  },
-  {
    "tr": "Etsiz Patlıcan Musakkası",
    "en": "Meatless Aubergine Moussaka",
    "names": [
@@ -1741,9 +1698,10 @@
    "names": [
     "Etsiz Taze Fasulye",
     "Taze Fasulye",
-    "Taze Fasulye Yemeği"
+    "Taze Fasulye Yemeği",
+    "Kıymasız Taze Fasulye"
    ],
-   "why": "All three list the same meatless ingredients and 132 kcal."
+   "why": "All three list the same meatless ingredients and 132 kcal. Kıymasız Taze Fasulye was the vegetarian menu's main all three times, beside Kıymalı Taze Fasulye on the standard menu."
   },
   {
    "tr": "Sebze Türlüsü",
@@ -1752,9 +1710,10 @@
     "Etsiz Türlü",
     "Sebze Türlü",
     "Sebzeli Türlü",
-    "Sebze Yemeği"
+    "Sebze Yemeği",
+    "Fırında Sebze Türlü"
    ],
-   "why": "Etsiz Türlü, Sebze Türlü and Sebze Yemeği list the same vegetables gram for gram and 108 kcal, all on the vegetarian menu from 2019 to 2025 and never two on one day; a türlü without meat is a vegetable türlü."
+   "why": "Etsiz Türlü, Sebze Türlü and Sebze Yemeği list the same vegetables gram for gram and 108 kcal, all on the vegetarian menu from 2019 to 2025 and never two on one day; a türlü without meat is a vegetable türlü. Fırında Sebze Türlüsü was the vegetarian menu's main once, in 2022, Sebze Türlüsü's place."
   },
   {
    "tr": "Ezogelin Çorbası",
@@ -1898,15 +1857,6 @@
    ]
   },
   {
-   "tr": "Fırın Tavuk Baget",
-   "en": "Baked Chicken Drumsticks",
-   "names": [
-    "Fırın Baget",
-    "Fırın Tavuk Baget"
-   ],
-   "why": "Identical ingredient lists (tavuk but 280 gr, ...)."
-  },
-  {
    "tr": "Fırın Baget ve Elma Dilim Patates",
    "en": "Baked Drumsticks with Potato Wedges",
    "names": [
@@ -1960,25 +1910,13 @@
    ]
   },
   {
-   "tr": "Fırın Mücver",
-   "en": "Baked Courgette Fritters",
-   "names": [
-    "Fırın Mücver"
-   ]
-  },
-  {
    "tr": "Fırın Patates",
    "en": "Roast Potatoes",
    "names": [
-    "Fırın Patates"
-   ]
-  },
-  {
-   "tr": "Fırın Patates Musakkası",
-   "en": "Baked Potato Moussaka",
-   "names": [
-    "Fırın Patates Musakka"
-   ]
+    "Fırın Patates",
+    "Baharatlı Fırın Patates"
+   ],
+   "why": "The lunch side of roast potatoes, 2024-2025; the spices are named twice in 2025."
   },
   {
    "tr": "Fırın Patates Yemeği",
@@ -1992,13 +1930,6 @@
    "en": "Roast Vegetables",
    "names": [
     "Fırın Sebze"
-   ]
-  },
-  {
-   "tr": "Fırın Sebze Graten",
-   "en": "Baked Vegetable Gratin",
-   "names": [
-    "Fırın Sebze Graten"
    ]
   },
   {
@@ -2053,27 +1984,6 @@
    ]
   },
   {
-   "tr": "Fırın Tavuk Şiş",
-   "en": "Baked Chicken Shish",
-   "names": [
-    "Fırın Tavuk Şiş"
-   ]
-  },
-  {
-   "tr": "Fırında Sebze Türlüsü",
-   "en": "Baked Vegetable Stew",
-   "names": [
-    "Fırında Sebze Türlü"
-   ]
-  },
-  {
-   "tr": "Fırında Sebzeli Patates Yemeği",
-   "en": "Baked Potato Stew with Vegetables",
-   "names": [
-    "Fırında Sebzeli Patates Yemeği"
-   ]
-  },
-  {
    "tr": "Fırında Soslu Tavuk",
    "en": "Baked Chicken in Sauce",
    "names": [
@@ -2102,20 +2012,6 @@
    ]
   },
   {
-   "tr": "Garnitürlü Fırın Baget",
-   "en": "Baked Drumsticks with Garnish",
-   "names": [
-    "Garnitürlü Fırın Baget"
-   ]
-  },
-  {
-   "tr": "Garnitürlü Hasanpaşa Köfte",
-   "en": "Hasanpaşa Köfte with Garnish",
-   "names": [
-    "Garnitürlü Hasanpaşa Köfte"
-   ]
-  },
-  {
    "tr": "Garnitürlü Köfte",
    "en": "Köfte with Garnish",
    "names": [
@@ -2130,31 +2026,10 @@
    ]
   },
   {
-   "tr": "Garnitürlü Pirinç Pilavı",
-   "en": "Rice Pilaf with Garnish",
-   "names": [
-    "Garnitürlü Pirinç Pilavı"
-   ]
-  },
-  {
    "tr": "Garnitürlü Salata",
    "en": "Salad with Garnish",
    "names": [
     "Garnitürlü Salata"
-   ]
-  },
-  {
-   "tr": "Garnitürlü Tavuk Sarması",
-   "en": "Chicken Rolls with Garnish",
-   "names": [
-    "Garnitürlü Tavuk Sarma"
-   ]
-  },
-  {
-   "tr": "Garnitürlü Tavuk Sote",
-   "en": "Chicken Sauté with Garnish",
-   "names": [
-    "Garnitürlü Tavuk Sote"
    ]
   },
   {
@@ -2298,8 +2173,11 @@
    "tr": "Hasanpaşa Köfte",
    "en": "Hasanpaşa Köfte",
    "names": [
-    "Hasanpaşa Köfte"
-   ]
+    "Hasanpaşa Köfte",
+    "Garnitürlü Hasanpaşa Köfte",
+    "Püreli Hasanpaşa Köfte"
+   ],
+   "why": "Hasanpaşa köfte is köfte under mashed potato, so 'püreli' adds nothing, and 'garnitürlü' names the garnish. The three names took turns on the standard menu from 2019 to 2026 and shared a month once."
   },
   {
    "tr": "Havuç Borani",
@@ -2412,13 +2290,6 @@
    "en": "Turkey Külbastı (grilled cutlet)",
    "names": [
     "Hindi Külbastı"
-   ]
-  },
-  {
-   "tr": "Hindi Sote",
-   "en": "Turkey Sauté",
-   "names": [
-    "Hindi Sote"
    ]
   },
   {
@@ -2604,8 +2475,10 @@
    "tr": "Jülyen Kebap",
    "en": "Julienne Kebab",
    "names": [
-    "Julyen Kebap"
-   ]
+    "Julyen Kebap",
+    "Patatesli Julyen Kebap"
+   ],
+   "why": "Jülyen Kebap's list has potato (patates 100 gr)."
   },
   {
    "tr": "Jülyen Tavuk Sote",
@@ -2646,8 +2519,10 @@
    "tr": "Kabak Beğendili Kebap",
    "en": "Kebab with Courgette Purée",
    "names": [
-    "Kabak Beğendili Kebap"
-   ]
+    "Kabak Beğendili Kebap",
+    "Kabak Beğendili Tas Kebabı"
+   ],
+   "why": "Kabak Beğendili Kebap's list is a tas kebabı, diced beef in tomato, on courgette beğendi."
   },
   {
    "tr": "Kabak Beğendili Köfte",
@@ -2657,24 +2532,10 @@
    ]
   },
   {
-   "tr": "Kabak Beğendili Tas Kebabı",
-   "en": "Tas Kebab with Courgette Purée",
-   "names": [
-    "Kabak Beğendili Tas Kebabı"
-   ]
-  },
-  {
    "tr": "Kabak Borani",
    "en": "Courgette Borani (sautéed, with garlic yogurt)",
    "names": [
     "Kabak Borani"
-   ]
-  },
-  {
-   "tr": "Kabak Dolması",
-   "en": "Stuffed Courgettes",
-   "names": [
-    "Kabak Dolma"
    ]
   },
   {
@@ -2689,13 +2550,6 @@
    "en": "Courgette Kalye (braised courgettes)",
    "names": [
     "Kabak Kalye"
-   ]
-  },
-  {
-   "tr": "Kabak Musakkası",
-   "en": "Courgette Moussaka",
-   "names": [
-    "Kabak Musakka"
    ]
   },
   {
@@ -2814,8 +2668,10 @@
    "en": "Cauliflower Stew",
    "names": [
     "Karnabahar Yemeği",
-    "Karnıbahar yemeği"
-   ]
+    "Karnıbahar yemeği",
+    "Kıymasız Karnabahar"
+   ],
+   "why": "Kıymasız Karnabahar has Karnabahar Yemeği's 88 kcal and its place, the vegetarian menu's main."
   },
   {
    "tr": "Karnıyarık",
@@ -2858,8 +2714,11 @@
    "tr": "Karışık Musakka",
    "en": "Mixed Moussaka",
    "names": [
-    "Karışık Musakka"
-   ]
+    "Karışık Musakka",
+    "Etli Karışık Musakka",
+    "Kıymalı Karışık Musakka"
+   ],
+   "why": "Karışık Musakka's list has beef (475 kcal); Etli and Kıymalı Karışık Musakka are the same standard-menu main, three times each in 2022-2025, never on the same day."
   },
   {
    "tr": "Karışık Oturtma",
@@ -2876,24 +2735,10 @@
    ]
   },
   {
-   "tr": "Karışık Sebze Sote",
-   "en": "Mixed Vegetable Sauté",
-   "names": [
-    "Karışık Sebze Sote"
-   ]
-  },
-  {
    "tr": "Karışık Soda",
    "en": "Mixed Fruit Sparkling Water",
    "names": [
     "Karışık Soda"
-   ]
-  },
-  {
-   "tr": "Karışık Turşu",
-   "en": "Mixed Pickles",
-   "names": [
-    "Karışık Turşu"
    ]
   },
   {
@@ -2999,8 +2844,10 @@
    "tr": "Kekik Soslu Makarna",
    "en": "Pasta with Thyme Sauce",
    "names": [
-    "Kekik Soslu Makarna"
-   ]
+    "Kekik Soslu Makarna",
+    "Kekikli Makarna"
+   ],
+   "why": "Kekikli Makarna (6 times, 2025-2026) is the thyme pasta under a shorter name, never on a day with Kekik Soslu Makarna."
   },
   {
    "tr": "Kekik Soslu Spagetti",
@@ -3021,13 +2868,6 @@
    "en": "Köfte with Thyme and Roast Potatoes",
    "names": [
     "Kekikli Köfte+Fırın Patates"
-   ]
-  },
-  {
-   "tr": "Kekikli Makarna",
-   "en": "Pasta with Thyme",
-   "names": [
-    "Kekikli Makarna"
    ]
   },
   {
@@ -3063,13 +2903,6 @@
    "en": "Chicken Sauté with Thyme",
    "names": [
     "Kekikli Tavuk Sote"
-   ]
-  },
-  {
-   "tr": "Kekikli Yayla Çorbası",
-   "en": "Yayla Soup with Thyme",
-   "names": [
-    "Kekikli Yayla Çorbası"
    ]
   },
   {
@@ -3190,28 +3023,16 @@
    "tr": "Kremalı Mantar Soslu Tavuk",
    "en": "Chicken with Creamy Mushroom Sauce",
    "names": [
-    "Kremalı Mantar Soslu Tavuk"
-   ]
-  },
-  {
-   "tr": "Kremalı Mantar Çorbası",
-   "en": "Cream of Mushroom Soup",
-   "names": [
-    "Kremalı Mantar Çorba"
-   ]
+    "Kremalı Mantar Soslu Tavuk",
+    "Kremalı Mantarlı Tavuk"
+   ],
+   "why": "Kremalı Mantar Soslu Tavuk in 2023 and Kremalı Mantarlı Tavuk in 2025-2026: the same lunch main under a shorter name."
   },
   {
    "tr": "Kremalı Mantarlı Makarna",
    "en": "Creamy Mushroom Pasta",
    "names": [
     "Kremalı Mantarlı Makarna"
-   ]
-  },
-  {
-   "tr": "Kremalı Mantarlı Tavuk",
-   "en": "Creamy Chicken with Mushrooms",
-   "names": [
-    "Kremalı Mantarlı Tavuk"
    ]
   },
   {
@@ -3302,13 +3123,6 @@
    "en": "Thick Cacık",
    "names": [
     "Kuru Cacık"
-   ]
-  },
-  {
-   "tr": "Kuru Fasulye",
-   "en": "White Bean Stew",
-   "names": [
-    "Kuru Fasulye"
    ]
   },
   {
@@ -3417,8 +3231,10 @@
    "tr": "Köri Soslu Makarna",
    "en": "Pasta with Curry Sauce",
    "names": [
-    "Köri Soslu Makarna"
-   ]
+    "Köri Soslu Makarna",
+    "Körili Makarna"
+   ],
+   "why": "Körili Makarna (once, 2026) is the curry pasta under a shorter name."
   },
   {
    "tr": "Köri Soslu Penne Makarna",
@@ -3431,26 +3247,18 @@
    "tr": "Köri Soslu Tavuk",
    "en": "Chicken with Curry Sauce",
    "names": [
-    "Köri Soslu Tavuk",
-    "Köri Soslu Piliç"
-   ],
-   "why": "Piliç and tavuk both name chicken on this menu."
+    "Köri Soslu Tavuk"
+   ]
   },
   {
    "tr": "Köri Soslu Tavuk Sote",
    "en": "Chicken Sauté with Curry Sauce",
    "names": [
     "Köri Soslu Tavuk Sote",
-    "Köri Soslu Piliç Sote"
+    "Köri Soslu Piliç Sote",
+    "Köri Soslu Piliç"
    ],
-   "why": "Piliç and tavuk both name chicken on this menu."
-  },
-  {
-   "tr": "Körili Makarna",
-   "en": "Curried Pasta",
-   "names": [
-    "Körili Makarna"
-   ]
+   "why": "Piliç and tavuk both name chicken on this menu. Köri Soslu Piliç's list is this dish's: chicken 150 gr with potato and curry, 300 kcal."
   },
   {
    "tr": "Körili Sebze Sote",
@@ -3554,20 +3362,6 @@
    ]
   },
   {
-   "tr": "Kıymalı Karışık Dolma",
-   "en": "Mixed Dolma with Mince",
-   "names": [
-    "Kıymalı Karışık Dolma"
-   ]
-  },
-  {
-   "tr": "Kıymalı Karışık Musakka",
-   "en": "Mixed Moussaka with Mince",
-   "names": [
-    "Kıymalı Karışık Musakka"
-   ]
-  },
-  {
    "tr": "Kıymalı Kibrit Kebabı",
    "en": "Kibrit Kebab with Mince",
    "names": [
@@ -3582,38 +3376,10 @@
    ]
   },
   {
-   "tr": "Kıymalı Kuru Patlıcan Dolması",
-   "en": "Stuffed Dried Aubergines with Mince",
-   "names": [
-    "Kıymalı Kuru Patlıcan Dolma"
-   ]
-  },
-  {
-   "tr": "Kıymalı Mercimek",
-   "en": "Lentils with Mince",
-   "names": [
-    "Kıymalı Mercimek"
-   ]
-  },
-  {
    "tr": "Kıymalı Patates Oturtma",
    "en": "Potato Bake with Mince",
    "names": [
     "Kıymalı Patates Oturtma"
-   ]
-  },
-  {
-   "tr": "Kıymalı Patlıcan Musakkası",
-   "en": "Aubergine Moussaka with Mince",
-   "names": [
-    "Kıymalı Patlıcan Musakka"
-   ]
-  },
-  {
-   "tr": "Kıymalı Patlıcan Oturtma",
-   "en": "Aubergine Bake with Mince",
-   "names": [
-    "Kıymalı Patlıcan Oturtma"
    ]
   },
   {
@@ -3655,8 +3421,10 @@
    "tr": "Kıymalı Yeşil Mercimek",
    "en": "Green Lentils with Mince",
    "names": [
-    "Kıymalı Yeşil Mercimek"
-   ]
+    "Kıymalı Yeşil Mercimek",
+    "Kıymalı Mercimek"
+   ],
+   "why": "Kıymalı Mercimek's list is green lentils (yeşil mercimek 50 gr) with 80 gr of beef, the recipe Kıymalı Yeşil Mercimek took over in 2022. Never on the same day."
   },
   {
    "tr": "Kıymalı Çökertme Kebabı",
@@ -3679,34 +3447,6 @@
    "en": "Spinach Gratin with Mince",
    "names": [
     "Kıymalı Ispanak Graten"
-   ]
-  },
-  {
-   "tr": "Kıymasız Karnabahar",
-   "en": "Cauliflower without Mince",
-   "names": [
-    "Kıymasız Karnabahar"
-   ]
-  },
-  {
-   "tr": "Kıymasız Karışık Musakka",
-   "en": "Mixed Moussaka without Mince",
-   "names": [
-    "Kıymasız Karışık Musakka"
-   ]
-  },
-  {
-   "tr": "Kıymasız Kuru Fasulye",
-   "en": "White Bean Stew without Mince",
-   "names": [
-    "Kıymasız Kuru Fasulye"
-   ]
-  },
-  {
-   "tr": "Kıymasız Taze Fasulye",
-   "en": "Green Beans without Mince",
-   "names": [
-    "Kıymasız Taze Fasulye"
    ]
   },
   {
@@ -3880,8 +3620,10 @@
    "tr": "Mantar Soslu Makarna",
    "en": "Pasta with Mushroom Sauce",
    "names": [
-    "Mantar Soslu Makarna"
-   ]
+    "Mantar Soslu Makarna",
+    "Mantarlı Makarna"
+   ],
+   "why": "Mantarlı Makarna (3 times in 2022) is the mushroom pasta under a shorter name."
   },
   {
    "tr": "Mantar Soslu Misket Köfte",
@@ -3914,13 +3656,6 @@
    ]
   },
   {
-   "tr": "Mantar Soslu Tavuk Sote",
-   "en": "Chicken Sauté with Mushroom Sauce",
-   "names": [
-    "Mantar Soslu Tavuk Sote"
-   ]
-  },
-  {
    "tr": "Mantar Soslu Tavuk Izgara",
    "en": "Grilled Chicken with Mushroom Sauce",
    "names": [
@@ -3931,8 +3666,10 @@
    "tr": "Mantar Soslu Tavuk Şinitzel",
    "en": "Chicken Schnitzel with Mushroom Sauce",
    "names": [
-    "Mantar Soslu Tavuk Şinitzel"
-   ]
+    "Mantar Soslu Tavuk Şinitzel",
+    "Mantarlı Tavuk Şinitzel"
+   ],
+   "why": "Mantarlı Tavuk Şinitzel (once, 2021) is the schnitzel with mushroom sauce under a shorter name."
   },
   {
    "tr": "Mantar Sote",
@@ -3959,8 +3696,10 @@
    "tr": "Mantar Çorbası",
    "en": "Mushroom Soup",
    "names": [
-    "Mantar Çorba"
-   ]
+    "Mantar Çorba",
+    "Kremalı Mantar Çorba"
+   ],
+   "why": "Mantar Çorbası's list has cream already (krema 5 gr); Kremalı Mantar Çorbası's is the same, 107 kcal both."
   },
   {
    "tr": "Mantarlı Bulgur Pilavı",
@@ -3973,8 +3712,10 @@
    "tr": "Mantarlı Et Sote",
    "en": "Meat Sauté with Mushrooms",
    "names": [
-    "Mantarlı Et Sote"
-   ]
+    "Mantarlı Et Sote",
+    "Etli Mantar Sote"
+   ],
+   "why": "Beef and mushroom sauté in the other word order: the lists mostly agree, and the two names, both in use from 2022 to 2026, never shared a month."
   },
   {
    "tr": "Mantarlı Karnabahar Graten",
@@ -3984,24 +3725,10 @@
    ]
   },
   {
-   "tr": "Mantarlı Makarna",
-   "en": "Pasta with Mushrooms",
-   "names": [
-    "Mantarlı Makarna"
-   ]
-  },
-  {
    "tr": "Mantarlı Pirinç Pilavı",
    "en": "Rice Pilaf with Mushrooms",
    "names": [
     "Mantarlı Pirinç Pilavı"
-   ]
-  },
-  {
-   "tr": "Mantarlı Sebze Sote",
-   "en": "Vegetable Sauté with Mushrooms",
-   "names": [
-    "Mantarlı Sebze Sote"
    ]
   },
   {
@@ -4015,36 +3742,17 @@
    "tr": "Mantarlı Tavuk Sote",
    "en": "Chicken Sauté with Mushrooms",
    "names": [
-    "Mantarlı Tavuk Sote"
-   ]
-  },
-  {
-   "tr": "Mantarlı Tavuk Şinitzel",
-   "en": "Chicken Schnitzel with Mushrooms",
-   "names": [
-    "Mantarlı Tavuk Şinitzel"
-   ]
-  },
-  {
-   "tr": "Mantı",
-   "en": "Mantı (dumplings)",
-   "names": [
-    "Mantı"
-   ]
+    "Mantarlı Tavuk Sote",
+    "Tavuklu Mantar Sote",
+    "Mantar Soslu Tavuk Sote"
+   ],
+   "why": "Chicken and mushroom sauté in three word orders: the same ingredients (tavuk, mantar, patates, salça), standard-menu mains, never on the same day."
   },
   {
    "tr": "Mantı Makarna",
    "en": "Mantı-Style Pasta",
    "names": [
     "Mantı Makarna"
-   ]
-  },
-  {
-   "tr": "Maydanozlu Şehriye Çorbası",
-   "en": "Vermicelli Soup with Parsley",
-   "names": [
-    "Maydanozlu Şehriye Çorbası",
-    "Maydonozlu Şehriye Çorbası"
    ]
   },
   {
@@ -4127,13 +3835,6 @@
    ]
   },
   {
-   "tr": "Mercimek Salatası",
-   "en": "Lentil Salad",
-   "names": [
-    "Mercimek Salata"
-   ]
-  },
-  {
    "tr": "Mercimek Yemeği",
    "en": "Lentil Stew",
    "names": [
@@ -4151,15 +3852,10 @@
    "tr": "Mercimekli Bulgur Pilavı",
    "en": "Bulgur Pilaf with Lentils",
    "names": [
-    "Mercimekli Bulgur Pilavı"
-   ]
-  },
-  {
-   "tr": "Mercimekli Kuskus Salatası",
-   "en": "Couscous Salad with Lentils",
-   "names": [
-    "Mercimekli Kuskus Salatası"
-   ]
+    "Mercimekli Bulgur Pilavı",
+    "Yeşil Mercimekli Bulgur Pilavı"
+   ],
+   "why": "Mercimekli Bulgur Pilavı's list names yeşil mercimek. Never on the same day."
   },
   {
    "tr": "Mevlana Çorbası",
@@ -4379,8 +4075,10 @@
    "en": "Courgette Fritters",
    "names": [
     "Mücver",
-    "Mücever"
-   ]
+    "Mücever",
+    "Fırın Mücver"
+   ],
+   "why": "Fırın Mücver was the vegetarian menu's main three times in 2022, Mücver's place."
   },
   {
    "tr": "Mürdüm Eriği",
@@ -4494,21 +4192,16 @@
    "tr": "Mısırlı Salata",
    "en": "Salad with Corn",
    "names": [
-    "Mısırlı Salata"
-   ]
+    "Mısırlı Salata",
+    "Mısırlı Yeşil Salata"
+   ],
+   "why": "Mısırlı Salata's list is lettuce with corn (göbek 140 gr, mısır 10 gr): the green salad. Never on the same day."
   },
   {
    "tr": "Mısırlı Semizotu Salatası",
    "en": "Purslane Salad with Corn",
    "names": [
     "Mısırlı Semizotu Salatası"
-   ]
-  },
-  {
-   "tr": "Mısırlı Yeşil Salata",
-   "en": "Green Salad with Corn",
-   "names": [
-    "Mısırlı Yeşil Salata"
    ]
   },
   {
@@ -4754,13 +4447,6 @@
    ]
   },
   {
-   "tr": "Paneli Çıtır Tavuk",
-   "en": "Breaded Crispy Chicken",
-   "names": [
-    "Paneli Çıtır Tavuk"
-   ]
-  },
-  {
    "tr": "Paris Soslu Tavuk",
    "en": "Chicken with Paris Sauce",
    "names": [
@@ -4825,8 +4511,10 @@
    "tr": "Patates Yemeği",
    "en": "Potato Stew",
    "names": [
-    "Patates Yemeği"
-   ]
+    "Patates Yemeği",
+    "Etsiz Patates Yemeği"
+   ],
+   "why": "Patates Yemeği is a vegetarian-menu main; Etsiz says so."
   },
   {
    "tr": "Patates Çorbası",
@@ -4843,13 +4531,6 @@
    ]
   },
   {
-   "tr": "Patatesli Jülyen Kebap",
-   "en": "Julienne Kebab with Potatoes",
-   "names": [
-    "Patatesli Julyen Kebap"
-   ]
-  },
-  {
    "tr": "Patatesli Kol Böreği",
    "en": "Kol Börek with Potato",
    "names": [
@@ -4861,13 +4542,6 @@
    "en": "Mushroom Gratin with Potatoes",
    "names": [
     "Patatesli mantar graten"
-   ]
-  },
-  {
-   "tr": "Patatesli Sebze Yemeği",
-   "en": "Vegetable Stew with Potatoes",
-   "names": [
-    "Patatesli Sebze Yemeği"
    ]
   },
   {
@@ -4912,15 +4586,20 @@
    "tr": "Patlıcan Musakkası",
    "en": "Aubergine Moussaka",
    "names": [
-    "Patlıcan Musakka"
-   ]
+    "Patlıcan Musakka",
+    "Etli Patlıcan Musakka",
+    "Kıymalı Patlıcan Musakka"
+   ],
+   "why": "Patlıcan Musakkası's list has beef (dana eti 90 gr, 475 kcal); Etli and Kıymalı Patlıcan Musakkası were the standard menu's main once each."
   },
   {
    "tr": "Patlıcan Oturtma",
    "en": "Aubergine Bake",
    "names": [
-    "Patlıcan Oturtma"
-   ]
+    "Patlıcan Oturtma",
+    "Kıymalı Patlıcan Oturtma"
+   ],
+   "why": "Patlıcan Oturtma's list has beef too (dana eti 60 gr): oturtma is aubergine under mince. Both standard-menu mains, never on the same day."
   },
   {
    "tr": "Patlıcan Tava",
@@ -5321,13 +5000,6 @@
    ]
   },
   {
-   "tr": "Püreli Hasanpaşa Köfte",
-   "en": "Hasanpaşa Köfte with Mashed Potatoes",
-   "names": [
-    "Püreli Hasanpaşa Köfte"
-   ]
-  },
-  {
    "tr": "Püreli İzmir Köfte",
    "en": "İzmir Köfte with Mashed Potatoes",
    "names": [
@@ -5468,13 +5140,6 @@
    ]
   },
   {
-   "tr": "Sade Soda",
-   "en": "Plain Sparkling Water",
-   "names": [
-    "Sade Soda"
-   ]
-  },
-  {
    "tr": "Safranlı Pilav",
    "en": "Saffron Rice Pilaf",
    "names": [
@@ -5517,13 +5182,6 @@
    "en": "Meat Mantı with Tomato Paste Sauce",
    "names": [
     "Salça Soslu Etli Mantı"
-   ]
-  },
-  {
-   "tr": "Salçalı Buğday Çorbası",
-   "en": "Wheat Soup with Tomato Paste",
-   "names": [
-    "Salçalı Buğday Çorbası"
    ]
   },
   {
@@ -5614,8 +5272,10 @@
    "tr": "Sebze Graten",
    "en": "Vegetable Gratin",
    "names": [
-    "Sebze Graten"
-   ]
+    "Sebze Graten",
+    "Fırın Sebze Graten"
+   ],
+   "why": "A gratin is baked; 'fırın' adds nothing."
   },
   {
    "tr": "Sebze Güveci",
@@ -5651,21 +5311,16 @@
    "tr": "Sebze Sote",
    "en": "Vegetable Sauté",
    "names": [
-    "Sebze Sote"
-   ]
+    "Sebze Sote",
+    "Karışık Sebze Sote"
+   ],
+   "why": "Sebze sote is mixed vegetables; Karışık Sebze Sote was the vegetarian menu's main once, Sebze Sote's place."
   },
   {
    "tr": "Sebze Çorbası",
    "en": "Vegetable Soup",
    "names": [
     "Sebze Çorba"
-   ]
-  },
-  {
-   "tr": "Sebzeli Bahar Pilavı",
-   "en": "Spring Rice Pilaf with Vegetables",
-   "names": [
-    "Sebzeli Bahar Pilavı"
    ]
   },
   {
@@ -5772,8 +5427,10 @@
    "tr": "Sebzeli Mantar Sote",
    "en": "Mushroom Sauté with Vegetables",
    "names": [
-    "Sebzeli Mantar Sote"
-   ]
+    "Sebzeli Mantar Sote",
+    "Mantarlı Sebze Sote"
+   ],
+   "why": "Mushroom and vegetable sauté in the other word order, the vegetarian menu's main."
   },
   {
    "tr": "Sebzeli Misket Köfte",
@@ -5800,8 +5457,11 @@
    "tr": "Sebzeli Patates Yemeği",
    "en": "Potato Stew with Vegetables",
    "names": [
-    "Sebzeli Patates Yemeği"
-   ]
+    "Sebzeli Patates Yemeği",
+    "Patatesli Sebze Yemeği",
+    "Fırında Sebzeli Patates Yemeği"
+   ],
+   "why": "The vegetarian menu's potato and vegetable main in the other word order, and once with 'fırında'."
   },
   {
    "tr": "Sebzeli Piliç Kebap",
@@ -5815,8 +5475,10 @@
    "en": "Rice Pilaf with Vegetables",
    "names": [
     "Sebzeli Pirinç Pilavı",
-    "Sebzeli Pirinç Pillavı"
-   ]
+    "Sebzeli Pirinç Pillavı",
+    "Garnitürlü Pirinç Pilavı"
+   ],
+   "why": "The same list: rice with peas and carrots. Both standard-menu sides, never on the same day."
   },
   {
    "tr": "Sebzeli Spagetti",
@@ -5861,13 +5523,6 @@
    "en": "Chicken Kebab in Yufka with Vegetables",
    "names": [
     "Sebzeli Tavuklu Yufka Kebabı"
-   ]
-  },
-  {
-   "tr": "Sebzeli Çoban Kavurma",
-   "en": "Çoban Kavurma with Vegetables",
-   "names": [
-    "Sebzeli Çoban Kavurma"
    ]
   },
   {
@@ -5951,8 +5606,10 @@
    "tr": "Soda",
    "en": "Sparkling Water",
    "names": [
-    "Soda"
-   ]
+    "Soda",
+    "Sade Soda"
+   ],
+   "why": "Sade means plain: mineral water without a flavour."
   },
   {
    "tr": "Soslu Burgu Makarna",
@@ -5966,13 +5623,6 @@
    "en": "Dressed Sliced Olives",
    "names": [
     "Soslu Dilim Zeytin"
-   ]
-  },
-  {
-   "tr": "Soslu Etli Sinop Mantı",
-   "en": "Sinop Mantı with Meat and Sauce",
-   "names": [
-    "Soslu Etli Sinop Mantı"
    ]
   },
   {
@@ -5993,8 +5643,10 @@
    "tr": "Soslu Hindi Sote",
    "en": "Turkey Sauté with Sauce",
    "names": [
-    "Soslu Hindi Sote"
-   ]
+    "Soslu Hindi Sote",
+    "Hindi Sote"
+   ],
+   "why": "Both on the takeaway menu from 2026-10 to 2026-12, never on the same day."
   },
   {
    "tr": "Soslu İrmik Tatlısı",
@@ -6014,8 +5666,11 @@
    "tr": "Soslu Makarna",
    "en": "Pasta with Sauce",
    "names": [
-    "Soslu Makarna"
-   ]
+    "Soslu Makarna",
+    "Domates Soslu Makarna",
+    "Domatesli Makarna"
+   ],
+   "why": "Domates Soslu Makarna has Soslu Makarna's list and 165 kcal: the sauce is tomato. Domatesli Makarna is the same. Soslu Makarna is at both meals of a day 44 times, so the one day with Soslu Makarna at lunch and Domates Soslu Makarna at dinner (2022-02-10) is no sign of two dishes."
   },
   {
    "tr": "Soslu Misket Köfte",
@@ -6043,13 +5698,6 @@
    "en": "Penne with Sauce",
    "names": [
     "Soslu Penne"
-   ]
-  },
-  {
-   "tr": "Soslu Sinop Mantı",
-   "en": "Sinop Mantı with Sauce",
-   "names": [
-    "Soslu Sinop Mantı"
    ]
   },
   {
@@ -6144,15 +5792,6 @@
    "names": [
     "Soğuk Meşrubat"
    ]
-  },
-  {
-   "tr": "Soğuk Ayran Aşı Çorbası",
-   "en": "Cold Ayran Aşı Soup",
-   "names": [
-    "Soğuk Çorba",
-    "Soğuk Ayranaşı Çorba"
-   ],
-   "why": "Soğuk Çorba's list is ayran aşı's: yogurt, wheat and chickpeas, 371 kcal."
   },
   {
    "tr": "Spagetti",
@@ -6279,13 +5918,6 @@
    ]
   },
   {
-   "tr": "Sıcak Barbunya",
-   "en": "Warm Borlotti Beans",
-   "names": [
-    "Sıcak Barbunya"
-   ]
-  },
-  {
    "tr": "Tabule",
    "en": "Tabbouleh",
    "names": [
@@ -6368,8 +6000,12 @@
    "tr": "Tavuk Baget",
    "en": "Chicken Drumsticks",
    "names": [
-    "Tavuk Baget"
-   ]
+    "Tavuk Baget",
+    "Fırın Baget",
+    "Fırın Tavuk Baget",
+    "Garnitürlü Fırın Baget"
+   ],
+   "why": "Tavuk Baget's list is Fırın Baget's (tavuk but 280 gr, 410 kcal): the drumsticks are baked. Garnitürlü names the garnish. Tavuk Baget Haşlama, boiled, is another dish. Identical ingredient lists (tavuk but 280 gr, ...)."
   },
   {
    "tr": "Tavuk Baget Haşlama",
@@ -6537,17 +6173,20 @@
    "tr": "Tavuk Sarması",
    "en": "Chicken Rolls",
    "names": [
-    "Tavuk Sarma"
-   ]
+    "Tavuk Sarma",
+    "Garnitürlü Tavuk Sarma"
+   ],
+   "why": "Garnitürlü Tavuk Sarması has the same list and 333 kcal."
   },
   {
    "tr": "Tavuk Sote",
    "en": "Chicken Sauté",
    "names": [
     "Tavuk Sote",
-    "Piliç Sote"
+    "Piliç Sote",
+    "Garnitürlü Tavuk Sote"
    ],
-   "why": "Piliç and tavuk both name chicken; the lists agree."
+   "why": "Piliç and tavuk both name chicken; the lists agree. Garnitürlü names the garnish: twice in 2026, the standard menu's main."
   },
   {
    "tr": "Tavuk Stroganof",
@@ -6563,8 +6202,10 @@
    "tr": "Tavuk Suyu Çorbası",
    "en": "Chicken Soup",
    "names": [
-    "Tavuk Suyu Çorba"
-   ]
+    "Tavuk Suyu Çorba",
+    "Şehriyeli Tavuk Suyu Çorba"
+   ],
+   "why": "Most Tavuk Suyu Çorbası lists have tel şehriye; Şehriyeli says so, once in 2026."
   },
   {
    "tr": "Tavuk Tantuni",
@@ -6629,9 +6270,10 @@
    "en": "Chicken Shish",
    "names": [
     "Tavuk Şiş",
-    "Piliç Şiş"
+    "Piliç Şiş",
+    "Fırın Tavuk Şiş"
    ],
-   "why": "Piliç and tavuk both name chicken on this menu."
+   "why": "Piliç and tavuk both name chicken on this menu. Fırın Tavuk Şiş until 2024-01 and Tavuk Şiş from 2024-08 list the same: chicken with potato, yogurt and tomato paste."
   },
   {
    "tr": "Tavuk Şiş, Domates ve Biber",
@@ -6675,13 +6317,6 @@
    "en": "Peas with Chicken",
    "names": [
     "Tavuklu Bezelye"
-   ]
-  },
-  {
-   "tr": "Tavuklu Mantar Sote",
-   "en": "Mushroom Sauté with Chicken",
-   "names": [
-    "Tavuklu Mantar Sote"
    ]
   },
   {
@@ -6841,8 +6476,10 @@
    "tr": "Turşu",
    "en": "Pickles",
    "names": [
-    "Turşu"
-   ]
+    "Turşu",
+    "Karışık Turşu"
+   ],
+   "why": "The pickles side is mixed pickles; Karışık says so."
   },
   {
    "tr": "Tutmaç Çorbası",
@@ -6946,13 +6583,6 @@
    ]
   },
   {
-   "tr": "Vişne Soslu Muhallebi",
-   "en": "Milk Pudding with Sour Cherry Sauce",
-   "names": [
-    "Vişne Soslu Muhallebi"
-   ]
-  },
-  {
    "tr": "Vişne Soslu Revani",
    "en": "Revani with Sour Cherry Sauce",
    "names": [
@@ -6977,8 +6607,10 @@
    "tr": "Vişneli Muhallebi",
    "en": "Sour Cherry Milk Pudding",
    "names": [
-    "Vişneli Muhallebi"
-   ]
+    "Vişneli Muhallebi",
+    "Vişne Soslu Muhallebi"
+   ],
+   "why": "Vişneli Muhallebi in 2021-2023 and Vişne Soslu Muhallebi in 2023-2024: milk pudding with sour cherry sauce."
   },
   {
    "tr": "Vişneli Soda",
@@ -7026,8 +6658,10 @@
    "tr": "Yayla Çorbası",
    "en": "Yayla Soup (yogurt and rice)",
    "names": [
-    "Yayla Çorba"
-   ]
+    "Yayla Çorba",
+    "Kekikli Yayla Çorbası"
+   ],
+   "why": "Kekikli Yayla Çorbası is Yayla Çorbası's list and 140 kcal with thyme for mint, once in 2024."
   },
   {
    "tr": "Yaz Türlüsü",
@@ -7068,8 +6702,10 @@
    "tr": "Yeşil Mercimek Salatası",
    "en": "Green Lentil Salad",
    "names": [
-    "Yeşil Mercimek Salatası"
-   ]
+    "Yeşil Mercimek Salatası",
+    "Mercimek Salata"
+   ],
+   "why": "A lentil salad is made with green lentils, and the menu leaves 'yeşil' out elsewhere too (Kıymalı Mercimek is yeşil mercimek by its list). Mercimek Salatası until 2022, Yeşil Mercimek Salatası from 2024."
   },
   {
    "tr": "Yeşil Mercimek Yemeği",
@@ -7088,25 +6724,14 @@
    ]
   },
   {
-   "tr": "Yeşil Mercimekli Bulgur Pilavı",
-   "en": "Bulgur Pilaf with Green Lentils",
-   "names": [
-    "Yeşil Mercimekli Bulgur Pilavı"
-   ]
-  },
-  {
-   "tr": "Yeşil Mercimekli Kuskus",
-   "en": "Couscous with Green Lentils",
-   "names": [
-    "Yeşil Mercimekli Kuskus"
-   ]
-  },
-  {
    "tr": "Yeşil Mercimekli Kuskus Salatası",
    "en": "Couscous Salad with Green Lentils",
    "names": [
-    "Yeşil Mercimekli Kuskus Salatası"
-   ]
+    "Yeşil Mercimekli Kuskus Salatası",
+    "Yeşil Mercimekli Kuskus",
+    "Mercimekli Kuskus Salatası"
+   ],
+   "why": "One cold side in three spellings, 2025-2026, never on the same day."
   },
   {
    "tr": "Yeşil Mercimekli Nohut Çorbası",
@@ -7611,8 +7236,10 @@
    "tr": "Çoban Kavurma",
    "en": "Çoban Kavurma (beef and mushrooms)",
    "names": [
-    "Çoban Kavurma"
-   ]
+    "Çoban Kavurma",
+    "Sebzeli Çoban Kavurma"
+   ],
+   "why": "Çoban Kavurma's list has peppers and tomato already."
   },
   {
    "tr": "Çoban Köfte",
@@ -7670,9 +7297,10 @@
    "en": "Crispy Chicken",
    "names": [
     "Çıtır Tavuk",
-    "Çıtır Piliç"
+    "Çıtır Piliç",
+    "Paneli Çıtır Tavuk"
    ],
-   "why": "Piliç and tavuk both name chicken on this menu."
+   "why": "Piliç and tavuk both name chicken on this menu. Çıtır tavuk is breaded; 'paneli' says so."
   },
   {
    "tr": "Çıtır Tavuk Fleto",
@@ -7994,9 +7622,11 @@
    "en": "Vermicelli Soup",
    "names": [
     "Şehriye Çorba",
-    "Tel Şehriye Çorba"
+    "Tel Şehriye Çorba",
+    "Maydanozlu Şehriye Çorbası",
+    "Maydonozlu Şehriye Çorbası"
    ],
-   "why": "Both lists name tel şehriye in the same tomato base, gram for gram, and 95 kcal, in the archive and on the new site's pages 31 and 332; both on the menu from 2019 to 2026 and never on one day."
+   "why": "Both lists name tel şehriye in the same tomato base, gram for gram, and 95 kcal, in the archive and on the new site's pages 31 and 332; both on the menu from 2019 to 2026 and never on one day. Maydanozlu Şehriye Çorbası's list is Tel Şehriye Çorbası's at 95 kcal; the parsley is a garnish. Never on the same day."
   },
   {
    "tr": "Şehriyeli Domates Çorbası",
@@ -8014,13 +7644,6 @@
     "Tel Şehriyeli Pilav"
    ],
    "why": "Rice with vermicelli in each list."
-  },
-  {
-   "tr": "Şehriyeli Tavuk Suyu Çorbası",
-   "en": "Chicken Soup with Vermicelli",
-   "names": [
-    "Şehriyeli Tavuk Suyu Çorba"
-   ]
   },
   {
    "tr": "Şehriyeli Yoğurt Çorbası",
@@ -8119,13 +7742,6 @@
   },
   {
    "names": [
-    "Kıymasız Taze Fasulye",
-    "Etsiz Taze Fasulye"
-   ],
-   "why": "Probably one dish, but Kıymasız has no ingredient list to prove it; three servings in 2022-2023."
-  },
-  {
-   "names": [
     "Barbunya",
     "Zy. Barbunya"
    ],
@@ -8210,13 +7826,6 @@
   },
   {
    "names": [
-    "Kuru Fasulye",
-    "Kuru Fasülye Yemeği"
-   ],
-   "why": "Kuru Fasulye has no ingredient list; it may be with meat, and Kuru Fasülye Yemeği is the meatless one."
-  },
-  {
-   "names": [
     "Barbunya",
     "Barbunya Yemeği"
    ],
@@ -8256,6 +7865,13 @@
     "Yoğurtlu Semizotu Salatası"
    ],
    "why": "Probably one dish, both in 2025-2026; no list proves it."
+  },
+  {
+   "names": [
+    "Köri Soslu Tavuk",
+    "Köri Soslu Piliç"
+   ],
+   "why": "Köri Soslu Tavuk is chicken breast in cream at 210 kcal; Köri Soslu Piliç's list is the sauté with potato at 300 kcal, Köri Soslu Tavuk Sote."
   }
  ],
  "same_en": []
