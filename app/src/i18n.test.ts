@@ -23,3 +23,12 @@ test("English counts above one stay plural", () => {
   expect(en.ago(2880)).toBe("2 days ago")
   expect(en.slotsNote(4)).toBe("4 Başka Çarşamba screenings whose program names no film are not counted.")
 })
+
+// The countdown under an hour read "0 sa 25 dk kaldı": a zero hour is noise
+// on the biggest number on Bugün, so under an hour it shows minutes only.
+test("a countdown under an hour shows no zero hours", () => {
+  expect(STRINGS.tr.left(25)).toBe("25 dk kaldı")
+  expect(en.left(25)).toBe("25 min left")
+  expect(STRINGS.tr.left(85)).toBe("1 sa 25 dk kaldı")
+  expect(en.left(85)).toBe("1 h 25 min left")
+})
