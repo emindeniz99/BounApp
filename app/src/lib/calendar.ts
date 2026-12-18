@@ -28,7 +28,7 @@ const CAMPUS_URL = "https://boun.app/campus/"
 /** A feed: its file under /api/v2/ and the name its X-WR-CALNAME gives it. */
 export type Feed = { file: string; name: string }
 export const FEEDS = {
-  academic: { file: "academic.ics", name: "Boğaziçi Akademik Takvim" },
+  academic: { file: "academic.ics", name: "Boğaziçi Akademik Takvimi" },
   sinebu: { file: "sinebu.ics", name: "SineBU" },
   events: { file: "events.ics", name: "Boğaziçi Etkinlikleri" },
 } as const satisfies Record<string, Feed>

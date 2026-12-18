@@ -39,7 +39,7 @@ describe("subscribing to a feed", () => {
     // job/academic.py and job/feeds.py write these X-WR-CALNAMEs; Outlook shows the name.
     const academic = new URL(feedLinks("boun.app", FEEDS.academic).outlook).searchParams
     expect(academic.get("url")).toBe("https://boun.app/api/v2/academic.ics")
-    expect(academic.get("name")).toBe("Boğaziçi Akademik Takvim")
+    expect(academic.get("name")).toBe("Boğaziçi Akademik Takvimi")
     expect(feedLinks("boun.app", FEEDS.events).webcal).toBe("webcal://boun.app/api/v2/events.ics")
     expect(feedLinks("boun.app", FEEDS.events).outlook).not.toContain(" ")
   })
