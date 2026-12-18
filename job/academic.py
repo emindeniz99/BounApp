@@ -194,7 +194,7 @@ def feed_events(events):
     return [e for e in events if academic_year(e) >= latest - 1]
 
 
-CALENDAR_NAME = "Boğaziçi Akademik Takvim"
+CALENDAR_NAME = "Boğaziçi Akademik Takvimi"
 
 
 def ics(events, name=CALENDAR_NAME):

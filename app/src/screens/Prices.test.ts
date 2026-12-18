@@ -89,7 +89,7 @@ test("the breakfast series shows breakfast's prices, not lunch's, with its own n
   const breakfast = panel(html, "breakfast")
   expect(rows(breakfast)).toEqual([
     "In force in November 2016: 1 ₺ (news, approximate date)",
-    "2017–18 school year: 1.50 ₺ (report, approximate date)",
+    "2017–18 academic year: 1.50 ₺ (report, approximate date)",
     "August 2018: 2.50 ₺ (news)",
     "February 2020: 2.60 ₺ (news)",
     "September 2022: 5 ₺ (news)",
@@ -113,7 +113,7 @@ test("the lunch and dinner history lists every change oldest first, each row nam
     "In force in September 2015: 1.50 ₺ (blog, approximate date)",
     "In force in May 2016: 1.30 ₺ (guide, approximate date)",
     "In force in November 2016: 1.50 ₺ (news, approximate date)",
-    "2017–18 school year: 2.50 ₺ (news, approximate date)",
+    "2017–18 academic year: 2.50 ₺ (news, approximate date)",
     "August 2018: 3.75 ₺ (news)",
     "February 2020: 4.10 ₺ (news)",
     "September 2022: 7.50 ₺ (news)",
