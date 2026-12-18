@@ -15,7 +15,7 @@ export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
   today: {
     tr: {
       title: "boun.app · Boğaziçi yemekhane menüsü",
-      description: "Boğaziçi yemekhanesinde şimdi ne var: bugünün menüsü, sıradaki mekik, hava, akademik takvim ve SineBU.",
+      description: "Boğaziçi yemekhanesinde şimdi ne var: bugünün menüsü, sıradaki ring, hava, akademik takvim ve SineBU.",
     },
     en: {
       title: "boun.app · Boğaziçi cafeteria menu",
@@ -35,7 +35,7 @@ export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
   campus: {
     tr: {
       title: "Kampüs · boun.app",
-      description: "Boğaziçi akademik takvimi, SineBU programı, etkinlikler, yemekhane saatleri ve ücretleri, mekik seferleri ve kampüs bağlantıları.",
+      description: "Boğaziçi akademik takvimi, SineBU programı, etkinlikler, yemekhane saatleri ve ücretleri, ring seferleri ve kampüs bağlantıları.",
     },
     en: {
       title: "Campus · boun.app",
@@ -44,7 +44,7 @@ export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
   },
   more: {
     tr: {
-      title: "Daha · boun.app",
+      title: "Diğer · boun.app",
       description: "Favori yemekler, ayarlar, bildirimler, boun.app'i telefona ekleme ve verinin ne kadar güncel olduğu.",
     },
     en: {
