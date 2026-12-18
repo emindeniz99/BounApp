@@ -6,31 +6,44 @@ import { readFileSync, readdirSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { learnDishKeys } from "./api"
 import { nameKey, spellingKey } from "./favorites"
-import { PHOTO_DIR, type Photos, THUMB, photoOf, tileSources } from "./photos"
+import { PHOTO_DIR, type Photo, type Photos, SITE_NAME, type Site, THUMB, photoOf, tileSources } from "./photos"
 
 const DIR = new URL("../../public/photos/", import.meta.url)
 const list: Photos = JSON.parse(readFileSync(new URL("photos.json", DIR), "utf8"))
 const entries = Object.entries(list.photos)
+
+// The owner allowed the free licences on Commons and Flickr (CC0, public
+// domain, CC BY, CC BY-SA) and each stock site's own licence. Commons and
+// Flickr host many licences, so the free ones are picked out; a stock site
+// has exactly one, and a photo from one site never carries another's.
+const FREE = /^(CC0|Public domain|CC BY(-SA)? \d\.\d)$/
+const RULES: Record<Site, { source: RegExp; license: RegExp; license_url: RegExp }> = {
+  commons: { source: /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, license: FREE, license_url: /^https:\/\// },
+  flickr: { source: /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+$/, license: FREE, license_url: /^https:\/\// },
+  pexels: { source: /^https:\/\/www\.pexels\.com\/photo\/[a-z0-9-]+-\d+\/$/, license: /^Pexels License$/, license_url: /^https:\/\/www\.pexels\.com\/license\/$/ },
+  unsplash: { source: /^https:\/\/unsplash\.com\/photos\/[A-Za-z0-9_-]+$/, license: /^Unsplash License$/, license_url: /^https:\/\/unsplash\.com\/license$/ },
+  pixabay: { source: /^https:\/\/pixabay\.com\/photos\/[a-z0-9-]+-\d+\/$/, license: /^Pixabay Content License$/, license_url: /^https:\/\/pixabay\.com\/service\/license-summary\/$/ },
+}
+/** What breaks those rules in a photo's entry: its site, or a field the site does not allow. */
+const problems = (p: Photo): string[] => {
+  const rule = RULES[p.site] as (typeof RULES)[Site] | undefined
+  if (!rule) return ["site"]
+  return (["source", "license", "license_url"] as const).filter((f) => !rule[f].test(p[f]))
+}
 
 describe("photos.json", () => {
   test("has photos", () => {
     expect(entries.length).toBeGreaterThan(0)
   })
 
-  test("uses only the free licences the owner allowed: CC0, public domain, CC BY, CC BY-SA", () => {
-    for (const [key, p] of entries) {
-      expect(p.license, key).toMatch(/^(CC0|Public domain|CC BY(-SA)? \d\.\d)$/)
-      expect(p.license_url, key).toMatch(/^https:\/\//)
-    }
+  test("uses only the licences the owner allowed, each on the site that grants it", () => {
+    for (const [key, p] of entries) expect(problems(p), key).toEqual([])
   })
 
-  test("credits every photo to a named author and links its page on the site the credit names", () => {
-    const page = { commons: /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, flickr: /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+$/ }
+  test("credits every photo to a named author", () => {
     for (const [key, p] of entries) {
       expect(p.author.trim(), key).not.toBe("")
       expect(p.author, key).not.toMatch(/[<>]/) // no HTML left from the source's metadata
-      expect(Object.keys(page), key).toContain(p.site)
-      expect(p.source, key).toMatch(page[p.site])
     }
   })
 
@@ -42,6 +55,45 @@ describe("photos.json", () => {
     const shipped = readdirSync(DIR).filter((f) => f.endsWith(".webp")).sort()
     const named = [...new Set(entries.map(([, p]) => p.file))].sort()
     expect(named).toEqual(shipped)
+  })
+})
+
+describe("photo licences", () => {
+  const pexels: Photo = {
+    file: "pembe-sultan.webp",
+    width: 800,
+    height: 533,
+    name: "Pembe Sultan",
+    source: "https://www.pexels.com/photo/vegetable-salad-on-white-ceramic-bowl-7362673/",
+    author: "Engin Akyurt",
+    license: "Pexels License",
+    license_url: "https://www.pexels.com/license/",
+    site: "pexels",
+  }
+  const commons: Photo = { ...pexels, source: "https://commons.wikimedia.org/wiki/File:Example.jpg", license: "CC BY-SA 4.0", license_url: "https://creativecommons.org/licenses/by-sa/4.0/", site: "commons" }
+
+  test("names every site a photo may come from, so no credit reads 'undefined'", () => {
+    for (const site of Object.keys(RULES) as Site[]) expect(SITE_NAME[site], site).toMatch(/\S/)
+  })
+
+  test("accepts a stock photo under its own site's licence, and a Commons photo under CC", () => {
+    expect(problems(pexels)).toEqual([])
+    expect(problems({ ...pexels, site: "unsplash", source: "https://unsplash.com/photos/vegetable-salad-0HCZyL-eh_0", license: "Unsplash License", license_url: "https://unsplash.com/license" })).toEqual([])
+    expect(problems({ ...pexels, site: "pixabay", source: "https://pixabay.com/photos/salad-cabbage-1223859/", license: "Pixabay Content License", license_url: "https://pixabay.com/service/license-summary/" })).toEqual([])
+    expect(problems(commons)).toEqual([])
+  })
+
+  test("refuses a licence the site does not grant, since only the photo's own page can grant one", () => {
+    expect(problems({ ...pexels, license: "CC BY 4.0" })).toEqual(["license"])
+    expect(problems({ ...pexels, license: "Unsplash License", license_url: "https://unsplash.com/license" })).toEqual(["license", "license_url"])
+    expect(problems({ ...commons, license: "Pexels License" })).toEqual(["license"])
+    expect(problems({ ...commons, license: "CC BY-NC 4.0" })).toEqual(["license"])
+  })
+
+  test("refuses a photo whose page is not on the site its credit names", () => {
+    expect(problems({ ...pexels, source: "https://unsplash.com/photos/vegetable-salad-0HCZyL-eh_0" })).toEqual(["source"])
+    expect(problems({ ...pexels, source: "https://www.example.com/photo/salad-7362673/" })).toEqual(["source"])
+    expect(problems({ ...pexels, site: "instagram" as Site })).toEqual(["site"])
   })
 })
 
