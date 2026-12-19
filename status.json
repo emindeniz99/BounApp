@@ -1,26 +1,20 @@
 {
- "run_at": "2026-12-18T14:10:34+00:00",
- "run_url": "https://github.com/emindeniz99/BounApp/actions/runs/50312299833",
+ "run_at": "2026-12-19T08:15:21+00:00",
+ "run_url": "https://github.com/emindeniz99/BounApp/actions/runs/50464132902",
  "sources": {
   "academic": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 2023,
+   "ok": true,
    "url": "https://akademiktakvim.bogazici.edu.tr/"
   },
   "announcements": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 50,
+   "ok": true,
    "url": "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
   },
   "cinema": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 68,
+   "ok": true,
    "url": "https://sinebu.bogazici.edu.tr/tr/pages/aylik-program-cizelgesi/8999"
   },
   "dish_pages": {
@@ -33,17 +27,13 @@
    "ok": true
   },
   "events": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 0,
+   "ok": true,
    "url": "https://takvim.bogazici.edu.tr/tr"
   },
   "films": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 5,
+   "ok": true,
    "url": "https://query.wikidata.org/sparql"
   },
   "iett": {
@@ -52,18 +42,13 @@
    "url": "https://iett.istanbul/tr/RouteStation/GetScheduledDepartureTimes"
   },
   "menu": {
-   "error": "2026-12: URLError: <urlopen error timed out>; 2027-01: URLError: <urlopen error timed out>; no menu days for 2026-12 or the next month",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "items": 0,
-   "ok": false,
+   "items": 31,
+   "ok": true,
    "url": "https://yemekhane.bogazici.edu.tr/tr/json_calendar"
   },
   "price_table": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 10,
+   "ok": true,
    "url": "https://yemekhane.bogazici.edu.tr/tr"
   },
   "prices": {
@@ -77,10 +62,8 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
   },
   "shuttle": {
-   "error": "URLError: <urlopen error timed out>",
-   "failed_runs": 1,
-   "failing_since": "2026-12-18T14:10:34+00:00",
-   "ok": false,
+   "items": 13,
+   "ok": true,
    "url": "https://mekik.bogazici.edu.tr/"
   }
  }
