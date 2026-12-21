@@ -78,12 +78,6 @@
    "name": "Çiftlik Köfte",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ciftlik-kofte/149"
   },
-  "1575": {
-   "category": "extra",
-   "ingredients": [],
-   "name": "Kuruyemiş",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
-  },
   "1640": {
    "category": "extra",
    "ingredients": [],
@@ -113,6 +107,12 @@
    "ingredients": [],
    "name": "Izgara Zeytin",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-zeytin/1745"
+  },
+  "1760": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kefir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kefir/1760"
   },
   "1761": {
    "category": "extra",
@@ -146,16 +146,6 @@
    "kcal": 87,
    "name": "Mevsim Salata",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mevsim-salata/265"
-  },
-  "3": {
-   "category": "extra",
-   "ingredients": [
-    "Yoğurt",
-    "Su"
-   ],
-   "kcal": 100,
-   "name": "Ayran",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
   },
   "337": {
    "category": "main",
@@ -291,6 +281,22 @@
    "name": "Yoğurt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
   },
+  "664": {
+   "category": "side",
+   "ingredients": [
+    "Makarna",
+    "Domates",
+    "Salça",
+    "Soğan",
+    "Tuz",
+    "Karabiber",
+    "Kekik",
+    "Maydanoz"
+   ],
+   "kcal": 184,
+   "name": "Kekik Soslu Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kekik-soslu-makarna/664"
+  },
   "69": {
    "category": "extra",
    "ingredients": [],
@@ -395,7 +401,7 @@
     "56",
     "378",
     "265",
-    "1575"
+    "72"
    ],
    "standard": [
     "12",
@@ -409,8 +415,8 @@
    "vegan": [
     "12",
     "426",
-    "1716",
     "56",
+    "664",
     "72",
     "69"
    ]
@@ -429,8 +435,8 @@
     "53",
     "389",
     "114",
-    "3",
-    "1949"
+    "1949",
+    "1760"
    ],
    "vegan": [
     "35",

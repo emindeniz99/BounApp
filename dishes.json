@@ -382,6 +382,7 @@
   "legacy:secmeliler/karisik-tursu": "114",
   "legacy:secmeliler/kayisili-puding": "1801",
   "legacy:secmeliler/kazandibi": "102",
+  "legacy:secmeliler/kefir": "1760",
   "legacy:secmeliler/kemalpasa": "1161",
   "legacy:secmeliler/kemalpasa-tatli": "1161",
   "legacy:secmeliler/kereviz-salata": "legacy:secmeliler/kereviz-salatasi",
@@ -2840,7 +2841,7 @@
    "last_served": "2026-12-30",
    "name": "Kuruyemiş",
    "name_en": "Mixed Nuts",
-   "times_served": 42,
+   "times_served": 41,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuruyemis/1575"
   },
   "1578": {
@@ -3421,6 +3422,17 @@
    "name_en": "Creamy Pasta",
    "times_served": 38,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-makarna/1759"
+  },
+  "1760": {
+   "category": "extra",
+   "display_name": "Kefir",
+   "first_served": "2026-01-11",
+   "ingredients": [],
+   "last_served": "2026-12-21",
+   "name": "Kefir",
+   "name_en": "Kefir",
+   "times_served": 13,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kefir/1760"
   },
   "1761": {
    "category": "extra",
@@ -5226,7 +5238,7 @@
    "last_served": "2026-12-31",
    "name": "Ayran",
    "name_en": "Ayran (yogurt drink)",
-   "times_served": 1322,
+   "times_served": 1321,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
   },
   "30": {
@@ -7631,10 +7643,10 @@
     "Maydanoz"
    ],
    "kcal": 184,
-   "last_served": "2026-12-12",
+   "last_served": "2026-12-21",
    "name": "Kekik Soslu Makarna",
    "name_en": "Pasta with Thyme Sauce",
-   "times_served": 36,
+   "times_served": 37,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kekik-soslu-makarna/664"
   },
   "665": {
@@ -14345,15 +14357,6 @@
    "name": "Kazandibi+ vegan tatlı",
    "name_en": "Kazandibi / Vegan Dessert",
    "times_served": 1
-  },
-  "legacy:secmeliler/kefir": {
-   "category": "extra",
-   "display_name": "Kefir",
-   "first_served": "2026-01-11",
-   "last_served": "2026-05-31",
-   "name": "Kefir",
-   "name_en": "Kefir",
-   "times_served": 12
   },
   "legacy:secmeliler/kereviz-salatasi": {
    "category": "extra",
