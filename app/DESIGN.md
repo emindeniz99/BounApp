@@ -573,6 +573,11 @@ Pills (chips, the campus button, the active tab) are fully round.
   denemede"), the limit at which `job/health.py` opens an issue. While
   anything fails a `hint` above the card says the earlier data stays. No
   error text: that is for the run log, linked at the end.
+- Next shuttle: a small `card` on Bugün once the student picks a route on
+  Kampüs: the next bus in `stat-sm` with how long until it, then the stops
+  in `label-sm` `muted`. A ring route has no departure times, so the card
+  gives the university's line for it ("08:30 ile 19:00 arası her 5 dakikada
+  bir"), with the same repeat icon as on Kampüs.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.
