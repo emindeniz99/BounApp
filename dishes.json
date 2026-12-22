@@ -803,6 +803,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kabak-borani/100"
   },
   "1001": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Romen Çorbası",
    "first_served": "2024-06-14",
@@ -1010,6 +1013,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-sis/1037"
   },
   "1043": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Kremalı Tavuk Sote",
    "first_served": "2024-08-14",
@@ -1075,6 +1081,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-graten/1058"
   },
   "1066": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Domates Soslu Spagetti",
    "first_served": "2026-01-08",
@@ -1086,6 +1095,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates-soslu-spagetti/1066"
   },
   "1067": {
+   "allergens": [
+    "gluten",
+    "nuts",
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Nevzine Tatlısı",
    "first_served": "2024-11-24",
@@ -1124,6 +1138,9 @@
   },
   "1083": {
    "allergens": [
+    "gluten",
+    "eggs",
+    "soy",
     "milk"
    ],
    "category": "main",
@@ -1146,6 +1163,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-manti/1083"
   },
   "1089": {
+   "allergens": [
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Fındık Ezme",
    "first_served": "2026-10-26",
@@ -1249,6 +1269,8 @@
   },
   "111": {
    "allergens": [
+    "gluten",
+    "eggs",
     "milk",
     "nuts",
     "sesame"
@@ -1319,6 +1341,7 @@
   },
   "1121": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -1416,6 +1439,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kavurma/1132"
   },
   "1138": {
+   "allergens": [
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Tahin Pekmez",
    "first_served": "2026-10-28",
@@ -1499,7 +1525,9 @@
   },
   "115": {
    "allergens": [
-    "eggs"
+    "gluten",
+    "eggs",
+    "milk"
    ],
    "category": "main",
    "display_name": "Kadınbudu Köfte",
@@ -1524,6 +1552,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kadinbudu-kofte/115"
   },
   "1157": {
+   "allergens": [
+    "celery"
+   ],
    "category": "main",
    "display_name": "Portakallı Kereviz",
    "first_served": "2024-12-26",
@@ -1535,6 +1566,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-kereviz/1157"
   },
   "1161": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kemalpaşa Tatlısı",
    "first_served": "2019-04-03",
@@ -1608,6 +1644,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohutlu-pirinc-pilavi/119"
   },
   "1191": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Adana Köfte Sandviç",
    "first_served": "2026-11-06",
@@ -1644,6 +1683,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni/1192"
   },
   "1194": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Döner Sandviç",
    "first_served": "2026-11-05",
@@ -1655,6 +1697,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner-sandvic/1194"
   },
   "1195": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Fajita Sandviç",
    "first_served": "2026-11-14",
@@ -1691,6 +1736,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ezogelin-corba/12"
   },
   "1202": {
+   "allergens": [
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çikolatalı Meyve Salatası",
    "first_served": "2025-02-07",
@@ -1730,7 +1779,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/firin-hindi/121"
   },
   "122": {
-   "allergens": [],
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Şekerpare",
    "first_served": "2019-05-27",
@@ -1910,7 +1962,8 @@
   },
   "1267": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Erişteli Nohut Çorbası",
@@ -2027,6 +2080,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salcali-bugday-corbasi/1282"
   },
   "1283": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Çin Usulü Tavuk",
    "first_served": "2025-04-03",
@@ -2072,6 +2129,7 @@
   },
   "130": {
    "allergens": [
+    "gluten",
     "eggs",
     "milk"
    ],
@@ -2150,6 +2208,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/et-haslama/1318"
   },
   "1321": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beğendili Köfte",
    "first_served": "2025-05-20",
@@ -2202,6 +2264,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kabak-corba/135"
   },
   "1357": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Yeşil Mercimekli Kuskus Salatası",
    "first_served": "2025-06-12",
@@ -2237,6 +2302,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kadayifli-muhallebi/136"
   },
   "1366": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Çıtır Tavuk Sandviç",
    "first_served": "2026-11-30",
@@ -2248,6 +2317,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/citir-tavuk-sandvic/1366"
   },
   "1368": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Tantuni Sandviç",
    "first_served": "2026-11-09",
@@ -2259,6 +2331,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni-sandvic/1368"
   },
   "1371": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Islama Köfte Sandviç",
    "first_served": "2026-11-01",
@@ -2328,6 +2403,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kafkas-corba/14"
   },
   "1401": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "İnegöl Köfte Sandviç",
    "first_served": "2026-11-24",
@@ -2339,6 +2417,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/inegol-kofte-sandvic/1401"
   },
   "1402": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Et Döner Sandviç",
    "first_served": "2026-11-07",
@@ -2410,7 +2491,10 @@
   "1433": {
    "allergens": [
     "gluten",
-    "milk"
+    "eggs",
+    "soy",
+    "milk",
+    "nuts"
    ],
    "category": "extra",
    "display_name": "Ekler",
@@ -2563,6 +2647,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ciftlik-kofte/149"
   },
   "1495": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Meyveli Yoğurt",
    "first_served": "2026-11-03",
@@ -2738,6 +2825,7 @@
   },
   "1526": {
    "allergens": [
+    "gluten",
     "eggs",
     "milk"
    ],
@@ -2814,6 +2902,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/alinazik-kebabi/153"
   },
   "1557": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "fish"
+   ],
    "category": "main",
    "display_name": "Çıtır Balık",
    "first_served": "2025-12-15",
@@ -2852,6 +2945,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-karisik-dolma/156"
   },
   "1575": {
+   "allergens": [
+    "peanuts",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Kuruyemiş",
    "first_served": "2026-10-26",
@@ -2895,6 +2992,8 @@
   },
   "158": {
    "allergens": [
+    "gluten",
+    "eggs",
     "milk"
    ],
    "category": "main",
@@ -2935,7 +3034,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-patates-koftesi/1583"
   },
   "16": {
-   "allergens": [],
+   "allergens": [
+    "gluten",
+    "eggs",
+    "fish"
+   ],
    "category": "main",
    "display_name": "Balık Pane",
    "first_served": "2019-10-02",
@@ -2979,6 +3082,7 @@
   },
   "1601": {
    "allergens": [
+    "gluten",
     "soy",
     "milk"
    ],
@@ -2996,6 +3100,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-hindi/1601"
   },
   "1606": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Halka Tatlısı",
    "first_served": "2026-02-10",
@@ -3047,6 +3155,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-kofte/1620"
   },
   "1621": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Fesleğen Soslu Köfte",
    "first_served": "2026-02-24",
@@ -3058,6 +3169,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/feslegen-soslu-kofte/1621"
   },
   "1626": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Tantuni Dürüm",
    "first_served": "2026-11-03",
@@ -3069,6 +3183,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni-durum/1626"
   },
   "1632": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Labne Peyniri",
    "first_served": "2026-10-26",
@@ -3080,6 +3197,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/labne-peynir/1632"
   },
   "1639": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Rulo Börek",
    "first_served": "2026-10-29",
@@ -3091,6 +3213,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/rulo-borek/1639"
   },
   "1640": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Açma",
    "first_served": "2026-10-27",
@@ -3124,6 +3251,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakal-dilim/1645"
   },
   "1646": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Üçgen Peynir",
    "first_served": "2026-10-28",
@@ -3135,6 +3265,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ucgen-peynir/1646"
   },
   "1650": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çeçil Peyniri",
    "first_served": "2026-10-26",
@@ -3157,6 +3290,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesillik/1652"
   },
   "1654": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Paçanga Böreği",
    "first_served": "2026-10-31",
@@ -3179,6 +3317,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/roka/1659"
   },
   "1660": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Poğaça",
    "first_served": "2026-10-26",
@@ -3224,6 +3367,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-tantuni/1670"
   },
   "1673": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Etli Sinop Mantı",
    "first_served": "2026-03-05",
@@ -3235,6 +3383,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-sinop-manti/1673"
   },
   "1688": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Dereotlu Poğaça",
    "first_served": "2026-10-29",
@@ -3268,6 +3421,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sivri-biber/1690"
   },
   "1699": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Cantık Pide",
    "first_served": "2026-04-18",
@@ -3310,6 +3466,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bahcivan-kebabi/17"
   },
   "1702": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Mevlana Çorbası",
    "first_served": "2026-04-22",
@@ -3321,6 +3480,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mevlana-corba/1702"
   },
   "1708": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Napoliten Soslu Spagetti",
    "first_served": "2026-04-28",
@@ -3332,6 +3494,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/napoliten-soslu-spagetti/1708"
   },
   "1715": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Mac and Cheese",
    "first_served": "2026-05-02",
@@ -3343,6 +3509,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mac-and-cheese/1715"
   },
   "1716": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Kekik Soslu Spagetti",
    "first_served": "2026-05-02",
@@ -3365,6 +3534,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
   },
   "1743": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Mısır Gevreği ve Süt",
    "first_served": "2026-10-26",
@@ -3387,6 +3560,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-zeytin/1745"
   },
   "1752": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kek",
    "first_served": "2026-11-01",
@@ -3420,6 +3598,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/biber-kizartmasi/1755"
   },
   "1757": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Otlu Lor Peyniri",
    "first_served": "2026-10-28",
@@ -3431,6 +3612,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/otlu-lor-peynir/1757"
   },
   "1759": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Kremalı Makarna",
    "first_served": "2024-07-18",
@@ -3442,6 +3627,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-makarna/1759"
   },
   "1760": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kefir",
    "first_served": "2026-01-11",
@@ -3453,6 +3641,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kefir/1760"
   },
   "1761": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Grissini",
    "first_served": "2026-10-27",
@@ -3475,6 +3666,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-ozel-doneri/1768"
   },
   "1769": {
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Simit",
    "first_served": "2026-10-26",
@@ -3509,7 +3704,8 @@
   },
   "178": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "milk"
    ],
    "category": "main",
    "display_name": "Piliç Emense",
@@ -3538,6 +3734,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-emense/178"
   },
   "1784": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Adaçaylı Kremalı Tavuk Sote",
    "first_served": "2026-06-10",
@@ -3549,6 +3748,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/adacayli-kremali-tavuk-sote/1784"
   },
   "1786": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Burger",
    "first_served": "2026-11-01",
@@ -3597,6 +3799,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tererokakuzu-kulagi/1791"
   },
   "1793": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Misket Peyniri",
    "first_served": "2026-10-30",
@@ -3643,6 +3848,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/jalapeno-soslu-tavuk/1800"
   },
   "1801": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kayısılı Puding",
    "first_served": "2026-06-27",
@@ -3654,6 +3862,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kayisili-puding/1801"
   },
   "1816": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "main",
    "display_name": "İçli Köfte ve Garnitür",
    "first_served": "2026-12-07",
@@ -3676,6 +3888,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/borulce-salatasi/1820"
   },
   "1834": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Tavuklu Sezar Salatası",
    "first_served": "2026-07-07",
@@ -3687,6 +3904,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuklu-sezar-salata/1834"
   },
   "1839": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Tantuni ve Lavaş",
    "first_served": "2026-04-26",
@@ -3698,6 +3918,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-tantuni-lavas/1839"
   },
   "1842": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Izgara Köfte, Biber ve Domates",
    "first_served": "2026-07-19",
@@ -3709,6 +3932,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-kofte-biber-domates/1842"
   },
   "1844": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Barbekü Soslu Köfte",
    "first_served": "2026-07-29",
@@ -3731,6 +3957,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/barbeku-soslu-tavuk/1847"
   },
   "1854": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Karamelli Latte Pasta",
    "first_served": "2026-07-03",
@@ -3742,6 +3973,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karamelli-latte-pasta/1854"
   },
   "1859": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Jalapeno Soslu Köfte",
    "first_served": "2026-08-17",
@@ -3784,6 +4018,13 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/orman-kebabi/186"
   },
   "1862": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "peanuts",
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Fıstıklı Karamelli Pasta",
    "first_served": "2026-07-09",
@@ -3795,6 +4036,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/snickers-pasta/1862"
   },
   "1864": {
+   "allergens": [
+    "gluten",
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Karamelize Bisküvili Magnolia",
    "first_served": "2026-10-15",
@@ -3806,6 +4052,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/magnolia-lotus/1864"
   },
   "1868": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Dubai Magnolia",
    "first_served": "2026-09-09",
@@ -3828,6 +4079,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/visneli-tayfir/1877"
   },
   "1879": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Izgara Köfte ve Sebze Garnitürü",
    "first_served": "2026-12-31",
@@ -3839,6 +4093,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-koftesebze-garnitur/1879"
   },
   "1880": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Nugget ve Sebze Garnitürü",
    "first_served": "2026-11-04",
@@ -3850,6 +4107,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nuggetsebze-garnitur/1880"
   },
   "1884": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yaban Mersinli Magnolia",
    "first_served": "2026-10-28",
@@ -3861,6 +4122,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/magnolia-blueberry/1884"
   },
   "1895": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Kremalı Domates Çorbası",
    "first_served": "2026-09-10",
@@ -3872,6 +4137,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kremali-domates-corba/1895"
   },
   "1896": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Sezar Salatası",
    "first_served": "2026-09-10",
@@ -3883,6 +4153,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sezar-salata/1896"
   },
   "1899": {
+   "allergens": [
+    "gluten",
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çikolatalı Magnolia",
    "first_served": "2026-11-10",
@@ -3894,6 +4169,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/cikolatali-magnolia/1899"
   },
   "1906": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Burgu Makarna",
    "first_served": "2026-11-16",
@@ -3905,6 +4183,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/burgu-makarna/1906"
   },
   "1907": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Muzlu Bisküvi Şöleni",
    "first_served": "2026-09-24",
@@ -3927,6 +4208,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/korili-tavuk/1909"
   },
   "1912": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Şefin Özel İskenderi",
    "first_served": "2026-10-08",
@@ -3949,6 +4234,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-hindi-sote/1913"
   },
   "1917": {
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Fındıklı Supangle",
    "first_served": "2026-10-28",
@@ -3992,6 +4281,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-fajita/192"
   },
   "1920": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Tavuk Döner Dürüm",
    "first_served": "2026-11-15",
@@ -4003,6 +4295,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner-durum/1920"
   },
   "1921": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Soya Soslu Köfte",
    "first_served": "2026-11-17",
@@ -4014,6 +4310,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soya-soslu-kofte/1921"
   },
   "1922": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Çıtır Tavuk ve Sebze Garnitürü",
    "first_served": "2026-11-06",
@@ -4036,6 +4336,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-tavuk/1925"
   },
   "1926": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Adana Köfte Dürüm",
    "first_served": "2026-10-30",
@@ -4069,6 +4372,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/firinda-soslu-tavuk/1928"
   },
   "1929": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Alman Tiramisu",
    "first_served": "2026-10-29",
@@ -4080,6 +4388,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/alman-tiramisu/1929"
   },
   "1931": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Patlıcan Salatası",
    "first_served": "2026-11-03",
@@ -4091,6 +4402,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurtlu-patlican-salata/1931"
   },
   "1933": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "fish"
+   ],
    "category": "main",
    "display_name": "Çıtır Balık ve Sebze Garnitürü",
    "first_served": "2026-11-06",
@@ -4124,6 +4440,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilav/1935"
   },
   "1937": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "main",
    "display_name": "İçli Köfte ve Sebze Garnitürü",
    "first_served": "2026-11-20",
@@ -4168,6 +4488,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gobektererokakuzu-kulagi/1941"
   },
   "1944": {
+   "allergens": [
+    "fish"
+   ],
    "category": "extra",
    "display_name": "Ton Balıklı Salata",
    "first_served": "2026-12-09",
@@ -4179,6 +4502,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ton-balikli-salata/1944"
   },
   "1945": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Şefin Pastası",
    "first_served": "2026-11-17",
@@ -4212,6 +4540,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-turlu/1947"
   },
   "1948": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Balkabağı Mücver",
    "first_served": "2026-12-17",
@@ -4223,6 +4554,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/balkabagi-mucver/1948"
   },
   "1950": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Soslu Burgu Makarna",
    "first_served": "2026-12-28",
@@ -4245,6 +4579,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohutlu-pazi-yemegi/1951"
   },
   "1952": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Krutonlu Kremalı Domates Çorbası",
    "first_served": "2026-12-31",
@@ -4256,6 +4594,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/krutonlu-kremali-domates-corba/1952"
   },
   "1955": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Nohutlu Sezar Salatası",
    "first_served": "2026-12-24",
@@ -4301,6 +4644,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/vegan-sebze-corba/1956"
   },
   "1957": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Adana Köfte ve Elma Dilim Patates",
    "first_served": "2026-12-01",
@@ -4312,6 +4658,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/adana-kofte-elma-dilim-patates/1957"
   },
   "1958": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Puf Börek",
    "first_served": "2026-12-08",
@@ -4476,7 +4827,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karisik-kizartma/207"
   },
   "208": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Kuskus",
    "first_served": "2019-05-26",
@@ -5055,6 +5408,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/asure/271"
   },
   "272": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Baklava",
    "first_served": "2019-04-06",
@@ -5089,6 +5446,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimek-corba/28"
   },
   "280": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Şöbiyet",
    "first_served": "2019-01-06",
@@ -5307,6 +5669,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/safak-corba/30"
   },
   "301": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Cevizli Baklava",
    "first_served": "2019-01-03",
@@ -6244,6 +6610,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kol-boregi/401"
   },
   "402": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Peynir Tatlısı",
    "first_served": "2019-06-21",
@@ -6302,7 +6673,8 @@
   },
   "412": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "side",
    "display_name": "Sebzeli Erişte",
@@ -6351,7 +6723,8 @@
   "424": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "milk"
    ],
    "category": "main",
    "display_name": "Rosto Köfte",
@@ -6487,7 +6860,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/andaloz-corba/431"
   },
   "436": {
-   "allergens": [],
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Çoban Kavurma",
    "first_served": "2019-08-19",
@@ -6564,7 +6939,8 @@
   "467": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "fish"
    ],
    "category": "main",
    "display_name": "Mezgit Pane",
@@ -6738,7 +7114,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-portekiz/494"
   },
   "498": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Arpa Şehriyeli Pirinç Pilavı",
    "first_served": "2020-10-16",
@@ -6767,6 +7145,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-roti/500"
   },
   "502": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Muradiye Çorbası",
    "first_served": "2020-06-09",
@@ -6911,6 +7292,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/melek-pilavi/53"
   },
   "538": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Sarı Burma",
    "first_served": "2021-05-17",
@@ -7038,6 +7423,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kirmizi-pancar-salata/551"
   },
   "556": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kabak Tarator",
    "first_served": "2021-10-19",
@@ -7146,7 +7534,8 @@
   },
   "57": {
    "allergens": [
-    "milk"
+    "milk",
+    "nuts"
    ],
    "category": "extra",
    "display_name": "Supangle",
@@ -7215,6 +7604,7 @@
   },
   "574": {
    "allergens": [
+    "gluten",
     "eggs",
     "milk"
    ],
@@ -7467,7 +7857,8 @@
   },
   "62": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "side",
    "display_name": "Erişte",
@@ -7585,7 +7976,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuc-corba/639"
   },
   "649": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Sebzeli Kuskus",
    "first_served": "2022-03-31",
@@ -7604,6 +7997,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-kuskus/649"
   },
   "65": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurt",
    "first_served": "2019-01-02",
@@ -7715,6 +8111,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kori-soslu-makarna/665"
   },
   "674": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Patlıcan Beğendili Kebap",
    "first_served": "2022-06-17",
@@ -7812,6 +8212,11 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-suyu-corba/70"
   },
   "701": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "side",
    "display_name": "Pesto Soslu Makarna",
    "first_served": "2022-12-15",
@@ -7854,6 +8259,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meksika-soslu-kofte/703"
   },
   "704": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Balkabağı Çorbası",
    "first_served": "2022-12-18",
@@ -7866,7 +8274,8 @@
   },
   "708": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Erişteli Yeşil Mercimek Çorbası",
@@ -7889,6 +8298,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/eristeli-yesil-mercimek-corbasi/708"
   },
   "716": {
+   "allergens": [
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Tahin Helvası",
    "first_served": "2022-12-08",
@@ -8073,7 +8485,9 @@
    "allergens": [
     "gluten",
     "eggs",
-    "milk"
+    "soy",
+    "milk",
+    "nuts"
    ],
    "category": "extra",
    "display_name": "Profiterol",
@@ -8095,6 +8509,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/profiterol/75"
   },
   "755": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Sakızlı Muhallebi",
    "first_served": "2019-01-14",
@@ -8106,7 +8523,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/damla-sakizli-muhallebi/755"
   },
   "761": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Nugget",
    "first_served": "2023-10-15",
@@ -8146,6 +8565,7 @@
   },
   "767": {
    "allergens": [
+    "gluten",
     "milk"
    ],
    "category": "main",
@@ -8195,7 +8615,8 @@
   },
   "77": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "milk"
    ],
    "category": "extra",
    "display_name": "Mozaik Pasta",
@@ -8214,6 +8635,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mozaik-pasta/77"
   },
   "777": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Soslu Köfte",
    "first_served": "2026-12-09",
@@ -8313,6 +8737,7 @@
   },
   "785": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -8411,7 +8836,8 @@
   "805": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "milk"
    ],
    "category": "main",
    "display_name": "Davutpaşa Köfte",
@@ -8466,6 +8892,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/manisa-kirkagac-kofte/81"
   },
   "812": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Havuç Dilim Baklava",
    "first_served": "2023-08-25",
@@ -8488,6 +8918,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuklu-bezelye/814"
   },
   "815": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Soslu Misket Köfte",
    "first_served": "2023-09-27",
@@ -8530,7 +8963,8 @@
   },
   "82": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Köylü Çorbası",
@@ -8644,6 +9078,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/domates/871"
   },
   "872": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Beyaz Peynir",
    "first_served": "2026-10-27",
@@ -8677,6 +9114,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-zeytin/874"
   },
   "875": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Pişi",
    "first_served": "2026-10-30",
@@ -8688,6 +9128,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pisi/875"
   },
   "879": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Tereyağı",
    "first_served": "2026-10-27",
@@ -8710,6 +9153,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salatalik/880"
   },
   "883": {
+   "allergens": [
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Menemen",
    "first_served": "2026-10-27",
@@ -8863,6 +9309,7 @@
   "90": {
    "allergens": [
     "gluten",
+    "eggs",
     "milk"
    ],
    "category": "soup",
@@ -8908,6 +9355,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-nohut/91"
   },
   "910": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kaşar Peyniri",
    "first_served": "2026-10-29",
@@ -8919,6 +9369,9 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kasar-peynir/910"
   },
   "919": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Çorba",
    "first_served": "2026-10-26",
@@ -8950,6 +9403,10 @@
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayva-tatlisi/92"
   },
   "940": {
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Fındık Kreması",
    "first_served": "2026-11-01",
@@ -9170,7 +9627,9 @@
    "times_served": 6
   },
   "legacy:ana-yemekler/adana-kofte": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Adana Köfte",
    "first_served": "2019-07-12",
@@ -9190,6 +9649,9 @@
    "times_served": 19
   },
   "legacy:ana-yemekler/akdeniz-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Akdeniz Köfte",
    "first_served": "2021-12-10",
@@ -9199,6 +9661,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/arnavut-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Arnavut Köfte",
    "first_served": "2025-10-24",
@@ -9217,6 +9682,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/balik-kizartma": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Balık Kızartması",
    "first_served": "2021-12-23",
@@ -9226,6 +9694,11 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/balik-kroket": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "fish"
+   ],
    "category": "main",
    "display_name": "Balık Kroket",
    "first_served": "2025-01-08",
@@ -9235,6 +9708,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/balik-tava": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Balık Tava",
    "first_served": "2021-11-30",
@@ -9244,6 +9720,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/balkan-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Balkan Köfte",
    "first_served": "2025-03-14",
@@ -9271,6 +9750,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/barbeku-soslu-mitite-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Barbekü Soslu Mitite Köfte",
    "first_served": "2026-06-01",
@@ -9298,6 +9780,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/begendili-et-sote": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beğendili Et Sote",
    "first_served": "2020-06-24",
@@ -9316,6 +9802,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/besamel-soslu-et-sote": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beşamel Soslu Et Sote",
    "first_served": "2026-06-08",
@@ -9325,6 +9815,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/besamel-soslu-tavuk": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beşamel Soslu Tavuk",
    "first_served": "2022-08-31",
@@ -9367,6 +9861,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/cafe-de-paris-soslu-tavuk": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Café de Paris Soslu Tavuk",
    "first_served": "2026-04-24",
@@ -9376,6 +9873,10 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/cin-usulu-sebzeli-tavuk": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Çin Usulü Sebzeli Tavuk",
    "first_served": "2023-01-20",
@@ -9386,6 +9887,7 @@
   },
   "legacy:ana-yemekler/cin-usulu-tavuk-kavurma": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -9409,6 +9911,7 @@
   },
   "legacy:ana-yemekler/cin-usulu-tavuk-sote": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -9435,6 +9938,10 @@
    "times_served": 10
   },
   "legacy:ana-yemekler/citir-tavuk-firin-patates": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Çıtır Tavuk ve Fırın Patates",
    "first_served": "2025-05-10",
@@ -9444,6 +9951,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/citir-tavuk-fleto": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Çıtır Tavuk Fleto",
    "first_served": "2026-02-26",
@@ -9453,6 +9964,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/citir-tavuk-patates": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Çıtır Tavuk ve Patates",
    "first_served": "2025-02-02",
@@ -9462,6 +9977,9 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/coban-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Çoban Köfte",
    "first_served": "2023-07-07",
@@ -9509,6 +10027,11 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/cordon-bleu-domates-biber-sogus": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Cordon Bleu ve Domates Biber Söğüş",
    "first_served": "2025-05-24",
@@ -9570,6 +10093,10 @@
    "times_served": 24
   },
   "legacy:ana-yemekler/dana-stir-fry": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Dana Stir Fry",
    "first_served": "2020-12-25",
@@ -9579,6 +10106,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/domates-soslu-izmir-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Domates Soslu İzmir Köfte",
    "first_served": "2020-12-09",
@@ -9930,6 +10460,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/feslegen-soslu-misket-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Fesleğen Soslu Misket Köfte",
    "first_served": "2026-01-09",
@@ -9948,6 +10481,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/findik-mantarli-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Fındık Mantarlı Köfte",
    "first_served": "2026-10-20",
@@ -9975,6 +10511,9 @@
    "times_served": 6
   },
   "legacy:ana-yemekler/firin-baget-pure": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Fırın Baget ve Püre",
    "first_served": "2025-05-28",
@@ -9984,6 +10523,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/firin-hindi-pure": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Fırın Hindi ve Püre",
    "first_served": "2024-12-31",
@@ -9995,7 +10537,8 @@
   "legacy:ana-yemekler/firin-kofte": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "milk"
    ],
    "category": "main",
    "display_name": "Fırın Köfte",
@@ -10019,6 +10562,9 @@
    "times_served": 50
   },
   "legacy:ana-yemekler/firin-kofte-patates": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Fırın Köfte ve Patates",
    "first_served": "2019-12-19",
@@ -10088,6 +10634,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/garniturlu-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Garnitürlü Köfte",
    "first_served": "2023-02-20",
@@ -10098,6 +10647,7 @@
   },
   "legacy:ana-yemekler/granul-kaplamali-pilic": {
    "allergens": [
+    "gluten",
     "eggs"
    ],
    "category": "main",
@@ -10119,6 +10669,9 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/hamsi-tava": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Hamsi Tava",
    "first_served": "2020-03-20",
@@ -10137,6 +10690,11 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/icli-kofte-pure": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "main",
    "display_name": "İçli Köfte ve Püre",
    "first_served": "2024-01-23",
@@ -10146,6 +10704,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/inegol-kofte-firin-patates": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "İnegöl Köfte ve Fırın Patates",
    "first_served": "2025-12-18",
@@ -10181,6 +10742,9 @@
    "times_served": 18
   },
   "legacy:ana-yemekler/islama-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Islama Köfte",
    "first_served": "2025-12-02",
@@ -10220,6 +10784,10 @@
    "times_served": 10
   },
   "legacy:ana-yemekler/ispanak-begendili-et-sote": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Ispanak Beğendili Et Sote",
    "first_served": "2026-07-30",
@@ -10327,6 +10895,9 @@
    "times_served": 9
   },
   "legacy:ana-yemekler/ispanakli-hasanpasa-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Ispanaklı Hasanpaşa Köfte",
    "first_served": "2020-12-11",
@@ -10357,6 +10928,9 @@
    "times_served": 27
   },
   "legacy:ana-yemekler/italyan-soslu-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "İtalyan Soslu Köfte",
    "first_served": "2023-07-12",
@@ -10366,6 +10940,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/izgara-kofte-biber": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Izgara Köfte ve Biber",
    "first_served": "2026-05-05",
@@ -10472,7 +11049,10 @@
    "times_served": 5
   },
   "legacy:ana-yemekler/kabak-begendili-et-sote": {
-   "allergens": [],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Kabak Beğendili Et Sote",
    "first_served": "2025-06-12",
@@ -10761,6 +11341,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/kekikli-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Kekikli Köfte",
    "first_served": "2024-11-01",
@@ -10770,6 +11353,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/kekikli-koftefirin-patates": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Kekikli Köfte ve Fırın Patates",
    "first_served": "2025-05-04",
@@ -10861,6 +11447,10 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/kiymali-ispanak-graten": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Kıymalı Ispanak Graten",
    "first_served": "2025-02-12",
@@ -10987,6 +11577,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/kiymali-pide-0": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Kıymalı Pide",
    "first_served": "2025-06-06",
@@ -11079,6 +11672,9 @@
    "times_served": 60
   },
   "legacy:ana-yemekler/kremali-mantarli-tavuk": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Kremalı Mantar Soslu Tavuk",
    "first_served": "2023-02-20",
@@ -11116,6 +11712,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/kuru-kofte-firin-patates": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Kuru Köfte ve Fırın Patates",
    "first_served": "2024-12-29",
@@ -11224,6 +11823,9 @@
    "times_served": 54
   },
   "legacy:ana-yemekler/madalyon-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Madalyon Köfte",
    "first_served": "2020-11-22",
@@ -11233,6 +11835,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/mantar-soslu-misket-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Mantar Soslu Misket Köfte",
    "first_served": "2023-07-28",
@@ -11269,6 +11874,10 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/mantar-soslu-tavuk-sinitzel": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Mantar Soslu Tavuk Şinitzel",
    "first_served": "2021-10-05",
@@ -11278,6 +11887,9 @@
    "times_served": 8
   },
   "legacy:ana-yemekler/mantarli-soslu-mitite-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Mantarlı Soslu Mitite Köfte",
    "first_served": "2022-11-23",
@@ -11326,6 +11938,9 @@
    "times_served": 8
   },
   "legacy:ana-yemekler/mezgit-fileto": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Mezgit Fileto",
    "first_served": "2026-01-28",
@@ -11335,6 +11950,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/mezgit-tava": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Mezgit Tava",
    "first_served": "2022-12-08",
@@ -11376,6 +11994,7 @@
   },
   "legacy:ana-yemekler/mogol-tavuk": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -11414,6 +12033,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/nohutlu-misket-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Nohutlu Misket Köfte",
    "first_served": "2023-03-17",
@@ -11423,7 +12045,9 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/nugget-patates": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Nugget ve Patates",
    "first_served": "2023-02-09",
@@ -11437,6 +12061,9 @@
    "times_served": 10
   },
   "legacy:ana-yemekler/nugget-sogus": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Nugget ve Söğüş",
    "first_served": "2023-03-15",
@@ -11446,6 +12073,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/palamut": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Palamut",
    "first_served": "2025-02-21",
@@ -11464,6 +12094,11 @@
    "times_served": 19
   },
   "legacy:ana-yemekler/patates-pureli-schnitsel": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Patates Püreli Şinitzel",
    "first_served": "2023-01-17",
@@ -11579,6 +12214,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/pilic-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Piliç Köfte",
    "first_served": "2024-05-18",
@@ -11588,6 +12226,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/pilic-kofte-patates": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Piliç Köfte ve Patates",
    "first_served": "2024-07-07",
@@ -11597,6 +12238,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/pilic-pane": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Piliç Pane",
    "first_served": "2025-01-13",
@@ -11693,6 +12338,7 @@
   },
   "legacy:ana-yemekler/pizza-patates": {
    "allergens": [
+    "gluten",
     "milk"
    ],
    "category": "main",
@@ -11712,6 +12358,9 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/pureli-coban-kavurma": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Püreli Çoban Kavurma",
    "first_served": "2024-11-23",
@@ -11777,6 +12426,10 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/pureli-izmir-kofte": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Püreli İzmir Köfte",
    "first_served": "2023-11-04",
@@ -11813,6 +12466,10 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/pureli-kofte": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Püreli Köfte",
    "first_served": "2023-08-15",
@@ -11822,6 +12479,10 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/pureli-misket-kofte": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Püreli Misket Köfte",
    "first_served": "2021-05-28",
@@ -11833,7 +12494,8 @@
   "legacy:ana-yemekler/pureli-rosto-kofte": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "milk"
    ],
    "category": "main",
    "display_name": "Püreli Rosto Köfte",
@@ -11887,7 +12549,8 @@
   },
   "legacy:ana-yemekler/pureli-tas-kebabi": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "milk"
    ],
    "category": "main",
    "display_name": "Püreli Tas Kebabı",
@@ -11911,6 +12574,7 @@
   },
   "legacy:ana-yemekler/sahan-kofte": {
    "allergens": [
+    "gluten",
     "eggs"
    ],
    "category": "main",
@@ -11940,6 +12604,8 @@
   },
   "legacy:ana-yemekler/salca-soslu-etli-manti": {
    "allergens": [
+    "gluten",
+    "eggs",
     "milk"
    ],
    "category": "main",
@@ -11962,6 +12628,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/salcali-firin-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Salçalı Fırın Köfte",
    "first_served": "2024-03-16",
@@ -11971,6 +12640,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/salcali-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Salçalı Köfte",
    "first_served": "2025-04-24",
@@ -12018,6 +12690,9 @@
    "times_served": 2
   },
   "legacy:ana-yemekler/saray-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Saray Köfte",
    "first_served": "2025-09-01",
@@ -12027,6 +12702,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/schnitsel-patates": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Şinitzel ve Patates",
    "first_served": "2023-02-25",
@@ -12063,6 +12742,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/sebzeli-hasanpasa-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Sebzeli Hasanpaşa Köfte",
    "first_served": "2023-01-30",
@@ -12129,6 +12811,9 @@
    "times_served": 5
   },
   "legacy:ana-yemekler/sebzeli-misket-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Sebzeli Misket Köfte",
    "first_served": "2025-09-16",
@@ -12194,6 +12879,9 @@
    "times_served": 5
   },
   "legacy:ana-yemekler/sefin-koftesi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Şefin Köftesi",
    "first_served": "2022-10-27",
@@ -12252,6 +12940,10 @@
    "times_served": 31
   },
   "legacy:ana-yemekler/sinitsel": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Şinitzel",
    "first_served": "2025-07-06",
@@ -12261,6 +12953,10 @@
    "times_served": 5
   },
   "legacy:ana-yemekler/sinitsel-ay-dilim-patates": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Şinitzel ve Ay Dilim Patates",
    "first_served": "2024-11-16",
@@ -12295,6 +12991,9 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/soslu-firin-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Soslu Fırın Köfte",
    "first_served": "2021-01-12",
@@ -12330,6 +13029,7 @@
   },
   "legacy:ana-yemekler/soya-soslu-tavuk-kavurma": {
    "allergens": [
+    "gluten",
     "soy"
    ],
    "category": "main",
@@ -12354,6 +13054,10 @@
    "times_served": 4
   },
   "legacy:ana-yemekler/soya-soslu-tavuk-sote": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Soya Soslu Tavuk Sote",
    "first_served": "2023-02-18",
@@ -12663,7 +13367,10 @@
    "times_served": 13
   },
   "legacy:ana-yemekler/tavuk-sinitzel": {
-   "allergens": [],
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Tavuk Şinitzel",
    "first_served": "2019-01-01",
@@ -12842,6 +13549,9 @@
    "times_served": 3
   },
   "legacy:ana-yemekler/terbiyeli-et-haslama": {
+   "allergens": [
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Terbiyeli Et Haşlama",
    "first_served": "2025-04-29",
@@ -12851,6 +13561,10 @@
    "times_served": 1
   },
   "legacy:ana-yemekler/terbiyeli-sulu-kofte": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Terbiyeli Sulu Köfte",
    "first_served": "2022-03-31",
@@ -12870,7 +13584,9 @@
   },
   "legacy:ana-yemekler/uskumru-pane": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs",
+    "fish"
    ],
    "category": "main",
    "display_name": "Uskumru Pane",
@@ -13045,6 +13761,9 @@
    "times_served": 10
   },
   "legacy:corbalar/cerkez-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Çerkez Çorbası",
    "first_served": "2024-05-22",
@@ -13104,7 +13823,8 @@
   },
   "legacy:corbalar/dovmeli-alaca-corba": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Dövmeli Alaca Çorbası",
@@ -13152,7 +13872,9 @@
    "times_served": 34
   },
   "legacy:corbalar/elvankiz-corba": {
-   "allergens": [],
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Elvankız Çorbası",
    "first_served": "2019-11-28",
@@ -13173,7 +13895,8 @@
   },
   "legacy:corbalar/eriste-corba": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Erişte Çorbası",
@@ -13194,7 +13917,8 @@
   },
   "legacy:corbalar/eristeli-mercimek-corba": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Erişteli Mercimek Çorbası",
@@ -13218,6 +13942,9 @@
    "times_served": 2
   },
   "legacy:corbalar/gazpacho-corbasi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Gazpacho Çorbası",
    "first_served": "2024-08-07",
@@ -13278,7 +14005,8 @@
   },
   "legacy:corbalar/koy-corba": {
    "allergens": [
-    "gluten"
+    "gluten",
+    "eggs"
    ],
    "category": "soup",
    "display_name": "Köy Çorbası",
@@ -13320,6 +14048,10 @@
    "times_served": 1
   },
   "legacy:corbalar/kremali-kabak-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Kremalı Kabak Çorbası",
    "first_served": "2025-01-29",
@@ -13329,6 +14061,10 @@
    "times_served": 1
   },
   "legacy:corbalar/kremali-kabak-corba-vegan-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Kremalı Kabak Çorbası ve Vegan Çorba",
    "first_served": "2024-05-06",
@@ -13338,6 +14074,10 @@
    "times_served": 1
   },
   "legacy:corbalar/kremali-sebze-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Kremalı Sebze Çorbası",
    "first_served": "2023-08-15",
@@ -13347,6 +14087,9 @@
    "times_served": 1
   },
   "legacy:corbalar/krutonlu-antep-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Krutonlu Antep Çorbası",
    "first_served": "2023-07-13",
@@ -13356,6 +14099,9 @@
    "times_served": 1
   },
   "legacy:corbalar/mahmudiye-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Mahmudiye Çorbası",
    "first_served": "2020-06-16",
@@ -13365,6 +14111,10 @@
    "times_served": 1
   },
   "legacy:corbalar/nohutlu-yogurt-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Nohutlu Yoğurt Çorbası",
    "first_served": "2025-04-05",
@@ -13440,6 +14190,10 @@
    "times_served": 2
   },
   "legacy:corbalar/sehriyeli-yogurt-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Şehriyeli Yoğurt Çorbası",
    "first_served": "2023-06-20",
@@ -13449,6 +14203,9 @@
    "times_served": 2
   },
   "legacy:corbalar/sultan-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Sultan Çorbası",
    "first_served": "2023-01-28",
@@ -13482,6 +14239,9 @@
    "times_served": 4
   },
   "legacy:corbalar/tavuklu-arpa-sehriye-corbasi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Tavuklu Arpa Şehriye Çorbası",
    "first_served": "2026-04-27",
@@ -13491,6 +14251,10 @@
    "times_served": 1
   },
   "legacy:corbalar/terbiyeli-arpa-sehriye-corba": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "soup",
    "display_name": "Terbiyeli Arpa Şehriye Çorbası",
    "first_served": "2026-04-14",
@@ -13500,6 +14264,10 @@
    "times_served": 1
   },
   "legacy:corbalar/terbiyeli-tavuksuyu-corba": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "soup",
    "display_name": "Terbiyeli Tavuksuyu Çorbası",
    "first_served": "2025-01-24",
@@ -13535,6 +14303,9 @@
    "times_served": 105
   },
   "legacy:corbalar/yarma-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Yarma Çorbası",
    "first_served": "2026-07-02",
@@ -13544,6 +14315,9 @@
    "times_served": 2
   },
   "legacy:corbalar/yaz-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Yaz Çorbası",
    "first_served": "2023-07-02",
@@ -13576,6 +14350,9 @@
    "times_served": 8
   },
   "legacy:corbalar/yesil-mercimekli-nohut-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Yeşil Mercimekli Nohut Çorbası",
    "first_served": "2026-06-05",
@@ -13585,6 +14362,9 @@
    "times_served": 1
   },
   "legacy:corbalar/yildiz-corba": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "soup",
    "display_name": "Yıldız Çorbası",
    "first_served": "2023-04-15",
@@ -13703,6 +14483,9 @@
    "times_served": 22
   },
   "legacy:secmeliler/arpa-sehriyeli-salata": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Arpa Şehriyeli Salata",
    "first_served": "2022-01-24",
@@ -13712,6 +14495,9 @@
    "times_served": 8
   },
   "legacy:secmeliler/aside-tatlisi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Aside Tatlısı",
    "first_served": "2020-06-09",
@@ -13741,6 +14527,10 @@
    "times_served": 7
   },
   "legacy:secmeliler/balkabakli-magnolia": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Balkabaklı Magnolia",
    "first_served": "2026-01-13",
@@ -13759,6 +14549,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/biber-borani": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Biber Borani",
    "first_served": "2024-01-21",
@@ -13768,6 +14561,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/biskuvili-muhallebi": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Bisküvili Muhallebi",
    "first_served": "2019-05-11",
@@ -13787,6 +14584,9 @@
    "times_served": 4
   },
   "legacy:secmeliler/bugday-salata": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Buğday Salatası",
    "first_served": "2019-09-30",
@@ -13797,6 +14597,10 @@
    "times_served": 14
   },
   "legacy:secmeliler/bulbul-yuvasi-0": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Bülbül Yuvası",
    "first_served": "2020-02-26",
@@ -13849,6 +14653,9 @@
    "times_served": 119
   },
   "legacy:secmeliler/cevizli-salata": {
+   "allergens": [
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Cevizli Salata",
    "first_served": "2025-06-17",
@@ -13858,6 +14665,11 @@
    "times_served": 29
   },
   "legacy:secmeliler/cheesecake-limonlu": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Limonlu Cheesecake",
    "first_served": "2025-12-04",
@@ -13867,6 +14679,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/cikolata-soslu-muhallebi": {
+   "allergens": [
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çikolata Soslu Muhallebi",
    "first_served": "2022-11-20",
@@ -13876,6 +14692,10 @@
    "times_served": 3
   },
   "legacy:secmeliler/cikolatali-puding": {
+   "allergens": [
+    "soy",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çikolatalı Puding",
    "first_served": "2022-11-29",
@@ -13894,6 +14714,9 @@
    "times_served": 2
   },
   "legacy:secmeliler/cilekli-kazandibi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Çilekli Kazandibi",
    "first_served": "2019-05-16",
@@ -13933,6 +14756,9 @@
    "times_served": 189
   },
   "legacy:secmeliler/dere-otlu-havuclu-tarator": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Dereotlu Havuçlu Tarator",
    "first_served": "2026-09-09",
@@ -13942,6 +14768,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/dondurma": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Dondurma",
    "first_served": "2019-05-09",
@@ -13952,6 +14781,11 @@
    "times_served": 75
   },
   "legacy:secmeliler/ekler-pasta": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Ekler Pasta",
    "first_served": "2025-08-29",
@@ -14009,6 +14843,10 @@
    "times_served": 13
   },
   "legacy:secmeliler/eriste-salata": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Erişte Salatası",
    "first_served": "2022-05-19",
@@ -14018,6 +14856,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/findikli-kakaolu-puding": {
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Fındıklı Kakaolu Puding",
    "first_served": "2026-08-16",
@@ -14027,6 +14869,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/findikli-puding": {
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Fındıklı Puding",
    "first_served": "2025-11-20",
@@ -14036,6 +14882,11 @@
    "times_served": 4
   },
   "legacy:secmeliler/frambuazli-cheesecake": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Frambuazlı Cheesecake",
    "first_served": "2025-11-11",
@@ -14055,6 +14906,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/gavurdagi-salata": {
+   "allergens": [
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Gavurdağı Salatası",
    "first_served": "2026-06-28",
@@ -14091,6 +14945,11 @@
    "times_served": 1
   },
   "legacy:secmeliler/gullac": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Güllaç",
    "first_served": "2019-05-09",
@@ -14101,6 +14960,9 @@
    "times_served": 28
   },
   "legacy:secmeliler/hashasli-irmik-tatlisi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Haşhaşlı İrmik Tatlısı",
    "first_served": "2025-03-09",
@@ -14110,6 +14972,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/hashasli-portakalli-revani": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Haşhaşlı Portakallı Revani",
    "first_served": "2026-09-02",
@@ -14119,6 +14985,10 @@
    "times_served": 2
   },
   "legacy:secmeliler/hashasli-revani": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Haşhaşlı Revani",
    "first_served": "2025-01-01",
@@ -14128,6 +14998,9 @@
    "times_served": 14
   },
   "legacy:secmeliler/havuc-borani": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Havuç Borani",
    "first_served": "2019-04-19",
@@ -14168,6 +15041,9 @@
    "times_served": 38
   },
   "legacy:secmeliler/hindistan-cevizli-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Hindistan Cevizli Muhallebi",
    "first_served": "2022-11-26",
@@ -14177,6 +15053,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/hosmerim": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Höşmerim",
    "first_served": "2019-04-05",
@@ -14187,6 +15067,9 @@
    "times_served": 19
   },
   "legacy:secmeliler/iki-renkli-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "İki Renkli Muhallebi",
    "first_served": "2019-05-13",
@@ -14197,6 +15080,9 @@
    "times_served": 10
   },
   "legacy:secmeliler/incirli-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "İncirli Muhallebi",
    "first_served": "2025-02-15",
@@ -14206,6 +15092,9 @@
    "times_served": 16
   },
   "legacy:secmeliler/incirli-puding": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "İncirli Puding",
    "first_served": "2026-01-03",
@@ -14235,6 +15124,9 @@
    "times_served": 6
   },
   "legacy:secmeliler/irmik-tatli": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "İrmik Tatlısı",
    "first_served": "2019-07-17",
@@ -14270,6 +15162,9 @@
    "times_served": 19
   },
   "legacy:secmeliler/ispanak-borani": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Ispanak Borani",
    "first_served": "2023-06-12",
@@ -14279,6 +15174,9 @@
    "times_served": 7
   },
   "legacy:secmeliler/ispanak-tarator": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Ispanak Tarator",
    "first_served": "2023-09-29",
@@ -14288,6 +15186,9 @@
    "times_served": 3
   },
   "legacy:secmeliler/kadayif-tatlisi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Kadayıf Tatlısı",
    "first_served": "2023-01-10",
@@ -14297,6 +15198,9 @@
    "times_served": 3
   },
   "legacy:secmeliler/kakao-soslu-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kakao Soslu Muhallebi",
    "first_served": "2020-06-10",
@@ -14306,6 +15210,9 @@
    "times_served": 5
   },
   "legacy:secmeliler/kakaolu-puding": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kakaolu Puding",
    "first_served": "2019-10-15",
@@ -14390,6 +15297,9 @@
    "times_served": 16
   },
   "legacy:secmeliler/kazandibi-vegan-tatli": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kazandibi ve Vegan Tatlı",
    "first_served": "2024-05-14",
@@ -14399,6 +15309,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/kereviz-salatasi": {
+   "allergens": [
+    "celery"
+   ],
    "category": "extra",
    "display_name": "Kereviz Salatası",
    "first_served": "2020-09-09",
@@ -14444,6 +15357,9 @@
    "times_served": 2
   },
   "legacy:secmeliler/krem-sokola": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Krem Şokola",
    "first_served": "2024-05-18",
@@ -14453,6 +15369,9 @@
    "times_served": 2
   },
   "legacy:secmeliler/kuru-cacik": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Kuru Cacık",
    "first_served": "2025-08-29",
@@ -14516,6 +15435,9 @@
    "times_served": 30
   },
   "legacy:secmeliler/makarna-salatasi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Makarna Salatası",
    "first_served": "2025-11-11",
@@ -14535,6 +15457,10 @@
    "times_served": 38
   },
   "legacy:secmeliler/meyve-sekerpare": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Meyve Şekerpare",
    "first_served": "2026-03-23",
@@ -14571,6 +15497,9 @@
    "times_served": 9
   },
   "legacy:secmeliler/meyveli-kefir": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Meyveli Kefir",
    "first_served": "2026-02-01",
@@ -14664,6 +15593,9 @@
    "times_served": 13
   },
   "legacy:secmeliler/mor-lahana-tarator": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Mor Lahana Tarator",
    "first_served": "2022-12-26",
@@ -14682,6 +15614,10 @@
    "times_served": 6
   },
   "legacy:secmeliler/mutebbel": {
+   "allergens": [
+    "milk",
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Mütebbel",
    "first_served": "2024-04-05",
@@ -14729,6 +15665,9 @@
    "times_served": 3
   },
   "legacy:secmeliler/pazi-borani": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Pazı Borani",
    "first_served": "2022-03-21",
@@ -14749,6 +15688,10 @@
    "times_served": 24
   },
   "legacy:secmeliler/portakalli-revani": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Portakallı Revani",
    "first_served": "2023-02-06",
@@ -14820,6 +15763,9 @@
    "times_served": 1150
   },
   "legacy:secmeliler/saray-muhallebisi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Saray Muhallebisi",
    "first_served": "2025-01-18",
@@ -14848,6 +15794,9 @@
    "times_served": 2
   },
   "legacy:secmeliler/semizotu-borani": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Semizotu Borani",
    "first_served": "2025-06-24",
@@ -14884,6 +15833,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/soslu-irmik-tatli": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Soslu İrmik Tatlısı",
    "first_served": "2019-06-14",
@@ -14893,6 +15845,9 @@
    "times_served": 5
   },
   "legacy:secmeliler/soslu-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Soslu Muhallebi",
    "first_served": "2019-04-27",
@@ -14924,6 +15879,11 @@
    "times_served": 33
   },
   "legacy:secmeliler/sutlu-nuriye": {
+   "allergens": [
+    "gluten",
+    "milk",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Sütlü Nuriye",
    "first_served": "2019-04-18",
@@ -14953,6 +15913,10 @@
    "times_served": 13
   },
   "legacy:secmeliler/tahinli-puding": {
+   "allergens": [
+    "milk",
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Tahinli Puding",
    "first_served": "2025-02-01",
@@ -14962,6 +15926,10 @@
    "times_served": 2
   },
   "legacy:secmeliler/tahinli-saray-muhallebi": {
+   "allergens": [
+    "milk",
+    "sesame"
+   ],
    "category": "extra",
    "display_name": "Tahinli Saray Muhallebisi",
    "first_served": "2025-08-14",
@@ -14971,6 +15939,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/tarator": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Tarator",
    "first_served": "2025-11-27",
@@ -15008,6 +15979,9 @@
    "times_served": 7
   },
   "legacy:secmeliler/un-helvasi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "extra",
    "display_name": "Un Helvası",
    "first_served": "2019-11-28",
@@ -15078,6 +16052,10 @@
    "times_served": 2
   },
   "legacy:secmeliler/visne-soslu-revani": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "extra",
    "display_name": "Vişne Soslu Revani",
    "first_served": "2022-12-02",
@@ -15111,6 +16089,9 @@
    "times_served": 8
   },
   "legacy:secmeliler/visneli-kazandibi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Vişneli Kazandibi",
    "first_served": "2022-12-09",
@@ -15120,6 +16101,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/visneli-muhallebi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Vişneli Muhallebi",
    "first_served": "2021-11-26",
@@ -15138,6 +16122,11 @@
    "times_served": 7
   },
   "legacy:secmeliler/visneli-yas-pasta": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Vişneli Yaş Pasta",
    "first_served": "2025-12-14",
@@ -15160,7 +16149,9 @@
    "allergens": [
     "gluten",
     "eggs",
-    "milk"
+    "soy",
+    "milk",
+    "nuts"
    ],
    "category": "extra",
    "display_name": "Yaş Pasta",
@@ -15190,6 +16181,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/yogurtlu-kabak": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Kabak",
    "first_served": "2021-11-22",
@@ -15199,6 +16193,10 @@
    "times_served": 1
   },
   "legacy:secmeliler/yogurtlu-kereviz-salata": {
+   "allergens": [
+    "milk",
+    "celery"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Kereviz Salatası",
    "first_served": "2025-02-28",
@@ -15208,6 +16206,9 @@
    "times_served": 2
   },
   "legacy:secmeliler/yogurtlu-kirmizi-lahana-salata": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Kırmızı Lahana Salatası",
    "first_served": "2022-01-26",
@@ -15217,6 +16218,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/yogurtlu-mor-lahana": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Mor Lahana",
    "first_served": "2021-11-25",
@@ -15226,6 +16230,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/yogurtlu-nohutlu-salata": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Nohutlu Salata",
    "first_served": "2022-01-19",
@@ -15235,6 +16242,9 @@
    "times_served": 1
   },
   "legacy:secmeliler/yogurtlu-pancar-salata": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Pancar Salatası",
    "first_served": "2021-10-23",
@@ -15262,6 +16272,9 @@
    "times_served": 13
   },
   "legacy:secmeliler/yogurtlu-semizotu-salatasi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Yoğurtlu Semizotu Salatası",
    "first_served": "2025-05-13",
@@ -15296,6 +16309,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/besamel-soslu-karnabahar": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beşamel Soslu Karnabahar",
    "first_served": "2024-11-16",
@@ -15305,6 +16322,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/bezelye-graten": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Bezelye Graten",
    "first_served": "2025-04-01",
@@ -15332,6 +16353,9 @@
    "times_served": 2
   },
   "legacy:vejetaryenvegan/bugdayli-ispanak-yemegi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Buğdaylı Ispanak Yemeği",
    "first_served": "2023-02-25",
@@ -15341,6 +16365,9 @@
    "times_served": 2
   },
   "legacy:vejetaryenvegan/bugdayli-nohutlu-ispanak": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Buğdaylı Nohutlu Ispanak",
    "first_served": "2023-11-02",
@@ -15350,6 +16377,9 @@
    "times_served": 9
   },
   "legacy:vejetaryenvegan/bugdayli-semizotu-yemegi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Buğdaylı Semizotu Yemeği",
    "first_served": "2023-07-12",
@@ -15386,6 +16416,9 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/bulgurlu-semizotu": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Bulgurlu Semizotu",
    "first_served": "2022-04-29",
@@ -15428,6 +16461,10 @@
    "times_served": 4
   },
   "legacy:vejetaryenvegan/eristeli-yesil-mercimek-yemegi": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Erişteli Yeşil Mercimek Yemeği",
    "first_served": "2023-02-25",
@@ -15492,6 +16529,7 @@
   },
   "legacy:vejetaryenvegan/etsiz-patates-graten": {
    "allergens": [
+    "gluten",
     "eggs",
     "milk"
    ],
@@ -15682,6 +16720,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/mantarli-karnabahar-graten": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Mantarlı Karnabahar Graten",
    "first_served": "2025-02-19",
@@ -15691,6 +16733,11 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/manti-makarna": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Mantı Makarna",
    "first_served": "2020-05-06",
@@ -15799,6 +16846,10 @@
    "times_served": 4
   },
   "legacy:vejetaryenvegan/paneli-karnabahar": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Paneli Karnabahar",
    "first_served": "2025-03-22",
@@ -15808,6 +16859,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/patatesli-mantar-graten": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Patatesli Mantar Graten",
    "first_served": "2024-03-11",
@@ -15968,6 +17023,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/sebzeli-lazanya": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Sebzeli Lazanya",
    "first_served": "2025-09-05",
@@ -15977,6 +17036,10 @@
    "times_served": 5
   },
   "legacy:vejetaryenvegan/sebzeli-mantar-graten": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Sebzeli Mantar Graten",
    "first_served": "2024-01-17",
@@ -15995,6 +17058,9 @@
    "times_served": 6
   },
   "legacy:vejetaryenvegan/sebzeli-patates-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Sebzeli Patates Köfte",
    "first_served": "2025-03-18",
@@ -16064,6 +17130,12 @@
    "times_served": 71
   },
   "legacy:vejetaryenvegan/soya-kiymali-manti": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "soy",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Soya Kıymalı Mantı",
    "first_served": "2022-12-18",
@@ -16073,6 +17145,9 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/soya-kiymali-mercimek-yemegi": {
+   "allergens": [
+    "soy"
+   ],
    "category": "main",
    "display_name": "Soya Kıymalı Mercimek Yemeği",
    "first_served": "2022-12-20",
@@ -16082,6 +17157,10 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/soya-soslu-sebze-sote": {
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
    "category": "main",
    "display_name": "Soya Soslu Sebze Sote",
    "first_served": "2026-01-29",
@@ -16100,6 +17179,9 @@
    "times_served": 1
   },
   "legacy:vejetaryenvegan/vegan-harput-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Vegan Harput Köfte",
    "first_served": "2025-07-11",
@@ -16110,6 +17192,7 @@
   },
   "legacy:vejetaryenvegan/vegan-manti": {
    "allergens": [
+    "gluten",
     "soy",
     "milk"
    ],
@@ -16131,6 +17214,12 @@
    "times_served": 3
   },
   "legacy:vejetaryenvegan/vejeteryan-manti": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "soy",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Vejetaryen Mantı",
    "first_served": "2023-02-26",
@@ -16165,6 +17254,9 @@
    "times_served": 2
   },
   "legacy:vejetaryenvegan/yumurtali-ispanak": {
+   "allergens": [
+    "eggs"
+   ],
    "category": "main",
    "display_name": "Yumurtalı Ispanak",
    "first_served": "2021-10-30",
@@ -16315,6 +17407,9 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/arabiata-soslu-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Arabiata Soslu Makarna",
    "first_served": "2025-02-12",
@@ -16324,6 +17419,9 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/arabiata-soslu-spagetti": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Arabiata Soslu Spagetti",
    "first_served": "2025-03-21",
@@ -16358,6 +17456,9 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/boncuk-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Boncuk Makarna",
    "first_served": "2021-01-12",
@@ -16391,6 +17492,9 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/bulgur-pilavi-melek-pilavi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Bulgur Pilavı ya da Melek Pilavı",
    "first_served": "2025-03-08",
@@ -16402,6 +17506,7 @@
   "legacy:yardimci-yemekler/cevizli-eriste": {
    "allergens": [
     "gluten",
+    "eggs",
     "nuts"
    ],
    "category": "side",
@@ -16458,6 +17563,9 @@
    "times_served": 33
   },
   "legacy:yardimci-yemekler/domates-soslu-feslegenli-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Domates Soslu Fesleğenli Makarna",
    "first_served": "2026-07-21",
@@ -16467,6 +17575,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/domatesli-kuskus": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Domatesli Kuskus",
    "first_served": "2025-07-20",
@@ -16512,6 +17623,10 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/eriste-makarna": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "side",
    "display_name": "Erişte Makarna",
    "first_served": "2022-05-26",
@@ -16521,6 +17636,10 @@
    "times_served": 12
   },
   "legacy:yardimci-yemekler/eristeli-bulgur-pilavi": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "side",
    "display_name": "Erişteli Bulgur Pilavı",
    "first_served": "2024-04-04",
@@ -16539,6 +17658,9 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/feslegen-soslu-spagetti": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Fesleğen Soslu Spagetti",
    "first_served": "2026-07-04",
@@ -16615,6 +17737,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/garniturlu-bulgur-pilavi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Garnitürlü Bulgur Pilavı",
    "first_served": "2022-12-14",
@@ -16624,6 +17749,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/garniturlu-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Garnitürlü Makarna",
    "first_served": "2025-05-05",
@@ -16652,6 +17780,11 @@
    "times_served": 29
   },
   "legacy:yardimci-yemekler/ispanakli-gul-boregi": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Ispanaklı Gül Böreği",
    "first_served": "2022-03-13",
@@ -16661,6 +17794,11 @@
    "times_served": 5
   },
   "legacy:yardimci-yemekler/ispanakli-kol-boregi": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Ispanaklı Kol Böreği",
    "first_served": "2022-05-19",
@@ -16697,6 +17835,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/kekikli-penne-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Kekikli Penne Makarna",
    "first_served": "2025-02-17",
@@ -16706,6 +17847,9 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/kori-soslu-penne-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Köri Soslu Penne Makarna",
    "first_served": "2025-01-25",
@@ -16715,6 +17859,10 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/kremali-mantarli-makarna": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Kremalı Mantarlı Makarna",
    "first_served": "2025-03-26",
@@ -16724,6 +17872,10 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/kremali-sebzeli-makarna": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Kremalı Sebzeli Makarna",
    "first_served": "2025-08-14",
@@ -16733,6 +17885,10 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/kremali-spagetti": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Kremalı Spagetti",
    "first_served": "2025-11-12",
@@ -16820,6 +17976,9 @@
    "times_served": 27
   },
   "legacy:yardimci-yemekler/mantar-soslu-penne-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Mantar Soslu Penne Makarna",
    "first_served": "2024-12-17",
@@ -16829,6 +17988,9 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/mantarli-bulgur-pilavi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Mantarlı Bulgur Pilavı",
    "first_served": "2025-02-24",
@@ -16847,6 +18009,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/melek-pilavi-soslu-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Melek Pilavı ya da Soslu Makarna",
    "first_served": "2025-06-23",
@@ -16856,6 +18021,10 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/misirli-eriste": {
+   "allergens": [
+    "gluten",
+    "eggs"
+   ],
    "category": "side",
    "display_name": "Mısırlı Erişte",
    "first_served": "2024-01-27",
@@ -16865,6 +18034,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/misirli-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Mısırlı Makarna",
    "first_served": "2021-08-26",
@@ -16906,6 +18078,9 @@
    "times_served": 52
   },
   "legacy:yardimci-yemekler/patates-puresi": {
+   "allergens": [
+    "milk"
+   ],
    "category": "side",
    "display_name": "Patates Püresi",
    "first_served": "2021-12-28",
@@ -16915,6 +18090,11 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/patatesli-gul-boregi": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Patatesli Gül Böreği",
    "first_served": "2022-03-28",
@@ -16926,7 +18106,8 @@
   "legacy:yardimci-yemekler/patatesli-kol-boregi": {
    "allergens": [
     "gluten",
-    "eggs"
+    "eggs",
+    "milk"
    ],
    "category": "side",
    "display_name": "Patatesli Kol Böreği",
@@ -16975,6 +18156,11 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/peynirli-eriste": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Erişte",
    "first_served": "2025-07-18",
@@ -16984,6 +18170,11 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/peynirli-gul-boregi": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Gül Böreği",
    "first_served": "2025-06-04",
@@ -16993,6 +18184,11 @@
    "times_served": 3
   },
   "legacy:yardimci-yemekler/peynirli-kalem-borek": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Kalem Börek",
    "first_served": "2022-12-04",
@@ -17002,6 +18198,11 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/peynirli-kol-boregi": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Kol Böreği",
    "first_served": "2021-12-20",
@@ -17033,6 +18234,10 @@
    "times_served": 84
   },
   "legacy:yardimci-yemekler/peynirli-penne-makarna": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Penne Makarna",
    "first_served": "2025-02-13",
@@ -17069,6 +18274,10 @@
    "times_served": 2
   },
   "legacy:yardimci-yemekler/peynirli-yuksuk-makarna": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "side",
    "display_name": "Peynirli Yüksük Makarna",
    "first_served": "2024-08-10",
@@ -17078,6 +18287,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/pirinc-pilavi-domatesli-bulgur-pilavi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Pirinç Pilavı ya da Domatesli Bulgur Pilavı",
    "first_served": "2025-10-21",
@@ -17087,6 +18299,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/reyhanli-kuskus": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Reyhanlı Kuskus",
    "first_served": "2022-04-11",
@@ -17155,6 +18370,9 @@
    "times_served": 118
   },
   "legacy:yardimci-yemekler/sebzeli-spagetti": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Sebzeli Spagetti",
    "first_served": "2022-12-28",
@@ -17185,6 +18403,7 @@
   "legacy:yardimci-yemekler/sigara-boregi": {
    "allergens": [
     "gluten",
+    "eggs",
     "milk"
    ],
    "category": "side",
@@ -17230,6 +18449,9 @@
    "times_served": 38
   },
   "legacy:yardimci-yemekler/soslu-penne": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Soslu Penne",
    "first_served": "2022-12-10",
@@ -17239,6 +18461,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/spagetti": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Spagetti",
    "first_served": "2021-04-27",
@@ -17248,6 +18473,9 @@
    "times_served": 50
   },
   "legacy:yardimci-yemekler/tel-sehriyeli-bulgur-pilavi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Şehriyeli Bulgur Pilavı",
    "first_served": "2023-03-22",
@@ -17293,6 +18521,9 @@
    "times_served": 1
   },
   "legacy:yardimci-yemekler/zerdecalli-penne-makarna": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "side",
    "display_name": "Zerdeçallı Penne Makarna",
    "first_served": "2025-02-23",
@@ -17374,6 +18605,9 @@
    "times_served": 45
   },
   "name:balik": {
+   "allergens": [
+    "fish"
+   ],
    "category": "main",
    "display_name": "Balık",
    "first_served": "2019-01-17",
@@ -17383,6 +18617,10 @@
    "times_served": 3
   },
   "name:besamel-soslu-mantar-sote": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beşamel Soslu Mantar Sote",
    "first_served": "2019-06-29",
@@ -17392,6 +18630,10 @@
    "times_served": 1
   },
   "name:besamel-soslu-sebze-sote": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "main",
    "display_name": "Beşamel Soslu Sebze Sote",
    "first_served": "2019-06-20",
@@ -17433,6 +18675,9 @@
    "times_served": 2
   },
   "name:firin-sutlac-supangle": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Fırın Sütlaç ve Supangle",
    "first_served": "2019-07-17",
@@ -17460,6 +18705,10 @@
    "times_served": 26
   },
   "name:kremali-tavuk-suyu-corba": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
    "category": "soup",
    "display_name": "Kremalı Tavuk Suyu Çorbası",
    "first_served": "2019-01-23",
@@ -17487,6 +18736,9 @@
    "times_served": 1
   },
   "name:meyveli-puding": {
+   "allergens": [
+    "milk"
+   ],
    "category": "extra",
    "display_name": "Meyveli Puding",
    "first_served": "2019-10-05",
@@ -17523,6 +18775,10 @@
    "times_served": 1
   },
   "name:samsa-tatli": {
+   "allergens": [
+    "gluten",
+    "nuts"
+   ],
    "category": "extra",
    "display_name": "Samsa Tatlısı",
    "first_served": "2019-01-07",
@@ -17532,6 +18788,9 @@
    "times_served": 2
   },
   "name:sebzeli-bulgur-kofte": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Sebzeli Bulgur Köfte",
    "first_served": "2019-01-20",
@@ -17541,6 +18800,9 @@
    "times_served": 2
   },
   "name:sebzeli-tavuklu-yufka-kebabi": {
+   "allergens": [
+    "gluten"
+   ],
    "category": "main",
    "display_name": "Sebzeli Tavuklu Yufka Kebabı",
    "first_served": "2019-01-15",
@@ -17550,6 +18812,9 @@
    "times_served": 4
   },
   "name:yogurtlu-kizartma": {
+   "allergens": [
+    "milk"
+   ],
    "category": "main",
    "display_name": "Yoğurtlu Kızartma",
    "first_served": "2019-07-28",
