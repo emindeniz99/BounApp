@@ -77,8 +77,9 @@ def test_words_that_only_look_like_a_keyword_give_no_hint(ingredients):
         ("Simit", ["gluten", "sesame"]),
         ("Labne Peynir", ["milk"]),
         ("Etsiz Mantı", ["gluten", "eggs", "soy", "milk"]),  # this kitchen fills it with soy ("Soya Kıymalı Mantı")
-        # The name says nothing: no guess, though most soups here are thickened with flour.
-        ("Kış Sebzeli Çorba", []),
+        # Flour or bread is in 89 of the 92 soups and 50 of the 55 köfte with a list, so one without a list gets the hint.
+        ("Kış Sebzeli Çorba", ["gluten"]),
+        ("Kuru Köfte", ["gluten"]),
         ("Fındık Mantarlı Tavuk", []),  # button mushrooms are not hazelnuts
         ("Hindistan Cevizli Muhallebi", ["milk"]),
     ],
