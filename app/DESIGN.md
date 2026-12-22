@@ -593,7 +593,9 @@ Pills (chips, the campus button, the active tab) are fully round.
   bir"), with the same repeat icon as on Kampüs.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
-  (CC BY 4.0) asks.
+  (CC BY 4.0) asks. Until the answer comes, a `surface-2` box laid out with
+  ordinary values holds its place, so the dates below do not move; when no
+  answer comes in 5 seconds the box goes and leaves no gap.
 
 ## Do's and Don'ts
 

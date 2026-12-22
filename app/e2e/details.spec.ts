@@ -35,6 +35,7 @@ for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "K
 // The link is 16px tall, the only one on the site under WCAG's 24px (2.5.8).
 test("the weather's source is easy to tap", async ({ page }) => {
   await page.goto("/")
+  await settled(page)
   const link = page.getByRole("link", { name: /Open-Meteo/ })
   await link.evaluate((el) => el.scrollIntoView({ block: "center" }))
   const { x, y, height } = await box(link)
@@ -143,4 +144,37 @@ test.describe("the focus", () => {
       await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
     })
   }
+})
+
+test.describe("the weather", () => {
+  const under = (page: Page) => page.getByRole("link", { name: /Derslerin son günü$/ })
+
+  const card = (page: Page) => page.getByRole("region", { name: "Kampüste hava" })
+
+  test("moves nothing when it arrives", async ({ page, context }) => {
+    let answer = () => {}
+    const asked = new Promise<void>((done) => (answer = done))
+    await context.route("https://api.open-meteo.com/**", async (route) => {
+      await asked
+      await route.fallback()
+    })
+    await page.goto("/")
+    await expect(under(page)).toBeVisible()
+    await expect(card(page)).toHaveAttribute("aria-busy", "true")
+    const before = await box(under(page))
+    answer()
+    await expect(page.getByText("Open-Meteo.com")).toBeVisible()
+    expect(await box(under(page))).toEqual(before)
+  })
+
+  test.describe("out of reach", () => {
+    test.use({ expected: /open-meteo|cinema\/2027-01/ })
+    test("leaves no hole", async ({ page, context }) => {
+      await context.route("https://api.open-meteo.com/**", (route) => route.abort())
+      await page.goto("/")
+      await expect(under(page)).toBeVisible()
+      await settled(page)
+      await expect(card(page)).toHaveCount(0)
+    })
+  })
 })
