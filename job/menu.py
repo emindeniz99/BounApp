@@ -205,7 +205,13 @@ def build_day(date, slots):
 def build_days(feeds):
     """({date: day without kcal and ingredients}, errors)."""
     grouped, errors = group(feeds)
-    return {date: build_day(date, slots) for date, slots in sorted(grouped.items())}, errors
+    days = {}
+    for date, slots in sorted(grouped.items()):
+        try:
+            days[date] = build_day(date, slots)
+        except Exception as e:  # a dish without a link or a name costs its own day, not every month
+            errors.append(f"{date}: {type(e).__name__}: {e}")
+    return days, errors
 
 
 def regular_days(feeds, today):
