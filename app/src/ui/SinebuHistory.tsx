@@ -288,7 +288,7 @@ function Frame({ src, title, small = false }: { src?: string; title: string; sma
           <Clapperboard size={18} />
         </span>
       ) : (
-        <span aria-hidden className={css({ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", p: "2.5" })}>
+        <span aria-hidden className={css({ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", p: "2" })}>
           <Clapperboard size={16} className={css({ color: "muted" })} />
           <span className={css({ lineClamp: "5", overflowWrap: "anywhere", textStyle: "label-md", fontWeight: "800", lineHeight: "1.15", letterSpacing: "-0.01em", color: "fg" })}>{title}</span>
           {/* The cinema's own spelling, not set in capitals: Turkish would make it "SİNEBU". */}

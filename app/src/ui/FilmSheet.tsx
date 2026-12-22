@@ -171,7 +171,7 @@ function AddScreening({ event, label }: { event: ScreeningEvent; label: string }
           {event.time}
         </>
       }
-      className={`${css({ display: "flex", alignItems: "center", gap: "1", height: "30px", px: "2.5", rounded: "full", bg: "surface", color: "accent", textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums" })} ${tapTarget}`}
+      className={`${css({ display: "flex", alignItems: "center", gap: "1", height: "30px", px: "3", rounded: "full", bg: "surface", color: "accent", textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums" })} ${tapTarget}`}
     />
   )
 }

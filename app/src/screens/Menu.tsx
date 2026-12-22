@@ -427,11 +427,11 @@ function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
       <h2 className={css({ textStyle: "title-md" })}>{t.onThisDay}</h2>
       <ul className={css({ bg: "surface", rounded: "xl", boxShadow: "card", px: "4", py: "1" })}>
         {years.map((y) => (
-          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2.5", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
             <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "40px", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
             <span className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
               {y.ids.map((id) => (
-                <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "2.5", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>
+                <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "3", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>
                   {data.dishes[id] && dishName(data.dishes[id], lang)}
                 </button>
               ))}

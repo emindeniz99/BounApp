@@ -98,7 +98,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
               gap: "1",
               alignSelf: "center",
               height: "32px",
-              px: "2.5",
+              px: "2",
               rounded: "full",
               textStyle: "label-md",
               fontWeight: "600",
@@ -419,7 +419,7 @@ function SubRow(props: { entry: Entry } & RowProps) {
 
   return (
     <div className={css({ display: "flex", alignItems: "flex-start", mx: "3", borderTop: "1px solid token(colors.line)" })} data-dimmed={dimmed ? "" : undefined}>
-      <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", minHeight: "44px", py: "2.5", textAlign: "start" })}>
+      <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", minHeight: "44px", py: "2", textAlign: "start" })}>
         <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
           {/* the mark sits in the text, not in a column of its own, so the name has the tile's width */}
           <span className={css({ textStyle: "label-sm", fontWeight: "600", "[data-dimmed] &": { color: "muted", fontWeight: "500" } })}>
