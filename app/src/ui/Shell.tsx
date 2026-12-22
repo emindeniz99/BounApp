@@ -134,9 +134,9 @@ export function Shell() {
             const Icon = TAB_ICONS[tab.key]
             return (
               <li key={tab.key}>
+                {/* no "end": a link and a reload open /menu/, which "end" would not take for /menu; "/" matches only itself anyway */}
                 <NavLink
                   to={`/${tab.path}`}
-                  end
                   className={css({
                     display: "flex",
                     flexDirection: "column",

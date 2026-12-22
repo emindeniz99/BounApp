@@ -15,3 +15,14 @@ test("a dish on the tray looks the same on its photo as in the list", async ({ p
   expect(await look()).toEqual(inList)
   expect(inList[0]).not.toBe(inList[1])
 })
+
+// A shared link and a reload open /menu/, while the tab itself links to /menu.
+for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "Kampüs"], ["/more/", "Diğer"]] as const) {
+  test(`${path} marks its tab, and only that one`, async ({ page }) => {
+    const marked = page.locator("nav [aria-current=page]")
+    await page.goto(path)
+    await expect(marked).toHaveText([tab])
+    await page.getByRole("navigation").getByRole("link", { name: tab }).click()
+    await expect(marked).toHaveText([tab])
+  })
+}
