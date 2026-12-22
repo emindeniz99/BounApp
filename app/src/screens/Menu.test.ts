@@ -18,7 +18,7 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
-async function render(url: string, today: string, { lang = "tr", files = {} }: { lang?: "tr" | "en"; files?: Record<string, unknown> } = {}): Promise<string> {
+async function render(url: string, today: string, { lang = "tr", files = {}, favorites = [] }: { lang?: "tr" | "en"; files?: Record<string, unknown>; favorites?: string[] } = {}): Promise<string> {
   vi.resetModules() // a test may render twice
   const served: Record<string, unknown> = { "days/2026/2026-12-08.json": DAY, "dishes.json": CATALOG, "all.json": ALL, ...files }
   vi.stubGlobal(
@@ -28,7 +28,7 @@ async function render(url: string, today: string, { lang = "tr", files = {} }: {
       return doc ? Response.json(doc) : new Response("", { status: 404 })
     }),
   )
-  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang }), setItem: () => {} })
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, favorites }), setItem: () => {} })
   vi.doMock("../lib/prefs", async (original) => {
     const prefs = await original<typeof import("../lib/prefs")>()
     return { ...prefs, usePrefs: () => prefs.getPrefs() } // no useSyncExternalStore on the server
@@ -95,4 +95,26 @@ test("every group of toggles in the dish view has a name: without one a screen r
   const names = (html: string) => [...html.matchAll(/<div[^>]*role="group"[^>]*>/g)].map((m) => /aria-label="([^"]*)"/.exec(m[0])?.[1])
   expect(names(await render("/menu/?view=dishes", "2026-12-08"))).toEqual(["Görünüm", "Dönem", "Yemek türü"])
   expect(names(await render("/menu/?view=dishes", "2026-12-08", { lang: "en" }))).toEqual(["View", "Period", "Kind of dish"])
+})
+
+describe("a favorite in the day strip", () => {
+  // The favorites exist so a student sees when a dish comes back; the strip showed 14 days and said nothing.
+  /** The strip's day whose button is named `label`. */
+  const dayButton = (html: string, label: string) => new RegExp(`<button[^>]*aria-label="[^"]*${label}"[^>]*>.*?</button>`).exec(html)![0]
+  // "Zy.Dolma" is on 8 December's lunch only; the favorite is kept under another spelling of it.
+  const files = { "all.json": { ...ALL, days: { ...ALL.days, "2026-12-09": { lunch: { standard: [] } } } } }
+
+  test("marks the day it is served, and tells a screen reader after the date", async () => {
+    const html = await render("/menu/", "2026-12-07", { favorites: ["zy. dolma"], files })
+    const marked = dayButton(html, "8 Aralık Salı")
+    expect(marked).toMatch(/<svg[^>]*id="favorite-2026-12-08"[^>]*aria-label="Menüde favoriniz var"/)
+    expect(marked).toContain('aria-describedby="favorite-2026-12-08"')
+    expect(html.match(/Menüde favoriniz var/g)).toHaveLength(1)
+    expect(await render("/menu/", "2026-12-07", { favorites: ["zy. dolma"], files, lang: "en" })).toContain("A favorite is on the menu")
+  })
+  test("without favorites no day is marked and the strip does not ask for all.json", async () => {
+    const html = await render("/menu/", "2026-12-07", { files })
+    expect(html).not.toContain("Menüde favoriniz var")
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).not.toContain("/api/v2/all.json") // 7 December has no file here, so nothing else does
+  })
 })

@@ -407,6 +407,13 @@ Pills (chips, the campus button, the active tab) are fully round.
   closes it again. Bugün lists every meal of the day in order with the one
   served now or next open; Menü's day view closes breakfast, which is
   mostly the same every day. Nothing is remembered between visits.
+- Day strip: Menü's 14 days, each a 48 by 56px tile on `surface`, the
+  picked one on `accent`, today's text in `accent`. A day with a favorite on
+  its menu has a filled 10px heart in `accent` (`on-accent` on the picked
+  day) to the right of the number; screen readers hear "Menüde favoriniz
+  var" after the date. It reads `all.json`, which the closed breakfast's
+  line already loads, never a day file per tile, and a student without
+  favorites downloads nothing for it.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and

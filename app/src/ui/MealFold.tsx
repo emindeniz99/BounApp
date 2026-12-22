@@ -72,8 +72,8 @@ function Highlight({ date, meal }: { date: string; meal: Meal }) {
   return <span className={line}>{names.join(" · ")}</span>
 }
 
-/** A summary that cannot load (offline, all.json missing) is left out; the meal itself still opens. */
-class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** An extra that cannot load (offline, all.json missing) is left out: a closed meal's summary, a day's heart. */
+export class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }

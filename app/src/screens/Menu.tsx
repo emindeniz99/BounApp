@@ -3,14 +3,15 @@
 // The dish view reads all.json, so it downloads only when opened.
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
-import { CalendarDays, ChevronRight, Search, Share } from "lucide-react"
-import { use, useDeferredValue, useEffect, useRef, useState } from "react"
+import { CalendarDays, ChevronRight, Heart, Search, Share } from "lucide-react"
+import { Suspense, use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type Category, all, catalog, day, dishName, entryOf } from "../lib/api"
 import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
+import { isFavorite } from "../lib/favorites"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
 import type { Story } from "../lib/story"
@@ -18,7 +19,7 @@ import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
-import { MealFold } from "../ui/MealFold"
+import { MealFold, Quiet } from "../ui/MealFold"
 import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
 
@@ -77,7 +78,7 @@ export function Menu() {
 
 function DayView() {
   const t = useStrings()
-  const { lang, vegan } = usePrefs()
+  const { lang, vegan, favorites } = usePrefs()
   const now = useNow()
   const [params, setParams] = useSearchParams()
   const asked = params.get("date") ?? ""
@@ -113,6 +114,7 @@ function DayView() {
               value={d}
               aria-label={longDate(d, lang)}
               className={css({
+                position: "relative",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -128,11 +130,19 @@ function DayView() {
                 "&[data-today]:not([data-pressed])": { color: "accent" },
               })}
               data-today={d === now.date ? "" : undefined}
+              aria-describedby={favorites.length > 0 ? `favorite-${d}` : undefined}
             >
               <span className={css({ textStyle: "caption", opacity: "0.8" })}>
                 {new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })}
               </span>
               <span className={css({ textStyle: "body-lg", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{Number(d.slice(8))}</span>
+              {favorites.length > 0 && (
+                <Quiet>
+                  <Suspense fallback={null}>
+                    <FavoriteMark date={d} />
+                  </Suspense>
+                </Quiet>
+              )}
             </Toggle>
           ))}
         </ToggleGroup>
@@ -156,6 +166,20 @@ function DayView() {
         <DayMeals date={date} />
       </Load>
     </>
+  )
+}
+
+/** A small heart beside the number of a day with a favorite on its menu; screen readers hear it after the date.
+ * It reads all.json, which this view already loads for the closed breakfast's line, so for a day the
+ * published menus cover it costs no download, and without favorites it reads nothing. */
+function FavoriteMark({ date }: { date: string }) {
+  const t = useStrings()
+  const { favorites } = usePrefs()
+  const data = use(all())
+  const ids = Object.values(data?.days[date] ?? {}).flatMap((meal) => Object.values(meal).flat())
+  if (!ids.some((id) => data?.dishes[id] && isFavorite(favorites, data.dishes[id].name))) return null
+  return (
+    <Heart id={`favorite-${date}`} size={10} role="img" aria-label={t.favoriteThatDay} fill="currentColor" className={css({ position: "absolute", bottom: "14px", right: "3px", color: "accent", "[data-pressed] &": { color: "on-accent" } })} />
   )
 }
 
