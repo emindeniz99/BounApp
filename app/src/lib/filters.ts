@@ -92,7 +92,7 @@ const MOSTLY_MEAT = words([
   "paçanga",
 ])
 // Phrases removed before MOSTLY_MEAT is matched: meatless dishes of those kinds.
-const MEATLESS_KINDS = ["mercimek köfte", "patates köfte", "nohut köfte", "sebze köfte", "bulgur köfte", "fellah köfte", "çiğ köfte", "mantar tantuni", "sebze musakka", "fasulye kavurma", "mantar kavurma"]
+const MEATLESS_KINDS = ["mercimek köfte", "patates köfte", "nohut köfte", "sebze köfte", "bulgur köfte", "fellah köfte", "harput köfte", "çiğ köfte", "mantar tantuni", "sebze musakka", "fasulye kavurma", "mantar kavurma"]
 // A name with one of these says the dish has no meat.
 const SAYS_MEATLESS = new RegExp(`${W}(?:etsiz|kıymasız|vegan|vejetaryen|zeytinyağlı|zy(?!\\p{L}))`, "u")
 
@@ -116,7 +116,7 @@ export function meatHint(name: string, ingredients: readonly string[] = []): Mea
   return { kind: "unknown" }
 }
 
-/** What the filters need to know about a dish. allergens: undefined when the list is not known. */
+/** What the filters need to know about a dish. allergens: what its name and list hint at. */
 export type DishFacts = { name: string; kcal?: number; ingredients?: readonly string[]; allergens?: readonly string[] }
 
 export type Reason =
@@ -140,11 +140,10 @@ export function reasons(f: Filters, dish: DishFacts): Reason[] {
     else if (dish.kcal >= KCAL_LIMIT) out.push({ kind: "kcal", kcal: dish.kcal })
   }
   if (f.without.length > 0) {
-    if (dish.allergens === undefined) noList = true
-    else {
-      const found = ALLERGENS.filter((a) => f.without.includes(a) && dish.allergens!.includes(a))
-      if (found.length > 0) out.push({ kind: "allergens", allergens: found })
-    }
+    const found = ALLERGENS.filter((a) => f.without.includes(a) && dish.allergens?.includes(a))
+    if (found.length > 0) out.push({ kind: "allergens", allergens: found })
+    // the name can say that a dish has an allergen, only a list that it names none
+    if (!dish.ingredients?.length && found.length < f.without.length) noList = true
   }
   if (noList) out.push({ kind: "noList" })
   return out

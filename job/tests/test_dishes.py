@@ -34,10 +34,18 @@ KOL_BOREGI = ["Yufka", "Patates", "Yoğurt", "Sıvıyağ", "Süt", "Yumurta", "T
         (["İRMİK", "SÜZME YOĞURT"], ["gluten", "milk"]),
         (
             ["Susam", "Tahin", "Hardal", "Kereviz", "Soya Sosu", "Antep Fıstığı"],
-            ["soy", "nuts", "celery", "mustard", "sesame"],
+            ["gluten", "soy", "nuts", "celery", "mustard", "sesame"],  # soy sauce is brewed with wheat
         ),
         (["Yer Fıstığı"], ["peanuts"]),
         (["Tırnak Pide", "Bisküvi", "Kadayıf", "Galeta Unu"], ["gluten"]),
+        # The fish by its kind, and foods made with an allergen the list does not spell out:
+        # the lists of Balık Pane, Sebzeli Kuskus, Etsiz Mantı and Supangle (December 2026).
+        (["Mezgit Fileto Pane", "Patates", "Sıvıyağ"], ["gluten", "eggs", "fish"]),
+        (["Kuskus", "Havuç", "Sıvıyağ"], ["gluten"]),
+        (["Yoğurt", "Donuk Mantı", "Sıvıyağ"], ["gluten", "eggs", "milk"]),
+        (["Süt", "Şeker", "Pralin", "Nişasta"], ["milk", "nuts"]),
+        # The university's own misspellings.
+        (["Mayanoz", "Labna", "Petibör Biküvi"], ["gluten", "eggs", "milk"]),
     ],
 )
 def test_keywords_find_the_allergens_the_list_names(ingredients, expected):
@@ -53,10 +61,43 @@ def test_keywords_find_the_allergens_the_list_names(ingredients, expected):
         ["Antep Biberi", "Pul Biber"],  # a pepper from Antep is not a pistachio
         ["Bal", "Balkabağı"],  # honey and pumpkin are not fish
         ["Çam Fıstık"],  # pine nuts are not among the EU's tree nuts
+        ["Arpacık Soğan", "Kekik"],  # shallots are not barley, thyme is not cake
+        ["Kajun Baharatı", "Kaju Baharat"],  # Cajun spice, spelled as cashew once
     ],
 )
 def test_words_that_only_look_like_a_keyword_give_no_hint(ingredients):
     assert dishes.allergens(ingredients) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        # Dishes the university never gave a list; the name says it.
+        ("Ton Balıklı Salata", ["fish"]),
+        ("Simit", ["gluten", "sesame"]),
+        ("Labne Peynir", ["milk"]),
+        ("Etsiz Mantı", ["gluten", "eggs", "soy", "milk"]),  # this kitchen fills it with soy ("Soya Kıymalı Mantı")
+        # Flour or bread is in 89 of the 92 soups and 50 of the 55 köfte with a list, so one without a list gets the hint.
+        ("Kış Sebzeli Çorba", ["gluten"]),
+        ("Kuru Köfte", ["gluten"]),
+        ("Fındık Mantarlı Tavuk", []),  # button mushrooms are not hazelnuts
+        ("Hindistan Cevizli Muhallebi", ["milk"]),
+    ],
+)
+def test_a_name_gives_the_allergens_it_says_and_no_others(name, expected):
+    assert dishes.allergens([], name) == expected
+
+
+def test_every_ingredient_and_name_of_the_history_has_its_reviewed_hints():
+    """The app runs the same rule on the day's list; its allergens.test.ts checks this file too."""
+    text = (Path(__file__).parent / "fixtures" / "allergens.txt").read_text(encoding="utf-8")
+    ingredients, names = text.split("# Ingredients")[1].split("# Dish names")
+    wrong = []
+    for part, hints in ((ingredients, lambda w: dishes.allergens([w])), (names, lambda w: dishes.allergens([], w))):
+        rows = [line.split(" | ") for line in part.splitlines() if " | " in line]
+        assert len(rows) > 300
+        wrong += [(w, h, hints(w)) for w, h in rows if (", ".join(hints(w)) or "-") != h]
+    assert wrong == []
 
 
 def day(date, dish_id, **dish):
@@ -88,8 +129,14 @@ def test_catalog_keeps_history_and_the_latest_facts():
 
 def test_dish_without_ingredients_has_no_allergen_hints_rather_than_an_empty_list():
     # An empty hint list would read as "contains nothing"; no list means "not known".
-    days = {"2026-12-08": day("2026-12-08", "72", category="extra", ingredients=[])}
+    days = {"2026-12-08": day("2026-12-08", "72", category="extra", ingredients=[], name="Pırasa Yemeği")}
     assert "allergens" not in dishes.build(days, None)["dishes"]["72"]
+
+
+def test_dish_without_ingredients_has_the_hints_its_name_gives():
+    days = {"2026-12-09": day("2026-12-09", "73", category="extra", ingredients=[], name="Ton Balıklı Salata")}
+    entry = dishes.build(days, None)["dishes"]["73"]
+    assert (entry["allergens"], entry["ingredients"]) == (["fish"], [])
 
 
 def test_category_tie_goes_to_the_most_recent():

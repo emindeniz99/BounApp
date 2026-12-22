@@ -60,6 +60,23 @@ describe("storyOf", () => {
     expect(vegan[1]!.rows.map((r) => r.name)).not.toContain("Hayrabolu Tatlısı")
   })
 
+  test("says which dish called vegan lists an animal product, as the app's rows do", () => {
+    // The image leaves the app, so the label must not travel without the warning:
+    // of 2026-12-07 the vegan Ispanak Graten lists Süt and Kaşar, Ispanak Yemeği Yoğurt.
+    const d: Day = JSON.parse(readFileSync(new URL("fixtures/2026-12-07.json", import.meta.url), "utf8"))
+    const lunch = (vegan: boolean, lang: "tr" | "en" = "tr") => storyOf("2026-12-07", d, { dishes: {} }, lang, STRINGS[lang], "", vegan)!.meals[0]!
+    expect(lunch(false).warnings).toEqual(["İçindekilerde süt ürünü var: Ispanak Graten, Ispanak Yemeği"])
+    expect(lunch(true).warnings).toEqual(["İçindekilerde süt ürünü var: Ispanak Graten, Ispanak Yemeği"])
+    expect(lunch(false, "en").warnings).toEqual(["Ingredients include dairy: Ispanak Graten, Ispanak Yemeği"])
+  })
+
+  test("reads the catalog's list when the day has none, and says nothing about dishes it does not call vegan", () => {
+    const list = (id: string, ingredients: string[]): Catalog => ({ dishes: { [id]: { name: "x", category: "main", ingredients } } })
+    const of = (c: Catalog) => storyOf("2026-12-08", day, c, "tr", STRINGS.tr, "")!.meals[0]!.warnings
+    expect(of(list("379", ["Fasulye", "Yoğurt"]))).toEqual(["İçindekilerde süt ürünü var: Zeytinyağlı Taze Fasulye"])
+    expect(of(list("156", ["Dana Kıyma", "Yoğurt"]))).toEqual([]) // Etli Karışık Dolma, the standard menu's
+  })
+
   test("names an old day's second menu as vegetarian", () => {
     const d: Day = JSON.parse(readFileSync(new URL("fixtures/2025-03-12.json", import.meta.url), "utf8"))
     expect(storyOf("2025-03-12", d, { dishes: {} }, "en", STRINGS.en, "")!.meals[1]!.note).toBe("Vegetarian: Nohut Yemeği")
@@ -121,6 +138,16 @@ describe("drawStory", () => {
     drawStory(ctx, story)
     const drawn = texts.map((t) => t.text)
     expect(drawn).toEqual(expect.arrayContaining(["boun.app", "Salı, 8 Aralık", "ÖĞLE", "AKŞAM", "Mahluta Çorba", "Tavuk Tikka", "Vegan: Zeytinyağlı Taze Fasulye", "boun.app/menu/?date=2026-12-08"]))
+    insideTheImage(texts)
+  })
+
+  test("draws the warning whole, under the vegan dishes", () => {
+    const { ctx, texts } = fakeCanvas()
+    const warning = "İçindekilerde süt ürünü, yumurta var: Patates Graten, Zeytinyağlı Mücver"
+    drawStory(ctx, { ...story, meals: story.meals.map((m) => ({ ...m, warnings: [warning] })) })
+    const drawn = texts.map((t) => t.text).join(" ")
+    expect(drawn.split(warning)).toHaveLength(3) // once in each meal
+    expect(drawn.indexOf("Vegan: ")).toBeLessThan(drawn.indexOf(warning))
     insideTheImage(texts)
   })
 

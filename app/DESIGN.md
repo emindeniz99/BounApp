@@ -598,8 +598,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 - Do write the university's label "Vegan" as theirs: the switch's caption
   says so, and the ingredient warning checks the label against their own
   list. An ingredient the table does not know is not flagged.
-- Do show allergens as "İçerebilir (listeye göre)": they come from the
-  ingredient list by keyword, not from the kitchen. Meat is the same kind
+- Do show allergens as "İçerebilir (listeye göre)", or "(adına göre)" for a
+  dish with no list: they come from the words of the ingredient list and
+  the name, not from the kitchen. Meat is the same kind
   of hint, from the dish's name and list; a dish with neither is unknown,
   not meatless.
 - Don't use colour alone for state: the selected chip also changes weight,
