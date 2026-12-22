@@ -33,8 +33,10 @@
   },
   "films": {
    "items": 5,
-   "ok": true,
-   "url": "https://query.wikidata.org/sparql"
+   "ok": false,
+   "url": "https://query.wikidata.org/sparql",
+   "failed_runs": 1,
+   "failing_since": "2026-12-09T07:31:00+00:00"
   },
   "iett": {
    "items": 123,
