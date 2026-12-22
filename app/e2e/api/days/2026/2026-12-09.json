@@ -1,0 +1,382 @@
+{
+ "date": "2026-12-09",
+ "dishes": {
+  "1": {
+   "category": "soup",
+   "ingredients": [
+    "Yoğurt",
+    "Tavuk",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta"
+   ],
+   "kcal": 160,
+   "name": "Saray Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/saray-corba/1"
+  },
+  "1007": {
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Meyve",
+    "Şeker",
+    "Un",
+    "Bisküvi",
+    "Nişasta",
+    "Karamel Jöle"
+   ],
+   "name": "Magnolia",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/magnolia/1007"
+  },
+  "101": {
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Tuz"
+   ],
+   "kcal": 325,
+   "name": "Etli Taze Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-taze-fasulye/101"
+  },
+  "1138": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Tahin Pekmez",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tahin-pekmez/1138"
+  },
+  "1261": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısırlı Yeşil Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-yesil-salata/1261"
+  },
+  "1645": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Portakal Dilim",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakal-dilim/1645"
+  },
+  "1646": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Üçgen Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ucgen-peynir/1646"
+  },
+  "1660": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Poğaça",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pogaca/1660"
+  },
+  "1664": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Köy Biberi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/koy-biberi/1664"
+  },
+  "1732": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Ice Tea",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1743": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Mısır Gevreği+Süt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1761": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
+  },
+  "1769": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Simit",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/simit/1769"
+  },
+  "1770": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soslu Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-zeytin/1770"
+  },
+  "1793": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Misket Peynir",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
+  },
+  "1847": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Barbekü Soslu Tavuk",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/barbeku-soslu-tavuk/1847"
+  },
+  "1922": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Çıtır Tavuk+ Sebze Garnitür",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/citir-tavuk-sebze-garnitur/1922"
+  },
+  "1944": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Ton Balıklı Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ton-balikli-salata/1944"
+  },
+  "1945": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Şefin Pasta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1945"
+  },
+  "199": {
+   "category": "main",
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Maydanoz",
+    "Domates",
+    "Sarımsak"
+   ],
+   "kcal": 310,
+   "name": "Fellah Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/fellah-kofte/199"
+  },
+  "203": {
+   "category": "main",
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Salça",
+    "Domates",
+    "Pulbiber",
+    "Sıvıyağ",
+    "Tuz",
+    "Çarliston Biber"
+   ],
+   "kcal": 132,
+   "name": "Etsiz Taze Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-taze-fasulye/203"
+  },
+  "209": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Çarliston",
+    "Soğan",
+    "Domates",
+    "Yeşil Mercimek",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 264,
+   "name": "Mercimekli Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimekli-bulgur-pilavi/209"
+  },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
+  },
+  "355": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ],
+   "kcal": 254,
+   "name": "Sebzeli Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-bulgur-pilavi/355"
+  },
+  "427": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Portakallı Gazoz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
+  },
+  "568": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 100,
+   "name": "Gazoz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gazoz/568"
+  },
+  "592": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 276,
+   "name": "Sade Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "777": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Soslu Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-kofte/777"
+  },
+  "870": {
+   "category": "extra",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "name": "Yumurta",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "873": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Siyah Zeytin",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "885": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Patates Kızartması",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-kizartmasi/885"
+  },
+  "9": {
+   "category": "soup",
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 135,
+   "name": "Brokoli Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-corba/9"
+  },
+  "97": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 376,
+   "name": "Havuçlu Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuclu-pirinc-pilavi/97"
+  }
+ },
+ "meals": {
+  "breakfast": {
+   "standard": [
+    "870",
+    "885",
+    "1769",
+    "1770",
+    "873",
+    "1645",
+    "1664",
+    "1793",
+    "1646",
+    "1138",
+    "1743",
+    "1660"
+   ]
+  },
+  "dinner": {
+   "package": [
+    "777",
+    "592",
+    "72",
+    "1007",
+    "427"
+   ],
+   "standard": [
+    "1",
+    "101",
+    "592",
+    "355",
+    "65",
+    "1007",
+    "568"
+   ],
+   "vegan": [
+    "203",
+    "592",
+    "355",
+    "568"
+   ]
+  },
+  "lunch": {
+   "package": [
+    "1922",
+    "1944",
+    "97",
+    "72",
+    "1761",
+    "3"
+   ],
+   "standard": [
+    "9",
+    "1847",
+    "97",
+    "209",
+    "1732",
+    "1261",
+    "1945"
+   ],
+   "vegan": [
+    "9",
+    "199",
+    "97",
+    "209",
+    "1732",
+    "1261",
+    "72"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}
