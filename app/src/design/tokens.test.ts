@@ -50,6 +50,11 @@ describe("DESIGN.md and tokens.ts hold the same tokens", () => {
     expect(fromDoc).toEqual(typography)
   })
 
+  // px stays as it is when a student sets larger text in the browser (WCAG 1.4.4).
+  test("text sizes are in rem, so they follow the browser's", () => {
+    expect(Object.entries(typography).filter(([, t]) => !/^[\d.]+rem$/.test(t.fontSize))).toEqual([])
+  })
+
   test("radii and spacing", () => {
     expect(front.rounded).toEqual(rounded)
     expect(front.spacing).toEqual(spacing)

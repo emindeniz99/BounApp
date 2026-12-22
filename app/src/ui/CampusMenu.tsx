@@ -20,6 +20,7 @@ export function CampusMenu({ label, children }: { label: string; children: React
           <Menu.Popup
             className={css({
               minWidth: "200px",
+              _largeText: { maxHeight: "var(--available-height)", overflowY: "auto" },
               py: "1",
               bg: "surface",
               color: "fg",

@@ -46,7 +46,7 @@ export function ServedHistory({ id }: { id: string }) {
       {years.length > 1 && (
         <figure className={css({ display: "flex", flexDirection: "column", gap: "1", mt: "1" })}>
           <figcaption className={css({ textStyle: "caption", color: "muted" })}>{t.perYearLabel}</figcaption>
-          <div aria-hidden className={css({ display: "flex", alignItems: "flex-end", height: "112px", borderBottom: "1px solid token(colors.line)" })}>
+          <div aria-hidden className={css({ display: "flex", alignItems: "flex-end", height: "calc(88px + 1.5rem)", borderBottom: "1px solid token(colors.line)" })}>
             {years.map((y) => (
               <div
                 key={y.year}

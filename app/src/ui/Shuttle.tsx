@@ -91,7 +91,7 @@ function RouteCard({ route }: { route: ShuttleRoute }) {
         (next.length > 0 ? (
           <div>
             <h3 className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted", mb: "2" })}>{t.shuttleNext}</h3>
-            <ol className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2" })}>
+            <ol className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2", _largeText: { gridTemplateColumns: "1fr" } })}>
               {next.map((d, i) => (
                 <li key={d.minute} className={css({ display: "flex", flexDirection: "column", gap: "0.5" })}>
                   <span className={css({ textStyle: "stat-sm", fontVariantNumeric: "tabular-nums", color: i === 0 ? "accent" : "fg" })}>{hhmm(d.minute)}</span>
@@ -166,7 +166,7 @@ export function NextShuttle() {
         {t.shuttleTitle}
       </h2>
       {next && (
-        <p className={css({ display: "flex", alignItems: "baseline", gap: "2" })}>
+        <p className={css({ display: "flex", alignItems: "baseline", gap: "2", _largeText: { flexWrap: "wrap" } })}>
           <span className={css({ textStyle: "stat-sm", color: "accent", fontVariantNumeric: "tabular-nums" })}>{hhmm(next.minute)}</span>
           <span className={css({ textStyle: "label-md", color: "muted" })}>{t.shuttleIn(next.in)}</span>
         </p>

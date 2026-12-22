@@ -33,7 +33,7 @@ const FIRST = 30
 const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
 
 const chip = `${css({
-  height: "34px",
+  minHeight: "34px",
   px: "4",
   rounded: "full",
   bg: "surface-2",
@@ -67,7 +67,7 @@ export function Menu() {
           <Toggle
             key={v}
             value={v}
-            className={`${css({ height: "36px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
+            className={`${css({ minHeight: "36px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
           >
             {v === "day" ? t.byDay : t.dishesView}
           </Toggle>
@@ -124,8 +124,8 @@ function DayView() {
                 alignItems: "center",
                 justifyContent: "center",
                 flexShrink: "0",
-                width: "48px",
-                height: "56px",
+                width: "3rem",
+                height: "3.5rem",
                 rounded: "md",
                 bg: "surface",
                 boxShadow: "card",
@@ -150,7 +150,7 @@ function DayView() {
             </Toggle>
           ))}
         </ToggleGroup>
-        <label className={css({ position: "relative", display: "grid", placeItems: "center", width: "44px", height: "56px", flexShrink: "0", rounded: "md", bg: "surface-2", color: "accent", cursor: "pointer" })}>
+        <label className={css({ position: "relative", display: "grid", placeItems: "center", width: "44px", height: "3.5rem", flexShrink: "0", rounded: "md", bg: "surface-2", color: "accent", cursor: "pointer" })}>
           <CalendarDays size={20} aria-hidden />
           <input
             type="date"
@@ -162,7 +162,7 @@ function DayView() {
           />
         </label>
       </div>
-      <div className={css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "3" })}>
+      <div className={css({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "3", _largeText: { flexWrap: "wrap" } })}>
         <h2 className={css({ textStyle: "title-md" })}>{title}</h2>
         <ShareDay key={`${date} ${lang} ${vegan}`} date={date} title={title} />
       </div>
@@ -183,7 +183,7 @@ function FavoriteMark({ date }: { date: string }) {
   const ids = Object.values(data?.days[date] ?? {}).flatMap((meal) => Object.values(meal).flat())
   if (!ids.some((id) => data?.dishes[id] && isFavorite(favorites, data.dishes[id].name))) return null
   return (
-    <Heart id={`favorite-${date}`} size={10} role="img" aria-label={t.favoriteThatDay} fill="currentColor" className={css({ position: "absolute", bottom: "14px", right: "3px", color: "accent", "[data-pressed] &": { color: "on-accent" } })} />
+    <Heart id={`favorite-${date}`} size={10} role="img" aria-label={t.favoriteThatDay} fill="currentColor" className={css({ position: "absolute", bottom: "0.875rem", right: "3px", color: "accent", "[data-pressed] &": { color: "on-accent" } })} />
   )
 }
 
@@ -383,9 +383,9 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2" })}>
+      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2", _largeText: { flexWrap: "wrap" } })}>
         <h2 className={css({ textStyle: "title-md" })}>{t.topTitle}</h2>
-        <ToggleGroup aria-label={t.topPeriod} value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
+        <ToggleGroup aria-label={t.topPeriod} value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1", _largeText: { flexWrap: "wrap" } })}>
           <Toggle value="year" className={chip}>{t.thisYear}</Toggle>
           <Toggle value="all" className={chip}>{t.allTime}</Toggle>
         </ToggleGroup>
@@ -427,8 +427,8 @@ function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
       <h2 className={css({ textStyle: "title-md" })}>{t.onThisDay}</h2>
       <ul className={css({ bg: "surface", rounded: "xl", boxShadow: "card", px: "4", py: "1" })}>
         {years.map((y) => (
-          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
-            <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "40px", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
+          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" }, _largeText: { flexDirection: "column", gap: "1" } })}>
+            <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "2.5rem", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
             <span className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
               {y.ids.map((id) => (
                 <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "3", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>

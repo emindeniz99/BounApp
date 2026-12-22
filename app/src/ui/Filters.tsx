@@ -10,7 +10,7 @@ import { hint } from "./Load"
 import { tapTarget } from "./target"
 
 const chip = `${css({
-  height: "34px",
+  minHeight: "34px",
   px: "4",
   rounded: "full",
   bg: "surface-2",
@@ -18,6 +18,7 @@ const chip = `${css({
   textStyle: "label-md",
   fontWeight: "500",
   whiteSpace: "nowrap",
+  _largeText: { whiteSpace: "normal" },
   _pressed: { bg: "accent", color: "on-accent", fontWeight: "700" },
 })} ${tapTarget}`
 // 34px chips 10px apart: each row's 44px tap targets meet without overlapping

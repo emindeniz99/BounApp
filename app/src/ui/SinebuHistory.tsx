@@ -72,7 +72,7 @@ function History() {
   return (
     <>
       <section className={section}>
-        <dl className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
+        <dl className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3", _largeText: { gridTemplateColumns: "1fr" } })}>
           <Stat label={t.statFilms} value={h.films.length} />
           <Stat label={t.statScreenings} value={h.screenings} />
           <Stat label={t.statSeasons} value={h.seasons.length} />
@@ -95,7 +95,7 @@ function History() {
           <ol className={card}>
             {h.directors.slice(0, 10).map((d) => (
               <li key={d.name} className={css({ display: "flex", gap: "3", mx: "4", py: "3", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
-                <span className={css({ width: "24px", flexShrink: "0", textStyle: "body-lg", fontWeight: "800", color: "muted", fontVariantNumeric: "tabular-nums", pt: "0.5" })}>{d.rank}</span>
+                <span className={css({ width: "1.5rem", flexShrink: "0", textStyle: "body-lg", fontWeight: "800", color: "muted", fontVariantNumeric: "tabular-nums", pt: "0.5" })}>{d.rank}</span>
                 <div className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "2" })}>
                   <div className={css({ display: "flex", flexDirection: "column", gap: "0.5" })}>
                     <span className={css({ textStyle: "body-lg" })}>{d.name}</span>
@@ -127,7 +127,7 @@ function History() {
               <h3 className={css({ textStyle: "title-md", fontVariantNumeric: "tabular-nums" })}>{y.year}</h3>
               <span className={caption}>{t.yearFilms(y.films.length)}</span>
             </div>
-            <ul className={css({ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", columnGap: "3", rowGap: "5" })}>
+            <ul className={css({ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", columnGap: "3", rowGap: "5", _largeText: { gridTemplateColumns: "repeat(auto-fill, minmax(5rem, 1fr))" } })}>
               {y.films.map((f) => (
                 <li key={f.group.title}>
                   <PosterCard film={f} onOpen={() => setOpen(f)} />
@@ -152,7 +152,7 @@ function Stat({ label, value }: { label: string; value: number | string }) {
     <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "1.5", p: "4" })}`}>
       <dt className={caption}>{label}</dt>
       {/* proportional figures: a lone large number looks loose in tabular ones */}
-      <dd className={css({ textStyle: "stat", whiteSpace: "nowrap" })}>{value}</dd>
+      <dd className={css({ textStyle: "stat", whiteSpace: "nowrap", _largeText: { whiteSpace: "normal" } })}>{value}</dd>
     </div>
   )
 }
@@ -201,7 +201,7 @@ function PerYear({ years, today }: { years: YearRow[]; today: string }) {
                   "&[aria-pressed=true]": { bg: "surface-2" },
                   _focusVisible: { outline: "2px solid token(colors.accent)", outlineOffset: "-2px" },
                 })}
-                style={{ height: `${PLOT + 24}px` }}
+                style={{ height: `calc(${PLOT}px + 1.5rem)` }}
               >
                 {y.months === 0 ? (
                   <span aria-hidden className={css({ textStyle: "label-md", color: "muted", pb: "1" })}>
@@ -209,7 +209,12 @@ function PerYear({ years, today }: { years: YearRow[]; today: string }) {
                   </span>
                 ) : (
                   <>
-                    <span aria-hidden className={css({ textStyle: "caption", color: "fg", fontVariantNumeric: "tabular-nums" })} style={{ visibility: on || y === peak ? "visible" : "hidden" }}>
+                    {/* in large text only the picked year's: two numbers side by side are wider than their columns */}
+                    <span
+                      aria-hidden
+                      data-peak={y === peak ? "" : undefined}
+                      className={css({ textStyle: "caption", color: "fg", fontVariantNumeric: "tabular-nums", visibility: "hidden", "&[data-peak]": { visibility: { base: "visible", _largeText: "hidden" } }, "[aria-pressed=true] > &": { visibility: "visible!" } })}
+                    >
                       {y.films}
                     </span>
                     <span aria-hidden className={css({ display: "block", width: "min(24px, 64%)", bg: "chart", roundedTop: "xs" })} style={{ height: `${Math.max(2, (y.films / max) * PLOT)}px` }} />
@@ -221,7 +226,7 @@ function PerYear({ years, today }: { years: YearRow[]; today: string }) {
         </div>
         <div aria-hidden className={css({ display: "flex", pt: "1.5" })}>
           {years.map((y) => (
-            <span key={y.year} className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", fontVariantNumeric: "tabular-nums" })}>
+            <span key={y.year} className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", fontVariantNumeric: "tabular-nums", _largeText: { writingMode: "vertical-rl", flexDirection: "row", gap: "2" } })}>
               <span className={css({ textStyle: "caption", color: y.year === picked ? "fg" : "muted" })}>{y.year}</span>
               <span className={css({ textStyle: "caption", fontWeight: "500", color: "muted" })}>{t.monthsShort(y.months)}</span>
             </span>
@@ -229,7 +234,7 @@ function PerYear({ years, today }: { years: YearRow[]; today: string }) {
         </div>
       </div>
       {row && (
-        <p aria-live="polite" className={css({ textStyle: "label-md", minHeight: "38px" })}>
+        <p aria-live="polite" className={css({ textStyle: "label-md", minHeight: "2.375rem" })}>
           <span className={css({ fontWeight: "800", fontVariantNumeric: "tabular-nums" })}>{row.year}</span>
           <span className={css({ color: "muted", fontWeight: "500" })}> · {row.months === 0 ? t.yearUnknown : t.yearReadout(row.films, row.screenings, row.months, row.coming)}</span>
         </p>
@@ -294,7 +299,7 @@ function Frame({ src, title, small = false }: { src?: string; title: string; sma
       ) : (
         <span aria-hidden className={css({ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", p: "2" })}>
           <Clapperboard size={16} className={css({ color: "muted" })} />
-          <span className={css({ lineClamp: "5", overflowWrap: "anywhere", textStyle: "label-md", fontWeight: "800", lineHeight: "1.15", letterSpacing: "-0.01em", color: "fg" })}>{title}</span>
+          <span className={css({ lineClamp: { base: "5", _largeText: "4" }, overflowWrap: "anywhere", textStyle: "label-md", fontWeight: "800", lineHeight: "1.15", letterSpacing: "-0.01em", color: "fg" })}>{title}</span>
           {/* The cinema's own spelling, not set in capitals: Turkish would make it "SİNEBU". */}
           <span className={css({ textStyle: "badge", color: "muted" })}>SineBU</span>
         </span>
@@ -312,9 +317,9 @@ function PosterCard({ film: f, onOpen }: { film: HistoryFilm; onOpen: () => void
     <button type="button" aria-haspopup="dialog" onClick={onOpen} className={css({ display: "flex", flexDirection: "column", gap: "1.5", width: "100%", textAlign: "start" })}>
       <Frame src={f.thumb} title={shown.title} />
       <span className={css({ display: "flex", flexDirection: "column", gap: "0.5" })}>
-        <span className={css({ lineClamp: "2", overflowWrap: "anywhere", textStyle: "label-sm", fontWeight: "700", lineHeight: "1.25" })}>{shown.title}</span>
-        {shown.original && <span className={css({ lineClamp: "1", overflowWrap: "anywhere", textStyle: "caption", fontWeight: "500", color: "muted" })}>{shown.original}</span>}
-        {meta && <span className={css({ lineClamp: "2", overflowWrap: "anywhere", textStyle: "caption", fontWeight: "500", color: "muted" })}>{meta}</span>}
+        <span className={css({ lineClamp: { base: "2", _largeText: "none" }, overflowWrap: "anywhere", textStyle: "label-sm", fontWeight: "700", lineHeight: "1.25" })}>{shown.title}</span>
+        {shown.original && <span className={css({ lineClamp: { base: "1", _largeText: "none" }, overflowWrap: "anywhere", textStyle: "caption", fontWeight: "500", color: "muted" })}>{shown.original}</span>}
+        {meta && <span className={css({ lineClamp: { base: "2", _largeText: "none" }, overflowWrap: "anywhere", textStyle: "caption", fontWeight: "500", color: "muted" })}>{meta}</span>}
         <span className={srOnly}>{t.filmRun(f.group.screenings.length, f.group.first.slice(0, 4))}</span>
       </span>
     </button>
@@ -325,9 +330,9 @@ function Thumb({ film: f, onOpen }: { film: HistoryFilm; onOpen: () => void }) {
   const { lang } = usePrefs()
   const shown = film(f.group.title, f.facts, lang)
   return (
-    <button type="button" aria-haspopup="dialog" onClick={onOpen} className={css({ display: "flex", flexDirection: "column", gap: "1", width: "72px", textAlign: "start" })}>
+    <button type="button" aria-haspopup="dialog" onClick={onOpen} className={css({ display: "flex", flexDirection: "column", gap: "1", width: "4.5rem", textAlign: "start" })}>
       <Frame src={f.thumb} title={shown.title} small />
-      <span className={css({ lineClamp: "2", overflowWrap: "anywhere", textStyle: "caption", fontWeight: "600", lineHeight: "1.2" })}>{shown.title}</span>
+      <span className={css({ lineClamp: { base: "2", _largeText: "none" }, overflowWrap: "anywhere", textStyle: "caption", fontWeight: "600", lineHeight: "1.2" })}>{shown.title}</span>
     </button>
   )
 }

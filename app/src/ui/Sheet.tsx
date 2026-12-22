@@ -27,7 +27,7 @@ export function Sheet({ open, onClose, children }: { open: boolean; onClose: () 
               "--bleed": "3rem",
               pointerEvents: "auto",
               width: "100%",
-              maxWidth: "480px",
+              maxWidth: "30rem",
               maxHeight: "calc(85dvh + var(--bleed))",
               mb: "calc(-1 * var(--bleed))",
               pb: "calc(24px + env(safe-area-inset-bottom) + var(--bleed))",

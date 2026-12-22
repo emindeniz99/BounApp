@@ -126,7 +126,7 @@ function Archive({ query }: { query: string }) {
               </p>
             ) : (
               <section key={e.month} className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
-                <div className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3" })}>
+                <div className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3", _largeText: { flexWrap: "wrap", rowGap: "0" } })}>
                   <h2 className={h2}>{monthYear(`${e.month}-01`, lang)}</h2>
                   <span className={caption}>{t.monthSummary(e.screenings, e.films.length)}</span>
                 </div>

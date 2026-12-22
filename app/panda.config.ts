@@ -17,7 +17,10 @@ export default defineConfig({
   outdir: "styled-system",
   // index.html sets data-theme on <html> before the first paint: the saved
   // choice, or the phone's setting (src/lib/theme.ts keeps it in step).
-  conditions: { extend: { dark: '[data-theme="dark"] &' } },
+  // largeText: the student's browser sets text so large that a row made for a phone no longer fits it. Here
+  // 1em is that text size (16px unless changed), so a 390px phone gets there from about 125%, and at the
+  // usual size nothing does: the narrowest phone, 320px, is 20em.
+  conditions: { extend: { dark: '[data-theme="dark"] &', largeText: "@media (max-width: 19.5em)" } },
   theme: {
     keyframes: { pulse: { "50%": { opacity: "0.55" } } },
     tokens: {
@@ -44,10 +47,10 @@ export default defineConfig({
       // themselves (clip, unlike hidden, makes no scroll container)
       overflowX: "clip",
       // the tab bar lies over the page (ui/Shell.tsx): what the browser scrolls to stops above it
-      scrollPaddingBottom: "calc(84px + env(safe-area-inset-bottom))",
+      scrollPaddingBottom: "calc(68px + 1rem + env(safe-area-inset-bottom))",
     },
     // and above the tray, which sticks over the tab bar (ui/Tray.tsx)
-    "html:has([data-tray])": { scrollPaddingBottom: "calc(170px + env(safe-area-inset-bottom))" },
+    "html:has([data-tray])": { scrollPaddingBottom: "calc(90px + 5rem + env(safe-area-inset-bottom))" },
     // not _dark: that condition matches inside the themed element, and this
     // is the element itself
     'html[data-theme="dark"]': { colorScheme: "dark" },
