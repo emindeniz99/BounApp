@@ -55,3 +55,26 @@ describe("a day without a menu", () => {
     expect(html).not.toContain("Henüz yayımlanmadı")
   })
 })
+
+describe("the most served dishes", () => {
+  const pressed = (html: string) => [...html.matchAll(/<button[^>]*aria-pressed="true"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1])
+
+  test("before the year's first menu the list opens on every year, not on an empty one", async () => {
+    const html = await render("/menu/?view=dishes", "2027-01-01")
+    expect(pressed(html)).toContain("2019'dan beri".replace("'", "&#x27;"))
+    expect(html).toMatch(/<ol[^>]*><li/)
+  })
+  test("once the year has a menu, on this year", async () => {
+    const html = await render("/menu/?view=dishes", "2026-12-08")
+    expect(pressed(html)).toContain("Bu yıl")
+    expect(html).toMatch(/<ol[^>]*><li/)
+  })
+  test("a category with nothing yet this year says so instead of an empty card", async () => {
+    // one soup on 1 January, and the list opens on main courses
+    const soup = Object.entries(dishes).find(([, d]) => d.category === "soup")![0]
+    const html = await render("/menu/?view=dishes", "2027-01-01", { files: { "all.json": { ...ALL, days: { ...ALL.days, "2027-01-01": { lunch: { standard: [soup] } } } } } })
+    expect(pressed(html)).toContain("Bu yıl")
+    expect(html).toContain("Bu yıl henüz çıkan yok")
+    expect(html).not.toMatch(/<ol/)
+  })
+})

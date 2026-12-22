@@ -322,10 +322,12 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useStrings()
   const { date: today } = useNow()
   const data = use(all())
-  const [period, setPeriod] = useState<"year" | "all">("year")
+  const newYear = `${today.slice(0, 4)}-01-01`
+  // Until the year's first menu its ranking is empty, so the list opens on every year.
+  const [period, setPeriod] = useState<"year" | "all">(() => (data && top(data, { from: newYear, to: today, limit: 1 }).length === 0 ? "all" : "year"))
   const [category, setCategory] = useState<Category | "all">("main")
   if (!data) return <p className={hint}>{t.offline}</p>
-  const rows = top(data, { from: period === "year" ? `${today.slice(0, 4)}-01-01` : "2019-01-01", to: today, category: category === "all" ? undefined : category })
+  const rows = top(data, { from: period === "year" ? newYear : "2019-01-01", to: today, category: category === "all" ? undefined : category })
   const max = rows[0]?.count ?? 1
 
   return (
@@ -343,16 +345,20 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
         ))}
         <Toggle value="all" className={chip}>{t.allCategories}</Toggle>
       </ToggleGroup>
-      <ol className={card}>
-        {rows.map((r) => (
-          <DishRow key={r.id} id={r.id} onOpen={onOpen} detail="">
-            <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
-              <span className={css({ height: "8px", bg: "chart", roundedRight: "xs" })} style={{ width: `${(r.count / max) * 80}%` }} />
-              <span className={css({ textStyle: "label-sm", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{r.count}</span>
-            </span>
-          </DishRow>
-        ))}
-      </ol>
+      {rows.length === 0 ? (
+        <p className={hint}>{t.noneThisYear}</p>
+      ) : (
+        <ol className={card}>
+          {rows.map((r) => (
+            <DishRow key={r.id} id={r.id} onOpen={onOpen} detail="">
+              <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+                <span className={css({ height: "8px", bg: "chart", roundedRight: "xs" })} style={{ width: `${(r.count / max) * 80}%` }} />
+                <span className={css({ textStyle: "label-sm", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{r.count}</span>
+              </span>
+            </DishRow>
+          ))}
+        </ol>
+      )}
       <p className={css({ textStyle: "caption", color: "muted" })}>{t.lunchDinnerNote}</p>
     </section>
   )
