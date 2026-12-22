@@ -14,9 +14,9 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
-async function render(lang: "tr" | "en", favorites: string[], mealView: "list" | "photos" = "list"): Promise<string> {
+async function render(lang: "tr" | "en", favorites: string[], mealView: "list" | "photos" = "list", day = DAY): Promise<string> {
   vi.resetModules()
-  const files: Record<string, string> = { "/api/v2/days/2026/2026-12-08.json": DAY }
+  const files: Record<string, string> = { "/api/v2/days/2026/2026-12-08.json": day }
   vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(files[url] ?? "", { status: files[url] ? 200 : 404 })))
   vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, favorites, mealView }), setItem: () => {} })
   // no useSyncExternalStore on the server
@@ -76,4 +76,19 @@ test("the photo view marks a favorite on a tile's sub row, as the list does", as
   const hearts = (html: string) => html.match(/aria-label="In favorites"/g)?.length ?? 0
   expect(hearts(photos)).toBe(2)
   expect(hearts(photos)).toBe(hearts(await render("en", favorites, "list")))
+})
+
+test("a dish with an unknown category, or none, is listed with a plain icon and the others stay", async () => {
+  // Such a dish threw while it was drawn, so the whole day read "Bağlantı yok".
+  const day = JSON.parse(DAY)
+  const [first, second] = day.meals.lunch.standard
+  day.dishes[first].category = "dessert"
+  delete day.dishes[second].category
+  const list = await render("tr", [], "list", JSON.stringify(day))
+  for (const id of [first, second]) expect(row(list, day.dishes[id].name, "tr")).toContain("lucide-utensils ")
+  for (const view of ["list", "photos"] as const) {
+    const html = await render("tr", [], view, JSON.stringify(day))
+    expect(html.match(/aria-label="Tepsiye ekle: /g)?.length).toBe((await render("tr", [], view)).match(/aria-label="Tepsiye ekle: /g)?.length)
+    expect(html).not.toContain("undefined")
+  }
 })

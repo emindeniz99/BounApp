@@ -4,7 +4,7 @@
 // list at the end, the filters, a "+" on each dish for the tray, the tray bar, and
 // the dish sheet. The dishes show as a list or, by the student's choice
 // (prefs.mealView), as photo tiles with the same marks and buttons.
-import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
+import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, Utensils, UtensilsCrossed, Wheat } from "lucide-react"
 import { Suspense, lazy, use, useId, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
@@ -240,7 +240,8 @@ function describe({ entry, sub, day, kind, breakfast, shownName, facts, why, inT
     dimmed,
     picked: inTray(id),
     found,
-    Icon: breakfast ? Coffee : ICONS[dish.category],
+    // a category the data adds later, or a dish without one, must not take the day down with it
+    Icon: breakfast ? Coffee : (ICONS[dish.category] ?? Utensils),
     prefix: sub && kind ? `${t.kinds[side === "alt" ? kind : "standard"]}: ` : "",
     detail: [only, sub || breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · "),
     reason: [...(missing && kind ? [t.notOn[kind]] : []), ...(only ? [only] : []), ...out.map((r) => reasonText(t, r))].join(" · "),

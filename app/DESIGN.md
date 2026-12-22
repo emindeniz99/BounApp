@@ -321,7 +321,8 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `card`: a white list card. Rows are buttons that open the dish sheet. In
   a meal's list each row ends in a round "+" that puts the dish on the tray
   (a check, on `accent`, once it is there).
-- `icon-tile`: the 38px category icon at the start of a dish row.
+- `icon-tile`: the 38px category icon at the start of a dish row; a knife and
+  fork when the category is missing or not one the app knows.
 - `badge`: "Yeni" on a dish first served today.
 - `chip` / `chip-selected`: the filters and the Menü tab's choices (this
   year or since 2019, a category).
