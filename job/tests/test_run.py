@@ -414,6 +414,22 @@ def test_a_shortened_academic_calendar_cancels_nothing_for_subscribers(tmp_path)
     assert after["academic.ics"] == before["academic.ics"]
 
 
+def test_a_shortened_announcement_list_keeps_the_file_and_when_each_was_first_seen(tmp_path):
+    # A sitemap cut to one entry cut the file to one with the run green, and
+    # the others came back with a new first_seen: a week-old announcement was
+    # shown as new again, and telegram.py --announcements would post it again.
+    go(tmp_path)
+    before = files(tmp_path)["announcements.json"]
+    site = Site()
+
+    def short(url, form=None, headers=None):
+        return announcement_sitemap(("8981",)) if url == announcements.SITEMAP else site(url, form, headers)
+
+    status = run.run(tmp_path, get=short, now=NOW + datetime.timedelta(days=1), sleep=lambda s: None)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"announcements"}
+    assert files(tmp_path)["announcements.json"] == before
+
+
 def test_films_cover_the_months_the_app_shows_and_a_broken_lookup_costs_only_films(tmp_path):
     status = go(tmp_path)
     # December's six films; five are on Wikidata, the Turkish one is not.
