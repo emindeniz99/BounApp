@@ -21,6 +21,17 @@ test("a dish on the tray looks the same on its photo as in the list", async ({ p
   expect(inList[0]).not.toBe(inList[1])
 })
 
+// "overflow: hidden" still scrolls when the browser brings the button into view, and the photo slid left with it.
+test("a photo tile stays put when its tray button is used", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: "Fotoğraflı göster" }).first().click()
+  const button = page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first()
+  await button.evaluate((el) => el.scrollIntoView({ inline: "nearest" }))
+  await button.click()
+  const tile = page.locator("li", { has: button }).last()
+  expect(await tile.evaluate((el) => [el, ...el.querySelectorAll("*")].map((e) => e.scrollLeft).filter(Boolean))).toEqual([])
+})
+
 // A shared link and a reload open /menu/, while the tab itself links to /menu.
 for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "Kampüs"], ["/more/", "Diğer"]] as const) {
   test(`${path} marks its tab, and only that one`, async ({ page }) => {

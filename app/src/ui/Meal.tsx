@@ -352,7 +352,7 @@ function DishGrid({ lines, ...props }: { lines: Line[] } & RowProps) {
   return (
     <ul className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
       {lines.map((l) => (
-        <li key={l.main.id} className={`${card} ${css({ display: "flex", flexDirection: "column", rounded: "lg", overflow: "hidden" })}`}>
+        <li key={l.main.id} className={`${card} ${css({ display: "flex", flexDirection: "column", rounded: "lg", overflow: "clip" })}`}>
           <DishTile entry={l.main} {...props} />
           {l.sub && <SubRow entry={l.sub} {...props} />}
         </li>
@@ -375,7 +375,7 @@ function DishTile(props: { entry: Entry } & RowProps) {
     <div className={css({ position: "relative", flex: "1", display: "flex" })} data-dimmed={dimmed ? "" : undefined}>
       <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", textAlign: "start" })}>
         {/* fixed 3:2, the photos' own shape, so nothing moves when one arrives */}
-        <span className={css({ position: "relative", display: "block", width: "100%", aspectRatio: "3 / 2", bg: "surface-2", overflow: "hidden" })}>
+        <span className={css({ position: "relative", display: "block", width: "100%", aspectRatio: "3 / 2", bg: "surface-2", overflow: "clip" })}>
           <Suspense fallback={null}>
             <TilePhoto
               name={dish.name}
