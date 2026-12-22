@@ -5,8 +5,9 @@ import { expect, settled, test } from "./test.ts"
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
-// Text each tab shows only once its data has arrived.
-const LOADED = { today: "Barbekü Soslu Tavuk", menu: "Barbekü Soslu Tavuk", campus: "Deneme etkinliği", more: "9 Aralık" } as const
+// Text each tab shows only once it is there: from its data, or for Diğer, which
+// may read none, from its links.
+const LOADED = { today: "Barbekü Soslu Tavuk", menu: "Barbekü Soslu Tavuk", campus: "Deneme etkinliği", more: "Açık veri" } as const
 
 // The price history's rows show "Eyl 2024" and are named "Eylül 2024: 30 ₺"
 // for screen readers (Prices.test.ts), which WCAG 2.5.3 counts as a mismatch.
