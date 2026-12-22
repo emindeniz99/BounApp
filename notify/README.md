@@ -49,7 +49,10 @@ On each cron the Worker:
 
 Telegram and OneSignal are tried separately: one failing does not stop the
 other. A failure is logged, and the run then throws so Cloudflare's dashboard
-shows it as failed. Logs never contain a secret or the Telegram URL, which
+shows it as failed. Before it sends anything the run tells Cloudflare not to
+retry it (`controller.noRetry()`): Telegram has no idempotency key, so a retry
+after a failed push would post the menu twice. A run that could not fetch the
+day's file has sent nothing and may be retried. Logs never contain a secret or the Telegram URL, which
 holds the token. Run logs are kept in the dashboard under the Worker's Logs.
 
 ## Deploy

@@ -108,6 +108,14 @@ def test_reads_a_hand_made_sheet_with_another_layout():
     }
 
 
+def test_a_date_without_a_year_is_the_nearest_one_across_new_year_and_on_leap_day():
+    december, january = datetime.date(2026, 12, 29), datetime.date(2027, 1, 3)
+    assert cinema.show_date("2 Ocak Cumartesi", december) == datetime.date(2027, 1, 2)
+    assert cinema.show_date("30 Aralık Çarşamba", january) == datetime.date(2026, 12, 30)
+    # 29 February failed the whole program: the years around 2028 have none.
+    assert cinema.show_date("29 Şubat Salı", datetime.date(2028, 2, 20)) == datetime.date(2028, 2, 29)
+
+
 def test_unreadable_program_fails_instead_of_writing_nothing():
     pages = {
         cinema.PROGRAM_PAGE: b'<a href="https://mediastore.example/Program.xlsx">Program</a>',
@@ -120,6 +128,18 @@ def test_unreadable_program_fails_instead_of_writing_nothing():
 def test_page_without_a_program_file_is_not_an_error():
     # Between programs (summer) the page may list no spreadsheet at all.
     assert cinema.fetch_program({cinema.PROGRAM_PAGE: "<p>Yaz arası</p>".encode()}.__getitem__, TODAY) == {}
+
+
+def test_a_link_with_a_space_or_a_turkish_letter_can_be_requested():
+    # SineBU names each file after its months; the next is January and February's
+    # (Şubat). urllib raises on such a link before it asks the server.
+    page = '<a href="/f/Program Ocak Şubat 2027.xlsx">x</a> <a href="/f/a%20b.xlsx">y</a> <a href="/f/g?a=1&amp;f=P.xlsx">z</a>'
+    links = cinema.program_files(page)
+    assert links == [
+        "https://sinebu.bogazici.edu.tr/f/Program%20Ocak%20%C5%9Eubat%202027.xlsx",
+        "https://sinebu.bogazici.edu.tr/f/a%20b.xlsx",
+        "https://sinebu.bogazici.edu.tr/f/g?a=1&f=P.xlsx",
+    ]
 
 
 def test_relative_and_repeated_links_are_fetched_once():

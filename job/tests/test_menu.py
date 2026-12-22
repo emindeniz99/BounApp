@@ -123,6 +123,15 @@ def test_new_meal_label_is_reported_and_the_rest_still_builds():
     assert len(days) == 1
 
 
+def test_a_dish_without_a_link_costs_its_own_day_and_is_reported():
+    # It stopped the whole menu source: a new month with one such dish would
+    # not have appeared at all.
+    items = [{**x, "link": None} if x["start_date"].startswith("2026-12-07") else x for x in TYPES[""]]
+    days, errors = menu.build_days({(2026, 12): {"": items}})
+    assert sorted(days) == ["2026-12-05", "2026-12-06", "2026-12-08"]
+    assert len(errors) == 1 and errors[0].startswith("2026-12-07: ")
+
+
 def test_first_run_backfills_from_the_feeds_first_day():
     # The archive ends on 2026-10-25; an empty data branch must get every day since.
     assert menu.months_to_fetch(TODAY, {}) == [(2026, 10), (2026, 11), (2026, 12), (2027, 1)]

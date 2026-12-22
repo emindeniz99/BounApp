@@ -229,6 +229,16 @@ def test_ics_escapes_text_and_keeps_uids_stable_when_a_title_changes():
     assert "UID:akademik-13101@boun.app" in unfold(again)
 
 
+def test_a_line_break_in_the_sources_link_or_category_adds_no_line_to_the_feed():
+    # The schema's uri check lets a line break through (urlsplit drops it), and
+    # URL and a bare \r are not escaped as TEXT is.
+    item = {"adi": "Kayıt", "start_date": "2027-02-01 03:00:00", "end_date": "2027-02-01 23:59:00",
+            "link": "https://x/a/1\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nSUMMARY:sahte", "kategoriadi": "Lisans\rSUMMARY:sahte"}
+    lines = [part for line in unfold(academic.ics([academic.event(item)])) for part in re.split(r"[\r\n]", line)]
+    assert lines.count("BEGIN:VEVENT") == 1
+    assert [x for x in lines if x.startswith("SUMMARY")] == ["SUMMARY:Kayıt"]
+
+
 def test_long_turkish_summary_folds_between_characters():
     line = "SUMMARY:" + "ğ" * 60
     folded = academic.fold(line)
