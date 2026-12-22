@@ -18,7 +18,21 @@ export type Prefs = {
 
 const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS, autoCampus: false, vegan: false, mealView: "list", iettFrom: {} }
 
-const prefs = stored<Prefs>("boun.app:prefs", (json) => ({ ...DEFAULTS, ...(json as Partial<Prefs> | null) }))
+/** What was stored, without the values that would stop the app: a hand-made one, or one from another version. */
+function sound(json: unknown): Prefs {
+  const saved = { ...DEFAULTS, ...(json as Partial<Prefs> | null) }
+  const { lang, favorites, filters, iettFrom } = saved
+  const without = Array.isArray(filters?.without) ? filters.without : []
+  return {
+    ...saved,
+    lang: lang === "en" ? "en" : "tr",
+    favorites: Array.isArray(favorites) ? favorites.filter((key) => typeof key === "string") : [],
+    filters: { ...NO_FILTERS, ...filters, without },
+    iettFrom: iettFrom ?? {},
+  }
+}
+
+const prefs = stored<Prefs>("boun.app:prefs", sound)
 
 export function setPrefs(patch: Partial<Prefs>) {
   prefs.set((now) => ({ ...now, ...patch }))

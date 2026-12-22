@@ -27,7 +27,8 @@ export function total(kcals: readonly (number | undefined)[]): Total {
   return { count: kcals.length, kcal: known.reduce((a, b) => a + b, 0), unknown: kcals.length - known.length }
 }
 
-const trays = stored<Trays>("boun.app:tray", (json) => (json ?? {}) as Trays)
+// a hand-made entry without a list of dishes is left out, as it would stop the app
+const trays = stored<Trays>("boun.app:tray", (json) => Object.fromEntries(Object.entries((json ?? {}) as Trays).filter(([, tray]) => Array.isArray(tray?.ids))))
 
 export const toggleDish = (date: string, meal: Meal, id: string) => trays.set((now) => toggle(now, date, meal, id))
 

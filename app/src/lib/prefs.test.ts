@@ -82,3 +82,17 @@ test("on a phone that cannot save, the choices of this visit still add up", asyn
   setPrefs({ vegan: true })
   expect(getPrefs()).toMatchObject({ campus: "hisar", lang: "en", vegan: true })
 })
+
+// One bad value once left a blank page on every visit until the site's data
+// was cleared, which no student would think of.
+test("a value the app cannot use falls back to its default, and the others stay", async () => {
+  store.set("boun.app:prefs", JSON.stringify({ favorites: null, lang: "de", filters: { noMeat: true }, iettFrom: null, campus: "hisar" }))
+  const prefs = (await visit()).getPrefs()
+  expect(prefs).toMatchObject({ favorites: [], lang: "tr", iettFrom: {}, campus: "hisar" })
+  expect(prefs.filters).toEqual({ noMeat: true, under600: false, without: [] })
+  for (const json of ["null", "7", "[]", "{"]) {
+    vi.resetModules()
+    store.set("boun.app:prefs", json)
+    expect((await visit()).getPrefs()).toMatchObject({ favorites: [], lang: "tr", campus: "kuzey" })
+  }
+})
