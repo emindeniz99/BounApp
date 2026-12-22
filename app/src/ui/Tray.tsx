@@ -6,7 +6,7 @@ import { useStrings } from "../i18n"
 import type { Meal } from "../lib/hours"
 import { type Total, clearTray } from "../lib/tray"
 
-export function TrayBar({ date, meal, total }: { date: string; meal: Meal; total: Total }) {
+export function TrayBar({ date, meal, total, onCleared }: { date: string; meal: Meal; total: Total; onCleared: () => void }) {
   const t = useStrings()
   if (total.count === 0) return null
   return (
@@ -40,7 +40,10 @@ export function TrayBar({ date, meal, total }: { date: string; meal: Meal; total
       </div>
       <button
         type="button"
-        onClick={() => clearTray(date)}
+        onClick={() => {
+          clearTray(date)
+          onCleared()
+        }}
         className={css({ display: "flex", alignItems: "center", gap: "1", minHeight: "44px", px: "3", rounded: "md", color: "accent", textStyle: "label-md", fontWeight: "700", flexShrink: "0" })}
       >
         <X size={16} aria-hidden />

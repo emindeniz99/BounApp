@@ -126,3 +126,21 @@ test.describe("the keyboard", () => {
     })
   }
 })
+
+test.describe("the focus", () => {
+  // The pressed button goes away with what it did, and the focus went with it, to the top of the page.
+  test("stays with the meal when the tray is emptied", async ({ page }) => {
+    await page.goto("/")
+    await page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first().click()
+    await page.getByRole("button", { name: "Boşalt" }).press("Enter")
+    await expect(page.getByRole("button", { name: "Şimdi · Öğle" })).toBeFocused()
+  })
+
+  for (const [link, title] of [["Arşiv: geçmiş programlar", "SineBU arşivi"], ["Tarihçe: yıllar, yönetmenler, afişler", "SineBU tarihçesi"]] as const) {
+    test(`goes on from the title of "${title}"`, async ({ page }) => {
+      await page.goto("/campus/")
+      await page.getByRole("link", { name: link }).press("Enter")
+      await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
+    })
+  }
+})

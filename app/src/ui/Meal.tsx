@@ -5,7 +5,7 @@
 // the dish sheet. The dishes show as a list or, by the student's choice
 // (prefs.mealView), as photo tiles with the same marks and buttons.
 import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, Utensils, UtensilsCrossed, Wheat } from "lucide-react"
-import { Suspense, lazy, use, useId, useState } from "react"
+import { Suspense, lazy, use, useId, useRef, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
@@ -47,6 +47,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const filters = useFilters()
   const [filtering, setFiltering] = useState(false)
   const panelId = useId()
+  const fold = useRef<HTMLButtonElement>(null)
   const tray = useTray(date, meal)
 
   const entry = openId ? entryOf(cat, openId) : undefined
@@ -80,7 +81,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
       <div className={css({ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", columnGap: "3", rowGap: "1" })}>
         <h2 className={css({ textStyle: "title-md" })}>
           {onFold ? (
-            <button type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
+            <button ref={fold} type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
               {heading}
               <ChevronUp size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
             </button>
@@ -160,7 +161,8 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
               <Dishes lines={view.takeaway.map((id) => ({ main: { id, side: "standard", missing: false }, sub: null }))} {...rowProps} />
             </section>
           )}
-          <TrayBar date={date} meal={meal} total={trayTotal} />
+          {/* "Boşalt" goes with the bar, so the focus moves to the meal */}
+          <TrayBar date={date} meal={meal} total={trayTotal} onCleared={() => fold.current?.focus({ preventScroll: true })} />
         </>
       )}
       <Suspense fallback={null}>
