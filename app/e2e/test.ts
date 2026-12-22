@@ -13,10 +13,12 @@ const WEATHER = {
   daily: { temperature_2m_max: [13.2], temperature_2m_min: [7.9], precipitation_probability_max: [70] },
 }
 
-export const test = base.extend<{ expected: RegExp; page: Page }>({
+export const test = base.extend<{ expected: RegExp; now: string; page: Page }>({
   /** Errors that are a normal part of the test. SineBU publishes a month at a time, so next month's 404 always is. */
   expected: [/\/api\/v2\/cinema\/2027-01\.json$/, { option: true }],
-  page: async ({ page, context, baseURL, expected }, use) => {
+  /** The phone's clock, which stands still. */
+  now: [NOW, { option: true }],
+  page: async ({ page, context, baseURL, expected, now }, use) => {
     const problems: string[] = []
     const problem = (text: string) => void (expected.test(text) || problems.push(text))
     page.on("pageerror", (err) => problem(`page error: ${err.message}`))
@@ -29,7 +31,7 @@ export const test = base.extend<{ expected: RegExp; page: Page }>({
         construct: (target, args) => (args.length ? Reflect.construct(target, args) : new Real(now)),
         get: (target, key) => (key === "now" ? () => now : Reflect.get(target, key)),
       })
-    }, Date.parse(NOW))
+    }, Date.parse(now))
     // on the context, so a service worker's requests pass here as well
     await context.route(
       (url) => url.origin !== baseURL,

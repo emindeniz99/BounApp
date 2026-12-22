@@ -178,3 +178,18 @@ test.describe("the weather", () => {
     })
   })
 })
+
+test.describe("after the last meal", () => {
+  test.use({ now: "2026-12-09T21:00:00+03:00", serviceWorkers: "allow", expected: /days\/2026\/2026-12-10|cinema\/2027-01|all\.json|Failed to fetch/ })
+
+  // Bugün turns to tomorrow by then, and once read tomorrow's file only, while Diğer promises the last
+  // menu without internet. (all.json was not opened yet, so breakfast says nothing of itself.)
+  test("today's menu still opens offline", async ({ page, context }) => {
+    await page.goto("/")
+    await settled(page)
+    await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/api/v2/days/2026/2026-12-09.json")))).toBe(true)
+    await context.setOffline(true)
+    await page.goto("/menu/")
+    await expect(page.getByRole("main")).toContainText("Barbekü Soslu Tavuk")
+  })
+})
