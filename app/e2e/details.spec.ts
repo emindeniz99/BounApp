@@ -246,3 +246,17 @@ test.describe("on a day with long titles", () => {
     expect(await title.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThan(2)
   })
 })
+
+// "Wednesday 9 December" and the badge are wider than the room a 320px phone leaves beside the times.
+test.describe("on the smallest phone, in English", () => {
+  test.use({ viewport: { width: 320, height: 844 } })
+  test("a film's Today mark does not cover its first time", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("boun.app:prefs", JSON.stringify({ lang: "en" })))
+    await page.goto("/campus/")
+    await page.getByRole("button", { name: /EN SEVDİĞİM/ }).first().click()
+    const row = page.getByRole("dialog").getByRole("listitem").filter({ hasText: "Today" })
+    const mark = await box(row.getByText("Today", { exact: true }))
+    const time = await box(row.getByRole("button").first())
+    expect(mark.x + mark.width <= time.x || mark.y >= time.y + time.height).toBe(true)
+  })
+})

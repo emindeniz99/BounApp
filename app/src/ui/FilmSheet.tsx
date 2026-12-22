@@ -114,7 +114,7 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
                 })}
               >
                 <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
-                  <span className={css({ display: "flex", alignItems: "center", gap: "2", _largeText: { flexWrap: "wrap" } })}>
+                  <span className={css({ display: "flex", alignItems: "center", columnGap: "2", flexWrap: "wrap" })}>
                     {d.date.slice(0, 4) === today.slice(0, 4) ? longDate(d.date, lang) : dayMonthYear(d.date, lang)}
                     {d.date === today && <span className={badge}>{t.today}</span>}
                   </span>
