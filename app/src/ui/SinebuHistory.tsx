@@ -230,33 +230,36 @@ function PerYear({ years, today }: { years: YearRow[]; today: string }) {
         </p>
       )}
       <p className={caption}>{t.perYearNote}</p>
-      <table className={srOnly}>
-        <caption>{t.perYearChart}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.tableYear}</th>
-            <th scope="col">{t.statFilms}</th>
-            <th scope="col">{t.statScreenings}</th>
-            <th scope="col">{t.tableMonths}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {years.map((y) => (
-            <tr key={y.year}>
-              <th scope="row">{y.year}</th>
-              {y.months === 0 ? (
-                <td colSpan={3}>{t.yearUnknown}</td>
-              ) : (
-                <>
-                  <td>{y.films}</td>
-                  <td>{y.screenings}</td>
-                  <td>{y.months}</td>
-                </>
-              )}
+      {/* hidden by a box around it: a table ignores a width under its content's, and 517px of it made the page scroll sideways */}
+      <div className={srOnly}>
+        <table>
+          <caption>{t.perYearChart}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.tableYear}</th>
+              <th scope="col">{t.statFilms}</th>
+              <th scope="col">{t.statScreenings}</th>
+              <th scope="col">{t.tableMonths}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {years.map((y) => (
+              <tr key={y.year}>
+                <th scope="row">{y.year}</th>
+                {y.months === 0 ? (
+                  <td colSpan={3}>{t.yearUnknown}</td>
+                ) : (
+                  <>
+                    <td>{y.films}</td>
+                    <td>{y.screenings}</td>
+                    <td>{y.months}</td>
+                  </>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }
