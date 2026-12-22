@@ -2,11 +2,11 @@
 // to. One tray per day, kept on the phone (localStorage) like the prefs.
 import { useSyncExternalStore } from "react"
 import type { Meal } from "./hours"
+import { stored } from "./stored"
 
 export type Tray = { meal: Meal; ids: string[] }
 export type Trays = Record<string, Tray> // by date
 
-const KEY = "boun.app:tray"
 const KEEP = 14 // days; older trays are dropped when one is changed
 
 /** Adds the dish or takes it off. A dish of another meal that day starts a new tray. */
@@ -27,41 +27,14 @@ export function total(kcals: readonly (number | undefined)[]): Total {
   return { count: kcals.length, kcal: known.reduce((a, b) => a + b, 0), unknown: kcals.length - known.length }
 }
 
-function read(): Trays {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Trays
-  } catch {
-    return {}
-  }
-}
+const trays = stored<Trays>("boun.app:tray", (json) => (json ?? {}) as Trays)
 
-let current = read()
-const listeners = new Set<() => void>()
+export const toggleDish = (date: string, meal: Meal, id: string) => trays.set((now) => toggle(now, date, meal, id))
 
-function write(next: Trays) {
-  current = next
-  try {
-    localStorage.setItem(KEY, JSON.stringify(current))
-  } catch {
-    // private mode or a full disk: the tray lasts for this visit only
-  }
-  listeners.forEach((l) => l())
-}
-
-export const toggleDish = (date: string, meal: Meal, id: string) => write(toggle(current, date, meal, id))
-
-export function clearTray(date: string) {
-  const { [date]: _, ...rest } = current
-  write(rest)
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+export const clearTray = (date: string) => trays.set(({ [date]: _, ...rest }) => rest)
 
 /** The tray of a day, if it holds dishes of this meal. */
 export function useTray(date: string, meal: Meal): string[] {
-  const tray = useSyncExternalStore(subscribe, () => current[date])
+  const tray = useSyncExternalStore(trays.subscribe, () => trays.get()[date])
   return tray?.meal === meal ? tray.ids : []
 }
