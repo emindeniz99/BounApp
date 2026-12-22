@@ -56,3 +56,43 @@ test("an İETT direction, once chosen, stays per line on the next visit", async 
   expect(prefs.iettFrom["59HS"]).toBe("SARITEPE KAMPÜSÜ")
   expect(prefs.iettFrom["59RK"]).toBeUndefined()
 })
+
+// A student with the site in two tabs, or in a tab and on the home screen,
+// once lost the favorites added in one by changing anything in the other.
+test("a change in one tab keeps what another tab saved since", async () => {
+  const one = await visit()
+  vi.resetModules()
+  const two = await visit()
+  one.setPrefs({ favorites: ["ezogelin çorba"] })
+  two.setPrefs({ lang: "en" })
+  expect(two.getPrefs()).toMatchObject({ favorites: ["ezogelin çorba"], lang: "en" })
+  expect(JSON.parse(store.get("boun.app:prefs")!)).toMatchObject({ favorites: ["ezogelin çorba"], lang: "en" })
+})
+
+test("on a phone that cannot save, the choices of this visit still add up", async () => {
+  store.set("boun.app:prefs", JSON.stringify({ campus: "hisar" }))
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: () => {
+      throw new DOMException("full", "QuotaExceededError")
+    },
+  })
+  const { setPrefs, getPrefs } = await visit()
+  setPrefs({ lang: "en" })
+  setPrefs({ vegan: true })
+  expect(getPrefs()).toMatchObject({ campus: "hisar", lang: "en", vegan: true })
+})
+
+// One bad value once left a blank page on every visit until the site's data
+// was cleared, which no student would think of.
+test("a value the app cannot use falls back to its default, and the others stay", async () => {
+  store.set("boun.app:prefs", JSON.stringify({ favorites: null, lang: "de", filters: { noMeat: true }, iettFrom: null, campus: "hisar" }))
+  const prefs = (await visit()).getPrefs()
+  expect(prefs).toMatchObject({ favorites: [], lang: "tr", iettFrom: {}, campus: "hisar" })
+  expect(prefs.filters).toEqual({ noMeat: true, under600: false, without: [] })
+  for (const json of ["null", "7", "[]", "{"]) {
+    vi.resetModules()
+    store.set("boun.app:prefs", json)
+    expect((await visit()).getPrefs()).toMatchObject({ favorites: [], lang: "tr", campus: "kuzey" })
+  }
+})

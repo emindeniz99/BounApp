@@ -73,7 +73,23 @@ describe("weather", () => {
     fetch.mockResolvedValueOnce(new Response(JSON.stringify({ error: true, reason: "Daily API request limit exceeded." }), { status: 429 }))
     expect(await weather("guney", 0)).toBeNull()
     fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"))
-    expect(await weather("guney", 0)).toBeNull()
+    expect(await weather("guney", minutes(10))).toBeNull()
+    expect(fetch).toHaveBeenCalledTimes(2)
     expect(store.size).toBe(0)
+  })
+
+  // An open tab asks again every few minutes and whenever it is shown; none of
+  // that may reach a free service that has just said "too many requests".
+  test("after a refusal Open-Meteo is left alone for ten minutes; a phone without network may ask at once", async () => {
+    const start = minutes(1000)
+    fetch.mockResolvedValue(new Response("", { status: 429 }))
+    expect(await weather("guney", start)).toBeNull()
+    expect(await weather("guney", start + minutes(9))).toBeNull()
+    expect(await weather("kuzey", start + minutes(9))).toBeNull()
+    expect(fetch).toHaveBeenCalledTimes(1)
+    fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"))
+    expect(await weather("guney", start + minutes(10))).toBeNull()
+    fetch.mockResolvedValue(new Response(JSON.stringify(ANSWER)))
+    expect((await weather("guney", start + minutes(10)))?.temp).toBe(2.1)
   })
 })

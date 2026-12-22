@@ -1,6 +1,7 @@
 // What a student chooses stays on the phone (localStorage), never on a server.
 import { useSyncExternalStore } from "react"
 import { type Filters, NO_FILTERS } from "./filters"
+import { stored } from "./stored"
 
 export type Prefs = {
   lang: "tr" | "en"
@@ -15,40 +16,31 @@ export type Prefs = {
   iettFrom: Record<string, string> // an İETT line code → the terminal last chosen to ride from (ui/Iett.tsx); missing: from the campus
 }
 
-const KEY = "boun.app:prefs"
 const DEFAULTS: Prefs = { lang: "tr", theme: null, campus: "kuzey", favorites: [], shuttleRoute: null, filters: NO_FILTERS, autoCampus: false, vegan: false, mealView: "list", iettFrom: {} }
 
-function read(): Prefs {
-  try {
-    return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Prefs>) }
-  } catch {
-    return DEFAULTS
+/** What was stored, without the values that would stop the app: a hand-made one, or one from another version. */
+function sound(json: unknown): Prefs {
+  const saved = { ...DEFAULTS, ...(json as Partial<Prefs> | null) }
+  const { lang, favorites, filters, iettFrom } = saved
+  const without = Array.isArray(filters?.without) ? filters.without : []
+  return {
+    ...saved,
+    lang: lang === "en" ? "en" : "tr",
+    favorites: Array.isArray(favorites) ? favorites.filter((key) => typeof key === "string") : [],
+    filters: { ...NO_FILTERS, ...filters, without },
+    iettFrom: iettFrom ?? {},
   }
 }
 
-let current = read()
-const listeners = new Set<() => void>()
+const prefs = stored<Prefs>("boun.app:prefs", sound)
 
 export function setPrefs(patch: Partial<Prefs>) {
-  current = { ...current, ...patch }
-  try {
-    localStorage.setItem(KEY, JSON.stringify(current))
-  } catch {
-    // private mode or a full disk: the choice lasts for this visit only
-  }
-  listeners.forEach((l) => l())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
+  prefs.set((now) => ({ ...now, ...patch }))
 }
 
 /** The choices as they are now, for code outside React. */
-export function getPrefs(): Prefs {
-  return current
-}
+export const getPrefs = prefs.get
 
 export function usePrefs(): Prefs {
-  return useSyncExternalStore(subscribe, () => current)
+  return useSyncExternalStore(prefs.subscribe, prefs.get)
 }

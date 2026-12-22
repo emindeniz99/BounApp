@@ -1,6 +1,9 @@
 // Reading /api/v2 (the data branch, published with the site). Each file is
-// fetched once per visit; React's use() reads the cached promise, so a
-// screen suspends until its file arrives and the skeleton shows meanwhile.
+// kept for the visit; React's use() reads the cached promise, so a screen
+// suspends until its file arrives and the skeleton shows meanwhile. A tab can
+// stay open for days, so a file on screen is read again once it is old, behind
+// the copy shown, and useNow() renders the screens again with the answer.
+import { istanbul } from "./dates"
 import type { Prefs } from "./prefs"
 
 export type Category = "soup" | "main" | "side" | "extra"
@@ -129,7 +132,19 @@ export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Da
 
 export const API = "/api/v2/" // beside the app on boun.app; `pnpm dev` proxies it
 
-const cache = new Map<string, Promise<unknown>>()
+/** at: when the answer came, 0 for the worker's offline copy, missing while there is none. asked: the last request. */
+type Entry = { p: Promise<unknown>; asked: number; at?: number; none?: boolean }
+const cache = new Map<string, Entry>()
+
+/** How old an answer on screen may get before the file is read again: a menu can be corrected during the day. */
+export const FRESH_MS = 15 * 60_000
+/** The same for a missing file (404): a day's menu may be out any minute. */
+export const MISSING_MS = 5 * 60_000
+/** The same for the large files (60 to 140 kB each, compressed), which hold the past and change little. */
+export const LARGE_MS = 6 * 60 * 60_000
+const LARGE = new Set(["all.json", "dishes.json", "films.json"])
+/** A refresh that failed, or got the worker's offline copy, is tried again after this. */
+export const RETRY_MS = 60_000
 
 /** How long a failed read stays cached. React renders again when the promise use() waits for fails,
  * and must be handed that same promise to reach the error boundary: a new one there means a new
@@ -139,7 +154,7 @@ const failed = new Map<string, Promise<unknown>>()
 
 /** Drop a failed read, unless the file was asked for again since. */
 function forget(path: string, p: Promise<unknown>) {
-  if (cache.get(path) === p) cache.delete(path)
+  if (cache.get(path)?.p === p) cache.delete(path)
 }
 
 /** Drop every failed read now, for a retry (ui/Load.tsx). */
@@ -163,27 +178,81 @@ export function learnDishKeys(keys: Record<string, string> | undefined) {
 /** The group key of a spelling key, when the published groups put it in a group. */
 export const dishGroupOf = (spelling: string): string | undefined => dishGroups.get(spelling)
 
+/** A promise marked the way React's use() reads a settled one, so it renders at once instead of suspending. */
+export const settled = <T>(value: T): Promise<T> => Object.assign(Promise.resolve(value), { status: "fulfilled", value })
+
+const listeners = new Set<() => void>()
+let version = 0
+/** For useSyncExternalStore (useNow): told when a file on screen was read again. */
+export function onRefresh(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+export const refreshes = () => version
+
+/** Reads the file into the entry: null when it does not exist. again: ask the server even if the
+ * browser's own copy (up to 10 minutes old) would do. */
+async function read(path: string, entry: Entry, again: boolean): Promise<unknown> {
+  const r = await (again ? fetch(API + path, { cache: "no-cache" }) : fetch(API + path))
+  if (!r.ok && r.status !== 404) throw new Error(`${path}: HTTP ${r.status}`)
+  const doc = r.ok ? await r.json() : null
+  // Both carry the dish groups; dishKey needs them before any screen reads either file.
+  if (doc && (path === "dishes.json" || path === "all.json")) learnDishKeys((doc as Catalog | All).keys)
+  entry.at = r.headers.has("X-From-Cache") ? 0 : Date.now() // the header: sw.js, when the network gave no answer
+  entry.none = doc === null
+  return doc
+}
+
+/** Whether the answer is old enough to read the file again. A past day's file, read after that day, is final. */
+function old(path: string, { at, none }: Entry, now: number): boolean {
+  if (at === undefined) return false
+  const date = /^days\/\d+\/(.+)\.json$/.exec(path)?.[1]
+  if (date && date < istanbul(new Date(at)).date) return false
+  return now - at >= (none ? MISSING_MS : LARGE.has(path) ? LARGE_MS : FRESH_MS)
+}
+
+/** Reads the file again behind the copy shown, which stays until the answer comes, and stays if none does. */
+function refresh(path: string, shown: Entry, now: number) {
+  shown.asked = now
+  const next: Entry = { p: shown.p, asked: now }
+  read(path, next, true).then(
+    (doc) => {
+      if (!next.at || cache.get(path) !== shown) return
+      // A day's menu can be withdrawn; any other file that goes missing is a deploy that failed to make it.
+      if (next.none && !shown.none && !path.startsWith("days/")) return
+      next.p = settled(doc)
+      cache.set(path, next)
+      if (next.none && shown.none) return
+      version++
+      listeners.forEach((l) => l())
+    },
+    () => undefined,
+  )
+}
+
 /** The parsed file, or null when it does not exist (a day without a menu). */
 export function load<T>(path: string): Promise<T | null> {
-  let p = cache.get(path) as Promise<T | null> | undefined
-  if (!p) {
-    p = fetch(API + path).then((r) => {
-      if (r.status === 404) return null
-      if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
-      return r.json().then((doc: T) => {
-        // Both carry the dish groups; dishKey needs them before any screen reads either file.
-        if (path === "dishes.json" || path === "all.json") learnDishKeys((doc as Catalog | All).keys)
-        return doc
-      })
-    })
-    const read = p
-    p.catch(() => {
-      failed.set(path, read)
-      setTimeout(() => forget(path, read), KEEP_FAILED_MS)
-    })
-    cache.set(path, p)
+  const now = Date.now()
+  const have = cache.get(path)
+  if (have) {
+    const hidden = globalThis.document?.visibilityState === "hidden" // nobody is reading
+    // "No menu for this day" is a claim, not something to keep reading: an old one is dropped, so
+    // a phone that wakes the next day asks, or says that it cannot, before it says that again.
+    const drop = have.none && path.startsWith("days/") && now - have.at! >= FRESH_MS
+    if (hidden || !old(path, have, now)) return have.p as Promise<T | null>
+    if (!drop) {
+      if (now - have.asked >= RETRY_MS) refresh(path, have, now)
+      return have.p as Promise<T | null>
+    }
   }
-  return p
+  const entry: Entry = { p: Promise.resolve(), asked: now }
+  const p = (entry.p = read(path, entry, Boolean(have)))
+  p.catch(() => {
+    failed.set(path, p)
+    setTimeout(() => forget(path, p), KEEP_FAILED_MS)
+  })
+  cache.set(path, entry)
+  return p as Promise<T | null>
 }
 
 export const day = (date: string) => load<Day>(`days/${date.slice(0, 4)}/${date}.json`)
