@@ -56,6 +56,18 @@ describe("a day without a menu", () => {
   })
 })
 
+describe("a date in the address that does not exist opens today", () => {
+  test.each(["2026-13-01", "2026-02-30", "2026-00-10", "yarın"])("%s", async (date) => {
+    const html = await render(`/menu/?date=${encodeURIComponent(date)}`, "2026-12-08")
+    expect(html).toContain("8 Aralık Salı</h2>")
+    expect(html).toContain('value="2026-12-08"') // the date picker
+    expect(html).not.toContain("Invalid Date")
+  })
+  test("a leap day does exist", async () => {
+    expect(await render("/menu/?date=2024-02-29", "2026-12-08")).toContain("29 Şubat 2024</h2>")
+  })
+})
+
 describe("the most served dishes", () => {
   const pressed = (html: string) => [...html.matchAll(/<button[^>]*aria-pressed="true"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1])
 

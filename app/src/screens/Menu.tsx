@@ -22,7 +22,11 @@ import { MealFold } from "../ui/MealFold"
 import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
+/** A day that exists: not month 13 (an "Invalid Date" screen), nor 30 February (Date makes it 2 March). */
+function isDate(text: string): boolean {
+  const d = new Date(`${text}T12:00:00Z`)
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(text)
+}
 const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
 
 const chip = `${css({
@@ -77,7 +81,7 @@ function DayView() {
   const now = useNow()
   const [params, setParams] = useSearchParams()
   const asked = params.get("date") ?? ""
-  const date = DATE.test(asked) ? asked : now.date
+  const date = isDate(asked) ? asked : now.date
   const pick = (d: string) =>
     setParams((p) => {
       p.set("date", d)
@@ -139,7 +143,7 @@ function DayView() {
             aria-label={t.pickDate}
             min="2019-01-01"
             value={date}
-            onChange={(e) => DATE.test(e.target.value) && pick(e.target.value)}
+            onChange={(e) => isDate(e.target.value) && pick(e.target.value)}
             className={css({ position: "absolute", inset: "0", opacity: "0", cursor: "pointer" })}
           />
         </label>
