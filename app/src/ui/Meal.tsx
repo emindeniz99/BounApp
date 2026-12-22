@@ -4,7 +4,7 @@
 // list at the end, the filters, a "+" on each dish for the tray, the tray bar, and
 // the dish sheet. The dishes show as a list or, by the student's choice
 // (prefs.mealView), as photo tiles with the same marks and buttons.
-import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, UtensilsCrossed, Wheat } from "lucide-react"
+import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, Utensils, UtensilsCrossed, Wheat } from "lucide-react"
 import { Suspense, lazy, use, useId, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
@@ -17,9 +17,11 @@ import type { Meal } from "../lib/hours"
 import { type Entry, type Kind, type Line, facts, linesOf, mealView, sheetDish } from "../lib/meal"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
+import { useNow } from "../lib/useNow"
 import { TilePhoto } from "./DishPhoto"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
 import { hint } from "./Load"
+import { notYet } from "./menus"
 import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
 
@@ -36,6 +38,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const t = useStrings()
   const prefs = usePrefs()
   const { vegan, lang } = prefs
+  const { date: today } = useNow()
   const photoView = prefs.mealView === "photos"
   const Dishes = photoView ? DishGrid : DishList
   const d = use(day(date))
@@ -143,7 +146,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
       {filtering && <FilterPanel id={panelId} />}
 
       {!view || !rowProps || !d?.meals[meal] ? (
-        <p className={hint}>{t.noMenu}</p>
+        <p className={hint}>{notYet(cat, date, today) ? t.notPublished : t.noMenu}</p>
       ) : (
         <>
           {active(filters) && <p className={css({ textStyle: "label-sm", color: "muted" })}>{t.matching(matching, listed.length)}</p>}
@@ -222,7 +225,8 @@ function describe({ entry, sub, day, kind, breakfast, shownName, facts, why, inT
     dimmed,
     picked: inTray(id),
     found,
-    Icon: breakfast ? Coffee : ICONS[dish.category],
+    // a category the data adds later, or a dish without one, must not take the day down with it
+    Icon: breakfast ? Coffee : (ICONS[dish.category] ?? Utensils),
     prefix: sub && kind ? `${t.kinds[side === "alt" ? kind : "standard"]}: ` : "",
     detail: [only, sub || breakfast ? "" : t.categories[dish.category], k ? `${k} ${t.kcal}` : ""].filter(Boolean).join(" · "),
     reason: [...(missing && kind ? [t.notOn[kind]] : []), ...(only ? [only] : []), ...out.map((r) => reasonText(t, r))].join(" · "),

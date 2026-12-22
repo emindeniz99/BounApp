@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { prerender } from "react-dom/static"
 import { afterEach, expect, test, vi } from "vitest"
-import type { Ramadan } from "../lib/api"
+import type { Day, Ramadan } from "../lib/api"
 import type { Clock } from "../lib/dates"
 
 const DOC = readFileSync(new URL("../lib/fixtures/ramadan-2026-12-08.json", import.meta.url), "utf8")
@@ -20,14 +20,18 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
+// Every day has every menu, unless a test says otherwise.
+const MEALS: Day["meals"] = { breakfast: { standard: ["1"] }, lunch: { standard: ["1"] }, dinner: { standard: ["1"] } }
+
 type Rendered = { html: string; rows: string[][]; fetched: string[] }
 
-async function render(now: Clock, { lang = "tr", campus = "kuzey", ramadan = DOC }: { lang?: "tr" | "en"; campus?: string; ramadan?: string | null } = {}): Promise<Rendered> {
+async function render(now: Clock, { lang = "tr", campus = "kuzey", ramadan = DOC, meals = MEALS }: { lang?: "tr" | "en"; campus?: string; ramadan?: string | null; meals?: Day["meals"] } = {}): Promise<Rendered> {
   vi.resetModules() // a test may render twice
   const fetched: string[] = []
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => {
+      if (url.startsWith("/api/v2/days/")) return Response.json({ meals })
       fetched.push(url)
       return url === "/api/v2/ramadan.json" && ramadan !== null ? new Response(ramadan) : new Response("", { status: 404 })
     }),
@@ -93,10 +97,21 @@ test("a Ramadan without an announcement (2027 until one is published) keeps the 
   expect(fetched).toEqual(["/api/v2/ramadan.json"])
   expect(rows).toEqual(USUAL_KUZEY)
   expect(html).not.toContain("tarihli duyuru")
+  // and says so: a student who knows the hours move in Ramadan must not take the table for this year's
+  expect(html).toContain("Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor")
+  expect((await render(at("2027-02-10", 17, 30), { lang: "en" })).html).toContain("Ramadan hours are not announced yet; showing the usual hours")
+})
+
+test("the note is only for a Ramadan without an announcement", async () => {
+  expect((await render(at("2026-03-05", 17, 30))).html).not.toContain("henüz duyurulmadı") // announced
+  expect((await render(at("2027-02-05", 17, 30))).html).not.toContain("henüz duyurulmadı") // three days before
+  expect((await render(at("2027-02-07", 17, 30))).html).toContain("henüz duyurulmadı") // the eve: tonight's sahur is the question
 })
 
 test("no ramadan.json yet (404) keeps the usual hours", async () => {
-  expect((await render(at("2026-03-05", 17, 30), { ramadan: null })).rows).toEqual(USUAL_KUZEY)
+  const { html, rows } = await render(at("2026-03-05", 17, 30), { ramadan: null })
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).not.toContain("henüz duyurulmadı") // without the file nobody knows
 })
 
 test("an announcement the job could not read: its link and a note, the usual hours kept", async () => {
@@ -143,4 +158,11 @@ test("two days before the first fast the evening keeps today's usual table: only
   expect(html).not.toContain("Yarın")
   expect(html).not.toContain("Ramazan saatleri")
   expect(fetched).toEqual([])
+})
+
+test("a meal without a menu: the status line does not call it served, as on Bugün", async () => {
+  const { html, rows } = await render(at("2026-08-18", 17, 30), { meals: { lunch: { standard: ["1"] } } })
+  expect(html).toContain("Akşam menüsü yayımlanmadı")
+  expect(html).not.toContain("Şimdi")
+  expect(rows).toEqual(USUAL_KUZEY) // the usual hours are still the usual hours
 })
