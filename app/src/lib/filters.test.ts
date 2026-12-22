@@ -45,6 +45,7 @@ describe("meatHint", () => {
     ["Mercimek Köfte", ["Köftelik Bulgur", "Kırmızı Mercimek", "Yeşil Soğan", "Biber Salçası"]],
     ["Mısırlı Patates Köftesi", ["Patates", "Yoğurt", "Mısır", "Un"]],
     ["Çiğ Köfte", ["İnce Bulgur", "Göbek", "Sıvıyağ", "İsot"]],
+    ["Harput Köfte", ["Bulgur", "Salça", "Un", "Sıvıyağ", "Domates", "Sarımsak", "Soğan", "Reyhan"]],
     ["Etsiz Mantı", ["Yoğurt", "Donuk Mantı", "Sıvıyağ", "Nane"]],
     ["Vegan Hamburger", ["Yeşil Mercimek", "Galeta Unu", "Soğan"]],
     ["Zy.Sarma", ["Salamura Yaprak", "Pirinç", "Sıvıyağ"]], // brined leaves, not salami

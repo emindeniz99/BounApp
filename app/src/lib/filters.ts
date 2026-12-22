@@ -92,7 +92,7 @@ const MOSTLY_MEAT = words([
   "paçanga",
 ])
 // Phrases removed before MOSTLY_MEAT is matched: meatless dishes of those kinds.
-const MEATLESS_KINDS = ["mercimek köfte", "patates köfte", "nohut köfte", "sebze köfte", "bulgur köfte", "fellah köfte", "çiğ köfte", "mantar tantuni", "sebze musakka", "fasulye kavurma", "mantar kavurma"]
+const MEATLESS_KINDS = ["mercimek köfte", "patates köfte", "nohut köfte", "sebze köfte", "bulgur köfte", "fellah köfte", "harput köfte", "çiğ köfte", "mantar tantuni", "sebze musakka", "fasulye kavurma", "mantar kavurma"]
 // A name with one of these says the dish has no meat.
 const SAYS_MEATLESS = new RegExp(`${W}(?:etsiz|kıymasız|vegan|vejetaryen|zeytinyağlı|zy(?!\\p{L}))`, "u")
 
