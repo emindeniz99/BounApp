@@ -193,3 +193,15 @@ test.describe("after the last meal", () => {
     await expect(page.getByRole("main")).toContainText("Barbekü Soslu Tavuk")
   })
 })
+
+test.describe("on a day with long titles", () => {
+  test.use({ viewport: { width: 320, height: 844 }, now: "2026-12-12T12:15:00+03:00", expected: /days\/2026\/2026-12-1[23]|cinema\/2027-01/ })
+
+  // Three lines cut "... 3. ve 4. slotlar Kültür ve Dil dersleri için kullanılacak" off an exam's date.
+  test("a countdown shows its whole title", async ({ page }) => {
+    await page.goto("/")
+    const title = page.getByRole("link", { name: /^Bugün.*Kültür ve dil dersleri/ }).locator("span").last()
+    await expect(title).toBeVisible()
+    expect(await title.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThan(2)
+  })
+})
