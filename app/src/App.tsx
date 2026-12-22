@@ -30,6 +30,8 @@ export function App() {
         <Route path="menu" element={<Screen tab="menu" />} />
         <Route path="campus" element={<Screen tab="campus" />} />
         <Route path="more" element={<Screen tab="more" />} />
+        <Route path="status" element={<Screen tab="status" />} />
+        <Route path="durum" element={<Navigate to="/status/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

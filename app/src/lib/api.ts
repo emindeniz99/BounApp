@@ -120,8 +120,9 @@ export type Ramadan = { source: string; announcements: RamadanAnnouncement[] }
 export type EventText = { tr?: string; en?: string }
 export type CampusEvent = { title: EventText; start: string; end?: string; place?: string; url: EventText }
 export type Events = { source: { tr: string; en: string }; events: CampusEvent[] }
-/** status.json: the last data run, and for each source whether it worked. */
-export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
+/** status.json: the last data run that changed something or failed, and for each source whether it
+ * worked. failed_runs (in a row) and failing_since are only on a failing source. */
+export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string; failed_runs?: number; failing_since?: string }> }
 
 /** all.json: every day's meals with current dish ids, the dish list, every screening. Made at deploy. */
 export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[]; keys?: Record<string, string> }

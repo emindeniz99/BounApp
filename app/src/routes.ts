@@ -9,4 +9,8 @@ export const TABS = [
 ] as const
 
 export type TabKey = (typeof TABS)[number]["key"]
-export const TAB_PATHS: readonly string[] = TABS.map((t) => t.path)
+
+/** Every page: the tabs, and /status/, which Diğer links to. */
+export const PAGES = [...TABS, { key: "status", path: "status" }] as const
+export type PageKey = (typeof PAGES)[number]["key"]
+export const PAGE_PATHS: readonly string[] = PAGES.map((p) => p.path)

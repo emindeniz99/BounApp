@@ -545,6 +545,21 @@ Pills (chips, the campus button, the active tab) are fully round.
   its badge says "Yarın". An unread announcement adds the note and the
   link under the usual table. Outside Ramadan nothing waits for
   `ramadan.json`.
+- Data status: `/status/`, a page of its own opened from the first links on
+  Daha, with the SineBU archive's back link and `headline-md` title. The
+  answer comes first, in a `card`: a 24px icon in `accent` and one line in
+  `title-md` ("Menüler güncel", "Menüler güncel olmayabilir" or "Önümüzdeki
+  7 gün için menü yok"), then when the data was last updated and how long
+  ago, in `label-md` `muted`. "Kaynaklar" is one `card` with a 54px row per
+  source, the menus first and then whatever fails: an 18px icon, the
+  source's name in `body-md` and its state in `label-sm` `muted`. The state
+  is always words, and each has its own icon: a check in `accent`
+  ("Çalışıyor"), a refresh arrow in `muted` for one or two missed runs, which
+  are normal ("Son denemede okunamadı · 5 saattir"), and a circled
+  exclamation mark in `fg` from the third ("Okunamıyor · 2 gündür, son 4
+  denemede"), the limit at which `job/health.py` opens an issue. While
+  anything fails a `hint` above the card says the earlier data stays. No
+  error text: that is for the run log, linked at the end.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.

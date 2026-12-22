@@ -4,14 +4,14 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import { META, SITE, headFor, tabOf } from "./meta"
-import { TABS } from "./routes"
+import { PAGES } from "./routes"
 
 const INDEX = readFileSync(new URL("../index.html", import.meta.url), "utf8")
 
 describe("headFor", () => {
   it("gives each tab's page its own Turkish title, description and canonical URL", () => {
     const titles = new Set<string>()
-    for (const tab of TABS) {
+    for (const tab of PAGES) {
       const html = headFor(INDEX, tab.path)
       const url = tab.path ? `${SITE}/${tab.path}/` : `${SITE}/`
       expect(html).toContain(`<title>${META[tab.key].tr.title}</title>`)
@@ -23,7 +23,7 @@ describe("headFor", () => {
       expect(html.match(/name="description"/g)).toHaveLength(1)
       titles.add(META[tab.key].tr.title)
     }
-    expect(titles.size).toBe(TABS.length)
+    expect(titles.size).toBe(PAGES.length)
   })
 
   it("preloads a tab's own files once, and none the page already loads", () => {
@@ -53,11 +53,12 @@ describe("tabOf", () => {
     expect(tabOf("/menu/")).toBe("menu")
     expect(tabOf("/campus/")).toBe("campus")
     expect(tabOf("/more")).toBe("more")
+    expect(tabOf("/status/")).toBe("status")
     expect(tabOf("/nope/")).toBe("today")
   })
 
   it("has a title and description for every tab in both languages", () => {
-    for (const tab of TABS) {
+    for (const tab of PAGES) {
       for (const lang of ["tr", "en"] as const) {
         expect(META[tab.key][lang].title).toContain("boun.app")
         expect(META[tab.key][lang].description.length).toBeGreaterThan(50)
