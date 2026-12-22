@@ -118,6 +118,30 @@ def test_a_new_id_for_the_same_date_keeps_both_entries():
     ]
 
 
+@pytest.mark.parametrize(("known", "gone", "fails"), [(8, 5, True), (9, 5, True), (10, 5, False), (5, 4, False)])
+def test_more_than_half_and_at_least_five_dates_gone_at_once_is_a_broken_answer(known, gone, fails):
+    # The university removes a date or two at a time; near the end of the
+    # list, four of the last five may well go together.
+    entries = [entry(str(13000 + n), f"Tarih {n}", "2026-12-20") for n in range(known)]
+    doc = academic.document(entries, None, TODAY)
+    if fails:
+        with pytest.raises(RuntimeError, match=f"{gone} of {known} coming dates"):
+            academic.document(entries[gone:], doc, TODAY)
+    else:
+        after = academic.document(entries[gone:], doc, TODAY)
+        assert sum("gone_since" in e for e in after["events"]) == gone
+
+
+def test_dates_that_ended_or_were_gone_before_do_not_count_as_vanished():
+    past = [entry(str(12000 + n), f"Biten {n}", "2026-12-08") for n in range(9)]
+    ahead = [entry(str(13000 + n), f"Tarih {n}", "2026-12-20") for n in range(9)]
+    doc = academic.document(past + ahead, None, TODAY)
+    later = datetime.date(2026, 12, 9)
+    doc = academic.document(ahead[4:], doc, later)  # four removed; the nine past ones have simply ended
+    doc = academic.document(ahead[4:], doc, later)
+    assert sum("gone_since" in e for e in doc["events"]) == 4
+
+
 def test_a_date_listed_again_is_no_longer_gone():
     e, finals = entry("13101", "Derslerin son günü", "2026-12-11"), entry("13100", "Final sınavları", "2026-12-14")
     doc = academic.document([finals], academic.document([e], None, TODAY), datetime.date(2026, 12, 8))

@@ -395,6 +395,25 @@ def test_status_shows_one_short_line_per_error_without_the_runner_path(tmp_path,
     assert "detail detail" in capsys.readouterr().err
 
 
+def test_a_shortened_academic_calendar_cancels_nothing_for_subscribers(tmp_path):
+    # An answer with three of the 69 dates marked the rest gone, and
+    # academic.ics told every subscribed phone they were cancelled, while the
+    # run was green. The files stay as they were and the source fails.
+    go(tmp_path)
+    before = files(tmp_path)
+    site = Site()
+
+    def short(url, form=None, headers=None):
+        body = site(url, form, headers)
+        return json.dumps(json.loads(body)[-3:]).encode() if url.startswith(academic.JSON_URL) else body
+
+    status = go(tmp_path, short)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"academic"}
+    after = files(tmp_path)
+    assert after["academic.json"] == before["academic.json"]
+    assert after["academic.ics"] == before["academic.ics"]
+
+
 def test_films_cover_the_months_the_app_shows_and_a_broken_lookup_costs_only_films(tmp_path):
     status = go(tmp_path)
     # December's six films; five are on Wikidata, the Turkish one is not.
