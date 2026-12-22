@@ -5,7 +5,7 @@
 // student's route, the campus weather, the next two dates on the academic
 // calendar and tonight's SineBU films.
 import { ChevronRight, Clapperboard, ExternalLink, Megaphone, Moon } from "lucide-react"
-import { Suspense, lazy, use, useState } from "react"
+import { type MouseEvent, Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
@@ -25,12 +25,18 @@ import { Weather } from "../ui/Weather"
 
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
 
-const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
+// Each part has its own offline note, since one file can fail alone. When several do, only the first shows.
+const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6", "& > [role=status] ~ [role=status]": { display: "none" } })
+
+/** The one note stands for every part that failed, so its button retries them all, as coming back online does. */
+function retryAll(e: MouseEvent) {
+  if ((e.target as Element).closest("[role=status] button")) dispatchEvent(new Event("online"))
+}
 
 export function Today() {
   const now = useNow()
   return (
-    <div className={stack}>
+    <div className={stack} onClick={retryAll}>
       {ramadanNear(now.date) ? (
         <Load skeleton={<Skeleton height="236px" />}>
           <RamadanServing now={now} />

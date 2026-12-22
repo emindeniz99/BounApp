@@ -329,7 +329,8 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `hint`: a quiet note in a tinted box (offline, the filter note, a day
   without a menu). A day after the last published menu says "Henüz
   yayımlanmadı"; a past day, or one the published menus pass over, says "Bu
-  gün için menü yok".
+  gün için menü yok". Offline, Bugün shows one such note for all of its
+  parts, and its button retries them all.
 - Meal list: one list per meal, no menu-type tabs. The standard dishes come
   once, in the university's order. Where the vegan menu (vegetarian before
   2026-10-26) serves another dish, it sits under the dish it replaces as a
