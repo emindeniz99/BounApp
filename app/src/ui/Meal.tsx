@@ -10,11 +10,11 @@ import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
 import { ANIMALS, NOT_VEGETARIAN, animals } from "../lib/animal"
-import { type Catalog, type Category, type Day, catalog, day, dayDishName, entryOf } from "../lib/api"
+import { type Category, type Day, catalog, day, dayDishName, entryOf } from "../lib/api"
 import { isFavorite } from "../lib/favorites"
 import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
-import { type Entry, type Kind, type Line, linesOf, mealView } from "../lib/meal"
+import { type Entry, type Kind, type Line, facts, linesOf, mealView } from "../lib/meal"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
 import { TilePhoto } from "./DishPhoto"
@@ -29,20 +29,6 @@ const DishSheet = lazy(() => import("./DishSheet").then((m) => ({ default: m.Dis
 
 const ICONS: Record<Category, typeof Soup> = { soup: Soup, main: UtensilsCrossed, side: Wheat, extra: Salad }
 export const card = css({ bg: "surface", color: "fg", rounded: "xl", boxShadow: "card" })
-
-/** A dish as the day lists it, filled in from the catalog: kcal and ingredients
- * where the day lacks them, and the allergen hints, which only the catalog has. */
-function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
-  const dish = d.dishes[id]
-  if (!dish) return undefined
-  const entry = entryOf(cat, id)
-  return {
-    name: dish.name,
-    kcal: dish.kcal ?? entry?.kcal,
-    ingredients: dish.ingredients?.length ? dish.ingredients : entry?.ingredients,
-    allergens: entry?.allergens,
-  }
-}
 
 /** One meal of one day: its dishes as one list, take-away, and the dish sheet.
  * With onFold (ui/MealFold.tsx) the heading is a button that closes the meal. */

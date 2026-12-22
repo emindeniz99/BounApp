@@ -17,8 +17,10 @@
 // other. A dish only the second menu has replaces a dish only the standard
 // menu has when they fill the same slot (pairAlternatives); otherwise it is
 // a row of its own. scripts/pairs.ts runs this over every meal since 2019.
-import type { Category, Day } from "./api"
+import { allergenHints } from "./allergens"
+import { type Catalog, type Category, type Day, entryOf } from "./api"
 import { dishKey } from "./favorites"
+import type { DishFacts } from "./filters"
 
 export type Kind = "vegan" | "vegetarian"
 export type Format = "full" | "substitute"
@@ -174,3 +176,14 @@ export function linesOf(view: MealView, alt: boolean): Line[] {
 /** The dishes that lead the lines on the student's own menu: what a glance at the meal should name. */
 export const leading = (view: MealView, alt: boolean): string[] =>
   linesOf(view, alt).flatMap(({ main }) => (main.missing || (main.alone && !alt) ? [] : [main.id]))
+
+/** A dish as the day lists it, filled in from the catalog where the day lacks
+ * the kcal or the ingredients. The allergen hints are read off those same
+ * ingredients: the catalog's hints are for its own, latest list. */
+export function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
+  const dish = d.dishes[id]
+  if (!dish) return undefined
+  const entry = entryOf(cat, id)
+  const ingredients = dish.ingredients?.length ? dish.ingredients : entry?.ingredients
+  return { name: dish.name, kcal: dish.kcal ?? entry?.kcal, ingredients, allergens: allergenHints(dish.name, ingredients) }
+}
