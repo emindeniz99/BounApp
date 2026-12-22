@@ -188,26 +188,31 @@ function FavoriteMark({ date }: { date: string }) {
 /** Shares the day's lunch and dinner as a story-sized image. It shows once the
  * day's file has arrived with a lunch or dinner, and draws the image ahead of the
  * tap, because a phone allows the share sheet only right after the tap. The
- * drawing code (lib/story.ts) loads with the day's file, not with the tab. */
+ * drawing code (lib/story.ts) loads with the day's file, not with the tab. A file
+ * read again while the tab stays open is a new promise, so the image is drawn anew. */
 function ShareDay({ date, title }: { date: string; title: string }) {
   const t = useStrings()
   const { lang, vegan } = usePrefs()
   const [story, setStory] = useState<{ story: Story; lib: typeof import("../lib/story") } | null>(null)
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
+  const menu = day(date)
+  const names = catalog()
 
   useEffect(() => {
     let live = true
-    Promise.all([day(date), catalog().catch(() => null), import("../lib/story")])
+    Promise.all([menu, names.catch(() => null), import("../lib/story")])
       .then(([d, cat, lib]) => {
         const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title, vegan)
-        if (live) setStory(story && { story, lib })
+        if (!live) return
+        png.current = null
+        setStory(story && { story, lib })
       })
       .catch(() => undefined) // offline: the day view says so; no button
     return () => {
       live = false
     }
-  }, [date, lang, t, title, vegan])
+  }, [date, menu, names, lang, t, title, vegan])
 
   if (!story) return null
   const prepare = () => (png.current ??= story.lib.storyPng(story.story))
