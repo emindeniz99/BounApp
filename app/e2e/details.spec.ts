@@ -154,6 +154,21 @@ test.describe("the focus", () => {
       await page.getByRole("link", { name: link }).press("Enter")
       await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
     })
+
+    // Both links sit two screens down Kampüs, and going back started the keyboard at the top again.
+    test(`is back on the link after "${title}"`, async ({ page }) => {
+      const opener = page.getByRole("link", { name: link })
+      await page.goto("/campus/")
+      await settled(page)
+      await opener.press("Enter")
+      await page.getByRole("button", { name: "Kampüs, geri" }).press("Enter")
+      await expect(opener).toBeFocused()
+      await expect(opener).toBeInViewport()
+      await opener.press("Enter")
+      await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
+      await page.goBack()
+      await expect(opener).toBeFocused()
+    })
   }
 })
 

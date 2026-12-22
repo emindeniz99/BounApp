@@ -7,8 +7,8 @@
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { CalendarX, ChartColumn, ChevronRight, ExternalLink, History } from "lucide-react"
-import { Suspense, lazy, use, useState } from "react"
-import { Link, useSearchParams } from "react-router"
+import { Suspense, lazy, use, useEffect, useRef, useState } from "react"
+import { Link, useNavigationType, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type AcademicEvent, type RamadanAnnouncement, academicYear, academicYears, announcements, cinema, prices, ramadan } from "../lib/api"
@@ -54,6 +54,15 @@ export function Campus() {
   const { date: today } = useNow()
   const [params] = useSearchParams()
   const view = params.get("view")
+  // Back from the archive or the history, the focus goes to the link that opened it, not to the top of
+  // the page. Only for a step back (POP): the Kampüs tab keeps its own, and no link opened a shared one.
+  const step = useNavigationType()
+  const links = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const left = useRef(view)
+  useEffect(() => {
+    if (!view && left.current && step === "POP") links.current[left.current]?.focus()
+    left.current = view
+  }, [view, step])
   if (view === "sinebu" || view === "sinebu-history") {
     return <Suspense fallback={<Skeleton height="640px" />}>{view === "sinebu" ? <SinebuArchive /> : <SinebuHistory />}</Suspense>
   }
@@ -81,12 +90,12 @@ export function Campus() {
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
-        <Link to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
+        <Link ref={(el) => void (links.current.sinebu = el)} to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
           <History size={17} aria-hidden />
           <span className={css({ flex: "1" })}>{t.sinebuArchive}</span>
           <ChevronRight size={18} aria-hidden />
         </Link>
-        <Link to="?view=sinebu-history" state={{ from: "campus" }} className={pill}>
+        <Link ref={(el) => void (links.current["sinebu-history"] = el)} to="?view=sinebu-history" state={{ from: "campus" }} className={pill}>
           <ChartColumn size={17} aria-hidden />
           <span className={css({ flex: "1" })}>{t.sinebuHistory}</span>
           <ChevronRight size={18} aria-hidden />
