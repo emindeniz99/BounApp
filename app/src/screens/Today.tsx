@@ -1,34 +1,42 @@
-// Bugün: what is served now on the student's campus, in Ramadan the
-// announced hours, a new cafeteria announcement, then the day's meals (the
-// one served now or next open, the others closed with what sets them
-// apart), the next shuttle on the student's route, the campus weather, the
-// next two dates on the academic calendar and tonight's SineBU films.
+// Bugün: what is served now on the student's campus (or that no menu is
+// published for it), in Ramadan the announced hours, a new cafeteria
+// announcement, then the day's meals (the one served now or next open, the
+// others closed with what sets them apart), the next shuttle on the
+// student's route, the campus weather, the next two dates on the academic
+// calendar and tonight's SineBU films.
 import { ChevronRight, Clapperboard, ExternalLink, Megaphone, Moon } from "lucide-react"
-import { Suspense, lazy, use, useState } from "react"
+import { type MouseEvent, Suspense, lazy, use, useState } from "react"
 import { css } from "../../styled-system/css"
-import { useStrings } from "../i18n"
+import { type Strings, useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
 import { type Academic, type RamadanAnnouncement, academicYear, announcements, cinema, ramadan } from "../lib/api"
 import { academicYearOf } from "../lib/campus"
-import { type Clock, addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
-import { type Day, MEALS, type Serving, type Slot, serving } from "../lib/hours"
+import { type Clock, addDays, dayMonthYear, daysBetween } from "../lib/dates"
+import { type Day, MEALS, type Slot } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { hoursOn, inForce, nearAnnouncement, ramadanNear } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
-import { Load, Skeleton } from "../ui/Load"
+import { Load, Skeleton, hint } from "../ui/Load"
 import { MealFold } from "../ui/MealFold"
+import { type Menus, type Shown, menusOf, notServed, shownAt } from "../ui/menus"
 import { NextShuttle } from "../ui/Shuttle"
 import { tapTarget } from "../ui/target"
 import { Weather } from "../ui/Weather"
 
 const FilmSheet = lazy(() => import("../ui/FilmSheet").then((m) => ({ default: m.FilmSheet })))
 
-const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })
+// Each part has its own offline note, since one file can fail alone. When several do, only the first shows.
+const stack = css({ display: "flex", flexDirection: "column", gap: "4", pb: "6", "& > [role=status] ~ [role=status]": { display: "none" } })
+
+/** The one note stands for every part that failed, so its button retries them all, as coming back online does. */
+function retryAll(e: MouseEvent) {
+  if ((e.target as Element).closest("[role=status] button")) dispatchEvent(new Event("online"))
+}
 
 export function Today() {
   const now = useNow()
   return (
-    <div className={stack}>
+    <div className={stack} onClick={retryAll}>
       {ramadanNear(now.date) ? (
         <Load skeleton={<Skeleton height="236px" />}>
           <RamadanServing now={now} />
@@ -51,56 +59,55 @@ export function Today() {
 }
 
 function RamadanServing({ now }: { now: Clock }) {
-  return <ServingNow now={now} announcement={nearAnnouncement(use(ramadan()), now.date)} />
+  const doc = use(ramadan())
+  const announcement = nearAnnouncement(doc, now.date)
+  return <ServingNow now={now} announcement={announcement} unannounced={!!doc && !announcement} />
 }
 
 /** The hero, in Ramadan the announced hours, the new announcements, and the meals of the day shown. */
-function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanAnnouncement }) {
+function ServingNow({ now, announcement, unannounced = false }: { now: Clock; announcement?: RamadanAnnouncement; unannounced?: boolean }) {
   const t = useStrings()
-  const { campus, lang } = usePrefs()
+  const { campus } = usePrefs()
   const windowsOn = (date: string): Day => hoursOn(campus, date, announcement)
   // A day with a sahur window has the Ramadan hours: its dinner is the evening (iftar) window.
   const name = (date: string, m: Slot) => (m === "dinner" && windowsOn(date).sahur ? t.ramadan.iftar : t.meals[m])
-  const today = windowsOn(now.date)
-  const state = serving(today, now.minute)
-
-  // After the last meal the list turns to tomorrow's first one. Sahur has no
-  // menu of its own, so while it is served or next the day's first meal opens.
-  const tomorrow = addDays(now.date, 1)
-  const firstMeal = (day: Day) => MEALS.find((m) => day[m])
-  const shown = state.state === "over"
-    ? { date: tomorrow, meal: firstMeal(windowsOn(tomorrow)) }
-    : { date: now.date, meal: state.meal === "sahur" ? firstMeal(today) : state.meal }
-  // Every meal of the day, in order; the one served now or next is open.
-  const hours = windowsOn(shown.date)
-  const day = shown.date === now.date ? "" : shown.date === tomorrow ? `${t.tomorrow} · ` : `${longDate(shown.date, lang)} · `
+  const props = { now, windowsOn, name }
 
   return (
     <>
-      <Hero state={state} hasService={Object.keys(today).length > 0} label={state.state === "over" ? "" : name(now.date, state.meal)} />
+      {/* The usual hours stand until the day's file says otherwise, and when it is out of reach. */}
+      <Suspense fallback={<Hero {...props} menusOn={() => undefined} />}>
+        <Hero {...props} menusOn={(date) => menusOf(date, now.date)} />
+      </Suspense>
       {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
+      {unannounced && <p className={hint}>{t.ramadan.unannounced}</p>}
       <Load skeleton={null}>
         <News today={now.date} />
       </Load>
-      {shown.meal && (
-        <Load skeleton={<Skeleton height="480px" />}>
-          {MEALS.filter((m) => hours[m]).map((m) =>
-            m === shown.meal ? (
-              <MealFold
-                key={`${shown.date} ${m} open`}
-                open
-                date={shown.date}
-                meal={m}
-                heading={`${shown.date === now.date ? (state.state === "open" && state.meal === m ? t.now : t.next) : shown.date === tomorrow ? t.tomorrow : longDate(shown.date, lang)} · ${name(shown.date, m)}`}
-                link
-              />
-            ) : (
-              <MealFold key={`${shown.date} ${m}`} open={false} date={shown.date} meal={m} heading={`${day}${name(shown.date, m)}`} hours={t.window(hours[m]!)} link />
-            ),
-          )}
-        </Load>
-      )}
+      <Load skeleton={<Skeleton height="480px" />}>
+        <Meals {...props} />
+      </Load>
     </>
+  )
+}
+
+type Props = { now: Clock; windowsOn: (date: string) => Day; name: (date: string, m: Slot) => string }
+
+/** Every meal of the day, in order, the one served now or next open. After the last meal with a menu the
+ * list turns to tomorrow; when tomorrow has none it stays on today's while a meal is still to come. */
+function Meals({ now, windowsOn, name }: Props) {
+  const t = useStrings()
+  const { state, menus, open } = shownAt(now, windowsOn, (date) => menusOf(date, now.date))
+  const date = open?.date ?? now.date
+  if (!open && (state.state === "over" || menus?.meals.length === 0)) return null // the hero says it
+  const hours = windowsOn(date)
+  const today = date === now.date
+  return MEALS.filter((m) => hours[m]).map((m) =>
+    m === open?.meal ? (
+      <MealFold key={`${date} ${m} open`} open date={date} meal={m} heading={`${!today ? t.tomorrow : state.state === "open" && state.meal === m ? t.now : t.next} · ${name(date, m)}`} link />
+    ) : (
+      <MealFold key={`${date} ${m}`} open={false} date={date} meal={m} heading={`${today ? "" : `${t.tomorrow} · `}${name(date, m)}`} hours={t.window(hours[m]!)} link />
+    ),
   )
 }
 
@@ -146,16 +153,24 @@ function RamadanHours({ announcement: a }: { announcement: RamadanAnnouncement }
   )
 }
 
-function Hero({ state, hasService, label }: { state: Serving; hasService: boolean; label: string }) {
+/** The time left of the meal served now, or until the next one. Without a menu for that meal the card says
+ * so instead of counting down, with the next meal that has one. */
+function Hero({ now, windowsOn, name, menusOn }: Props & { menusOn: (date: string) => Menus | undefined }) {
   const t = useStrings()
+  const shown = shownAt(now, windowsOn, menusOn)
+  const { state, menus } = shown
+  const label = state.state === "over" ? "" : name(now.date, state.meal)
+  const none = notServed(t, windowsOn(now.date), state, menus, label)
   const box = css({ bg: "hero", color: "hero-fg", rounded: "2xl", p: "5", display: "flex", flexDirection: "column", gap: "1" })
   const muted = css({ color: "hero-muted", textStyle: "label-md" })
 
-  if (state.state === "over" || !hasService) {
+  if (none || state.state === "over") {
+    const next = nextLine(t, now, windowsOn, name, shown)
     return (
       <section className={box}>
-        <h1 className={css({ textStyle: "title-lg" })}>{hasService ? t.over : t.noService}</h1>
-        <p className={muted}>{t.overHint}</p>
+        <h1 className={css({ textStyle: "title-lg" })}>{none}</h1>
+        {state.state !== "over" && (menus?.meals.length !== 0 || menus.notYet) && <p className={muted}>{t.usualHours(label, t.window(state.window))}</p>}
+        {next && <p className={muted}>{next}</p>}
       </section>
     )
   }
@@ -189,6 +204,19 @@ function Hero({ state, hasService, label }: { state: Serving; hasService: boolea
       )}
     </section>
   )
+}
+
+/** The hero's last line when nothing is served now: the next meal with a menu, or that tomorrow has none. */
+function nextLine(t: Strings, now: Clock, windowsOn: Props["windowsOn"], name: Props["name"], { state, menus, open, tomorrow }: Shown): string | undefined {
+  if (open) {
+    const hours = windowsOn(open.date)
+    if (state.state === "over" && open.meal === MEALS.find((m) => hours[m])) return t.overHint
+    return t.nextMenu(name(open.date, open.meal), open.date !== now.date, hours[open.meal]![0])
+  }
+  // When today's menu is not out, neither is tomorrow's; and a campus without service tomorrow (Hisar at the
+  // weekend) has no menu to wait for.
+  if (!tomorrow || menus?.notYet || Object.keys(windowsOn(addDays(now.date, 1))).length === 0) return undefined
+  return tomorrow.notYet ? t.notPublishedTomorrow : t.noMenuTomorrow
 }
 
 function Countdowns({ today }: { today: string }) {

@@ -309,15 +309,28 @@ Pills (chips, the campus button, the active tab) are fully round.
 
 - `hero`: the serving-now card. Overline "Şimdi" or "Sonra" with the open
   dot, the window on the right, the meal name in `headline-lg`, the time
-  left in `display`, a 6px progress bar.
+  left in `display`, a 6px progress bar. It counts down only to a meal with
+  a published menu. Without one it takes the quiet form it has after the
+  day's last meal: the fact in `title-lg` ("Akşam menüsü yayımlanmadı",
+  "Bugün için menü yok", "Bugünün menüsü henüz yayımlanmadı"), then in
+  `label-md` `hero-muted` the meal's usual hours and the next meal that has
+  a menu ("Sıradaki menü: yarın öğle, 11:30"), whose list opens below. It
+  never says "kapalı": a missing menu does not prove that, nor does a public
+  holiday, since most of them had a menu. Until the day's file arrives, and
+  offline, the usual hours stand. Kampüs's status line follows the same rule.
 - `card`: a white list card. Rows are buttons that open the dish sheet. In
   a meal's list each row ends in a round "+" that puts the dish on the tray
   (a check, on `accent`, once it is there).
-- `icon-tile`: the 38px category icon at the start of a dish row.
+- `icon-tile`: the 38px category icon at the start of a dish row; a knife and
+  fork when the category is missing or not one the app knows.
 - `badge`: "Yeni" on a dish first served today.
 - `chip` / `chip-selected`: the filters and the Menü tab's choices (this
   year or since 2019, a category).
-- `hint`: a quiet note in a tinted box (offline, the filter note).
+- `hint`: a quiet note in a tinted box (offline, the filter note, a day
+  without a menu). A day after the last published menu says "Henüz
+  yayımlanmadı"; a past day, or one the published menus pass over, says "Bu
+  gün için menü yok". Offline, Bugün shows one such note for all of its
+  parts, and its button retries them all.
 - Meal list: one list per meal, no menu-type tabs. The standard dishes come
   once, in the university's order. Where the vegan menu (vegetarian before
   2026-10-26) serves another dish, it sits under the dish it replaces as a
@@ -389,11 +402,19 @@ Pills (chips, the campus button, the active tab) are fully round.
   (`src/lib/highlights.ts`): breakfast names its rare hot dishes, pastries
   and sweets, never a staple, cheese or olive; lunch and dinner name the
   main course, a rare dessert or other extra, then the soup if there is
-  room. With nothing to name, or offline, the line is left out. A tap opens
+  room. With nothing to name, or offline, the line is left out; a meal
+  without a menu says "Bu gün için menü yok" there. A tap opens
   the meal's list, whose heading then carries the chevron pointing up and
   closes it again. Bugün lists every meal of the day in order with the one
   served now or next open; Menü's day view closes breakfast, which is
   mostly the same every day. Nothing is remembered between visits.
+- Day strip: Menü's 14 days, each a 48 by 56px tile on `surface`, the
+  picked one on `accent`, today's text in `accent`. A day with a favorite on
+  its menu has a filled 10px heart in `accent` (`on-accent` on the picked
+  day) to the right of the number; screen readers hear "Menüde favoriniz
+  var" after the date. It reads `all.json`, which the closed breakfast's
+  line already loads, never a day file per tile, and a student without
+  favorites downloads nothing for it.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
@@ -543,8 +564,11 @@ Pills (chips, the campus button, the active tab) are fully round.
   17 Şubat 2026 tarihli duyuru". On the evening before the first fast,
   once the day's service is over, the table turns to tomorrow's hours and
   its badge says "Yarın". An unread announcement adds the note and the
-  link under the usual table. Outside Ramadan nothing waits for
-  `ramadan.json`.
+  link under the usual table. In a Ramadan the cafeteria has not announced
+  hours for, and on the evening before it, the usual hours stand with a
+  note: a `hint` under Bugün's hero, a `caption` under Kampüs's table
+  ("Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor").
+  Outside Ramadan nothing waits for `ramadan.json`.
 - Data status: `/status/`, a page of its own opened from the first links on
   Daha, with the SineBU archive's back link and `headline-md` title. The
   answer comes first, in a `card`: a 24px icon in `accent` and one line in
@@ -560,6 +584,11 @@ Pills (chips, the campus button, the active tab) are fully round.
   denemede"), the limit at which `job/health.py` opens an issue. While
   anything fails a `hint` above the card says the earlier data stays. No
   error text: that is for the run log, linked at the end.
+- Next shuttle: a small `card` on Bugün once the student picks a route on
+  Kampüs: the next bus in `stat-sm` with how long until it, then the stops
+  in `label-sm` `muted`. A ring route has no departure times, so the card
+  gives the university's line for it ("08:30 ile 19:00 arası her 5 dakikada
+  bir"), with the same repeat icon as on Kampüs.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
   (CC BY 4.0) asks.

@@ -3,14 +3,15 @@
 // The dish view reads all.json, so it downloads only when opened.
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
-import { CalendarDays, ChevronRight, Search, Share } from "lucide-react"
-import { use, useDeferredValue, useEffect, useRef, useState } from "react"
+import { CalendarDays, ChevronRight, Heart, Search, Share } from "lucide-react"
+import { Suspense, use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type Category, all, catalog, day, dishName, entryOf } from "../lib/api"
 import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
+import { isFavorite } from "../lib/favorites"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
 import type { Story } from "../lib/story"
@@ -18,10 +19,15 @@ import { useNow } from "../lib/useNow"
 import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
-import { MealFold } from "../ui/MealFold"
+import { MealFold, Quiet } from "../ui/MealFold"
+import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/
+/** A day that exists: not month 13 (an "Invalid Date" screen), nor 30 February (Date makes it 2 March). */
+function isDate(text: string): boolean {
+  const d = new Date(`${text}T12:00:00Z`)
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(text)
+}
 const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
 
 const chip = `${css({
@@ -72,11 +78,11 @@ export function Menu() {
 
 function DayView() {
   const t = useStrings()
-  const { lang, vegan } = usePrefs()
+  const { lang, vegan, favorites } = usePrefs()
   const now = useNow()
   const [params, setParams] = useSearchParams()
   const asked = params.get("date") ?? ""
-  const date = DATE.test(asked) ? asked : now.date
+  const date = isDate(asked) ? asked : now.date
   const pick = (d: string) =>
     setParams((p) => {
       p.set("date", d)
@@ -110,6 +116,7 @@ function DayView() {
               // the text on the button first, so saying it finds the button (WCAG 2.5.3), then the date in full
               aria-label={`${shortWeekday(d)} ${Number(d.slice(8))}, ${longDate(d, lang)}`}
               className={css({
+                position: "relative",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
@@ -125,11 +132,19 @@ function DayView() {
                 "&[data-today]:not([data-pressed])": { color: "accent" },
               })}
               data-today={d === now.date ? "" : undefined}
+              aria-describedby={favorites.length > 0 ? `favorite-${d}` : undefined}
             >
               <span className={css({ textStyle: "caption", opacity: "0.8" })}>
                 {shortWeekday(d)}
               </span>{" "}
               <span className={css({ textStyle: "body-lg", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{Number(d.slice(8))}</span>
+              {favorites.length > 0 && (
+                <Quiet>
+                  <Suspense fallback={null}>
+                    <FavoriteMark date={d} />
+                  </Suspense>
+                </Quiet>
+              )}
             </Toggle>
           ))}
         </ToggleGroup>
@@ -140,7 +155,7 @@ function DayView() {
             aria-label={t.pickDate}
             min="2019-01-01"
             value={date}
-            onChange={(e) => DATE.test(e.target.value) && pick(e.target.value)}
+            onChange={(e) => isDate(e.target.value) && pick(e.target.value)}
             className={css({ position: "absolute", inset: "0", opacity: "0", cursor: "pointer" })}
           />
         </label>
@@ -156,29 +171,48 @@ function DayView() {
   )
 }
 
+/** A small heart beside the number of a day with a favorite on its menu; screen readers hear it after the date.
+ * It reads all.json, which this view already loads for the closed breakfast's line, so for a day the
+ * published menus cover it costs no download, and without favorites it reads nothing. */
+function FavoriteMark({ date }: { date: string }) {
+  const t = useStrings()
+  const { favorites } = usePrefs()
+  const data = use(all())
+  const ids = Object.values(data?.days[date] ?? {}).flatMap((meal) => Object.values(meal).flat())
+  if (!ids.some((id) => data?.dishes[id] && isFavorite(favorites, data.dishes[id].name))) return null
+  return (
+    <Heart id={`favorite-${date}`} size={10} role="img" aria-label={t.favoriteThatDay} fill="currentColor" className={css({ position: "absolute", bottom: "14px", right: "3px", color: "accent", "[data-pressed] &": { color: "on-accent" } })} />
+  )
+}
+
 /** Shares the day's lunch and dinner as a story-sized image. It shows once the
  * day's file has arrived with a lunch or dinner, and draws the image ahead of the
  * tap, because a phone allows the share sheet only right after the tap. The
- * drawing code (lib/story.ts) loads with the day's file, not with the tab. */
+ * drawing code (lib/story.ts) loads with the day's file, not with the tab. A file
+ * read again while the tab stays open is a new promise, so the image is drawn anew. */
 function ShareDay({ date, title }: { date: string; title: string }) {
   const t = useStrings()
   const { lang, vegan } = usePrefs()
   const [story, setStory] = useState<{ story: Story; lib: typeof import("../lib/story") } | null>(null)
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
+  const menu = day(date)
+  const names = catalog()
 
   useEffect(() => {
     let live = true
-    Promise.all([day(date), catalog().catch(() => null), import("../lib/story")])
+    Promise.all([menu, names.catch(() => null), import("../lib/story")])
       .then(([d, cat, lib]) => {
         const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title, vegan)
-        if (live) setStory(story && { story, lib })
+        if (!live) return
+        png.current = null
+        setStory(story && { story, lib })
       })
       .catch(() => undefined) // offline: the day view says so; no button
     return () => {
       live = false
     }
-  }, [date, lang, t, title, vegan])
+  }, [date, menu, names, lang, t, title, vegan])
 
   if (!story) return null
   const prepare = () => (png.current ??= story.lib.storyPng(story.story))
@@ -210,8 +244,9 @@ function ShareDay({ date, title }: { date: string; title: string }) {
 
 function DayMeals({ date }: { date: string }) {
   const t = useStrings()
+  const { date: today } = useNow()
   const d = use(day(date))
-  if (!d) return <p className={hint}>{t.noMenu}</p>
+  if (!d) return <p className={hint}>{notYet(use(catalog()), date, today) ? t.notPublished : t.noMenu}</p>
   return (
     <>
       {/* breakfast is mostly the same every day: closed, with what is different today */}
@@ -322,37 +357,43 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useStrings()
   const { date: today } = useNow()
   const data = use(all())
-  const [period, setPeriod] = useState<"year" | "all">("year")
+  const newYear = `${today.slice(0, 4)}-01-01`
+  // Until the year's first menu its ranking is empty, so the list opens on every year.
+  const [period, setPeriod] = useState<"year" | "all">(() => (data && top(data, { from: newYear, to: today, limit: 1 }).length === 0 ? "all" : "year"))
   const [category, setCategory] = useState<Category | "all">("main")
   if (!data) return <p className={hint}>{t.offline}</p>
-  const rows = top(data, { from: period === "year" ? `${today.slice(0, 4)}-01-01` : "2019-01-01", to: today, category: category === "all" ? undefined : category })
+  const rows = top(data, { from: period === "year" ? newYear : "2019-01-01", to: today, category: category === "all" ? undefined : category })
   const max = rows[0]?.count ?? 1
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
       <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2" })}>
         <h2 className={css({ textStyle: "title-md" })}>{t.topTitle}</h2>
-        <ToggleGroup value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
+        <ToggleGroup aria-label={t.topPeriod} value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
           <Toggle value="year" className={chip}>{t.thisYear}</Toggle>
           <Toggle value="all" className={chip}>{t.allTime}</Toggle>
         </ToggleGroup>
       </div>
-      <ToggleGroup value={[category]} onValueChange={(v) => v[0] && setCategory(v[0] as Category | "all")} className={chipRow}>
+      <ToggleGroup aria-label={t.topCategory} value={[category]} onValueChange={(v) => v[0] && setCategory(v[0] as Category | "all")} className={chipRow}>
         {CATEGORIES.map((c) => (
           <Toggle key={c} value={c} className={chip}>{t.categories[c]}</Toggle>
         ))}
         <Toggle value="all" className={chip}>{t.allCategories}</Toggle>
       </ToggleGroup>
-      <ol className={card}>
-        {rows.map((r) => (
-          <DishRow key={r.id} id={r.id} onOpen={onOpen} detail="">
-            <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
-              <span className={css({ height: "8px", bg: "chart", roundedRight: "xs" })} style={{ width: `${(r.count / max) * 80}%` }} />
-              <span className={css({ textStyle: "label-sm", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{r.count}</span>
-            </span>
-          </DishRow>
-        ))}
-      </ol>
+      {rows.length === 0 ? (
+        <p className={hint}>{t.noneThisYear}</p>
+      ) : (
+        <ol className={card}>
+          {rows.map((r) => (
+            <DishRow key={r.id} id={r.id} onOpen={onOpen} detail="">
+              <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+                <span className={css({ height: "8px", bg: "chart", roundedRight: "xs" })} style={{ width: `${(r.count / max) * 80}%` }} />
+                <span className={css({ textStyle: "label-sm", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{r.count}</span>
+              </span>
+            </DishRow>
+          ))}
+        </ol>
+      )}
       <p className={css({ textStyle: "caption", color: "muted" })}>{t.lunchDinnerNote}</p>
     </section>
   )
