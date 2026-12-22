@@ -53,6 +53,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const open = d && openId ? sheetDish(d, cat, openId) : null
   // Breakfast was not recorded before 2026-10, so its history would call old dishes new.
   const breakfast = meal === "breakfast"
+  const served = Boolean(d?.meals[meal])
   const view = d ? mealView(d, meal) : null
   const lines = view ? linesOf(view, vegan) : []
   const listed = lines.flatMap((l) => [l.main, l.sub].flatMap((e) => (e ? [e.id] : [])))
@@ -88,51 +89,55 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
           )}
         </h2>
         <div className={css({ display: "flex", alignItems: "center", gap: "3", ml: "auto" })}>
-          <button
-            type="button"
-            aria-expanded={filtering}
-            aria-controls={filtering ? panelId : undefined}
-            onClick={() => setFiltering(!filtering)}
-            className={`${css({
-              display: "flex",
-              alignItems: "center",
-              gap: "1",
-              height: "32px",
-              rounded: "full",
-              textStyle: "label-md",
-              fontWeight: "600",
-              color: "accent",
-              whiteSpace: "nowrap",
-              "&[data-on]": { bg: "accent-soft", px: "2" }, // no space without a pill: Bugün's row needs it at 390px
-            })} ${tapTarget}`}
-            data-on={on > 0 ? "" : undefined}
-          >
-            <SlidersHorizontal size={15} aria-hidden />
-            {on > 0 ? `${t.filter} · ${on}` : t.filter}
-          </button>
-          <button
-            type="button"
-            aria-pressed={photoView}
-            aria-label={t.photoView}
-            onClick={() => setPrefs({ mealView: photoView ? "list" : "photos" })}
-            // a 32px circle with a 44px tap target, drawn into the gaps beside
-            // it: Bugün's row also holds "Tüm menü", and a wider button made
-            // "Şimdi · Kahvaltı" wrap at 390px (measured 2026-12-07)
-            className={css({
-              position: "relative",
-              display: "grid",
-              placeItems: "center",
-              width: "32px",
-              height: "32px",
-              mx: "-1",
-              rounded: "full",
-              color: "accent",
-              "&[aria-pressed=true]": { bg: "accent-soft" },
-              _before: { content: '""', position: "absolute", inset: "-6px" },
-            })}
-          >
-            <ImageIcon size={17} aria-hidden />
-          </button>
+          {served && (
+            <>
+              <button
+                type="button"
+                aria-expanded={filtering}
+                aria-controls={filtering ? panelId : undefined}
+                onClick={() => setFiltering(!filtering)}
+                className={`${css({
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "1",
+                  height: "32px",
+                  rounded: "full",
+                  textStyle: "label-md",
+                  fontWeight: "600",
+                  color: "accent",
+                  whiteSpace: "nowrap",
+                  "&[data-on]": { bg: "accent-soft", px: "2" }, // no space without a pill: Bugün's row needs it at 390px
+                })} ${tapTarget}`}
+                data-on={on > 0 ? "" : undefined}
+              >
+                <SlidersHorizontal size={15} aria-hidden />
+                {on > 0 ? `${t.filter} · ${on}` : t.filter}
+              </button>
+              <button
+                type="button"
+                aria-pressed={photoView}
+                aria-label={t.photoView}
+                onClick={() => setPrefs({ mealView: photoView ? "list" : "photos" })}
+                // a 32px circle with a 44px tap target, drawn into the gaps beside
+                // it: Bugün's row also holds "Tüm menü", and a wider button made
+                // "Şimdi · Kahvaltı" wrap at 390px (measured 2026-12-07)
+                className={css({
+                  position: "relative",
+                  display: "grid",
+                  placeItems: "center",
+                  width: "32px",
+                  height: "32px",
+                  mx: "-1",
+                  rounded: "full",
+                  color: "accent",
+                  "&[aria-pressed=true]": { bg: "accent-soft" },
+                  _before: { content: '""', position: "absolute", inset: "-6px" },
+                })}
+              >
+                <ImageIcon size={17} aria-hidden />
+              </button>
+            </>
+          )}
           {link && (
             <Link to={`/menu?date=${date}`} className={`${css({ textStyle: "label-md", color: "accent", fontWeight: "600", whiteSpace: "nowrap" })} ${tapTarget}`}>
               {t.fullMenu}
@@ -140,9 +145,9 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
           )}
         </div>
       </div>
-      {filtering && <FilterPanel id={panelId} />}
+      {served && filtering && <FilterPanel id={panelId} />}
 
-      {!view || !rowProps || !d?.meals[meal] ? (
+      {!served || !view || !rowProps ? (
         <p className={hint}>{notYet(cat, date, today) ? t.notPublished : t.noMenu}</p>
       ) : (
         <>
