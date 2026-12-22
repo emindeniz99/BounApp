@@ -18,7 +18,7 @@
 // menu has when they fill the same slot (pairAlternatives); otherwise it is
 // a row of its own. scripts/pairs.ts runs this over every meal since 2019.
 import { allergenHints } from "./allergens"
-import { type Catalog, type Category, type Day, entryOf } from "./api"
+import { type Catalog, type CatalogDish, type Category, type Day, entryOf } from "./api"
 import { dishKey } from "./favorites"
 import type { DishFacts } from "./filters"
 
@@ -177,13 +177,24 @@ export function linesOf(view: MealView, alt: boolean): Line[] {
 export const leading = (view: MealView, alt: boolean): string[] =>
   linesOf(view, alt).flatMap(({ main }) => (main.missing || (main.alone && !alt) ? [] : [main.id]))
 
+/** A dish's ingredients on a day: the day's own list, else the catalog's (a day can have an empty one). */
+export const ingredientsOf = (d: Day, cat: Catalog, id: string): string[] | undefined => {
+  const own = d.dishes[id]?.ingredients
+  return own?.length ? own : entryOf(cat, id)?.ingredients
+}
+
 /** A dish as the day lists it, filled in from the catalog where the day lacks
  * the kcal or the ingredients. The allergen hints are read off those same
  * ingredients: the catalog's hints are for its own, latest list. */
 export function facts(d: Day, cat: Catalog, id: string): DishFacts | undefined {
   const dish = d.dishes[id]
   if (!dish) return undefined
-  const entry = entryOf(cat, id)
-  const ingredients = dish.ingredients?.length ? dish.ingredients : entry?.ingredients
-  return { name: dish.name, kcal: dish.kcal ?? entry?.kcal, ingredients, allergens: allergenHints(dish.name, ingredients) }
+  const ingredients = ingredientsOf(d, cat, id)
+  return { name: dish.name, kcal: dish.kcal ?? entryOf(cat, id)?.kcal, ingredients, allergens: allergenHints(dish.name, ingredients) }
+}
+
+/** A day's dish as its sheet shows it: its catalog entry, with what the day says over it. */
+export function sheetDish(d: Day, cat: Catalog, id: string): CatalogDish | null {
+  const dish = d.dishes[id]
+  return dish ? { ...entryOf(cat, id), ...dish, ingredients: ingredientsOf(d, cat, id) } : null
 }

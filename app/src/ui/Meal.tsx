@@ -14,7 +14,7 @@ import { type Category, type Day, catalog, day, dayDishName, entryOf } from "../
 import { isFavorite } from "../lib/favorites"
 import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
-import { type Entry, type Kind, type Line, facts, linesOf, mealView } from "../lib/meal"
+import { type Entry, type Kind, type Line, facts, linesOf, mealView, sheetDish } from "../lib/meal"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
 import { TilePhoto } from "./DishPhoto"
@@ -46,9 +46,8 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const panelId = useId()
   const tray = useTray(date, meal)
 
-  const shown = openId ? d?.dishes[openId] : undefined
   const entry = openId ? entryOf(cat, openId) : undefined
-  const open = shown ? { ...entry, ...shown } : null
+  const open = d && openId ? sheetDish(d, cat, openId) : null
   // Breakfast was not recorded before 2026-10, so its history would call old dishes new.
   const breakfast = meal === "breakfast"
   const view = d ? mealView(d, meal) : null
