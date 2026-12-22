@@ -12,6 +12,7 @@ export function TrayBar({ date, meal, total }: { date: string; meal: Meal; total
   return (
     <div
       role="status"
+      data-tray="" // panda.config.ts leaves room for it
       className={css({
         position: "sticky",
         bottom: "calc(80px + env(safe-area-inset-bottom))",

@@ -43,7 +43,11 @@ export default defineConfig({
       // the page never scrolls sideways; rows that scroll do so inside
       // themselves (clip, unlike hidden, makes no scroll container)
       overflowX: "clip",
+      // the tab bar lies over the page (ui/Shell.tsx): what the browser scrolls to stops above it
+      scrollPaddingBottom: "calc(84px + env(safe-area-inset-bottom))",
     },
+    // and above the tray, which sticks over the tab bar (ui/Tray.tsx)
+    "html:has([data-tray])": { scrollPaddingBottom: "calc(170px + env(safe-area-inset-bottom))" },
     // not _dark: that condition matches inside the themed element, and this
     // is the element itself
     'html[data-theme="dark"]': { colorScheme: "dark" },

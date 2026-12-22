@@ -1,12 +1,13 @@
 // What a student meets past the first screen, each one a mistake the live site
 // had on 2026-12-22.
 import AxeBuilder from "@axe-core/playwright"
-import type { Locator } from "@playwright/test"
-import { expect, test } from "./test.ts"
+import type { Locator, Page } from "@playwright/test"
+import { expect, settled, test } from "./test.ts"
 
 test.use({ viewport: { width: 390, height: 844 } })
 
 const box = async (it: Locator) => (await it.boundingBox())!
+const focused = (page: Page) => page.locator(":focus")
 
 // The check was white on a white circle, so a photo gave no sign of the tray.
 test("a dish on the tray looks the same on its photo as in the list", async ({ page }) => {
@@ -97,3 +98,31 @@ for (const width of [320, 390]) {
     })
   })
 }
+
+test.describe("the keyboard", () => {
+  // The tab bar and the tray lie over the page, and the browser scrolls a focused
+  // button only just into the window, so it stood behind them (WCAG 2.4.11).
+  for (const tray of [false, true]) {
+    test(`reaches nothing behind the ${tray ? "tray" : "tab bar"}`, async ({ page }) => {
+      await page.goto("/")
+      await settled(page)
+      if (tray) await page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first().click()
+      await page.locator("body").evaluate(() => (document.activeElement as HTMLElement).blur())
+      const top = (await box(page.getByRole("navigation"))).y
+      const hidden: string[] = []
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press("Tab")
+        const at = await focused(page).evaluate((el) => {
+          const bar = document.querySelector("[data-tray]")
+          const { top, bottom } = el.getBoundingClientRect()
+          const under = bar && !bar.contains(el) && bar.getBoundingClientRect().top < bottom && bar.getBoundingClientRect().bottom > top
+          return { name: el.textContent, bottom, under, main: !!el.closest("main"), nav: !!el.closest("nav") }
+        })
+        if (at.nav) break
+        if (at.main && (at.bottom > top || at.under)) hidden.push(`${at.name}`)
+      }
+      await expect(page.getByRole("navigation").locator(":focus")).toHaveCount(1)
+      expect(hidden).toEqual([])
+    })
+  }
+})
