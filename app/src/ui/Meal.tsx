@@ -326,7 +326,9 @@ function TrayButton({ picked, label, onClick, onPhoto = false }: { picked: boole
         rounded: "full",
         color: "accent",
         "& > span": { display: "grid", placeItems: "center", width: "30px", height: "30px", rounded: "full", bg: "surface-2" },
-        "&[data-on-photo] > span": { bg: "surface", boxShadow: "card" },
+        "&[data-on-photo] > span": { boxShadow: "card" },
+        // not once pressed: the two rules weigh the same, and this one won over the accent
+        "&[data-on-photo]:not([aria-pressed=true]) > span": { bg: "surface" },
         "&[aria-pressed=true] > span": { bg: "accent", color: "on-accent" },
       })}
     >
