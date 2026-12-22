@@ -80,7 +80,6 @@ function Stops({ route }: { route: ShuttleRoute }) {
 
 function RouteCard({ route }: { route: ShuttleRoute }) {
   const t = useStrings()
-  const { lang } = usePrefs()
   const now = useNow()
   const next = nextDepartures(route, now.weekday, now.minute)
   const tomorrow = departuresOn(route, (now.weekday + 1) % 7)[0]
@@ -107,17 +106,24 @@ function RouteCard({ route }: { route: ShuttleRoute }) {
             {tomorrow !== undefined && ` ${t.shuttleFirstTomorrow(tomorrow)}`}
           </p>
         ))}
-      {route.rings && (
-        <ul className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
-          {route.rings.map((r) => (
-            <li key={r.start + r.end} className={css({ display: "flex", alignItems: "center", gap: "2", textStyle: "body-md", fontWeight: "600" })}>
-              <Repeat size={17} aria-hidden className={css({ color: "accent", flexShrink: "0" })} />
-              {r.text[lang]}
-            </li>
-          ))}
-        </ul>
-      )}
+      <Rings route={route} />
     </div>
+  )
+}
+
+/** A ring route has no departure times: the university's own words for how often it runs. */
+function Rings({ route }: { route: ShuttleRoute }) {
+  const { lang } = usePrefs()
+  if (!route.rings) return null
+  return (
+    <ul className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+      {route.rings.map((r) => (
+        <li key={r.start + r.end} className={css({ display: "flex", alignItems: "center", gap: "2", textStyle: "body-md", fontWeight: "600" })}>
+          <Repeat size={17} aria-hidden className={css({ color: "accent", flexShrink: "0" })} />
+          {r.text[lang]}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -143,7 +149,8 @@ function AllTimes({ route }: { route: ShuttleRoute }) {
   )
 }
 
-/** Bugün: the very next bus on the route the student picked; nothing before they pick one. */
+/** Bugün: the very next bus on the route the student picked, or how often a ring runs; nothing before they
+ * pick one, nor after the day's last bus. */
 export function NextShuttle() {
   const t = useStrings()
   const { shuttleRoute, lang } = usePrefs()
@@ -151,17 +158,20 @@ export function NextShuttle() {
   if (shuttleRoute === null) return null // do not fetch the file for students who never chose a route
   const route = use(shuttle())?.routes.find((r) => r.id === shuttleRoute)
   const next = route && nextDepartures(route, now.weekday, now.minute, 1)[0]
-  if (!route || !next) return null
+  if (!route || (!next && !route.rings)) return null
   return (
     <section className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "1" })}`}>
       <h2 className={css({ display: "flex", alignItems: "center", gap: "2", textStyle: "label-md", fontWeight: "700" })}>
         <Bus size={17} aria-hidden className={css({ color: "accent" })} />
         {t.shuttleTitle}
       </h2>
-      <p className={css({ display: "flex", alignItems: "baseline", gap: "2" })}>
-        <span className={css({ textStyle: "stat-sm", color: "accent", fontVariantNumeric: "tabular-nums" })}>{hhmm(next.minute)}</span>
-        <span className={css({ textStyle: "label-md", color: "muted" })}>{t.shuttleIn(next.in)}</span>
-      </p>
+      {next && (
+        <p className={css({ display: "flex", alignItems: "baseline", gap: "2" })}>
+          <span className={css({ textStyle: "stat-sm", color: "accent", fontVariantNumeric: "tabular-nums" })}>{hhmm(next.minute)}</span>
+          <span className={css({ textStyle: "label-md", color: "muted" })}>{t.shuttleIn(next.in)}</span>
+        </p>
+      )}
+      <Rings route={route} />
       <p className={css({ textStyle: "label-sm", color: "muted" })}>{route.stops.map((s) => s.name[lang]).join(" → ")}</p>
     </section>
   )
