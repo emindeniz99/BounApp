@@ -1,0 +1,59 @@
+// What /status/ says about the data: status.json's sources, and whether the
+// menus can be trusted. A source that misses a run is normal (the university's
+// sites time out now and then) and its earlier data stays, so it counts as a
+// problem only where job/health.py would open an issue for it.
+import { type Status, day } from "./api"
+import { type Clock, addDays, istanbul, minutesBetween } from "./dates"
+
+/** As RUNS and COMING_DAYS in job/health.py (status.test.ts compares them). */
+export const FAILED_RUNS = 3
+export const COMING_DAYS = 7
+/** The job runs twice a day but writes run_at only when something changed; the
+ * longest gap in December 2026 was 34 hours. Three days means it has stopped. */
+export const OLD_MINUTES = 3 * 1440
+
+export type Source = Status["sources"][string]
+/** "missed": failed fewer than FAILED_RUNS runs in a row. */
+export type SourceState = "ok" | "missed" | "failing"
+
+export const runsMissed = (src: Source): number => (src.ok ? 0 : (src.failed_runs ?? 1))
+
+export function stateOf(src: Source): SourceState {
+  if (src.ok) return "ok"
+  return runsMissed(src) < FAILED_RUNS ? "missed" : "failing"
+}
+
+/** Minutes since an ISO time. A phone whose clock runs behind the server's
+ * would otherwise read "-3 min ago". */
+export const minutesSince = (iso: string, now: Clock): number => Math.max(0, minutesBetween(istanbul(new Date(iso)), now))
+
+/** The menus come first, as they are what a student asks about; then what fails, then the rest as status.json lists them. */
+export function listed(sources: Status["sources"]): [string, Source][] {
+  const rank = ([key, src]: [string, Source]) => (key === "menu" ? 0 : { failing: 1, missed: 2, ok: 3 }[stateOf(src)])
+  return Object.entries(sources).sort((a, b) => rank(a) - rank(b))
+}
+
+export type Verdict = "current" | "maybeOld" | "noMenu"
+
+export function verdictOf(s: Status, noMenu: boolean, now: Clock): Verdict {
+  const menu = s.sources.menu
+  if (minutesSince(s.run_at, now) >= OLD_MINUTES || !menu || stateOf(menu) === "failing") return "maybeOld"
+  return noMenu ? "noMenu" : "current"
+}
+
+const ahead = new Map<string, Promise<boolean>>()
+
+/** Whether none of the COMING_DAYS days from today has a menu. Usually the
+ * first day has one, so this reads one file. Offline a day may be missing from
+ * the phone: that is not known, so not "none". */
+export function noMenuAhead(today: string): Promise<boolean> {
+  let p = ahead.get(today)
+  if (!p) {
+    p = (async () => {
+      for (let i = 0; i < COMING_DAYS; i++) if (await day(addDays(today, i))) return false
+      return true
+    })().catch(() => false)
+    ahead.set(today, p)
+  }
+  return p
+}

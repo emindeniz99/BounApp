@@ -5,6 +5,7 @@ import { WifiOff } from "lucide-react"
 import { Component, type ReactNode, Suspense, useEffect, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
+import { forgetFailed } from "../lib/api"
 import { tapTarget } from "./target"
 
 export const hint = css({ display: "flex", gap: "2", alignItems: "flex-start", bg: "surface-2", color: "muted", rounded: "md", p: "3", textStyle: "label-sm" })
@@ -15,6 +16,7 @@ class Catch extends Component<{ fallback: (retry: () => void) => ReactNode; onRe
     return { failed: true }
   }
   retry = () => {
+    forgetFailed()
     this.setState({ failed: false })
     this.props.onRetry()
   }
