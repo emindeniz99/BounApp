@@ -309,7 +309,15 @@ Pills (chips, the campus button, the active tab) are fully round.
 
 - `hero`: the serving-now card. Overline "Şimdi" or "Sonra" with the open
   dot, the window on the right, the meal name in `headline-lg`, the time
-  left in `display`, a 6px progress bar.
+  left in `display`, a 6px progress bar. It counts down only to a meal with
+  a published menu. Without one it takes the quiet form it has after the
+  day's last meal: the fact in `title-lg` ("Akşam menüsü yayımlanmadı",
+  "Bugün için menü yok", "Bugünün menüsü henüz yayımlanmadı"), then in
+  `label-md` `hero-muted` the meal's usual hours and the next meal that has
+  a menu ("Sıradaki menü: yarın öğle, 11:30"), whose list opens below. It
+  never says "kapalı": a missing menu does not prove that, nor does a public
+  holiday, since most of them had a menu. Until the day's file arrives, and
+  offline, the usual hours stand. Kampüs's status line follows the same rule.
 - `card`: a white list card. Rows are buttons that open the dish sheet. In
   a meal's list each row ends in a round "+" that puts the dish on the tray
   (a check, on `accent`, once it is there).
@@ -392,7 +400,8 @@ Pills (chips, the campus button, the active tab) are fully round.
   (`src/lib/highlights.ts`): breakfast names its rare hot dishes, pastries
   and sweets, never a staple, cheese or olive; lunch and dinner name the
   main course, a rare dessert or other extra, then the soup if there is
-  room. With nothing to name, or offline, the line is left out. A tap opens
+  room. With nothing to name, or offline, the line is left out; a meal
+  without a menu says "Bu gün için menü yok" there. A tap opens
   the meal's list, whose heading then carries the chevron pointing up and
   closes it again. Bugün lists every meal of the day in order with the one
   served now or next open; Menü's day view closes breakfast, which is

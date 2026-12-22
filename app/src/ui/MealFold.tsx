@@ -6,6 +6,7 @@
 import { ChevronDown } from "lucide-react"
 import { Component, type ReactNode, Suspense, use, useRef, useState } from "react"
 import { css } from "../../styled-system/css"
+import { useStrings } from "../i18n"
 import { all, catalog, day, dishName, entryOf } from "../lib/api"
 import { highlightOf, historyOfAll } from "../lib/highlights"
 import type { Meal } from "../lib/hours"
@@ -50,13 +51,17 @@ export function MealFold({ date, meal, heading, hours, open: openFirst, link = f
   )
 }
 
-/** The dishes worth naming, as one muted line; nothing when none stands out or the history is out of reach. */
+/** The dishes worth naming, as one muted line, or that the meal has no menu; nothing when no dish stands out
+ * or the history is out of reach. */
 function Highlight({ date, meal }: { date: string; meal: Meal }) {
+  const t = useStrings()
   const { lang, vegan } = usePrefs()
+  const line = css({ textStyle: "label-md", fontWeight: "500", color: "muted" })
   const d = use(day(date))
+  if (!d?.meals[meal]) return <span className={line}>{t.noMenu}</span>
   const history = use(all())
   const cat = use(catalog()) ?? { dishes: {} }
-  if (!d?.meals[meal] || !history) return null
+  if (!history) return null
   const ids = highlightOf(d, meal, mealView(d, meal), vegan, historyOfAll(history))
   if (ids.length === 0) return null
   // an English name's explanation ("Pişi (fried dough)") is for the list, not the summary
@@ -64,7 +69,7 @@ function Highlight({ date, meal }: { date: string; meal: Meal }) {
     const entry = entryOf(cat, id)
     return dishName({ name: d.dishes[id]!.name, display_name: entry?.display_name, name_en: entry?.name_en?.replace(/ \([^()]*\)$/, "") }, lang)
   })
-  return <span className={css({ textStyle: "label-md", fontWeight: "500", color: "muted" })}>{names.join(" · ")}</span>
+  return <span className={line}>{names.join(" · ")}</span>
 }
 
 /** A summary that cannot load (offline, all.json missing) is left out; the meal itself still opens. */

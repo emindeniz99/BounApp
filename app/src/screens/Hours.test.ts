@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { prerender } from "react-dom/static"
 import { afterEach, expect, test, vi } from "vitest"
-import type { Ramadan } from "../lib/api"
+import type { Day, Ramadan } from "../lib/api"
 import type { Clock } from "../lib/dates"
 
 const DOC = readFileSync(new URL("../lib/fixtures/ramadan-2026-12-08.json", import.meta.url), "utf8")
@@ -20,14 +20,18 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
+// Every day has every menu, unless a test says otherwise.
+const MEALS: Day["meals"] = { breakfast: { standard: ["1"] }, lunch: { standard: ["1"] }, dinner: { standard: ["1"] } }
+
 type Rendered = { html: string; rows: string[][]; fetched: string[] }
 
-async function render(now: Clock, { lang = "tr", campus = "kuzey", ramadan = DOC }: { lang?: "tr" | "en"; campus?: string; ramadan?: string | null } = {}): Promise<Rendered> {
+async function render(now: Clock, { lang = "tr", campus = "kuzey", ramadan = DOC, meals = MEALS }: { lang?: "tr" | "en"; campus?: string; ramadan?: string | null; meals?: Day["meals"] } = {}): Promise<Rendered> {
   vi.resetModules() // a test may render twice
   const fetched: string[] = []
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => {
+      if (url.startsWith("/api/v2/days/")) return Response.json({ meals })
       fetched.push(url)
       return url === "/api/v2/ramadan.json" && ramadan !== null ? new Response(ramadan) : new Response("", { status: 404 })
     }),
@@ -143,4 +147,11 @@ test("two days before the first fast the evening keeps today's usual table: only
   expect(html).not.toContain("Yarın")
   expect(html).not.toContain("Ramazan saatleri")
   expect(fetched).toEqual([])
+})
+
+test("a meal without a menu: the status line does not call it served, as on Bugün", async () => {
+  const { html, rows } = await render(at("2026-08-18", 17, 30), { meals: { lunch: { standard: ["1"] } } })
+  expect(html).toContain("Akşam menüsü yayımlanmadı")
+  expect(html).not.toContain("Şimdi")
+  expect(rows).toEqual(USUAL_KUZEY) // the usual hours are still the usual hours
 })

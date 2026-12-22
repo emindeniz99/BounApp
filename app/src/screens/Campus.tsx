@@ -27,6 +27,7 @@ import { IettSection } from "../ui/Iett"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
+import { type Menus, menusOf, notServed } from "../ui/menus"
 import { ShuttleSection } from "../ui/Shuttle"
 import { tapTarget } from "../ui/target"
 
@@ -372,14 +373,13 @@ function HoursTable({ now, announcement: a }: { now: Clock; announcement?: Ramad
   const ramadanHours = columns.some((col) => col.day.sahur)
   const slots: readonly Slot[] = ramadanHours ? ["sahur", ...MEALS] : MEALS
   const name = (m: Slot, sahur: boolean) => (m === "dinner" && sahur ? t.ramadan.iftar : t.meals[m])
-  const status =
-    Object.keys(today).length === 0
-      ? t.noService
-      : state.state === "open"
-        ? `${t.now}: ${name(state.meal, !!today.sahur)}, ${t.closesAt(state.window[1])}`
-        : state.state === "next"
-          ? `${t.next}: ${name(state.meal, !!today.sahur)}, ${t.startsAt(state.window[0])}`
-          : t.over
+  // As on Bugün: a day or a meal without a menu is not said to be served.
+  const status = (menus: Menus | undefined) => {
+    const meal = state.state === "over" ? "" : name(state.meal, !!today.sahur)
+    const none = notServed(t, today, state, menus, meal)
+    if (none || state.state === "over") return none
+    return state.state === "open" ? `${t.now}: ${meal}, ${t.closesAt(state.window[1])}` : `${t.next}: ${meal}, ${t.startsAt(state.window[0])}`
+  }
   const cell = css({ py: "3", px: "3", textAlign: "start", fontVariantNumeric: "tabular-nums", "&[data-current]": { bg: "accent-soft", color: "accent", fontWeight: "700" } })
   const source = css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })
   // The announcement is the source of the windows it changed; one the job could not read is its link and a note.
@@ -387,7 +387,11 @@ function HoursTable({ now, announcement: a }: { now: Clock; announcement?: Ramad
 
   return (
     <>
-      <p className={css({ textStyle: "body-md", fontWeight: "600" })}>{status}</p>
+      <p className={css({ textStyle: "body-md", fontWeight: "600" })}>
+        <Suspense fallback={status(undefined)}>
+          <Status date={now.date} text={status} />
+        </Suspense>
+      </p>
       <table className={`${card} ${css({ width: "100%", borderCollapse: "separate", borderSpacing: "0", overflow: "hidden", textStyle: "label-md" })}`}>
         <thead>
           <tr className={css({ "& > th": { textStyle: "caption", color: "muted", borderBottom: "1px solid token(colors.line)" } })}>
@@ -427,6 +431,11 @@ function HoursTable({ now, announcement: a }: { now: Clock; announcement?: Ramad
       </a>
     </>
   )
+}
+
+/** The status line once the day's menus are known. */
+function Status({ date, text }: { date: string; text: (menus: Menus | undefined) => string | undefined }) {
+  return text(use(menusOf(date, date)))
 }
 
 /** The current prices of each audience as numbers (lib/prices.ts): the newest
