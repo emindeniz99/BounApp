@@ -118,6 +118,11 @@ describe("after the last meal", () => {
     const { hero } = await render(at("2026-08-18", 20), { "2026-08-18": menu("lunch"), "2026-08-19": menu("lunch") })
     expect(hero).toEqual(["Bugünkü servis bitti", "Sıradaki menü: yarın öğle, 11:30"])
   })
+  test("Hisar on a Friday serves nothing tomorrow, so nothing is promised below", async () => {
+    const { hero, meals } = await render(at("2026-12-25", 15), { "2026-12-25": ALL_DAY, "2026-12-26": ALL_DAY }, { prefs: { campus: "hisar" } })
+    expect(hero).toEqual(["Bugünkü servis bitti"])
+    expect(meals).toEqual([])
+  })
   test("Hisar on a Saturday serves nothing today or tomorrow, so nothing is below", async () => {
     const { hero, meals } = await render(at("2026-12-26", 12), { "2026-12-26": ALL_DAY, "2026-12-27": ALL_DAY }, { prefs: { campus: "hisar" } })
     expect(hero).toEqual(["Bu kampüste bugün servis yok"])
