@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15 # over the limits of the steps below that have one, or a hanging one stops the deploy
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -100,6 +100,7 @@ jobs:
         id: app
         if: ${{ steps.node.outcome == 'success' }}
         continue-on-error: true
+        timeout-minutes: 4 # it takes seconds; npm can hang when its registry does
         working-directory: app
         run: |
           set -euo pipefail
