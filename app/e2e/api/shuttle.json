@@ -1,0 +1,174 @@
+{
+ "read_on": "2026-12-07",
+ "routes": [
+  {
+   "departures": [],
+   "id": 1,
+   "name": {
+    "en": "South Square Departure (Etiler Gate Ring)",
+    "tr": "Güney Meydan Kalkışlı (Etiler Kapı Ring)"
+   },
+   "rings": [
+    {
+     "end": "19:00",
+     "every_minutes": 5,
+     "start": "08:30",
+     "text": {
+      "en": "Every 5 minutes between 08:30 and 19:00",
+      "tr": "08:30 ile 19:00 arası her 5 dakikada bir"
+     }
+    },
+    {
+     "end": "17:00",
+     "every_minutes": 5,
+     "start": "08:30",
+     "text": {
+      "en": "Every 5 minutes between 08:30 and 17:00",
+      "tr": "08:30 ile 17:00 arası her 5 dakikada bir"
+     }
+    }
+   ],
+   "stops": [
+    {
+     "name": {
+      "en": "South Campus Square",
+      "tr": "Güney Meydan"
+     },
+     "role": "departure"
+    },
+    {
+     "name": {
+      "en": "Etiler Gate",
+      "tr": "Etiler Kapı"
+     },
+     "role": "arrival"
+    }
+   ],
+   "url": {
+    "en": "https://mekik.bogazici.edu.tr/route.php?id=1&lang=en",
+    "tr": "https://mekik.bogazici.edu.tr/route.php?id=1&lang=tr"
+   }
+  },
+  {
+   "departures": [],
+   "id": 2,
+   "name": {
+    "en": "Etiler Gate Departure (South Square Ring)",
+    "tr": "Etiler Kapı Kalkışlı (Güney Meydan Ring)"
+   },
+   "rings": [
+    {
+     "end": "19:00",
+     "every_minutes": 5,
+     "start": "08:30",
+     "text": {
+      "en": "Every 5 minutes between 08:30 and 19:00",
+      "tr": "08:30 ile 19:00 arası her 5 dakikada bir"
+     }
+    },
+    {
+     "end": "17:00",
+     "every_minutes": 5,
+     "start": "08:30",
+     "text": {
+      "en": "Every 5 minutes between 08:30 and 17:00",
+      "tr": "08:30 ile 17:00 arası her 5 dakikada bir"
+     }
+    }
+   ],
+   "stops": [
+    {
+     "name": {
+      "en": "Etiler Gate",
+      "tr": "Etiler Kapı"
+     },
+     "role": "departure"
+    },
+    {
+     "name": {
+      "en": "South Campus Square",
+      "tr": "Güney Meydan"
+     },
+     "role": "arrival"
+    }
+   ],
+   "url": {
+    "en": "https://mekik.bogazici.edu.tr/route.php?id=2&lang=en",
+    "tr": "https://mekik.bogazici.edu.tr/route.php?id=2&lang=tr"
+   }
+  },
+  {
+   "departures": [
+    {
+     "time": "08:35"
+    },
+    {
+     "time": "09:25"
+    },
+    {
+     "time": "09:45"
+    },
+    {
+     "time": "10:25"
+    },
+    {
+     "time": "10:45"
+    },
+    {
+     "time": "11:25"
+    },
+    {
+     "time": "14:25"
+    },
+    {
+     "time": "14:45"
+    },
+    {
+     "time": "15:25"
+    },
+    {
+     "time": "15:45"
+    },
+    {
+     "time": "16:25"
+    },
+    {
+     "time": "16:50"
+    }
+   ],
+   "id": 3,
+   "name": {
+    "en": "South Square Departure (Hisar Campus Direction)",
+    "tr": "Güney Meydan Kalkışlı (Hisar Kampüs Yönü)"
+   },
+   "stops": [
+    {
+     "name": {
+      "en": "South Campus Square",
+      "tr": "Güney Meydan"
+     },
+     "role": "departure"
+    },
+    {
+     "name": {
+      "en": "Etiler Gate",
+      "tr": "Etiler Kapı"
+     },
+     "role": "intermediate"
+    },
+    {
+     "name": {
+      "en": "Hisar Campus",
+      "tr": "Hisar Kampüs"
+     },
+     "role": "arrival"
+    }
+   ],
+   "url": {
+    "en": "https://mekik.bogazici.edu.tr/route.php?id=3&lang=en",
+    "tr": "https://mekik.bogazici.edu.tr/route.php?id=3&lang=tr"
+   }
+  }
+ ],
+ "source": "https://mekik.bogazici.edu.tr/"
+}

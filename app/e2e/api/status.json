@@ -1,0 +1,70 @@
+{
+ "run_at": "2026-12-09T07:31:00+00:00",
+ "run_url": "https://github.com/emindeniz99/BounApp/actions/runs/51123049565",
+ "sources": {
+  "academic": {
+   "items": 2023,
+   "ok": true,
+   "url": "https://akademiktakvim.bogazici.edu.tr/"
+  },
+  "announcements": {
+   "items": 50,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
+  },
+  "cinema": {
+   "items": 68,
+   "ok": true,
+   "url": "https://sinebu.bogazici.edu.tr/tr/pages/aylik-program-cizelgesi/8999"
+  },
+  "dish_pages": {
+   "items": 0,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar"
+  },
+  "dishes": {
+   "items": 1047,
+   "ok": true
+  },
+  "events": {
+   "items": 0,
+   "ok": true,
+   "url": "https://takvim.bogazici.edu.tr/tr"
+  },
+  "films": {
+   "items": 5,
+   "ok": true,
+   "url": "https://query.wikidata.org/sparql"
+  },
+  "iett": {
+   "items": 123,
+   "ok": true,
+   "url": "https://iett.istanbul/tr/RouteStation/GetScheduledDepartureTimes"
+  },
+  "menu": {
+   "items": 31,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/json_calendar"
+  },
+  "price_table": {
+   "items": 10,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr"
+  },
+  "prices": {
+   "items": 7,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
+  },
+  "ramadan": {
+   "items": 3,
+   "ok": true,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
+  },
+  "shuttle": {
+   "items": 13,
+   "ok": true,
+   "url": "https://mekik.bogazici.edu.tr/"
+  }
+ }
+}

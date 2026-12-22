@@ -92,6 +92,7 @@ function DayView() {
   // The strip shows the days around today, or around a date picked outside them.
   const near = date >= addDays(now.date, -3) && date <= addDays(now.date, 10)
   const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
+  const shortWeekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })
   const title = date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)
   const strip = useRef<HTMLDivElement>(null)
   // Centre the picked day by scrolling the strip alone: scrollIntoView also
@@ -112,7 +113,8 @@ function DayView() {
             <Toggle
               key={d}
               value={d}
-              aria-label={longDate(d, lang)}
+              // the text on the button first, so saying it finds the button (WCAG 2.5.3), then the date in full
+              aria-label={`${shortWeekday(d)} ${Number(d.slice(8))}, ${longDate(d, lang)}`}
               className={css({
                 position: "relative",
                 display: "flex",
@@ -133,8 +135,8 @@ function DayView() {
               aria-describedby={favorites.length > 0 ? `favorite-${d}` : undefined}
             >
               <span className={css({ textStyle: "caption", opacity: "0.8" })}>
-                {new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })}
-              </span>
+                {shortWeekday(d)}
+              </span>{" "}
               <span className={css({ textStyle: "body-lg", fontWeight: "700", fontVariantNumeric: "tabular-nums" })}>{Number(d.slice(8))}</span>
               {favorites.length > 0 && (
                 <Quiet>
