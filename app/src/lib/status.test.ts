@@ -87,6 +87,23 @@ describe("noMenuAhead", () => {
     expect(await ask(() => new Response("{}"))).toEqual({ none: false, read: 1 })
   })
 
+  it("notices a menu published while the page is open", async () => {
+    vi.useFakeTimers({ now: new Date("2026-12-29T09:00:00+03:00") })
+    try {
+      let out = false
+      vi.stubGlobal("fetch", async () => new Response("{}", { status: out ? 200 : 404 }))
+      const { noMenuAhead } = await import("./status")
+      expect(await noMenuAhead("2026-12-29")).toBe(true)
+      out = true
+      await vi.advanceTimersByTimeAsync(60 * 60_000)
+      noMenuAhead("2026-12-29")
+      await vi.advanceTimersByTimeAsync(0)
+      expect(await noMenuAhead("2026-12-29")).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it("does not claim there is no menu when the days cannot be read", async () => {
     expect((await ask(() => { throw new TypeError("Failed to fetch") })).none).toBe(false)
   })

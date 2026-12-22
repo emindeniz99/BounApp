@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest"
-import { type Catalog, type Day, KEEP_FAILED_MS, catalog as loadCatalog, dayDishName, dishName, entryOf, forgetFailed, load } from "./api"
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
+import { type Catalog, type Day, FRESH_MS, KEEP_FAILED_MS, LARGE_MS, MISSING_MS, RETRY_MS, catalog as loadCatalog, dayDishName, dishName, entryOf, forgetFailed, load, onRefresh } from "./api"
 import { dishKey } from "./favorites"
 
 // An archive day names Saray Çorba by its old key; its history lives under
@@ -87,4 +87,148 @@ test("a failed read stays failed until a retry or a moment later, so the screen 
     vi.useRealTimers()
     vi.unstubAllGlobals()
   }
+})
+
+// A tab or the home-screen app stays open for days. It once kept every
+// answer until a reload: opened on 31 December, before 1 January's menu was
+// out, it still said "no menu for this day" at lunch on 1 January.
+describe("a file on screen gets old", () => {
+  const HTTP = (status: number, body = "", headers = {}) => new Response(status === 200 ? body : "", { status, headers })
+  const fetch = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>()
+  const answers = (...a: Parameters<typeof HTTP>) => void fetch.mockImplementation(async () => HTTP(...a))
+  const shown = vi.fn() // the screens rendering again (useNow)
+  let stop: () => void
+  /** What React's use() renders without suspending: undefined would be a skeleton. */
+  const now = (path: string) => (load(path) as { value?: unknown }).value
+  const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms)
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date("2026-12-31T21:30:00+03:00") })
+    vi.stubGlobal("fetch", fetch.mockReset())
+    stop = onRefresh(shown.mockReset())
+  })
+  afterEach(() => {
+    stop()
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  test("a corrected menu replaces the one shown, which stays until the answer is here", async () => {
+    const path = "days/2026/2026-12-31.json"
+    answers(200, '"first"')
+    const first = load(path)
+    expect(await first).toBe("first")
+    await wait(FRESH_MS - 1)
+    expect(load(path)).toBe(first)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await wait(1)
+    answers(200, '"corrected"')
+    expect(load(path)).toBe(first) // no skeleton over the menu being read
+    load(path) // another part of the screen
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(fetch.mock.lastCall![1]).toEqual({ cache: "no-cache" }) // not the browser's 10-minute copy
+    await wait(0)
+    expect(shown).toHaveBeenCalledTimes(1)
+    expect(now(path)).toBe("corrected")
+  })
+
+  test("a refresh that fails keeps the menu, and asks again a minute later rather than at each render", async () => {
+    const path = "days/2027/2027-01-02.json"
+    answers(200, '"menu"')
+    const first = load(path)
+    await first
+    await wait(FRESH_MS)
+    answers(503)
+    for (let i = 0; i < 5; i++) {
+      expect(load(path)).toBe(first)
+      await wait(1000)
+    }
+    expect(fetch).toHaveBeenCalledTimes(2)
+    await wait(RETRY_MS)
+    answers(200, '"new menu"')
+    load(path)
+    await wait(0)
+    expect(now(path)).toBe("new menu")
+  })
+
+  test("a day without a menu is asked for again soon, without a flicker", async () => {
+    const path = "days/2027/2027-01-03.json"
+    answers(404)
+    const first = load(path)
+    expect(await first).toBeNull()
+    await wait(MISSING_MS)
+    expect(load(path)).toBe(first)
+    await wait(0)
+    expect(shown).not.toHaveBeenCalled() // still missing: nothing to show
+    await wait(MISSING_MS)
+    answers(200, '"menu"')
+    load(path)
+    await wait(0)
+    expect(now(path)).toBe("menu")
+  })
+
+  test("the next day, an old 'no menu' is not claimed again before asking", async () => {
+    const path = "days/2027/2027-01-01.json"
+    answers(404)
+    expect(await load(path)).toBeNull()
+    await wait(15 * 60 * 60_000)
+    answers(200, '"menu"')
+    expect(await load(path)).toBe("menu")
+    // and when it cannot ask, the screen says that (ui/Load.tsx)
+    const other = "days/2027/2027-01-05.json"
+    answers(404)
+    await load(other)
+    await wait(15 * 60 * 60_000)
+    fetch.mockRejectedValue(new TypeError("Failed to fetch"))
+    await expect(load(other)).rejects.toThrow("Failed to fetch")
+  })
+
+  test("a past day is final once read after it ended; a day read before that is not", async () => {
+    answers(200, '"menu"')
+    await load("days/2026/2026-12-30.json")
+    await load("days/2026/2026-12-29.json")
+    answers(404)
+    await load("days/2026/2026-12-27.json") // a Sunday
+    await wait(30 * 24 * 60 * 60_000)
+    fetch.mockClear()
+    for (const d of ["30", "29", "27"]) load(`days/2026/2026-12-${d}.json`)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  test("the large files are asked for a few times a day, and one a deploy could not make is kept", async () => {
+    answers(200, '{"days":{}}')
+    const first = load("all.json")
+    await first
+    await wait(LARGE_MS - 1)
+    load("all.json")
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await wait(1)
+    answers(404)
+    load("all.json")
+    await wait(0)
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(load("all.json")).toBe(first)
+  })
+
+  test("a tab in the background asks for nothing", async () => {
+    answers(200, "{}")
+    await load("events.json")
+    vi.stubGlobal("document", { visibilityState: "hidden" })
+    await wait(24 * 60 * 60_000)
+    load("events.json")
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  // sw.js answers from the phone's cache when the network does not, which on
+  // a phone that just woke is common. That is not a fresh answer.
+  test("the worker's offline copy is asked for again within a minute", async () => {
+    const path = "days/2027/2027-01-04.json"
+    answers(200, '"offline copy"', { "X-From-Cache": "1" })
+    expect(await load(path)).toBe("offline copy")
+    await wait(RETRY_MS)
+    answers(200, '"menu"')
+    load(path)
+    await wait(0)
+    expect(now(path)).toBe("menu")
+  })
 })

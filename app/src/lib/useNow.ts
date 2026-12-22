@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
+import { onRefresh, refreshes } from "./api"
 import { type Clock, istanbul } from "./dates"
 
-/** Istanbul's date and minute, refreshed every 20 seconds and on return to the tab. */
+/** Istanbul's date and minute, refreshed every 20 seconds and on return to the tab.
+ * Each new minute renders the screen, whose load() calls then read its old files again
+ * (lib/api.ts); the answers render it once more, through here because every screen uses this. */
 export function useNow(): Clock {
+  useSyncExternalStore(onRefresh, refreshes, refreshes)
   const [now, setNow] = useState(() => istanbul(new Date()))
   useEffect(() => {
     const tick = () => setNow((prev) => {

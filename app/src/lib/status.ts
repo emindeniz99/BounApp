@@ -2,7 +2,7 @@
 // menus can be trusted. A source that misses a run is normal (the university's
 // sites time out now and then) and its earlier data stays, so it counts as a
 // problem only where job/health.py would open an issue for it.
-import { type Status, day } from "./api"
+import { FRESH_MS, type Status, day, settled } from "./api"
 import { type Clock, addDays, istanbul, minutesBetween } from "./dates"
 
 /** As RUNS and COMING_DAYS in job/health.py (status.test.ts compares them). */
@@ -41,19 +41,27 @@ export function verdictOf(s: Status, noMenu: boolean, now: Clock): Verdict {
   return noMenu ? "noMenu" : "current"
 }
 
-const ahead = new Map<string, Promise<boolean>>()
+const ahead = new Map<string, { p: Promise<boolean>; at: number }>()
+
+async function noneFrom(today: string): Promise<boolean> {
+  for (let i = 0; i < COMING_DAYS; i++) if (await day(addDays(today, i))) return false
+  return true
+}
 
 /** Whether none of the COMING_DAYS days from today has a menu. Usually the
  * first day has one, so this reads one file. Offline a day may be missing from
- * the phone: that is not known, so not "none". */
+ * the phone: that is not known, so not "none". Looked up again when old, as
+ * load() does, behind the answer shown. */
 export function noMenuAhead(today: string): Promise<boolean> {
-  let p = ahead.get(today)
-  if (!p) {
-    p = (async () => {
-      for (let i = 0; i < COMING_DAYS; i++) if (await day(addDays(today, i))) return false
-      return true
-    })().catch(() => false)
-    ahead.set(today, p)
+  const now = Date.now()
+  let have = ahead.get(today)
+  if (!have) {
+    have = { p: noneFrom(today).catch(() => false), at: now }
+    ahead.set(today, have)
+  } else if (now - have.at >= FRESH_MS) {
+    const shown = have
+    shown.at = now
+    void noneFrom(today).then((none) => (shown.p = settled(none)), () => undefined)
   }
-  return p
+  return have.p
 }

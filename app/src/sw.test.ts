@@ -8,7 +8,7 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import type { Plugin } from "vite"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { leftOutFont } from "./fonts"
 
 type Req = { url: string; method?: string; mode?: string }
@@ -36,6 +36,7 @@ function worker({
   const key = (r: string | URL | Req) => (typeof r === "string" ? r : r instanceof URL ? r.href : r.url)
   const caches = {
     async open(name: string) {
+      if (!net.disk) throw new DOMException("Unexpected internal error", "UnknownError")
       const store = stores.get(name) ?? new Map<string, Response>()
       stores.set(name, store)
       return {
@@ -67,10 +68,13 @@ function worker({
       return stores.delete(name)
     },
   }
-  const net = { online: true, served: new Map<string, string>(), cacheModes: new Map<string, string | undefined>() }
+  // status: the server's answer to everything; silent: a promise it waits for
+  const net = { online: true, disk: true, status: 0, silent: undefined as Promise<void> | undefined, served: new Map<string, string>(), cacheModes: new Map<string, string | undefined>() }
   const fetch = async (r: string | Req, init?: { cache?: string }) => {
     net.cacheModes.set(key(r), init?.cache)
+    await net.silent
     if (!net.online) throw new TypeError("Failed to fetch")
+    if (net.status) return new Response("Service Unavailable", { status: net.status })
     const body = net.served.get(key(r))
     return new Response(body ?? "", { status: body === undefined ? 404 : 200 })
   }
@@ -94,6 +98,12 @@ function worker({
   }
   /** The worker's answer, or "browser" when it lets the request through. */
   async function request(path: string, init: Partial<Req> = {}): Promise<string | Error> {
+    const { res, done } = await respond(path, init)
+    await done()
+    return res instanceof Response ? res.text() : res
+  }
+  /** The same as the Response, with done() waiting for what the worker does after it. */
+  async function respond(path: string, init: Partial<Req> = {}): Promise<{ res: Response | Error | "browser"; done: () => Promise<unknown> }> {
     let answer: Promise<Response> | undefined
     const pending: Promise<unknown>[] = []
     const url = path.startsWith("http") ? path : ORIGIN + path
@@ -102,12 +112,9 @@ function worker({
       respondWith: (p: Promise<Response>) => (answer = p),
       waitUntil: (p: Promise<unknown>) => pending.push(p),
     })
-    if (!answer) return "browser"
-    const res = await answer.catch((e: Error) => e)
-    await Promise.all(pending)
-    return res instanceof Error ? res : res.text()
+    return { res: answer ? await answer.catch((e: Error) => e) : "browser", done: () => Promise.all(pending) }
   }
-  return { net, stores, precached, lifecycle, request }
+  return { net, stores, precached, lifecycle, request, respond }
 }
 
 describe("service worker", () => {
@@ -161,6 +168,86 @@ describe("service worker", () => {
     await w.request("/api/v2/days/2026/2026-12-06.json")
     w.net.online = false
     expect(await w.request("/api/v2/days/2026/2026-12-06.json")).toBeInstanceOf(Error)
+  })
+
+  // The university's Wi-Fi and the server fail in more ways than "offline".
+  // Each of these once blanked a menu the phone had.
+  describe("when the network fails without being offline", () => {
+    const day = "/api/v2/days/2026/2026-12-07.json"
+    async function visited() {
+      const w = worker()
+      await w.lifecycle("install")
+      w.net.served.set(ORIGIN + day, "menu")
+      await w.request(day)
+      return w
+    }
+
+    it("shows the last menu and the app, not the server's error", async () => {
+      const w = await visited()
+      for (const status of [500, 503, 429]) {
+        w.net.status = status
+        expect(await w.request(day)).toBe("menu")
+        expect(await w.request("/menu/", { mode: "navigate" })).toBe(`file ${SCOPE}index.html`)
+      }
+      const { res } = await w.respond("/api/v2/shuttle.json")
+      expect((res as Response).status).toBe(429) // nothing kept: the page hears what happened
+    })
+
+    it("tells the page that a kept menu is not a fresh answer", async () => {
+      const w = await visited()
+      expect(((await w.respond(day)).res as Response).headers.has("X-From-Cache")).toBe(false)
+      w.net.online = false
+      expect(((await w.respond(day)).res as Response).headers.has("X-From-Cache")).toBe(true)
+    })
+
+    it("does not show an old menu for a day the server no longer has, online or later offline", async () => {
+      const w = await visited()
+      w.net.served.delete(ORIGIN + day)
+      expect(((await w.respond(day)).res as Response).status).toBe(404)
+      w.net.online = false
+      expect(await w.request(day)).toBeInstanceOf(Error)
+    })
+
+    it("waits 4 seconds for a silent server, then shows the copy and keeps the late answer", async () => {
+      vi.useFakeTimers()
+      try {
+        const w = await visited()
+        let answer = () => {}
+        w.net.silent = new Promise((done) => (answer = done))
+        w.net.served.set(ORIGIN + day, "corrected menu")
+        const seen: string[] = []
+        const menu = w.respond(day)
+        void menu.then(() => seen.push("menu"))
+        void w.respond("/", { mode: "navigate" }).then(() => seen.push("page"))
+        void w.respond("/api/v2/shuttle.json").then(() => seen.push("no copy"))
+        await vi.advanceTimersByTimeAsync(3900)
+        expect(seen).toEqual([])
+        await vi.advanceTimersByTimeAsync(200)
+        expect(seen.sort()).toEqual(["menu", "page"]) // without a copy it goes on waiting
+        const { res, done } = await menu
+        expect(await (res as Response).text()).toBe("menu")
+        // the screen's next file does not wait 4 seconds more
+        void w.respond(day).then(() => seen.push("next"))
+        await vi.advanceTimersByTimeAsync(600)
+        expect(seen).toContain("next")
+        answer()
+        await done()
+        w.net.online = false
+        expect(await w.request(day)).toBe("corrected menu")
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("works online on a phone whose caches cannot be opened", async () => {
+      const w = await visited()
+      w.net.disk = false
+      const files = [day, "/assets/index-abc.js", "/photos/a.webp", "/menu/"]
+      for (const f of files) {
+        w.net.served.set(ORIGIN + f, `${f} online`)
+        expect(await w.request(f, f === "/menu/" ? { mode: "navigate" } : {})).toBe(`${f} online`)
+      }
+    })
   })
 
   it("opens every tab offline from the cached index.html", async () => {

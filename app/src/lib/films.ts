@@ -4,7 +4,7 @@
 // of a film whose title, director and year agree with them; TMDB, when the
 // job has a token, the poster, overview and genres. Anything may be missing:
 // a film nobody could match still has its title, screenings and a search link.
-import { KEEP_FAILED_MS, type Screening, load } from "./api"
+import { type Screening, load } from "./api"
 
 export type FilmFacts = {
   sinebu?: { year: number; directors?: string[]; minutes?: number }
@@ -23,16 +23,18 @@ export type FilmFacts = {
 }
 export type Films = { films: Record<string, FilmFacts> }
 
-let cache: Promise<Films | null> | undefined
+let from: Promise<Films | null> | undefined
+let cache: Promise<Films | null>
 
-/** films.json, read once per visit; null when it is missing or cannot be read,
- * so the sheet still shows what the program says. */
+/** films.json, as load() keeps it (a failed read for a moment, an old one until the next answer);
+ * null when it is missing or cannot be read, so the sheet still shows what the program says. */
 export function films(): Promise<Films | null> {
-  if (!cache) {
-    const p: Promise<Films | null> = load<Films>("films.json").catch(() => {
-      setTimeout(() => (cache = undefined), KEEP_FAILED_MS) // may work on a later try, but not at once (api.ts says why)
-      return null
-    })
+  const read = load<Films>("films.json")
+  if (read !== from) {
+    from = read
+    // A file read again is settled already: caught, it would suspend what is on screen.
+    if ("status" in read) return (cache = read)
+    const p: Promise<Films | null> = read.catch(() => null)
     // Marked the way React's use() reads a settled promise, so a sheet opened
     // after the file arrived renders at once instead of suspending.
     void p.then((value) => Object.assign(p, { status: "fulfilled", value }))

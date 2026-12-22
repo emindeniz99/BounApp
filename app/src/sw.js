@@ -7,8 +7,9 @@
 //
 // - the app's files: from the precache (their names are hashed)
 // - the app's pages (/, /menu/, ...): the network first, the cached
-//   index.html offline
-// - /api/v2/: the network first, the last good answer offline
+//   index.html when it fails (offline, a server error, no answer in 4 s)
+// - /api/v2/: the network first, the last good answer when it fails; a 404
+//   is an answer (a day without a menu), so it is passed on
 // - dish photos (photos/*.webp): the cache first, the latest 60 kept
 // - film posters from TMDB (image.tmdb.org/t/p/...), asked for with CORS by
 //   the film sheet: the cache first, the latest 30 kept
@@ -152,17 +153,70 @@ self.addEventListener("message", (event) => {
   )
 })
 
-async function networkFirst(event) {
-  const cache = await caches.open(API_CACHE)
-  try {
-    const res = await fetch(event.request)
-    if (res.ok) event.waitUntil(cache.put(event.request, res.clone()))
-    return res
-  } catch (err) {
-    const hit = await cache.match(event.request, MATCH)
-    if (hit) return hit
-    throw err
+// How long the network may take while the phone holds a copy: a Wi-Fi that
+// accepts the connection and never answers must not hide it. A screen reads
+// some files one after the other, so once a wait has run out the next ones are
+// short, until the network answers again.
+const PATIENCE = 4000
+const SHORT_PATIENCE = 500
+let silent = false
+
+/** The network's answer, or the copy when the network fails, answers with an
+ * error other than 404, or keeps silent. Without a copy, whatever the network
+ * does. A redirect (status 0 here) goes back to the browser to follow. */
+async function orCopy(network, copy) {
+  const answer = network.then(
+    (res) => {
+      silent = false
+      return res
+    },
+    () => undefined,
+  )
+  let timer
+  const wait = new Promise((done) => {
+    timer = setTimeout(
+      () => {
+        silent = true
+        done()
+      },
+      silent ? SHORT_PATIENCE : PATIENCE,
+    )
+  })
+  const res = await Promise.race([answer, wait])
+  clearTimeout(timer)
+  if (res && (res.status < 400 || res.status === 404)) return res
+  return (await copy()) ?? network
+}
+
+/** A cached file, or undefined when there is none or the browser cannot open
+ * its caches (a full or damaged disk): the network may still have it. */
+const cached = (name, req) =>
+  caches
+    .open(name)
+    .then((cache) => cache.match(req, MATCH))
+    .catch(() => undefined)
+
+function networkFirst(event) {
+  const req = event.request
+  const network = fetch(req)
+  // Kept even when the answer comes after the copy was shown.
+  const keep = async (res) => {
+    if (res.ok) {
+      const copy = res.clone() // before the page reads it
+      await (await caches.open(API_CACHE)).put(req, copy)
+    } else if (res.status === 404 && new URL(req.url).pathname.startsWith(`${API_PATH}days/`)) {
+      await (await caches.open(API_CACHE)).delete(req, MATCH) // a menu taken back must not return offline
+    }
   }
+  event.waitUntil(network.then(keep).catch(() => undefined))
+  return orCopy(network, async () => {
+    const hit = await cached(API_CACHE, req)
+    if (!hit) return undefined
+    // The header tells the page (lib/api.ts) to ask again soon.
+    const headers = new Headers(hit.headers)
+    headers.set("X-From-Cache", "1")
+    return new Response(hit.body, { headers })
+  })
 }
 
 // Every tab's page is the same index.html, so one cached copy serves them all.
@@ -171,15 +225,7 @@ async function networkFirst(event) {
 // old, which can name files a deploy since then took away. Passing it keeps
 // the request's redirect mode ("manual"), so a redirect (/menu to /menu/)
 // still goes back to the browser to follow, and its credentials.
-async function page(req) {
-  try {
-    return await fetch(req, { cache: "no-cache" })
-  } catch (err) {
-    const hit = await caches.open(SHELL).then((cache) => cache.match(new URL("index.html", ROOT).href, MATCH))
-    if (hit) return hit
-    throw err
-  }
-}
+const page = (req) => orCopy(fetch(req, { cache: "no-cache" }), () => cached(SHELL, new URL("index.html", ROOT).href))
 
 // Dish photos (photos/*.webp) are left out of the precache, so a new build
 // does not download all of them again. Each one seen is kept, cache first,
@@ -196,22 +242,22 @@ const POSTER_LIMIT = 30
 const isPoster = (url, req) => url.origin === "https://image.tmdb.org" && url.pathname.startsWith("/t/p/") && req.mode === "cors"
 
 async function cacheFirst(event, name, limit) {
-  const cache = await caches.open(name)
-  const hit = await cache.match(event.request, MATCH)
+  const hit = await cached(name, event.request)
   if (hit) return hit
   const res = await fetch(event.request)
   if (res.ok) {
-    event.waitUntil(
-      cache
-        .put(event.request, res.clone())
-        .then(() => cache.keys())
-        .then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map((k) => cache.delete(k)))),
-    )
+    const copy = res.clone()
+    const keep = async () => {
+      const cache = await caches.open(name)
+      await cache.put(event.request, copy)
+      const keys = await cache.keys()
+      await Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map((k) => cache.delete(k)))
+    }
+    event.waitUntil(keep().catch(() => undefined))
   }
   return res
 }
 
 async function fromShell(req) {
-  const hit = await caches.open(SHELL).then((cache) => cache.match(req, MATCH))
-  return hit ?? fetch(req)
+  return (await cached(SHELL, req)) ?? fetch(req)
 }

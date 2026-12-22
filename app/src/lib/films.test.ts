@@ -1,5 +1,6 @@
-import { expect, test } from "vitest"
-import { type FilmFacts, film, screeningsOf, usesTmdb } from "./films"
+import { expect, test, vi } from "vitest"
+import { LARGE_MS } from "./api"
+import { type FilmFacts, films, film, screeningsOf, usesTmdb } from "./films"
 
 // films.json as the job wrote it on 2026-12-07 for one matched film, plus TMDB
 // facts of the kind the job adds when it has a token.
@@ -77,4 +78,26 @@ test("an archive film's screenings take in every spelling the programs used", ()
     ["2019-12-18", 1],
     ["2019-12-27", 2],
   ])
+})
+
+// The film archive reads this list where it draws (use()): a new promise that
+// is not settled yet would put the skeleton over the page being read.
+test("a list read again shows without suspending", async () => {
+  vi.useFakeTimers()
+  const body = (title: string) => new Response(JSON.stringify({ films: { [title]: {} } }))
+  const fetch = vi.fn(async () => body("old"))
+  vi.stubGlobal("fetch", fetch)
+  try {
+    const first = films()
+    expect(Object.keys((await first)!.films)).toEqual(["old"])
+    expect(films()).toBe(first)
+    await vi.advanceTimersByTimeAsync(LARGE_MS)
+    fetch.mockImplementation(async () => body("new"))
+    expect(films()).toBe(first)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(films()).toMatchObject({ status: "fulfilled", value: { films: { new: {} } } })
+  } finally {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  }
 })

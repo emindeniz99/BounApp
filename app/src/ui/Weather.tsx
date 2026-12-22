@@ -1,13 +1,14 @@
 // A small card on Bugün: the weather on the student's campus now, and the
 // day's high, low and chance of rain. Shows nothing until the answer comes,
-// and nothing if it does not.
+// and nothing if it does not. Asked again while the tab stays open; the last
+// reading stays for up to two hours when no newer one comes.
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSnow, CloudSun, Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type CampusId, campus } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
-import { CREDIT_URL, type Sky, type Weather as W, sky, weather } from "../lib/weather"
+import { CREDIT_URL, MAX_SHOWN, type Sky, type Weather as W, sky, weather } from "../lib/weather"
 
 const ICONS: Record<Sky, typeof Sun> = { clear: Sun, partly: CloudSun, cloudy: Cloud, fog: CloudFog, drizzle: CloudDrizzle, rain: CloudRain, snow: CloudSnow, storm: CloudLightning }
 const NIGHT: Partial<Record<Sky, typeof Sun>> = { clear: Moon, partly: CloudMoon }
@@ -20,13 +21,21 @@ export function Weather() {
 
   useEffect(() => {
     let live = true
-    weather(c.id).then((w) => live && setShown(w ? { campus: c.id, w } : null))
+    // weather() goes to Open-Meteo only when the reading kept on the phone is over 30 minutes old
+    const ask = () => {
+      if (document.visibilityState !== "hidden") void weather(c.id).then((w) => live && w && setShown({ campus: c.id, w }))
+    }
+    ask()
+    const id = setInterval(ask, 5 * 60_000)
+    document.addEventListener("visibilitychange", ask)
     return () => {
       live = false
+      clearInterval(id)
+      document.removeEventListener("visibilitychange", ask)
     }
   }, [c.id])
 
-  if (!shown || shown.campus !== c.id) return null
+  if (!shown || shown.campus !== c.id || Date.now() - shown.w.at > MAX_SHOWN) return null
   const { w } = shown
   const s = sky(w.code)
   const Icon = (!w.day && NIGHT[s]) || ICONS[s]

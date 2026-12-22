@@ -6,6 +6,11 @@ import type { CampusId } from "./hours"
 
 export const CREDIT_URL = "https://open-meteo.com/"
 const MAX_AGE = 30 * 60 * 1000
+/** After this a reading no longer says what the weather is now, so the card goes. */
+export const MAX_SHOWN = 2 * 60 * 60 * 1000
+/** Open-Meteo is free: when it refuses or fails, it is left alone this long. */
+const HOLD = 10 * 60 * 1000
+let holdUntil = 0
 
 export type Weather = {
   /** When it was fetched, ms since 1970. */
@@ -76,9 +81,13 @@ function cached(campus: CampusId, now: number): Weather | null {
 export async function weather(campus: CampusId, now = Date.now()): Promise<Weather | null> {
   const hit = cached(campus, now)
   if (hit) return hit
+  if (now < holdUntil) return null
   try {
     const res = await fetch(forecastUrl(campus))
-    if (!res.ok) return null
+    if (!res.ok) {
+      holdUntil = now + HOLD
+      return null
+    }
     const w = parse(await res.json(), now)
     if (w) {
       try {
