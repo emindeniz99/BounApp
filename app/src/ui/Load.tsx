@@ -1,6 +1,7 @@
 // What a screen shows while its file is on the way (a skeleton) and when it
 // cannot arrive (offline, or the server failed): a quiet note and a retry,
-// which also runs by itself when the phone comes back online.
+// which also runs by itself when the phone comes back online or the tab is
+// shown again.
 import { WifiOff } from "lucide-react"
 import { Component, type ReactNode, Suspense, useEffect, useState } from "react"
 import { css } from "../../styled-system/css"
@@ -28,8 +29,15 @@ class Catch extends Component<{ fallback: (retry: () => void) => ReactNode; onRe
 function Failed({ retry }: { retry: () => void }) {
   const t = useStrings()
   useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState === "visible") retry()
+    }
     addEventListener("online", retry)
-    return () => removeEventListener("online", retry)
+    document.addEventListener("visibilitychange", onShow)
+    return () => {
+      removeEventListener("online", retry)
+      document.removeEventListener("visibilitychange", onShow)
+    }
   }, [retry])
   return (
     <div className={hint} role="status">
