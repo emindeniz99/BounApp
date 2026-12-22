@@ -199,12 +199,16 @@ def price_announcements(items):
 def document(get, previous, today, sleep=time.sleep, clock=time.monotonic):
     """(announcements.json document, [errors]).
 
-    Raises when the sitemap is unreadable, or when no announcement could be
-    read at all, so an empty file is never written.
+    Raises when the sitemap is unreadable or lists fewer than half as many as
+    the file has, or when no announcement could be read at all, so an empty
+    file is never written and a cut-off list never costs the others their
+    first_seen.
     """
     entries = sitemap(get(SITEMAP))
     newest = sorted(dict(entries).items(), key=lambda e: int(e[0]), reverse=True)[:KEEP]
     known = {a["id"]: a for a in (previous or {}).get("announcements", [])}
+    if len(newest) * 2 < len(known):
+        raise ValueError(f"{SITEMAP} lists {len(newest)} announcements, the file has {len(known)}; kept the file")
     items, errors, started = [], [], None
     for announcement_id, url in newest:
         if announcement_id in known:

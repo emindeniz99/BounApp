@@ -38,8 +38,12 @@ so the coming weeks are ready before a data run is late.
 On each cron the Worker:
 
 1. takes the Istanbul date of the scheduled time and the slot of the cron;
-2. fetches that day's file. A 404 or a missing slot means no menu: it logs
-   that and sends nothing;
+2. fetches that day's file. A missing slot means no menu for those meals: it
+   logs that and sends nothing. On a 404 it reads `/notify/index.json`
+   (`first`, `last` and the `no_menu` dates between them): on a day without a
+   menu, or after the last one published, it logs which and sends nothing;
+   any other missing file, or a missing index, is a deploy that did not make
+   the files, and the run fails;
 3. posts the `telegram` text to `@BounApp` (`sendMessage`, link previews off)
    with `TELEGRAM_BOT_TOKEN`;
 4. sends the `onesignal` body to OneSignal's Create message API with
@@ -101,8 +105,8 @@ trigger changed in the dashboard.
    ```
 
    Locally the Worker reads the live file from boun.app. With no secrets it
-   logs "no notify file" or fails on the missing Telegram token, and sends
-   nothing. A `.dev.vars` file with the real token would post to the channel.
+   logs that there is no menu or fails on the missing Telegram token, and
+   sends nothing. A `.dev.vars` file with the real token would post to the channel.
 
 ## Develop
 

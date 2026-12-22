@@ -1,12 +1,13 @@
 // The dish sheet: slides up over the list when a dish is tapped. It tells
 // what the university's list says (kcal, ingredients, the allergens those
-// mention) and how often the dish was served, and links out. A dish with a
+// and the name mention) and how often the dish was served, and links out. A dish with a
 // representative photo (lib/photos.ts) shows it at the top.
 import { Drawer } from "@base-ui/react/drawer"
 import { ExternalLink, Heart, Search, X } from "lucide-react"
 import { Suspense } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
+import { allergenHints } from "../lib/allergens"
 import { type CatalogDish, type Dish, dishName } from "../lib/api"
 import { monthYear } from "../lib/dates"
 import { isFavorite, nameKey, withoutDish } from "../lib/favorites"
@@ -45,8 +46,8 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
   const t = useStrings()
   const prefs = usePrefs()
   const favorite = isFavorite(prefs.favorites, dish.name)
-  const allergens = dish.allergens ?? []
   const ingredients = dish.ingredients ?? []
+  const allergens = allergenHints(dish.name, ingredients)
 
   return (
     <Drawer.Content className={css({ px: "5", pt: "3", display: "flex", flexDirection: "column", gap: "4" })}>
@@ -89,7 +90,7 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
 
       {allergens.length > 0 && (
         <section className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
-          <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.mayContain}</h3>
+          <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{ingredients.length > 0 ? t.mayContain : t.mayContainByName}</h3>
           <ul className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
             {allergens.map((a) => (
               <li key={a} className={css({ display: "inline-flex", alignItems: "center", height: "30px", px: "3", rounded: "full", bg: "accent-soft", color: "accent", textStyle: "label-sm", fontWeight: "600" })}>
