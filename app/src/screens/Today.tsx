@@ -239,7 +239,7 @@ function Countdowns({ today }: { today: string }) {
           className={css({ bg: "surface", rounded: "lg", boxShadow: "card", p: "4", display: "flex", flexDirection: "column", gap: "1" })}
         >
           <span className={css({ textStyle: "stat-sm", color: "accent", fontVariantNumeric: "tabular-nums" })}>{t.dayLeft(daysBetween(today, e.start))}</span>
-          <span className={css({ textStyle: "label-sm", color: "muted", lineClamp: "3" })}>{e.title}</span>
+          <span className={css({ textStyle: "label-sm", color: "muted" })}>{e.title}</span>
         </a>
       ))}
     </section>

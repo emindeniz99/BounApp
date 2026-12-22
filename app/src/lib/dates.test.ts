@@ -26,16 +26,17 @@ test("a month is read on its own day, whatever the phone's time zone", () => {
 })
 
 test("a date range names the month once, and the years only when it crosses one", () => {
-  // Intl puts thin spaces around the dash; the test reads them as spaces.
-  const range = (start: string, end: string, lang: "tr" | "en") => dateRange(start, end, lang).replace(/\s/g, " ")
+  const range = (start: string, end: string, lang: "tr" | "en") => dateRange(start, end, lang)
   expect(range("2026-12-13", "2026-12-22", "tr")).toBe("13 – 22 Aralık")
   expect(range("2026-12-11", "2026-12-11", "en")).toBe("11 December")
   expect(range("2026-12-22", "2027-01-03", "tr")).toBe("22 Aralık 2026 – 3 Ocak 2027")
 })
 
 test("a past date can carry its year, as a list of them spans years", () => {
-  const range = (start: string, end: string, lang: "tr" | "en") => dateRange(start, end, lang, true).replace(/\s/g, " ")
-  expect(range("2025-12-13", "2025-12-22", "tr")).toBe("13–22 Aralık 2025")
+  const range = (start: string, end: string, lang: "tr" | "en") => dateRange(start, end, lang, true)
+  // The coming dates and the past ones stand in one list: Intl closed the dash up only when it gave the year.
+  expect(range("2025-12-13", "2025-12-22", "tr")).toBe("13 – 22 Aralık 2025")
+  expect(range("2025-12-13", "2025-12-22", "en")).toBe("13 – 22 December 2025")
   expect(range("2025-12-11", "2025-12-11", "en")).toBe("11 December 2025")
 })
 

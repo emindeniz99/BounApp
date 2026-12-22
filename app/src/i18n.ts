@@ -12,6 +12,9 @@ import type { TabKey } from "./routes"
 
 type Lang = "tr" | "en"
 
+/** Minutes as "25 dk", "2 sa", "1 sa 25 dk": a zero hour or a zero minute is not said. */
+const span = (m: number, hour: string, minute: string) => [m >= 60 && `${Math.floor(m / 60)} ${hour}`, (m < 60 || m % 60 > 0) && `${m % 60} ${minute}`].filter(Boolean).join(" ")
+
 /** "2021", "2021 ve 2025", "2021, 2023 ve 2025". */
 const list = (items: readonly (string | number)[], and: string) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ${and} ${items.at(-1)}`)
 
@@ -35,8 +38,8 @@ const tr = {
   fullMenu: "Tüm menü",
   closesAt: (m: number) => `${atTime(m)} kapanıyor`,
   startsAt: (m: number) => `${atTime(m)} başlıyor`,
-  left: (m: number) => (m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk kaldı` : `${m} dk kaldı`),
-  startsIn: (m: number) => (m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk sonra` : `${m} dk sonra`),
+  left: (m: number) => `${span(m, "sa", "dk")} kaldı`,
+  startsIn: (m: number) => `${span(m, "sa", "dk")} sonra`,
   over: "Bugünkü servis bitti",
   overHint: "Yarının ilk öğünü aşağıda.",
   noMenu: "Bu gün için menü yok",
@@ -137,7 +140,7 @@ const tr = {
   shuttleTitle: "Ring",
   shuttleRoute: "Güzergâh",
   shuttleNext: "Sıradaki seferler",
-  shuttleIn: (m: number) => (m === 0 ? "şimdi" : m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk sonra` : `${m} dk sonra`),
+  shuttleIn: (m: number) => (m === 0 ? "şimdi" : `${span(m, "sa", "dk")} sonra`),
   shuttleNoMore: "Bu güzergâhta bugün başka sefer yok.",
   shuttleFirstTomorrow: (m: number) => `Yarın ilk sefer ${atTime(m)}.`,
   shuttleAll: (n: number) => `Tüm saatler (${n})`,
@@ -385,8 +388,8 @@ const en: Strings = {
   fullMenu: "Full menu",
   closesAt: (m) => `closes at ${hhmm(m)}`,
   startsAt: (m) => `starts at ${hhmm(m)}`,
-  left: (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min left` : `${m} min left`),
-  startsIn: (m) => (m >= 60 ? `in ${Math.floor(m / 60)} h ${m % 60} min` : `in ${m} min`),
+  left: (m) => `${span(m, "h", "min")} left`,
+  startsIn: (m) => `in ${span(m, "h", "min")}`,
   over: "Service is over for today",
   overHint: "Tomorrow's first meal is below.",
   noMenu: "No menu for this day",
@@ -486,7 +489,7 @@ const en: Strings = {
   shuttleTitle: "Shuttle",
   shuttleRoute: "Route",
   shuttleNext: "Next departures",
-  shuttleIn: (m) => (m === 0 ? "now" : m >= 60 ? `in ${Math.floor(m / 60)} h ${m % 60} min` : `in ${m} min`),
+  shuttleIn: (m) => (m === 0 ? "now" : `in ${span(m, "h", "min")}`),
   shuttleNoMore: "No more departures on this route today.",
   shuttleFirstTomorrow: (m) => `First one tomorrow at ${hhmm(m)}.`,
   shuttleAll: (n) => `All times (${n})`,

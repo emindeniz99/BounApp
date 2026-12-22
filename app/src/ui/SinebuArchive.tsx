@@ -4,8 +4,8 @@
 // film opens the film sheet with its screenings of every year. A link leads to
 // SineBU's history (ui/SinebuHistory.tsx).
 import { ChartColumn, ChevronLeft, ChevronRight, CircleHelp, Search } from "lucide-react"
-import { Suspense, lazy, use, useDeferredValue, useEffect, useMemo, useState } from "react"
-import { Link, useLocation, useNavigate } from "react-router"
+import { Suspense, lazy, use, useDeferredValue, useEffect, useMemo, useRef, useState } from "react"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all } from "../lib/api"
@@ -26,12 +26,26 @@ export function SinebuArchive() {
   const t = useStrings()
   const navigate = useNavigate()
   const { state } = useLocation()
-  const [query, setQuery] = useState("")
+  const opened = useRef(Boolean(state)) // from inside the app, not from a shared link
+  const title = useRef<HTMLHeadingElement>(null)
+  const [params, setParams] = useSearchParams()
+  const [query, setQuery] = useState(params.get("q") ?? "")
   const deferred = useDeferredValue(query)
+
+  const type = (q: string) => {
+    setQuery(q)
+    setParams((p) => {
+      if (q) p.set("q", q)
+      else p.delete("q")
+      return p
+    }, { replace: true, state }) // state: a step back still leads to Kampüs
+  }
 
   // A new view starts at its top, as a new page would.
   useEffect(() => {
     window.scrollTo(0, 0)
+    // the tapped link is gone: the focus goes on from the title, not from the top of the page
+    if (opened.current) title.current?.focus({ preventScroll: true })
   }, [])
   // Back to Kampüs: one step back when Kampüs opened the archive, so the
   // phone's back gesture agrees; otherwise (a shared link) to Kampüs itself.
@@ -43,13 +57,13 @@ export function SinebuArchive() {
         <ChevronLeft size={20} aria-hidden />
         {t.tabs.campus}
       </button>
-      <h1 className={css({ textStyle: "headline-md" })}>{t.archiveTitle}</h1>
+      <h1 ref={title} tabIndex={-1} className={css({ textStyle: "headline-md", _focusVisible: { outline: "none" } })}>{t.archiveTitle}</h1>
       <label className={css({ display: "flex", alignItems: "center", gap: "2", height: "48px", px: "4", rounded: "full", bg: "surface", boxShadow: "card", color: "muted", _focusWithin: { outline: "2px solid token(colors.accent)", outlineOffset: "2px" } })}>
         <Search size={18} aria-hidden />
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => type(e.target.value)}
           placeholder={t.archiveSearchHint}
           aria-label={t.archiveSearchLabel}
           enterKeyHint="search"

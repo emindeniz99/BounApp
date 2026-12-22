@@ -46,12 +46,10 @@ describe("films and screenings per year", () => {
 
   test("screenings after the phone's date are counted as still to come", () => {
     expect(h.years.at(-1)).toMatchObject({ year: 2026, screenings: 2, coming: 1 })
-    // A later date runs the years up to the phone's own year, unknown until a program is found.
-    const later = history([s("2026-12-03", "AKIRA")], null, "2027-02-01")
-    expect(later.years.map((y) => [y.year, y.months, y.coming])).toEqual([
-      [2026, 1, 0],
-      [2027, 0, 0],
-    ])
+    // From 1 January the page said that no program was found for 2027, a day into it. A new year
+    // joins the chart with its first program.
+    const later = history([s("2026-12-03", "AKIRA")], null, "2027-01-01")
+    expect(later.years.map((y) => [y.year, y.months, y.coming])).toEqual([[2026, 1, 0]])
   })
 
   test("seasons run from September to August", () => {

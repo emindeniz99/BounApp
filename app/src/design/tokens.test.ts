@@ -1,8 +1,9 @@
 // DESIGN.md is the design contract and tokens.ts is what the app draws with.
 // Each drifted from the other once in an earlier project, with nothing
 // failing. This test fails when a token exists on one side only or differs,
-// and when a text colour pair a component uses drops below WCAG AA.
-import { readFileSync } from "node:fs"
+// when a text colour pair a component uses drops below WCAG AA, and when a
+// component uses a step that is not on the spacing scale.
+import { globSync, readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { parse } from "yaml"
 import { colors, rounded, spacing, typography } from "./tokens"
@@ -53,6 +54,22 @@ describe("DESIGN.md and tokens.ts hold the same tokens", () => {
     expect(front.rounded).toEqual(rounded)
     expect(front.spacing).toEqual(spacing)
   })
+})
+
+// Panda passes a step it does not know through as it is: px: "2.5" is no 10px, it is 2.5px. The compiler
+// says nothing (its strictTokens would, but it also refuses every "38px" the design has), and six paddings
+// were lost that way.
+test("every spacing step in the source is on the scale", () => {
+  const src = new URL("../", import.meta.url)
+  const property = /\b(?:[mp][xytrblse]?|(?:margin|padding|inset|scroll(?:Margin|Padding))\w*|gap|(?:row|column)Gap|space[XY]|top|right|bottom|left): ([^,}\n]+)/g
+  const files = globSync("**/*.{ts,tsx}", { cwd: src }).filter((f) => !f.includes(".test."))
+  const unknown = files.flatMap((f) =>
+    [...readFileSync(new URL(f, src), "utf8").matchAll(property)].flatMap(([use, value]) =>
+      [...value!.matchAll(/"-?([\d.]+)"/g)].filter(([, step]) => step !== "0" && !(step! in spacing)).map(() => `${f}: ${use}`),
+    ),
+  )
+  expect(files.length).toBeGreaterThan(50)
+  expect(unknown).toEqual([])
 })
 
 function luminance(hex: string): number {

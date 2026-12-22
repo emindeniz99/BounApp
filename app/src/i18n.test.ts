@@ -32,3 +32,12 @@ test("a countdown under an hour shows no zero hours", () => {
   expect(STRINGS.tr.left(85)).toBe("1 sa 25 dk kaldı")
   expect(en.left(85)).toBe("1 h 25 min left")
 })
+
+// "2 sa 0 dk kaldı" is the same noise at the other end: a whole hour names no minutes.
+test("a countdown of whole hours shows no zero minutes", () => {
+  expect(STRINGS.tr.left(120)).toBe("2 sa kaldı")
+  expect(en.left(120)).toBe("2 h left")
+  expect([STRINGS.tr.startsIn(60), en.startsIn(60)]).toEqual(["1 sa sonra", "in 1 h"])
+  expect([STRINGS.tr.shuttleIn(60), en.shuttleIn(60)]).toEqual(["1 sa sonra", "in 1 h"])
+  expect(STRINGS.tr.shuttleIn(0)).toBe("şimdi") // the bus at the stop is not "0 dk sonra"
+})
