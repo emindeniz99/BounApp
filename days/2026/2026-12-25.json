@@ -1,6 +1,42 @@
 {
  "date": "2026-12-25",
  "dishes": {
+  "1114": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Bonfile",
+    "Püre Patates",
+    "Kuru Soğan",
+    "Süt",
+    "Krema",
+    "Un",
+    "Köri",
+    "Tuz",
+    "Dereotu",
+    "Zerdeçal",
+    "Karabiber"
+   ],
+   "kcal": 284,
+   "name": "Paris Soslu Tavuk",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/paris-soslu-tavuk/1114"
+  },
+  "122": {
+   "category": "extra",
+   "ingredients": [
+    "Şekerpare Kuru",
+    "Şeker",
+    "Limon"
+   ],
+   "kcal": 441,
+   "name": "Şekerpare",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sekerpare/122"
+  },
+  "1495": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyveli Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyveli-yogurt/1495"
+  },
   "1670": {
    "category": "main",
    "ingredients": [
@@ -36,11 +72,34 @@
    "name": "Mısır Gevreği+Süt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
   },
+  "1761": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Grissini",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
+  },
   "1770": {
    "category": "extra",
    "ingredients": [],
    "name": "Soslu Zeytin",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-zeytin/1770"
+  },
+  "179": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patlıcan",
+    "Domates",
+    "Un",
+    "Süt",
+    "Soğan",
+    "Sıvıyağ",
+    "Kaşar",
+    "Tuz"
+   ],
+   "kcal": 460,
+   "name": "Hünkar Beğendi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/hunkar-begendi/179"
   },
   "1793": {
    "category": "extra",
@@ -48,11 +107,23 @@
    "name": "Misket Peynir",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
   },
+  "1927": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Mantar Güveç",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-guvec/1927"
+  },
   "1935": {
    "category": "side",
    "ingredients": [],
    "name": "İç Pilav",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilav/1935"
+  },
+  "1961": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Tavuk Kavurma + Sebze Garnitür",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-kavurma-sebze-garnitur/1961"
   },
   "207": {
    "category": "extra",
@@ -66,6 +137,30 @@
    "kcal": 360,
    "name": "Karışık Kızartma",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karisik-kizartma/207"
+  },
+  "22": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ],
+   "kcal": 345,
+   "name": "Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
+  },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
   },
   "31": {
    "category": "soup",
@@ -85,23 +180,6 @@
    "name": "Şehriye Çorba",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sehriye-corba/31"
   },
-  "314": {
-   "category": "main",
-   "ingredients": [
-    "Dana Kuşbaşı",
-    "Domates",
-    "Soğan",
-    "Çarliston",
-    "Sıvıyağ",
-    "Un",
-    "Domates Salçası",
-    "Tuz",
-    "Karabiber"
-   ],
-   "kcal": 540,
-   "name": "Tas Kebabı",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tas-kebabi/314"
-  },
   "355": {
    "category": "side",
    "ingredients": [
@@ -118,6 +196,12 @@
    "kcal": 254,
    "name": "Sebzeli Bulgur Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-bulgur-pilavi/355"
+  },
+  "427": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Portakallı Gazoz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
   },
   "448": {
    "category": "extra",
@@ -147,6 +231,18 @@
    "kcal": 413,
    "name": "İç Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
+  },
+  "56": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Mısır",
+    "Tuz"
+   ],
+   "kcal": 380,
+   "name": "Mısırlı Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-pirinc-pilavi/56"
   },
   "589": {
    "category": "main",
@@ -188,6 +284,24 @@
    "ingredients": [],
    "name": "Soda",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  },
+  "70": {
+   "category": "soup",
+   "ingredients": [
+    "Bütün Tavuk",
+    "Un",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz",
+    "Domates",
+    "Çarliston",
+    "Karabiber",
+    "Limon suyu",
+    "Maydanoz"
+   ],
+   "kcal": 159,
+   "name": "Tavuk Suyu Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-suyu-corba/70"
   },
   "72": {
    "category": "extra",
@@ -283,7 +397,7 @@
    ],
    "standard": [
     "31",
-    "314",
+    "1114",
     "1935",
     "355",
     "65",
@@ -297,6 +411,30 @@
     "355",
     "448",
     "69"
+   ]
+  },
+  "lunch": {
+   "package": [
+    "1961",
+    "56",
+    "427",
+    "1761",
+    "1495"
+   ],
+   "standard": [
+    "70",
+    "179",
+    "22",
+    "56",
+    "122",
+    "3",
+    "72"
+   ],
+   "vegan": [
+    "1927",
+    "22",
+    "56",
+    "72"
    ]
   }
  },

@@ -433,6 +433,7 @@
   "legacy:secmeliler/sakizli-muhallebi": "755",
   "legacy:secmeliler/salat": "legacy:secmeliler/salata-2",
   "legacy:secmeliler/sari-burma": "538",
+  "legacy:secmeliler/sekerpare": "122",
   "legacy:secmeliler/sezar-salata": "1896",
   "legacy:secmeliler/snickers-pasta": "1862",
   "legacy:secmeliler/sobiyet": "280",
@@ -1292,7 +1293,7 @@
    "last_served": "2026-12-26",
    "name": "Paris Soslu Tavuk",
    "name_en": "Chicken with Paris Sauce",
-   "times_served": 12,
+   "times_served": 13,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/paris-soslu-tavuk/1114"
   },
   "112": {
@@ -1727,6 +1728,23 @@
    "name_en": "Roast Turkey",
    "times_served": 13,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/firin-hindi/121"
+  },
+  "122": {
+   "allergens": [],
+   "category": "extra",
+   "display_name": "Şekerpare",
+   "first_served": "2019-05-27",
+   "ingredients": [
+    "Şekerpare Kuru",
+    "Şeker",
+    "Limon"
+   ],
+   "kcal": 441,
+   "last_served": "2026-12-25",
+   "name": "Şekerpare",
+   "name_en": "Şekerpare (syrup cookies)",
+   "times_served": 64,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sekerpare/122"
   },
   "1224": {
    "allergens": [],
@@ -2552,7 +2570,7 @@
    "last_served": "2026-12-30",
    "name": "Meyveli Yoğurt",
    "name_en": "Fruit Yogurt",
-   "times_served": 15,
+   "times_served": 16,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyveli-yogurt/1495"
   },
   "15": {
@@ -3442,7 +3460,7 @@
    "last_served": "2026-12-31",
    "name": "Grissini",
    "name_en": "Grissini",
-   "times_served": 25,
+   "times_served": 26,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
   },
   "1768": {
@@ -3561,10 +3579,10 @@
     "Tuz"
    ],
    "kcal": 460,
-   "last_served": "2026-11-04",
+   "last_served": "2026-12-25",
    "name": "Hünkar Beğendi",
    "name_en": "Hünkar Beğendi (beef on aubergine purée)",
-   "times_served": 14,
+   "times_served": 15,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/hunkar-begendi/179"
   },
   "1791": {
@@ -4028,6 +4046,16 @@
    "times_served": 1,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/adana-kofte-durum/1926"
   },
+  "1927": {
+   "category": "main",
+   "display_name": "Mantar Güveci",
+   "first_served": "2026-12-25",
+   "ingredients": [],
+   "last_served": "2026-12-25",
+   "name": "Mantar Güveç",
+   "times_served": 1,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-guvec/1927"
+  },
   "1928": {
    "category": "main",
    "display_name": "Fırında Soslu Tavuk",
@@ -4320,6 +4348,16 @@
    "times_served": 2,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tekirdag-kofte/196"
   },
+  "1961": {
+   "category": "main",
+   "display_name": "Tavuk Kavurma ve Sebze Garnitürü",
+   "first_served": "2026-12-25",
+   "ingredients": [],
+   "last_served": "2026-12-25",
+   "name": "Tavuk Kavurma + Sebze Garnitür",
+   "times_served": 1,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-kavurma-sebze-garnitur/1961"
+  },
   "199": {
    "allergens": [
     "gluten"
@@ -4549,7 +4587,7 @@
    "last_served": "2026-12-30",
    "name": "Bulgur Pilavı",
    "name_en": "Bulgur Pilaf",
-   "times_served": 1220,
+   "times_served": 1221,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
   },
   "221": {
@@ -5238,7 +5276,7 @@
    "last_served": "2026-12-31",
    "name": "Ayran",
    "name_en": "Ayran (yogurt drink)",
-   "times_served": 1321,
+   "times_served": 1322,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
   },
   "30": {
@@ -5397,7 +5435,7 @@
    "last_served": "2026-12-30",
    "name": "Tas Kebabı",
    "name_en": "Tas Kebab (beef stew)",
-   "times_served": 87,
+   "times_served": 86,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tas-kebabi/314"
   },
   "32": {
@@ -6374,7 +6412,7 @@
    "last_served": "2026-12-27",
    "name": "Portakallı Gazoz",
    "name_en": "Orange Soda",
-   "times_served": 232,
+   "times_served": 233,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
   },
   "428": {
@@ -7061,10 +7099,10 @@
     "Tuz"
    ],
    "kcal": 380,
-   "last_served": "2026-12-21",
+   "last_served": "2026-12-25",
    "name": "Mısırlı Pirinç Pilavı",
    "name_en": "Rice Pilaf with Corn",
-   "times_served": 231,
+   "times_served": 232,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-pirinc-pilavi/56"
   },
   "564": {
@@ -7765,10 +7803,10 @@
     "Maydanoz"
    ],
    "kcal": 159,
-   "last_served": "2026-12-07",
+   "last_served": "2026-12-25",
    "name": "Tavuk Suyu Çorba",
    "name_en": "Chicken Soup",
-   "times_served": 80,
+   "times_served": 81,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-suyu-corba/70"
   },
   "701": {
@@ -14807,22 +14845,6 @@
    "name_en": "Peach",
    "times_served": 2
   },
-  "legacy:secmeliler/sekerpare": {
-   "allergens": [],
-   "category": "extra",
-   "display_name": "Şekerpare",
-   "first_served": "2019-05-27",
-   "ingredients": [
-    "Şekerpare Kuru",
-    "Şeker",
-    "Limon"
-   ],
-   "kcal": 441,
-   "last_served": "2026-09-19",
-   "name": "Şekerpare",
-   "name_en": "Şekerpare (syrup cookies)",
-   "times_served": 63
-  },
   "legacy:secmeliler/semizotu-borani": {
    "category": "extra",
    "display_name": "Semizotu Borani",
@@ -17768,5 +17790,20 @@
   "şinitsel püre": "patates püreli schnitsel",
   "şnitzel": "şinitsel"
  },
- "new_names": []
+ "new_names": [
+  {
+   "decision": "own",
+   "id": "1927",
+   "name": "Mantar Güveç",
+   "score": 0.0,
+   "why": "no candidate"
+  },
+  {
+   "decision": "own",
+   "id": "1961",
+   "name": "Tavuk Kavurma + Sebze Garnitür",
+   "score": 0.0,
+   "why": "no candidate"
+  }
+ ]
 }
