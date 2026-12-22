@@ -40,6 +40,7 @@ const tr = {
   over: "Bugünkü servis bitti",
   overHint: "Yarının ilk öğünü aşağıda.",
   noMenu: "Bu gün için menü yok",
+  notPublished: "Henüz yayımlanmadı",
   noService: "Bu kampüste bugün servis yok",
   ramadan: {
     title: "Ramazan saatleri",
@@ -376,6 +377,7 @@ const en: Strings = {
   over: "Service is over for today",
   overHint: "Tomorrow's first meal is below.",
   noMenu: "No menu for this day",
+  notPublished: "Not published yet",
   noService: "No service on this campus today",
   ramadan: {
     title: "Ramadan hours",

@@ -317,7 +317,10 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `badge`: "Yeni" on a dish first served today.
 - `chip` / `chip-selected`: the filters and the Menü tab's choices (this
   year or since 2019, a category).
-- `hint`: a quiet note in a tinted box (offline, the filter note).
+- `hint`: a quiet note in a tinted box (offline, the filter note, a day
+  without a menu). A day after the last published menu says "Henüz
+  yayımlanmadı"; a past day, or one the published menus pass over, says "Bu
+  gün için menü yok".
 - Meal list: one list per meal, no menu-type tabs. The standard dishes come
   once, in the university's order. Where the vegan menu (vegetarian before
   2026-10-26) serves another dish, it sits under the dish it replaces as a

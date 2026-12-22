@@ -17,9 +17,11 @@ import type { Meal } from "../lib/hours"
 import { type Entry, type Kind, type Line, linesOf, mealView } from "../lib/meal"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { toggleDish, total, useTray } from "../lib/tray"
+import { useNow } from "../lib/useNow"
 import { TilePhoto } from "./DishPhoto"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
 import { hint } from "./Load"
+import { notYet } from "./menus"
 import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
 
@@ -50,6 +52,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const t = useStrings()
   const prefs = usePrefs()
   const { vegan, lang } = prefs
+  const { date: today } = useNow()
   const photoView = prefs.mealView === "photos"
   const Dishes = photoView ? DishGrid : DishList
   const d = use(day(date))
@@ -158,7 +161,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
       {filtering && <FilterPanel id={panelId} />}
 
       {!view || !rowProps || !d?.meals[meal] ? (
-        <p className={hint}>{t.noMenu}</p>
+        <p className={hint}>{notYet(cat, date, today) ? t.notPublished : t.noMenu}</p>
       ) : (
         <>
           {active(filters) && <p className={css({ textStyle: "label-sm", color: "muted" })}>{t.matching(matching, listed.length)}</p>}

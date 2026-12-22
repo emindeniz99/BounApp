@@ -19,6 +19,7 @@ import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { MealFold } from "../ui/MealFold"
+import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -208,8 +209,9 @@ function ShareDay({ date, title }: { date: string; title: string }) {
 
 function DayMeals({ date }: { date: string }) {
   const t = useStrings()
+  const { date: today } = useNow()
   const d = use(day(date))
-  if (!d) return <p className={hint}>{t.noMenu}</p>
+  if (!d) return <p className={hint}>{notYet(use(catalog()), date, today) ? t.notPublished : t.noMenu}</p>
   return (
     <>
       {/* breakfast is mostly the same every day: closed, with what is different today */}
