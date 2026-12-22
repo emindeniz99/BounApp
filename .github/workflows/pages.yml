@@ -35,9 +35,10 @@ jobs:
           site="$RUNNER_TEMP/site"
           mkdir -p "$site"
           # tracked files only, without the code and tests that build the site
+          # and the README, which is for the repository's own page
           # (notify/ is the Worker's code; /notify/ gets its files below)
           git archive HEAD | tar -x -C "$site"
-          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/app" "$site/notify" "$site/.gitignore"
+          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/app" "$site/notify" "$site/.gitignore" "$site/README.md"
           mkdir -p "$site/api/v2/schema"
           cp job/schema/*.json "$site/api/v2/schema/"
           if git fetch --depth=1 origin data; then
