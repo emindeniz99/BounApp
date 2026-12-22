@@ -4,6 +4,7 @@
 // menu does not prove the cafeteria closed either (breakfast's menu comes from
 // a feed of its own, and most public holidays had a menu), so a screen says
 // what it knows: no menu.
+import { use } from "react"
 import type { Strings } from "../i18n"
 import { type Catalog, catalog, day } from "../lib/api"
 import { type Clock, addDays } from "../lib/dates"
@@ -30,21 +31,23 @@ export function notYet(cat: Catalog | null, date: string, today: string): boolea
 /** The meals of a day that have a menu; notYet when none has and the day may still get one. */
 export type Menus = { meals: readonly Meal[]; notYet: boolean }
 
-const read = new WeakMap<Promise<unknown>, Promise<Menus | undefined>>()
+const quiet = new WeakMap<Promise<unknown>, Promise<unknown>>()
+
+/** use(), with undefined instead of an error for a file out of reach. A file read again while the tab stays
+ * open comes settled (lib/api.ts) and is used as it is: any promise made from it would suspend the screen,
+ * which then shows its fallback for a moment. */
+function readQuietly<T>(file: Promise<T>): T | undefined {
+  if ((file as { status?: string }).status === "fulfilled") return use(file)
+  if (!quiet.has(file)) quiet.set(file, file.catch(() => undefined))
+  return use(quiet.get(file) as Promise<T | undefined>)
+}
 
 /** The menus of `date`, undefined when its file is out of reach: then nobody knows, and the usual hours
- * stand. One promise per read of the file, as use() needs. */
-export function menusOf(date: string, today: string): Promise<Menus | undefined> {
-  const file = day(date)
-  let menus = read.get(file)
-  if (!menus) {
-    menus = file.then(
-      async (d) => ({ meals: MEALS.filter((m) => d?.meals[m]), notYet: !d && notYet(await catalog().catch(() => null), date, today) }),
-      () => undefined,
-    )
-    read.set(file, menus)
-  }
-  return menus
+ * stand. Suspends until the file is here. */
+export function menusOf(date: string, today: string): Menus | undefined {
+  const d = readQuietly(day(date))
+  if (d === undefined) return undefined
+  return { meals: MEALS.filter((m) => d?.meals[m]), notYet: !d && notYet(readQuietly(catalog()) ?? null, date, today) }
 }
 
 /** Whether a meal has a menu, as far as anyone knows. Sahur never has one of its own (lib/ramadan.ts). */

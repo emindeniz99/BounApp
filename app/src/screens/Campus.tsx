@@ -438,7 +438,7 @@ function HoursTable({ now, announcement: a, unannounced = false }: { now: Clock;
 
 /** The status line once the day's menus are known. */
 function Status({ date, text }: { date: string; text: (menus: Menus | undefined) => string | undefined }) {
-  return text(use(menusOf(date, date)))
+  return text(menusOf(date, date))
 }
 
 /** The current prices of each audience as numbers (lib/prices.ts): the newest

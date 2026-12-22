@@ -77,7 +77,7 @@ function ServingNow({ now, announcement, unannounced = false }: { now: Clock; an
     <>
       {/* The usual hours stand until the day's file says otherwise, and when it is out of reach. */}
       <Suspense fallback={<Hero {...props} menusOn={() => undefined} />}>
-        <Hero {...props} menusOn={(date) => use(menusOf(date, now.date))} />
+        <Hero {...props} menusOn={(date) => menusOf(date, now.date)} />
       </Suspense>
       {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
       {unannounced && <p className={hint}>{t.ramadan.unannounced}</p>}
@@ -97,7 +97,7 @@ type Props = { now: Clock; windowsOn: (date: string) => Day; name: (date: string
  * list turns to tomorrow; when tomorrow has none it stays on today's while a meal is still to come. */
 function Meals({ now, windowsOn, name }: Props) {
   const t = useStrings()
-  const { state, menus, open } = shownAt(now, windowsOn, (date) => use(menusOf(date, now.date)))
+  const { state, menus, open } = shownAt(now, windowsOn, (date) => menusOf(date, now.date))
   const date = open?.date ?? now.date
   if (!open && (state.state === "over" || menus?.meals.length === 0)) return null // the hero says it
   const hours = windowsOn(date)

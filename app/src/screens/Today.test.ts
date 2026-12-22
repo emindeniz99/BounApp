@@ -6,6 +6,7 @@
 // fetch, at fixed dates, never the phone's clock.
 import { readFileSync } from "node:fs"
 import { createElement } from "react"
+import { renderToString } from "react-dom/server"
 import { prerender } from "react-dom/static"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import type { Clock } from "../lib/dates"
@@ -22,6 +23,17 @@ afterEach(() => {
   vi.resetModules() // api.ts caches each file for the visit
 })
 
+/** The clock and the stored choices, and the stores React cannot subscribe to on the server. */
+function stubPhone(now: Clock, chosen: object = {}) {
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify(chosen), setItem: () => {} })
+  vi.doMock("../lib/prefs", async (original) => {
+    const prefs = await original<typeof import("../lib/prefs")>()
+    return { ...prefs, usePrefs: () => prefs.getPrefs() } // no useSyncExternalStore on the server
+  })
+  vi.doMock("../lib/tray", async (original) => ({ ...(await original<typeof import("../lib/tray")>()), useTray: () => [] }))
+  vi.doMock("../lib/useNow", () => ({ useNow: () => now }))
+}
+
 type Options = { lang?: "tr" | "en"; prefs?: object; files?: Record<string, unknown> }
 
 /** The text of the hero, and the meals listed under it. days: the day files there are, or no connection. */
@@ -37,13 +49,7 @@ async function render(now: Clock, days: Record<string, unknown> | "offline", { l
       return doc ? Response.json(doc) : new Response("", { status: 404 })
     }),
   )
-  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ lang, ...chosen }), setItem: () => {} })
-  vi.doMock("../lib/prefs", async (original) => {
-    const prefs = await original<typeof import("../lib/prefs")>()
-    return { ...prefs, usePrefs: () => prefs.getPrefs() } // no useSyncExternalStore on the server
-  })
-  vi.doMock("../lib/tray", async (original) => ({ ...(await original<typeof import("../lib/tray")>()), useTray: () => [] }))
-  vi.doMock("../lib/useNow", () => ({ useNow: () => now }))
+  stubPhone(now, { lang, ...chosen })
   const { MemoryRouter } = await import("react-router")
   const { Today } = await import("./Today")
   const { prelude } = await prerender(createElement(MemoryRouter, null, createElement(Today)))
@@ -144,4 +150,22 @@ test("in a Ramadan whose hours are not announced, the usual ones come with a not
 test("during sahur the card counts down though sahur has no menu, even on a day without a file", async () => {
   const { hero } = await render(at("2026-03-05", 5), {}, { files: { "ramadan.json": RAMADAN } })
   expect(hero.slice(0, 3)).toEqual(["Şimdi", "04:30–06:30", "Sahur"])
+})
+
+test("a day's file read again in an open tab does not flash the usual hours", async () => {
+  // lib/api.ts hands the new answer over settled, so the screen can draw it at once. A promise made from
+  // it suspended the hero, which said "Şimdi, Akşam" for a moment every few minutes on a day without dinner.
+  vi.resetModules()
+  stubPhone(at("2026-08-18", 17, 30))
+  vi.doMock("../lib/api", async (original) => {
+    const api = await original<typeof import("../lib/api")>()
+    return { ...api, day: (date: string) => api.settled({ date, ...menu("lunch") }), catalog: () => api.settled({ dishes: {} }) }
+  })
+  const { MemoryRouter } = await import("react-router")
+  const { Today } = await import("./Today")
+  // renderToString does not wait: a part that suspends stays its fallback
+  const html = renderToString(createElement(MemoryRouter, null, createElement(Today)))
+  vi.doUnmock("../lib/api")
+  expect(html).toContain("Akşam menüsü yayımlanmadı")
+  expect(html).not.toContain("kaldı")
 })
