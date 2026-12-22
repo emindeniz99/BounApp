@@ -9,6 +9,7 @@ import { useStrings } from "../i18n"
 import { type CampusId, campus } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { CREDIT_URL, MAX_SHOWN, type Sky, type Weather as W, sky, weather } from "../lib/weather"
+import { tapTarget } from "./target"
 
 const ICONS: Record<Sky, typeof Sun> = { clear: Sun, partly: CloudSun, cloudy: Cloud, fog: CloudFog, drizzle: CloudDrizzle, rain: CloudRain, snow: CloudSnow, storm: CloudLightning }
 const NIGHT: Partial<Record<Sky, typeof Sun>> = { clear: Moon, partly: CloudMoon }
@@ -63,7 +64,7 @@ export function Weather() {
           </span>
         </span>
       </div>
-      <a href={CREDIT_URL} target="_blank" rel="noreferrer" className={css({ alignSelf: "flex-end", textStyle: "caption", color: "muted" })}>
+      <a href={CREDIT_URL} target="_blank" rel="noreferrer" className={`${css({ alignSelf: "flex-end", textStyle: "caption", color: "muted" })} ${tapTarget}`}>
         {t.weatherCredit}
       </a>
     </section>

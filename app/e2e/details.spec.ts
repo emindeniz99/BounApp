@@ -1,8 +1,11 @@
 // What a student meets past the first screen, each one a mistake the live site
 // had on 2026-12-22.
+import type { Locator } from "@playwright/test"
 import { expect, test } from "./test.ts"
 
 test.use({ viewport: { width: 390, height: 844 } })
+
+const box = async (it: Locator) => (await it.boundingBox())!
 
 // The check was white on a white circle, so a photo gave no sign of the tray.
 test("a dish on the tray looks the same on its photo as in the list", async ({ page }) => {
@@ -26,3 +29,12 @@ for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "K
     await expect(marked).toHaveText([tab])
   })
 }
+
+// The link is 16px tall, the only one on the site under WCAG's 24px (2.5.8).
+test("the weather's source is easy to tap", async ({ page }) => {
+  await page.goto("/")
+  const { x, y, height } = await box(page.getByRole("link", { name: /Open-Meteo/ }))
+  for (const at of [y - 13, y + height + 13]) {
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest("a")?.href, [x + 20, at])).toBe("https://open-meteo.com/")
+  }
+})
