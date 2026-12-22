@@ -19,6 +19,7 @@ stays as it was (a new program file can start where the old one ended).
 """
 
 import datetime
+import html
 import re
 import urllib.parse
 import zipfile
@@ -150,8 +151,10 @@ def parse(data, today):
 
 
 def program_files(page, base=PROGRAM_PAGE):
-    links = re.findall(r'href="([^"]+\.xlsx)"', page, re.I)
-    return list(dict.fromkeys(urllib.parse.urljoin(base, link) for link in links))
+    # A link may hold a space or a Turkish letter ("Program Ocak Şubat 2027.xlsx"),
+    # which a browser encodes and urllib refuses; an encoded one ("%20") stays as it is.
+    links = (html.unescape(link) for link in re.findall(r'href="([^"]+\.xlsx)"', page, re.I))
+    return list(dict.fromkeys(urllib.parse.quote(urllib.parse.urljoin(base, link), safe="%/:?&=#+,;@!$'()*~") for link in links))
 
 
 def fetch_program(get, today):

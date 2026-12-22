@@ -122,6 +122,18 @@ def test_page_without_a_program_file_is_not_an_error():
     assert cinema.fetch_program({cinema.PROGRAM_PAGE: "<p>Yaz arası</p>".encode()}.__getitem__, TODAY) == {}
 
 
+def test_a_link_with_a_space_or_a_turkish_letter_can_be_requested():
+    # SineBU names each file after its months; the next is January and February's
+    # (Şubat). urllib raises on such a link before it asks the server.
+    page = '<a href="/f/Program Ocak Şubat 2027.xlsx">x</a> <a href="/f/a%20b.xlsx">y</a> <a href="/f/g?a=1&amp;f=P.xlsx">z</a>'
+    links = cinema.program_files(page)
+    assert links == [
+        "https://sinebu.bogazici.edu.tr/f/Program%20Ocak%20%C5%9Eubat%202027.xlsx",
+        "https://sinebu.bogazici.edu.tr/f/a%20b.xlsx",
+        "https://sinebu.bogazici.edu.tr/f/g?a=1&f=P.xlsx",
+    ]
+
+
 def test_relative_and_repeated_links_are_fetched_once():
     page = '<a href="/files/P.xlsx">x</a> <a href="/files/P.xlsx">y</a> <a href="a.pdf">poster</a>'
     assert cinema.program_files(page) == ["https://sinebu.bogazici.edu.tr/files/P.xlsx"]
