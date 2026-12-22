@@ -14,6 +14,7 @@ import pytest
 
 from job import academic, announcements, events, films, iett, menu, net, run
 from job.files import dump
+from job.tests import fakes
 from job.tests.fakes import NOW, Site, announcement_sitemap, fixture
 
 
@@ -93,6 +94,26 @@ def test_past_day_is_frozen_and_only_gains_missing_kcal_and_ingredients(tmp_path
     assert after["dishes"]["420"]["kcal"] == 230  # gained from the dish page
     assert "Yoğurt" in after["dishes"]["420"]["ingredients"]
     assert after["dishes"]["401"]["kcal"] == 999  # an existing value never changes
+
+
+@pytest.mark.parametrize("kind", ["", "2"])  # the saved feeds have no breakfast from today on
+def test_a_feed_that_turns_empty_does_not_take_its_meals_off_the_days_ahead(tmp_path, kind):
+    # The menu feed answering [] while breakfast still answered left the days
+    # ahead with breakfast alone and the run green: no lunch in the app, no
+    # Telegram post, no push.
+    go(tmp_path)
+    before = {rel: b for rel, b in files(tmp_path).items() if rel.startswith("days/")}
+    status = go(tmp_path, Site(feeds={**fakes.FEEDS, ("2026-12", kind): []}))
+    assert {rel: b for rel, b in files(tmp_path).items() if rel.startswith("days/")} == before
+    assert "is empty, but had days ahead" in status["sources"]["menu"]["error"]
+
+
+def test_a_feed_that_was_never_there_is_not_an_error(tmp_path):
+    # Breakfast and packages come about a week ahead, the menu a month: most
+    # of a month's days have no breakfast yet, and that is no failure.
+    lunch_only = {**fakes.FEEDS, ("2026-12", "1"): [], ("2026-12", "2"): []}
+    go(tmp_path, Site(feeds=lunch_only))
+    assert go(tmp_path, Site(feeds=lunch_only))["sources"]["menu"]["ok"]
 
 
 def test_today_and_later_follow_the_source(tmp_path):

@@ -129,6 +129,7 @@ def run_menu(store, get, today, days, catalog, sleep):
     try:
         months = menu.months_to_fetch(today, days)
         feeds, errors = menu.fetch(get, months)
+        errors += menu.drop_emptied(feeds, days, today)
         fresh, label_errors = menu.build_days(feeds)
         errors += label_errors
         # The status counts this and next month's days, which stay the same
