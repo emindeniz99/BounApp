@@ -199,10 +199,12 @@ test.describe("the weather", () => {
     await page.goto("/")
     const line = card(page).getByText("En yüksek 13°")
     await expect(line).toBeVisible()
+    // the end of the text, against the card's padding
     expect(await line.evaluate((el) => {
       const range = document.createRange()
       range.selectNodeContents(el)
-      return range.getBoundingClientRect().right - el.getBoundingClientRect().right
+      const card = el.closest("section")!
+      return range.getBoundingClientRect().right - (card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight))
     })).toBeLessThan(1)
   })
 
