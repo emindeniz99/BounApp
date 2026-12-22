@@ -8,10 +8,11 @@ nothing new changes nothing, and a quiet failure is impossible.
 import collections
 import datetime
 import json
+import urllib.error
 
 import pytest
 
-from job import announcements, events, films, iett, menu, net, run
+from job import academic, announcements, events, films, iett, menu, net, run
 from job.files import dump
 from job.tests.fakes import NOW, Site, announcement_sitemap, fixture
 
@@ -261,7 +262,7 @@ def test_a_run_requests_each_page_once(tmp_path):
     assert "hours" in read(tmp_path, "ramadan.json")["announcements"][0]
 
 
-def test_only_successful_gets_are_kept_for_the_run():
+def test_only_answers_are_kept_for_the_run():
     # A POST's answer depends on its form (iett.py passes it by position), and
     # a failed request must be tried again by the next step that needs it.
     calls = []
@@ -279,7 +280,75 @@ def test_only_successful_gets_are_kept_for_the_run():
     for _ in range(2):
         with pytest.raises(OSError):
             once("https://x/down")
-    assert collections.Counter(calls) == {"https://x/page": 1, "https://x/times": 4, "https://x/down": 2}
+    assert collections.Counter(calls) == {"https://x/page": 1, "https://x/times": 2, "https://x/down": 2}
+
+
+class Flaky(Site):
+    """The fake site with hosts that give no answer until a wait of at least `until` seconds."""
+
+    def __init__(self, down, until, error=None):
+        super().__init__()
+        self.down, self.until, self.waited = down, until, 0
+        self.error = error or urllib.error.URLError(TimeoutError("timed out"))
+        self.refused = []
+
+    def sleep(self, seconds):
+        self.waited = max(self.waited, seconds)
+
+    def __call__(self, url, form=None, headers=None):
+        if self.waited < self.until and any(host in url for host in self.down):
+            self.refused.append(url)
+            raise self.error
+        return super().__call__(url, form, headers)
+
+
+def test_hosts_that_give_no_answer_are_asked_again_later_in_the_same_run(tmp_path):
+    # On 2026-12-18 and 12-20 every connection to the university timed out for
+    # the whole run, about five minutes, while iett.istanbul answered. The
+    # next run read them all, but both runs had failed and mailed the owner.
+    site = Flaky(["bogazici.edu.tr"], until=60)
+    status = run.run(tmp_path / "late", get=site, now=NOW, sleep=site.sleep)
+    assert site.refused
+    assert all(s["ok"] for s in status["sources"].values()), status
+    # Nothing is lost or counted by the wait: the files are those of a good run.
+    go(tmp_path / "good")
+    late, good = files(tmp_path / "late"), files(tmp_path / "good")
+    assert late == good
+    # A host that did answer is not asked twice: İETT's pages and two timetables.
+    asked = [u for u in site.calls if u.startswith(iett.SITE)]
+    assert len(asked) == 6 and asked.count(iett.TIMES) == 2
+
+
+def test_an_outage_that_outlasts_the_second_round_fails_the_run_once(tmp_path):
+    # health.py opens its issue after three failed runs in a row: two rounds
+    # of one run must count as one, and a real outage must still be reported.
+    site = Flaky(["bogazici.edu.tr"], until=float("inf"))
+    waits = []
+    status = run.run(tmp_path, get=site, now=NOW, sleep=waits.append)
+    failed = {name for name, s in status["sources"].items() if not s["ok"]}
+    assert {"menu", "cinema", "academic", "shuttle", "events", "announcements", "price_table"} <= failed
+    assert {status["sources"][name]["failed_runs"] for name in failed} == {1}
+    assert waits.count(run.SECOND_ROUND) == 1
+    assert site.refused.count(academic.JSON_URL + "?type=4&date=2026-12-07&last_date=2027-06-05") == 2
+
+
+def test_an_answer_that_is_wrong_is_not_waited_for(tmp_path):
+    # A 500, a 404 or a page that changed will be the same in five minutes.
+    site = Flaky(["akademiktakvim"], until=60, error=urllib.error.HTTPError("https://x", 500, "oops", {}, None))
+    waits = []
+    status = run.run(tmp_path, get=site, now=NOW, sleep=waits.append)
+    assert {name for name, s in status["sources"].items() if not s["ok"]} == {"academic"}
+    assert run.SECOND_ROUND not in waits
+
+
+def test_a_long_first_round_leaves_no_time_for_a_second(tmp_path):
+    # data.yml stops the job after 20 minutes, before anything is committed.
+    site = Flaky(["akademiktakvim"], until=60)
+    waits = []
+    times = iter([0, run.FIRST_ROUND_LIMIT + 1])
+    status = run.run(tmp_path, get=site, now=NOW, sleep=waits.append, clock=lambda: next(times))
+    assert status["sources"]["academic"]["ok"] is False
+    assert run.SECOND_ROUND not in waits
 
 
 def test_events_are_a_source_of_their_own_and_an_empty_calendar_is_not_a_failure(tmp_path):

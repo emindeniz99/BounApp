@@ -20,7 +20,11 @@ the 2019-2026 archive. The job writes there:
                               counts its failed runs in a row (job/health.py
                               opens an issue after three)
 
-Each source runs even when another fails. The exit status is 1 when any
+Each source runs even when another fails. When a host did not answer at all
+(on 2026-12-18 and 12-20 every university host timed out for a whole run, and
+the next run read them), the sources are read once more SECOND_ROUND seconds
+later, in the same run; only what was not answered is asked again. One that
+fails then too is a failure as before. The exit status is 1 when any
 source failed, or when the menu feed has no day in this month or the next
 (the old scraper reported success with zero days for five weeks), so a
 scheduled GitHub run that goes wrong emails the owner.
@@ -36,11 +40,19 @@ import json
 import os
 import sys
 import time
+import urllib.error
+import urllib.parse
 
 from job import academic, announcements, cinema, dishes, events, films, iett, menu, net, prices, ramadan, shuttle
 from job.files import Store
 
 TURKEY = datetime.timezone(datetime.timedelta(hours=3))  # no DST since 2016
+# data.yml stops the job after 20 minutes, and nothing is committed then. A
+# round in which no university host answers takes about 5 minutes (30 seconds
+# per request), a normal one about 1. So the second round starts at most 13
+# minutes in, or not at all.
+SECOND_ROUND = 300  # seconds to wait before it
+FIRST_ROUND_LIMIT = 480  # seconds; after a longer first round there is no second
 
 
 def failure(e):
@@ -63,23 +75,32 @@ def outcome(url, items=None, errors=()):
     return out
 
 
-def fetch_once(get):
-    """get, keeping each URL's body for the rest of the run.
+def fetch_once(get, unanswered=None):
+    """get, keeping each answer's body for the rest of the run.
 
     announcements.py reads a new announcement's page, then prices.py reads a
     price update's page and ramadan.py an hours announcement's page again (and
     prices.py twice when a title names students and staff). The university's
-    server should see each page once per run. A POST (form) is sent every
-    time, and a request that fails is not kept, so a later step tries it again.
+    server should see each page once per run. A POST is kept by its form. A
+    request that fails is not kept, so a later step tries it again; while its
+    host gives no answer (no connection, or a timeout) it is in unanswered, a
+    set. An HTTP error such as 404 or 500 is an answer.
     """
     bodies = {}
+    unanswered = set() if unanswered is None else unanswered
 
-    def once(url, *args, **kw):
-        if args or kw.get("form") is not None:  # iett.py passes its form by position
-            return get(url, *args, **kw)
-        if url not in bodies:
-            bodies[url] = get(url, **kw)
-        return bodies[url]
+    def once(url, form=None, **kw):
+        request = (url, None if form is None else tuple(sorted(form.items())))
+        if request not in bodies:
+            try:
+                bodies[request] = get(url, **kw) if form is None else get(url, form, **kw)
+            except urllib.error.HTTPError:
+                raise
+            except OSError:  # URLError and TimeoutError are OSErrors
+                unanswered.add(request)
+                raise
+            unanswered.discard(request)
+        return bodies[request]
 
     return once
 
@@ -226,12 +247,8 @@ def run_ramadan(store, get, sleep):
     return outcome(announcements.SITEMAP, sum("hours" in a for a in doc["announcements"]), [failure(e) for e in errors])
 
 
-def run(data, get=None, now=None, sleep=time.sleep):
-    """Write every file into data; returns the status document."""
-    get = fetch_once(get or net.get)
-    now = now or datetime.datetime.now(datetime.UTC)
-    today = now.astimezone(TURKEY).date()
-    store = Store(data)
+def read_sources(store, get, today, sleep):
+    """Read every source and write its files; returns {name: status entry}."""
     sources, days, catalog = {}, None, None
     try:
         catalog = store.read("dishes.json")
@@ -280,6 +297,23 @@ def run(data, get=None, now=None, sleep=time.sleep):
         sources["dishes"] = {"ok": True, "items": len(doc["dishes"])}
     except Exception as e:
         sources["dishes"] = {"ok": False, "error": failure(e)}
+    return sources
+
+
+def run(data, get=None, now=None, sleep=time.sleep, clock=time.monotonic):
+    """Write every file into data; returns the status document."""
+    unanswered = set()
+    get = fetch_once(get or net.get, unanswered)
+    now = now or datetime.datetime.now(datetime.UTC)
+    today = now.astimezone(TURKEY).date()
+    store = Store(data)
+    started = clock()
+    sources = read_sources(store, get, today, sleep)
+    if unanswered and clock() - started < FIRST_ROUND_LIMIT:
+        hosts = ", ".join(sorted({urllib.parse.urlsplit(url).netloc for url, _ in unanswered}))
+        print(f"no answer from {hosts}; reading the sources again in {SECOND_ROUND} s", flush=True)
+        sleep(SECOND_ROUND)
+        sources = read_sources(store, get, today, sleep)
 
     root = os.path.abspath(data)  # where the runner keeps the files says nothing to a reader
     for source in sources.values():

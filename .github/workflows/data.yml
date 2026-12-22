@@ -2,7 +2,8 @@
 # program, the academic calendar, the mekik timetable and İETT's 59RK and
 # 59HS timetables, and commits JSON files to the data branch. A source that
 # fails, a menu with zero days or a file that breaks its schema fails the
-# run, and GitHub emails the owner.
+# run, and GitHub emails the owner. When a host gives no answer at all, the
+# job reads the sources once more five minutes later before it gives up.
 # What did succeed is committed first. A source that has failed three runs in
 # a row, or a menu with no day in the coming week, also gets one open issue
 # labelled data-health (job/health.py), closed when the source recovers.
