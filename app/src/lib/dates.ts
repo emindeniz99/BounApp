@@ -71,7 +71,8 @@ export function shortMonthYear(date: string, lang: "tr" | "en"): string {
 /** "13 – 22 Aralık", "30 Kasım – 11 Aralık", or one date when the range is one day; with year, "13 – 22 Aralık 2026". */
 export function dateRange(start: string, end: string, lang: "tr" | "en", year = false): string {
   const format = new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", ...(year && { year: "numeric" }), timeZone: "UTC" })
-  return format.formatRange(new Date(`${start}T12:00:00Z`), new Date(`${end}T12:00:00Z`))
+  // Intl puts thin spaces, plain ones or none around the dash, by language and by what the range names.
+  return format.formatRange(new Date(`${start}T12:00:00Z`), new Date(`${end}T12:00:00Z`)).replace(/\s*–\s*/, " – ")
 }
 
 /** Minutes from one Istanbul clock reading to a later one. */
