@@ -39,7 +39,7 @@ export function SinebuArchive() {
 
   return (
     <div className={css({ display: "flex", flexDirection: "column", gap: "4", pb: "6" })}>
-      <button type="button" onClick={back} aria-label={t.back} className={`${css({ display: "flex", alignItems: "center", gap: "1", alignSelf: "flex-start", minHeight: "36px", ml: "-1.5", pr: "2", textStyle: "label-md", fontWeight: "600", color: "accent" })} ${tapTarget}`}>
+      <button type="button" onClick={back} aria-label={`${t.tabs.campus}, ${t.back}`} className={`${css({ display: "flex", alignItems: "center", gap: "1", alignSelf: "flex-start", minHeight: "36px", ml: "-1.5", pr: "2", textStyle: "label-md", fontWeight: "600", color: "accent" })} ${tapTarget}`}>
         <ChevronLeft size={20} aria-hidden />
         {t.tabs.campus}
       </button>
