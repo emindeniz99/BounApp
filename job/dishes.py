@@ -24,13 +24,16 @@ data-health job opens an issue for them), and "keys" publishes the group of
 every spelling whose group key differs from its own spelling key, so the
 app and the push job join the same names as the catalog.
 
-Allergen hints come from the ingredient names by keyword. They say what the
-list mentions ("içerebilir, listeye göre"), never that a dish is free of
-anything: a dish without an ingredient list has no hints at all.
+Allergen hints come from the words of the ingredient list and of the dish's
+name (job/allergens.json). They say what the words mention ("içerebilir,
+listeye göre"), never that a dish is free of anything: a dish with no list
+and no such word in its name has no hints at all, not an empty list.
 """
 
+import json
 import re
 from collections import Counter
+from pathlib import Path
 
 from job import dish_match
 from job.names import GROUPS, dish_key, group_keys, lower, name_key, spelling_key, tidy
@@ -51,48 +54,30 @@ ORDER = [
     "lupin",
     "molluscs",
 ]
-# Checked against the 146 ingredient names on the first 150 dish pages
-# (2026-12-07). Each keyword matches at the start of a word, so suffixes
-# count ("Unu", "Sütü", "Yumurtalı") and words that merely contain it do not
-# ("Turunç" is not "un"). Turkish softens a final consonant before a vowel,
-# so a few keywords also appear in that form ("ekmeği", "yoğurdu", "balığı").
-KEYWORDS = {
-    "gluten": [
-        "un",
-        "bulgur",
-        "makarna",
-        "ekmek",
-        "ekmeğ",
-        "irmik",
-        "buğday",
-        "şehriye",
-        "erişte",
-        "yufka",
-        "galeta",
-        "kadayıf",
-        "bisküvi",
-        "pide",
-    ],
-    "milk": ["süt", "yoğurt", "yoğurd", "peynir", "tereyağ", "krema", "kaşar", "labne", "ayran"],
-    "eggs": ["yumurta", "mayonez"],
-    "nuts": ["ceviz", "fındık", "fındığ", "badem", "antep fıstı"],
-    "peanuts": ["yer fıstı"],
-    "sesame": ["susam", "tahin"],
-    "fish": ["balık", "balığ"],
-    "soy": ["soya"],
-    "celery": ["kereviz"],
-    "mustard": ["hardal"],
-}
-# Phrases removed before matching: a keyword inside them is not that allergen.
-NOT_ALLERGENS = ["mısır unu", "pirinç unu", "hindistan cevizi"]
-PATTERNS = {key: re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, words)) + ")") for key, words in KEYWORDS.items()}
+# The words of each allergen, shared with the app (app/src/lib/allergens.ts),
+# and what they give for every ingredient and dish name of the history:
+# job/tests/fixtures/allergens.txt. Each word matches at the start of a word,
+# so suffixes count ("Unu", "Sütü", "Yumurtalı") and words that merely contain
+# it do not ("Turunç" is not "un"). Turkish softens a final consonant before a
+# vowel, so a few words also appear in that form ("ekmeğ", "yoğurd", "balığ").
+WORDS = json.loads((Path(__file__).parent / "allergens.json").read_text(encoding="utf-8"))["allergens"]
 
 
-def allergens(ingredients):
-    text = " ; ".join(lower(x) for x in ingredients)
-    for phrase in NOT_ALLERGENS:
-        text = text.replace(phrase, " ")
-    return [key for key in ORDER if key in PATTERNS and PATTERNS[key].search(text)]
+def _pattern(words):
+    return re.compile(r"(?<![^\W\d_])(?:" + "|".join(map(re.escape, words)) + ")")
+
+
+# {allergen: (what to find, the phrases to take out first)}
+RULES = {key: (_pattern(rule["words"]), _pattern(rule["not"]) if "not" in rule else None) for key, rule in WORDS.items()}
+
+
+def allergens(ingredients, name=""):
+    """The allergens the words of a dish's name and ingredient list hint at, in ORDER."""
+    text = " ".join(lower(" ; ".join([name, *ingredients])).split())
+    return [
+        key for key in ORDER
+        if key in RULES and RULES[key][0].search(RULES[key][1].sub(" ", text) if RULES[key][1] else text)
+    ]
 
 
 def current_ids(days, keys=None):
@@ -181,8 +166,9 @@ def build(days, old, groups=GROUPS):
         cats, last_as = e.pop("categories"), e.pop("last_as")
         # The most common category; a tie goes to the one served most recently.
         e["category"] = max(cats, key=lambda c: (cats[c], last_as[c]))
-        if e.get("ingredients"):
-            e["allergens"] = allergens(e["ingredients"])
+        hints = allergens(e.get("ingredients") or [], e["name"])
+        if hints or e.get("ingredients"):
+            e["allergens"] = hints
         group = groups.get(dish_key(e["name"], keys))
         kept = [old_dishes[m]["name_en"] for m in [i] + members[i] if "name_en" in old_dishes.get(m, {})]
         name_en = (group or {}).get("en") or (kept[0] if kept else None)

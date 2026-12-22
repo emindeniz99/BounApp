@@ -3,7 +3,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { istanbulDate, run, slotOf } from "../src/index.js"
+import worker, { istanbulDate, run, slotOf } from "../src/index.js"
 
 const TOKEN = "123456:SECRET-token"
 const KEY = "os_v2_app_SECRETKEY"
@@ -23,19 +23,22 @@ const DAY = {
   },
 }
 
+// job/notify.py's index.json: 12-06 is a day the cafeteria was closed.
+const INDEX = { first: "2026-12-04", last: "2026-12-31", no_menu: ["2026-12-06"] }
+
 // 11:15 and 16:45 Istanbul on 2026-12-09, as Cloudflare passes scheduledTime.
 const MORNING = Date.parse("2026-12-09T08:15:00Z")
 const AFTERNOON = Date.parse("2026-12-09T13:45:00Z")
 
 /** A fetch that serves files and answers Telegram and OneSignal, recording every request. */
-function fake({ files = { "2026-12-09": DAY }, telegram = 200, onesignal = 200, down = [] } = {}) {
+function fake({ files = { "2026-12-09": DAY, index: INDEX }, telegram = 200, onesignal = 200, down = [] } = {}) {
   const calls = []
   const fetch = async (url, init = {}) => {
     calls.push({ url, init })
     const json = (status, body) => new Response(JSON.stringify(body), { status })
     if (url.startsWith("https://boun.app/notify/")) {
-      const date = url.match(/(\d{4}-\d{2}-\d{2})\.json$/)[1]
-      return files[date] ? json(200, files[date]) : new Response("<html>404</html>", { status: 404 })
+      const name = url.match(/([^/]+)\.json$/)[1]
+      return files[name] ? json(200, files[name]) : new Response("<html>404</html>", { status: 404 })
     }
     if (url.startsWith("https://api.telegram.org/")) {
       if (down.includes("telegram")) throw new TypeError(`fetch failed: ${url}`)
@@ -100,13 +103,36 @@ test("the 16:45 run sends dinner only", async () => {
   assert.equal(JSON.parse(sent(calls, "api.telegram.org")[0].init.body).text, "AKŞAM\nSaray Çorbası")
 })
 
-test("a day with no file sends nothing and does not fail", async () => {
-  // No menu that day (job/notify.py writes no file), as the old poster stayed silent.
-  const { fetch, calls } = fake({ files: {} })
-  const log = logger()
-  await run({ cron: "15 8 * * *", scheduledTime: MORNING, env: { TELEGRAM_BOT_TOKEN: TOKEN, ONESIGNAL_REST_API_KEY: KEY }, fetch, log })
-  assert.equal(calls.length, 1)
-  assert.match(log.lines[0], /2026-12-09 lunch,dinner: no notify file, sending nothing/)
+const ENV = { TELEGRAM_BOT_TOKEN: TOKEN, ONESIGNAL_REST_API_KEY: KEY }
+const morningOf = (date) => ({ cron: "15 8 * * *", scheduledTime: Date.parse(`${date}T08:15:00Z`), env: ENV })
+
+test("a day without a menu sends nothing, does not fail and says why in the log", async () => {
+  // As the old poster stayed silent: a day the cafeteria was closed, and one
+  // after the last published menu.
+  for (const [date, why] of [
+    ["2026-12-06", /2026-12-06 lunch,dinner: no menu that day, sending nothing/],
+    ["2027-01-01", /2027-01-01 lunch,dinner: no menu published after 2026-12-31, sending nothing/],
+  ]) {
+    const { fetch, calls } = fake()
+    const log = logger()
+    await run({ ...morningOf(date), fetch, log })
+    assert.equal(sent(calls, "https://api.").length, 0)
+    assert.equal(log.lines.length, 1)
+    assert.match(log.lines[0], why)
+  }
+})
+
+test("a day whose file the deploy did not make fails the run", async () => {
+  // pages.yml publishes the site even when job/notify.py fails, and a missing
+  // file then looked like a day without a menu: no post, and a green run.
+  const { fetch, calls } = fake()
+  await assert.rejects(run({ ...morningOf("2026-12-10"), fetch, log: logger() }), /notify\/2026-12-10\.json is missing/)
+  assert.equal(sent(calls, "https://api.").length, 0)
+})
+
+test("a site without any notify files fails the run", async () => {
+  const { fetch } = fake({ files: {} })
+  await assert.rejects(run({ ...morningOf("2026-12-10"), fetch, log: logger() }), /notify\/index\.json is missing/)
 })
 
 test("a meal with no menu sends nothing at its time", async () => {
@@ -163,6 +189,26 @@ test("a OneSignal failure does not stop the channel post", async () => {
   )
   assert.equal(sent(calls, "api.telegram.org").length, 1)
   assert.ok(log.lines.every((l) => !l.includes("SECRET")))
+})
+
+test("a run is not retried once it has begun to send, so the channel gets the menu once", async (t) => {
+  // workerd reports a scheduled run as retryable unless the handler called
+  // noRetry(), and a run whose push failed throws after the channel has its post.
+  const { fetch, calls } = fake({ onesignal: 500 })
+  t.mock.method(globalThis, "fetch", fetch)
+  t.mock.method(console, "log", () => {})
+  t.mock.method(console, "error", () => {})
+  const sentBefore = []
+  const controller = { cron: "15 8 * * *", scheduledTime: MORNING, noRetry: () => sentBefore.push(sent(calls, "api.").length) }
+  await assert.rejects(worker.scheduled(controller, { TELEGRAM_BOT_TOKEN: TOKEN, ONESIGNAL_REST_API_KEY: KEY }), /onesignal failed/)
+  assert.deepEqual(sentBefore, [0])
+  assert.equal(sent(calls, "api.telegram.org").length, 1)
+})
+
+test("a run that could not read the day's file has sent nothing and may be retried", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }))
+  const controller = { cron: "15 8 * * *", scheduledTime: MORNING, noRetry: () => assert.fail("a retry could still send the menu") }
+  await assert.rejects(worker.scheduled(controller, { TELEGRAM_BOT_TOKEN: TOKEN }), /HTTP 503/)
 })
 
 test("a push OneSignal accepts but sends to no one counts as a failure", async () => {

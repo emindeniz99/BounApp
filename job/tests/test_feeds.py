@@ -235,6 +235,15 @@ def test_announcements_feed_dates_each_by_the_site_and_keeps_its_text_as_text():
     assert picture.find("description") is None
 
 
+def test_a_control_character_pasted_into_a_title_does_not_break_the_feed():
+    # ElementTree writes \x02 as it is, and then no reader can parse the feed:
+    # every announcement would be gone from it, not only this one.
+    odd = {**ANNOUNCEMENTS["announcements"][0], "title": "Yılbaşı \x02menüsü 🎄", "body": "bir\x0b\niki\uffff"}
+    item = rss_items_checked(feeds.announcements_rss({**ANNOUNCEMENTS, "announcements": [odd]}))[0]
+    assert item.findtext("title") == "Yılbaşı menüsü 🎄"
+    assert item.findtext("description") == "<p>bir<br>iki</p>"
+
+
 def cinema_month(month, *screenings):
     return {"month": month, "origin": "sinebu", "screenings": [
         {"date": d, "time": t, "title": title} for d, t, title in screenings]}

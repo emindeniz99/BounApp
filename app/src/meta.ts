@@ -3,7 +3,7 @@
 // (headFor, from vite.config.ts), so a link to boun.app/menu/ previews as the
 // menu; the app sets the title and description again when the tab or the
 // language changes (App.tsx).
-import { TABS, type TabKey } from "./routes"
+import { PAGES, type PageKey } from "./routes"
 
 export const SITE = "https://boun.app"
 /** 1200x630, public/og.png */
@@ -11,7 +11,7 @@ export const OG_IMAGE = `${SITE}/og.png`
 
 type Meta = { title: string; description: string }
 
-export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
+export const META: Record<PageKey, Record<"tr" | "en", Meta>> = {
   today: {
     tr: {
       title: "boun.app · Boğaziçi yemekhane menüsü",
@@ -45,19 +45,29 @@ export const META: Record<TabKey, Record<"tr" | "en", Meta>> = {
   more: {
     tr: {
       title: "Diğer · boun.app",
-      description: "Favori yemekler, ayarlar, bildirimler, boun.app'i telefona ekleme ve verinin ne kadar güncel olduğu.",
+      description: "Favori yemekler, ayarlar, bildirimler, boun.app'i telefona ekleme, veri durumu ve açık veri.",
     },
     en: {
       title: "More · boun.app",
-      description: "Favorite dishes, settings, notifications, adding boun.app to your phone, and how fresh the data is.",
+      description: "Favorite dishes, settings, notifications, adding boun.app to your phone, the data status and open data.",
+    },
+  },
+  status: {
+    tr: {
+      title: "Veri durumu · boun.app",
+      description: "boun.app'teki menüler güncel mi: verinin son güncellendiği an ve her kaynağın çalışıp çalışmadığı.",
+    },
+    en: {
+      title: "Data status · boun.app",
+      description: "Are boun.app's menus up to date: when the data was last updated, and whether each source works.",
     },
   },
 }
 
-/** The tab a path shows; an unknown path shows Bugün (App.tsx's "*" route). */
-export function tabOf(pathname: string): TabKey {
+/** The page a path shows; an unknown path shows Bugün (App.tsx's "*" route). */
+export function tabOf(pathname: string): PageKey {
   const first = pathname.split("/").find(Boolean) ?? ""
-  return TABS.find((t) => t.path === first)?.key ?? "today"
+  return PAGES.find((t) => t.path === first)?.key ?? "today"
 }
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
@@ -67,7 +77,7 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").r
  * and a preload for the data its first screen shows (data, as the app fetches
  * it: same-origin, no credentials beyond the default). */
 export function headFor(html: string, path: string, { modules = [], data = [] }: { modules?: readonly string[]; data?: readonly string[] } = {}): string {
-  const tab = TABS.find((t) => t.path === path)
+  const tab = PAGES.find((t) => t.path === path)
   if (!tab) throw new Error(`no tab at "${path}"`)
   const { title, description } = META[tab.key].tr
   const url = `${SITE}/${path ? `${path}/` : ""}`

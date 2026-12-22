@@ -1,0 +1,1448 @@
+{
+ "dishes": {
+  "1": {
+   "category": "soup",
+   "display_name": "Saray Çorbası",
+   "first_served": "2019-01-05",
+   "kcal": 160,
+   "last_served": "2026-12-09",
+   "name": "Saray Çorba",
+   "name_en": "Saray Soup (chicken and yogurt)",
+   "times_served": 46
+  },
+  "1007": {
+   "category": "extra",
+   "display_name": "Magnolia",
+   "first_served": "2024-06-12",
+   "last_served": "2026-12-26",
+   "name": "Magnolia",
+   "name_en": "Magnolia (pudding with biscuits)",
+   "times_served": 33
+  },
+  "101": {
+   "category": "main",
+   "display_name": "Etli Taze Fasulye",
+   "first_served": "2019-04-04",
+   "kcal": 325,
+   "last_served": "2026-12-09",
+   "name": "Etli Taze Fasulye",
+   "name_en": "Green Beans with Meat",
+   "times_served": 154
+  },
+  "1138": {
+   "category": "extra",
+   "display_name": "Tahin Pekmez",
+   "first_served": "2026-10-28",
+   "last_served": "2026-12-30",
+   "name": "Tahin Pekmez",
+   "name_en": "Tahini and Grape Molasses",
+   "times_served": 19
+  },
+  "1157": {
+   "category": "main",
+   "display_name": "Portakallı Kereviz",
+   "first_served": "2024-12-26",
+   "last_served": "2026-12-22",
+   "name": "Portakallı Kereviz",
+   "name_en": "Celeriac with Orange",
+   "times_served": 9
+  },
+  "12": {
+   "category": "soup",
+   "display_name": "Ezogelin Çorbası",
+   "first_served": "2019-01-05",
+   "kcal": 186,
+   "last_served": "2026-12-22",
+   "name": "Ezogelin Çorba",
+   "name_en": "Ezogelin Soup (red lentil)",
+   "times_served": 370
+  },
+  "1256": {
+   "category": "extra",
+   "display_name": "Roka Salatası",
+   "first_served": "2019-06-15",
+   "last_served": "2026-12-17",
+   "name": "Roka Salata",
+   "name_en": "Rocket Salad",
+   "times_served": 26
+  },
+  "130": {
+   "category": "main",
+   "display_name": "Kabak Beğendili Köfte",
+   "first_served": "2019-04-19",
+   "kcal": 365,
+   "last_served": "2026-12-10",
+   "name": "Kabak Beğendili Köfte",
+   "name_en": "Köfte with Courgette Purée",
+   "times_served": 29
+  },
+  "1473": {
+   "category": "extra",
+   "display_name": "Kıbrıs Tatlısı",
+   "first_served": "2020-06-25",
+   "last_served": "2026-12-11",
+   "name": "Kıbrıs Tatlısı",
+   "name_en": "Cyprus Dessert (coconut cake)",
+   "times_served": 27
+  },
+  "1495": {
+   "category": "extra",
+   "display_name": "Meyveli Yoğurt",
+   "first_served": "2026-11-03",
+   "last_served": "2026-12-30",
+   "name": "Meyveli Yoğurt",
+   "name_en": "Fruit Yogurt",
+   "times_served": 16
+  },
+  "1501": {
+   "category": "main",
+   "display_name": "Sweet Chili Soslu Tavuk",
+   "first_served": "2025-11-05",
+   "kcal": 355,
+   "last_served": "2026-12-17",
+   "name": "Sweet Chili Soslu Tavuk",
+   "name_en": "Chicken with Sweet Chili Sauce",
+   "times_served": 12
+  },
+  "1528": {
+   "category": "main",
+   "display_name": "Tavuk Tikka",
+   "first_served": "2025-11-26",
+   "last_served": "2026-12-08",
+   "name": "Tavuk Tikka",
+   "name_en": "Chicken Tikka",
+   "times_served": 8
+  },
+  "1557": {
+   "category": "main",
+   "display_name": "Çıtır Balık",
+   "first_served": "2025-12-15",
+   "last_served": "2026-12-10",
+   "name": "Çıtır Balık",
+   "name_en": "Crispy Fish",
+   "times_served": 6
+  },
+  "156": {
+   "category": "main",
+   "display_name": "Etli Karışık Dolma",
+   "first_served": "2019-01-13",
+   "kcal": 390,
+   "last_served": "2026-12-23",
+   "name": "Etli Karışık Dolma",
+   "name_en": "Mixed Dolma with Meat",
+   "times_served": 64
+  },
+  "1575": {
+   "category": "extra",
+   "display_name": "Kuruyemiş",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-30",
+   "name": "Kuruyemiş",
+   "name_en": "Mixed Nuts",
+   "times_served": 41
+  },
+  "16": {
+   "category": "main",
+   "display_name": "Balık Pane",
+   "first_served": "2019-10-02",
+   "kcal": 473,
+   "last_served": "2026-12-28",
+   "name": "Balık Pane",
+   "name_en": "Breaded Fish",
+   "times_served": 24
+  },
+  "1632": {
+   "category": "extra",
+   "display_name": "Labne Peyniri",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Labne Peynir",
+   "name_en": "Labneh",
+   "times_served": 19
+  },
+  "1640": {
+   "category": "extra",
+   "display_name": "Açma",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Açma",
+   "name_en": "Açma (soft bread roll)",
+   "times_served": 15
+  },
+  "1642": {
+   "category": "extra",
+   "display_name": "Jülyen Havuç",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Jülyen Havuç",
+   "name_en": "Julienne Carrots",
+   "times_served": 10
+  },
+  "1645": {
+   "category": "extra",
+   "display_name": "Portakal Dilim",
+   "first_served": "2026-10-28",
+   "last_served": "2026-12-30",
+   "name": "Portakal Dilim",
+   "name_en": "Orange Slices",
+   "times_served": 20
+  },
+  "1646": {
+   "category": "extra",
+   "display_name": "Üçgen Peynir",
+   "first_served": "2026-10-28",
+   "last_served": "2026-12-30",
+   "name": "Üçgen Peynir",
+   "name_en": "Cheese Triangles",
+   "times_served": 10
+  },
+  "1659": {
+   "category": "extra",
+   "display_name": "Roka",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Roka",
+   "name_en": "Rocket",
+   "times_served": 5
+  },
+  "1660": {
+   "category": "extra",
+   "display_name": "Poğaça",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-09",
+   "name": "Poğaça",
+   "name_en": "Poğaça (savoury pastry)",
+   "times_served": 13
+  },
+  "1664": {
+   "category": "extra",
+   "display_name": "Köy Biberi",
+   "first_served": "2026-10-28",
+   "last_served": "2026-12-30",
+   "name": "Köy Biberi",
+   "name_en": "Village Peppers",
+   "times_served": 10
+  },
+  "1732": {
+   "category": "extra",
+   "display_name": "Soğuk Çay",
+   "first_served": "2025-01-26",
+   "last_served": "2026-12-31",
+   "name": "Ice Tea",
+   "name_en": "Iced Tea",
+   "times_served": 196
+  },
+  "1743": {
+   "category": "extra",
+   "display_name": "Mısır Gevreği ve Süt",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Mısır Gevreği+Süt",
+   "name_en": "Cornflakes with Milk",
+   "times_served": 66
+  },
+  "1761": {
+   "category": "extra",
+   "display_name": "Grissini",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-31",
+   "name": "Grissini",
+   "name_en": "Grissini",
+   "times_served": 26
+  },
+  "1769": {
+   "category": "extra",
+   "display_name": "Simit",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Simit",
+   "name_en": "Simit (sesame bread ring)",
+   "times_served": 33
+  },
+  "1770": {
+   "category": "extra",
+   "display_name": "Soslu Zeytin",
+   "first_served": "2026-11-01",
+   "last_served": "2026-12-30",
+   "name": "Soslu Zeytin",
+   "name_en": "Dressed Olives",
+   "times_served": 14
+  },
+  "1771": {
+   "category": "side",
+   "display_name": "Pirinç Pilavı",
+   "first_served": "2019-01-01",
+   "last_served": "2026-12-30",
+   "name": "Pirinç Pilavı",
+   "name_en": "Rice Pilaf",
+   "times_served": 1626
+  },
+  "1791": {
+   "category": "extra",
+   "display_name": "Tere, Roka ya da Kuzu Kulağı",
+   "first_served": "2026-10-29",
+   "last_served": "2026-12-31",
+   "name": "Tere/Roka/Kuzu Kulağı",
+   "name_en": "Cress, Rocket or Lamb's Lettuce",
+   "times_served": 5
+  },
+  "1793": {
+   "category": "extra",
+   "display_name": "Misket Peyniri",
+   "first_served": "2026-10-30",
+   "last_served": "2026-12-30",
+   "name": "Misket Peynir",
+   "name_en": "Mini Cheese Balls",
+   "times_served": 13
+  },
+  "18": {
+   "category": "side",
+   "display_name": "Bolonez Soslu Makarna",
+   "first_served": "2019-01-09",
+   "kcal": 279,
+   "last_served": "2026-12-13",
+   "name": "Bolonez Soslu Makarna",
+   "name_en": "Pasta Bolognese",
+   "times_served": 48
+  },
+  "1847": {
+   "category": "main",
+   "display_name": "Barbekü Soslu Tavuk",
+   "first_served": "2026-12-01",
+   "last_served": "2026-12-28",
+   "name": "Barbekü Soslu Tavuk",
+   "name_en": "Chicken with Barbecue Sauce",
+   "times_served": 3
+  },
+  "1922": {
+   "category": "main",
+   "display_name": "Çıtır Tavuk ve Sebze Garnitürü",
+   "first_served": "2026-11-06",
+   "last_served": "2026-12-29",
+   "name": "Çıtır Tavuk+ Sebze Garnitür",
+   "name_en": "Crispy Chicken with Vegetable Garnish",
+   "times_served": 4
+  },
+  "1944": {
+   "category": "extra",
+   "display_name": "Ton Balıklı Salata",
+   "first_served": "2026-12-09",
+   "last_served": "2026-12-09",
+   "name": "Ton Balıklı Salata",
+   "name_en": "Tuna Salad",
+   "times_served": 1
+  },
+  "1945": {
+   "category": "extra",
+   "display_name": "Şefin Pastası",
+   "first_served": "2026-11-17",
+   "last_served": "2026-12-09",
+   "name": "Şefin Pasta",
+   "name_en": "Chef's Cake",
+   "times_served": 2
+  },
+  "1946": {
+   "category": "extra",
+   "display_name": "Havuçlu Turp Salatası",
+   "first_served": "2026-12-10",
+   "last_served": "2026-12-10",
+   "name": "Havuçlu Turp Salatası",
+   "name_en": "Radish Salad with Carrots",
+   "times_served": 1
+  },
+  "1958": {
+   "category": "side",
+   "display_name": "Puf Börek",
+   "first_served": "2026-12-08",
+   "last_served": "2026-12-29",
+   "name": "Puf Börek",
+   "name_en": "Puff Börek",
+   "times_served": 4
+  },
+  "199": {
+   "category": "main",
+   "display_name": "Fellah Köfte",
+   "first_served": "2019-06-20",
+   "kcal": 310,
+   "last_served": "2026-12-23",
+   "name": "Fellah Köfte",
+   "name_en": "Fellah Köfte (bulgur dumplings)",
+   "times_served": 44
+  },
+  "203": {
+   "category": "main",
+   "display_name": "Etsiz Taze Fasulye",
+   "first_served": "2019-04-04",
+   "kcal": 132,
+   "last_served": "2026-12-18",
+   "name": "Etsiz Taze Fasulye",
+   "name_en": "Meatless Green Beans",
+   "times_served": 164
+  },
+  "209": {
+   "category": "side",
+   "display_name": "Mercimekli Bulgur Pilavı",
+   "first_served": "2019-01-22",
+   "kcal": 264,
+   "last_served": "2026-12-09",
+   "name": "Mercimekli Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf with Lentils",
+   "times_served": 82
+  },
+  "22": {
+   "category": "side",
+   "display_name": "Bulgur Pilavı",
+   "first_served": "2019-01-01",
+   "kcal": 345,
+   "last_served": "2026-12-30",
+   "name": "Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf",
+   "times_served": 1221
+  },
+  "221": {
+   "category": "main",
+   "display_name": "Mantar Sote",
+   "first_served": "2019-01-05",
+   "kcal": 188,
+   "last_served": "2026-12-10",
+   "name": "Mantar Sote",
+   "name_en": "Mushroom Sauté",
+   "times_served": 156
+  },
+  "222": {
+   "category": "main",
+   "display_name": "Mücver",
+   "first_served": "2019-01-04",
+   "kcal": 230,
+   "last_served": "2026-12-31",
+   "name": "Mücver",
+   "name_en": "Courgette Fritters",
+   "times_served": 215
+  },
+  "235": {
+   "category": "main",
+   "display_name": "Bamya Yemeği",
+   "first_served": "2019-05-20",
+   "kcal": 77,
+   "last_served": "2026-11-30",
+   "name": "Bamya Yemeği",
+   "name_en": "Okra Stew",
+   "times_served": 29
+  },
+  "25": {
+   "category": "soup",
+   "display_name": "Mahluta Çorbası",
+   "first_served": "2019-01-03",
+   "kcal": 160,
+   "last_served": "2026-12-08",
+   "name": "Mahluta Çorba",
+   "name_en": "Mahluta Soup (red lentil)",
+   "times_served": 179
+  },
+  "264": {
+   "category": "extra",
+   "display_name": "Mercimek Köfte",
+   "first_served": "2019-01-03",
+   "kcal": 293,
+   "last_served": "2026-12-28",
+   "name": "Mercimek Köfte",
+   "name_en": "Mercimek Köfte (lentil patties)",
+   "times_served": 87
+  },
+  "265": {
+   "category": "extra",
+   "display_name": "Mevsim Salatası",
+   "first_served": "2019-01-02",
+   "kcal": 87,
+   "last_served": "2026-12-31",
+   "name": "Mevsim Salata",
+   "name_en": "Seasonal Salad",
+   "times_served": 402
+  },
+  "281": {
+   "category": "extra",
+   "display_name": "Keşkül",
+   "first_served": "2019-04-24",
+   "kcal": 260,
+   "last_served": "2026-12-27",
+   "name": "Keşkül",
+   "name_en": "Keşkül (almond pudding)",
+   "times_served": 78
+  },
+  "3": {
+   "category": "extra",
+   "display_name": "Ayran",
+   "first_served": "2019-01-02",
+   "kcal": 100,
+   "last_served": "2026-12-31",
+   "name": "Ayran",
+   "name_en": "Ayran (yogurt drink)",
+   "times_served": 1322
+  },
+  "30": {
+   "category": "soup",
+   "display_name": "Şafak Çorbası",
+   "first_served": "2019-04-05",
+   "kcal": 161,
+   "last_served": "2026-12-28",
+   "name": "Şafak Çorba",
+   "name_en": "Şafak Soup (orzo and tomato)",
+   "times_served": 130
+  },
+  "31": {
+   "category": "soup",
+   "display_name": "Şehriye Çorbası",
+   "first_served": "2019-04-16",
+   "kcal": 95,
+   "last_served": "2026-12-25",
+   "name": "Şehriye Çorba",
+   "name_en": "Vermicelli Soup",
+   "times_served": 228
+  },
+  "314": {
+   "category": "main",
+   "display_name": "Tas Kebabı",
+   "first_served": "2019-04-02",
+   "kcal": 540,
+   "last_served": "2026-12-30",
+   "name": "Tas Kebabı",
+   "name_en": "Tas Kebab (beef stew)",
+   "times_served": 86
+  },
+  "321": {
+   "category": "main",
+   "display_name": "Ispanak Graten",
+   "first_served": "2019-08-21",
+   "kcal": 356,
+   "last_served": "2026-12-07",
+   "name": "Ispanak Graten",
+   "name_en": "Spinach Gratin",
+   "times_served": 33
+  },
+  "342": {
+   "category": "extra",
+   "display_name": "Havuç Tarator",
+   "first_served": "2019-01-13",
+   "kcal": 135,
+   "last_served": "2026-12-08",
+   "name": "Havuç Tarator",
+   "name_en": "Carrots with Garlic Yogurt",
+   "times_served": 85
+  },
+  "352": {
+   "category": "main",
+   "display_name": "Kabak Kalye",
+   "first_served": "2019-01-05",
+   "kcal": 259,
+   "last_served": "2026-12-29",
+   "name": "Kabak Kalye",
+   "name_en": "Courgette Kalye (braised courgettes)",
+   "times_served": 44
+  },
+  "354": {
+   "category": "side",
+   "display_name": "Zeytinyağlı Barbunya",
+   "first_served": "2019-01-03",
+   "kcal": 255,
+   "last_served": "2026-12-27",
+   "name": "Zy.Barbunya",
+   "name_en": "Borlotti Beans in Olive Oil",
+   "times_served": 226
+  },
+  "355": {
+   "category": "side",
+   "display_name": "Sebzeli Bulgur Pilavı",
+   "first_served": "2019-04-17",
+   "kcal": 254,
+   "last_served": "2026-12-25",
+   "name": "Sebzeli Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf with Vegetables",
+   "times_served": 124
+  },
+  "36": {
+   "category": "soup",
+   "display_name": "Süzme Mercimek Çorbası",
+   "first_served": "2019-04-25",
+   "kcal": 155,
+   "last_served": "2026-12-26",
+   "name": "Süzme Mercimek Çorba",
+   "name_en": "Strained Lentil Soup",
+   "times_served": 134
+  },
+  "360": {
+   "category": "side",
+   "display_name": "Napoliten Soslu Makarna",
+   "first_served": "2019-05-19",
+   "kcal": 286,
+   "last_served": "2026-12-26",
+   "name": "Napoliten Soslu Makarna",
+   "name_en": "Pasta Napoletana",
+   "times_served": 68
+  },
+  "37": {
+   "category": "main",
+   "display_name": "Et Döner",
+   "first_served": "2019-01-02",
+   "kcal": 661,
+   "last_served": "2026-12-20",
+   "name": "Et Döner",
+   "name_en": "Meat Döner",
+   "times_served": 103
+  },
+  "378": {
+   "category": "extra",
+   "display_name": "Kola",
+   "first_served": "2019-01-07",
+   "kcal": 105,
+   "last_served": "2026-12-30",
+   "name": "Kola",
+   "name_en": "Cola",
+   "times_served": 649
+  },
+  "379": {
+   "category": "main",
+   "display_name": "Zeytinyağlı Biber Dolması",
+   "first_served": "2019-01-13",
+   "kcal": 273,
+   "last_served": "2026-12-24",
+   "name": "Zy.Dolma",
+   "name_en": "Stuffed Peppers in Olive Oil",
+   "times_served": 136
+  },
+  "384": {
+   "category": "extra",
+   "display_name": "Limonata",
+   "first_served": "2019-01-16",
+   "kcal": 90,
+   "last_served": "2026-12-30",
+   "name": "Limonata",
+   "name_en": "Lemonade",
+   "times_served": 377
+  },
+  "401": {
+   "category": "side",
+   "display_name": "Kol Böreği",
+   "first_served": "2019-06-21",
+   "kcal": 362,
+   "last_served": "2026-12-23",
+   "name": "Kol Böreği",
+   "name_en": "Kol Börek (rolled pastry)",
+   "times_served": 56
+  },
+  "411": {
+   "category": "extra",
+   "display_name": "Mısırlı Salata",
+   "first_served": "2019-07-16",
+   "kcal": 94,
+   "last_served": "2026-12-22",
+   "name": "Mısırlı Salata",
+   "name_en": "Salad with Corn",
+   "times_served": 63
+  },
+  "427": {
+   "category": "extra",
+   "display_name": "Portakallı Gazoz",
+   "first_served": "2019-01-04",
+   "last_served": "2026-12-27",
+   "name": "Portakallı Gazoz",
+   "name_en": "Orange Soda",
+   "times_served": 233
+  },
+  "45": {
+   "category": "extra",
+   "display_name": "Helva",
+   "first_served": "2019-01-17",
+   "kcal": 190,
+   "last_served": "2026-12-17",
+   "name": "Helva",
+   "name_en": "Halva",
+   "times_served": 26
+  },
+  "468": {
+   "category": "extra",
+   "display_name": "Mısırlı Kırmızı Lahana Salatası",
+   "first_served": "2019-01-20",
+   "last_served": "2026-11-25",
+   "name": "Mısırlı Mor Salata",
+   "name_en": "Red Cabbage Salad with Corn",
+   "times_served": 36
+  },
+  "48": {
+   "category": "side",
+   "display_name": "Soslu Makarna",
+   "first_served": "2019-01-03",
+   "kcal": 266,
+   "last_served": "2026-12-31",
+   "name": "Soslu Makarna",
+   "name_en": "Pasta with Sauce",
+   "times_served": 764
+  },
+  "498": {
+   "category": "side",
+   "display_name": "Arpa Şehriyeli Pirinç Pilavı",
+   "first_served": "2020-10-16",
+   "kcal": 291,
+   "last_served": "2026-12-08",
+   "name": "Arpa Şehriyeli Pirinç Pilavı",
+   "name_en": "Rice Pilaf with Orzo",
+   "times_served": 60
+  },
+  "54": {
+   "category": "side",
+   "display_name": "Soslu Spagetti",
+   "first_served": "2019-01-02",
+   "kcal": 236,
+   "last_served": "2026-12-10",
+   "name": "Soslu Spagetti",
+   "name_en": "Spaghetti with Sauce",
+   "times_served": 215
+  },
+  "568": {
+   "category": "extra",
+   "display_name": "Gazoz",
+   "first_served": "2021-11-17",
+   "kcal": 100,
+   "last_served": "2026-12-27",
+   "name": "Gazoz",
+   "name_en": "Lemon Soda",
+   "times_served": 236
+  },
+  "57": {
+   "category": "extra",
+   "display_name": "Supangle",
+   "first_served": "2019-04-04",
+   "kcal": 261,
+   "last_served": "2026-12-23",
+   "name": "Supangle",
+   "name_en": "Supangle (chocolate pudding)",
+   "times_served": 175
+  },
+  "583": {
+   "category": "main",
+   "display_name": "Kıymalı Ispanak",
+   "first_served": "2019-04-24",
+   "kcal": 146,
+   "last_served": "2026-11-18",
+   "name": "Kıymalı Ispanak",
+   "name_en": "Spinach with Mince",
+   "times_served": 145
+  },
+  "6": {
+   "category": "side",
+   "display_name": "Gül Böreği",
+   "first_served": "2019-01-08",
+   "kcal": 400,
+   "last_served": "2026-12-26",
+   "name": "Gül Böreği",
+   "name_en": "Gül Börek (spiral pastry)",
+   "times_served": 179
+  },
+  "62": {
+   "category": "side",
+   "display_name": "Erişte",
+   "first_served": "2019-01-07",
+   "kcal": 175,
+   "last_served": "2026-12-29",
+   "name": "Erişte",
+   "name_en": "Noodles",
+   "times_served": 240
+  },
+  "65": {
+   "category": "extra",
+   "display_name": "Yoğurt",
+   "first_served": "2019-01-02",
+   "last_served": "2026-12-31",
+   "name": "Yoğurt",
+   "name_en": "Yogurt",
+   "times_served": 637
+  },
+  "69": {
+   "category": "extra",
+   "display_name": "Soda",
+   "first_served": "2019-01-01",
+   "last_served": "2026-12-29",
+   "name": "Soda",
+   "name_en": "Sparkling Water",
+   "times_served": 840
+  },
+  "7": {
+   "category": "main",
+   "display_name": "İzmir Köfte",
+   "first_served": "2019-05-18",
+   "kcal": 598,
+   "last_served": "2026-12-08",
+   "name": "İzmir Köfte",
+   "name_en": "İzmir Köfte",
+   "times_served": 127
+  },
+  "72": {
+   "category": "extra",
+   "display_name": "Meyve",
+   "first_served": "2019-04-04",
+   "last_served": "2026-12-31",
+   "name": "Meyve",
+   "name_en": "Fruit",
+   "times_served": 1733
+  },
+  "74": {
+   "category": "side",
+   "display_name": "Su Böreği",
+   "first_served": "2019-01-23",
+   "kcal": 360,
+   "last_served": "2026-12-21",
+   "name": "Su Böreği",
+   "name_en": "Su Börek (layered pastry)",
+   "times_served": 251
+  },
+  "777": {
+   "category": "main",
+   "display_name": "Soslu Köfte",
+   "first_served": "2026-12-09",
+   "last_served": "2026-12-09",
+   "name": "Soslu Köfte",
+   "name_en": "Köfte in Sauce",
+   "times_served": 1
+  },
+  "79": {
+   "category": "extra",
+   "display_name": "Kısır",
+   "first_served": "2019-01-04",
+   "kcal": 357,
+   "last_served": "2026-12-23",
+   "name": "Kısır",
+   "name_en": "Kısır (bulgur salad)",
+   "times_served": 76
+  },
+  "8": {
+   "category": "soup",
+   "display_name": "Antep Çorbası",
+   "first_served": "2019-04-21",
+   "kcal": 135,
+   "last_served": "2026-12-15",
+   "name": "Antep Çorba",
+   "name_en": "Antep Soup (red lentil)",
+   "times_served": 231
+  },
+  "85": {
+   "category": "soup",
+   "display_name": "Tarhana Çorbası",
+   "first_served": "2019-01-02",
+   "kcal": 141,
+   "last_served": "2026-12-17",
+   "name": "Tarhana Çorba",
+   "name_en": "Tarhana Soup (fermented grain)",
+   "times_served": 253
+  },
+  "867": {
+   "category": "extra",
+   "display_name": "Bal",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Bal",
+   "name_en": "Honey",
+   "times_served": 19
+  },
+  "870": {
+   "category": "extra",
+   "display_name": "Yumurta",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Yumurta",
+   "name_en": "Egg",
+   "times_served": 67
+  },
+  "872": {
+   "category": "extra",
+   "display_name": "Beyaz Peynir",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Beyaz Peynir",
+   "name_en": "White Cheese",
+   "times_served": 19
+  },
+  "873": {
+   "category": "extra",
+   "display_name": "Siyah Zeytin",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Siyah Zeytin",
+   "name_en": "Black Olives",
+   "times_served": 67
+  },
+  "874": {
+   "category": "extra",
+   "display_name": "Yeşil Zeytin",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-31",
+   "name": "Yeşil Zeytin",
+   "name_en": "Green Olives",
+   "times_served": 35
+  },
+  "879": {
+   "category": "extra",
+   "display_name": "Tereyağı",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Tereyağı",
+   "name_en": "Butter",
+   "times_served": 19
+  },
+  "880": {
+   "category": "extra",
+   "display_name": "Salatalık",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Salatalık",
+   "name_en": "Cucumber",
+   "times_served": 30
+  },
+  "883": {
+   "category": "extra",
+   "display_name": "Menemen",
+   "first_served": "2026-10-27",
+   "last_served": "2026-12-29",
+   "name": "Menemen",
+   "name_en": "Menemen (eggs with tomato and pepper)",
+   "times_served": 16
+  },
+  "885": {
+   "category": "extra",
+   "display_name": "Patates Kızartması",
+   "first_served": "2024-07-13",
+   "last_served": "2026-12-30",
+   "name": "Patates Kızartması",
+   "name_en": "French Fries",
+   "times_served": 21
+  },
+  "9": {
+   "category": "soup",
+   "display_name": "Brokoli Çorba",
+   "first_served": "2019-01-17",
+   "kcal": 135,
+   "last_served": "2026-12-09",
+   "name": "Brokoli Çorba",
+   "name_en": "Broccoli Soup",
+   "times_served": 98
+  },
+  "910": {
+   "category": "extra",
+   "display_name": "Kaşar Peyniri",
+   "first_served": "2026-10-29",
+   "last_served": "2026-12-31",
+   "name": "Kaşar Peynir",
+   "name_en": "Kaşar Cheese",
+   "times_served": 16
+  },
+  "919": {
+   "category": "soup",
+   "display_name": "Çorba",
+   "first_served": "2026-10-26",
+   "last_served": "2026-12-31",
+   "name": "Çorba",
+   "name_en": "Soup",
+   "times_served": 29
+  },
+  "947": {
+   "category": "extra",
+   "display_name": "Reçel",
+   "first_served": "2026-10-29",
+   "last_served": "2026-12-31",
+   "name": "Reçel",
+   "name_en": "Jam",
+   "times_served": 14
+  },
+  "97": {
+   "category": "side",
+   "display_name": "Havuçlu Pirinç Pilavı",
+   "first_served": "2019-01-03",
+   "kcal": 376,
+   "last_served": "2026-12-26",
+   "name": "Havuçlu Pirinç Pilavı",
+   "name_en": "Rice Pilaf with Carrots",
+   "times_served": 114
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "category": "main",
+   "display_name": "Macar Gulaş",
+   "first_served": "2019-01-20",
+   "kcal": 419,
+   "last_served": "2026-08-27",
+   "name": "Macar Gulaş",
+   "name_en": "Hungarian Goulash",
+   "times_served": 54
+  },
+  "legacy:corbalar/toyga-corba": {
+   "category": "soup",
+   "display_name": "Toyga Çorbası",
+   "first_served": "2019-01-06",
+   "kcal": 186,
+   "last_served": "2026-10-25",
+   "name": "Toyga Çorba",
+   "name_en": "Toyga Soup (yogurt and wheat)",
+   "times_served": 105
+  },
+  "legacy:secmeliler/limonlu-soda": {
+   "category": "extra",
+   "display_name": "Limonlu Soda",
+   "first_served": "2022-01-22",
+   "last_served": "2024-12-09",
+   "name": "Limonlu Soda",
+   "name_en": "Lemon Sparkling Water",
+   "times_served": 7
+  },
+  "legacy:secmeliler/makarna-salatasi": {
+   "category": "extra",
+   "display_name": "Makarna Salatası",
+   "first_served": "2025-11-11",
+   "last_served": "2026-01-17",
+   "name": "Makarna Salatası",
+   "name_en": "Pasta Salad",
+   "times_served": 4
+  },
+  "legacy:yardimci-yemekler/fasulye-diblesi": {
+   "category": "side",
+   "display_name": "Fasulye Diblesi",
+   "first_served": "2025-08-26",
+   "last_served": "2025-12-09",
+   "name": "Fasulye Diblesi",
+   "name_en": "Bean Diblesi (beans with bulgur)",
+   "times_served": 3
+  }
+ },
+ "days": {
+  "2024-12-09": {
+   "dinner": {
+    "standard": [
+     "85",
+     "583",
+     "6",
+     "62",
+     "265",
+     "57",
+     "72"
+    ],
+    "vegetarian": [
+     "321"
+    ]
+   },
+   "lunch": {
+    "standard": [
+     "12",
+     "16",
+     "48",
+     "354",
+     "45",
+     "1256",
+     "legacy:secmeliler/limonlu-soda"
+    ],
+    "vegetarian": [
+     "235"
+    ]
+   }
+  },
+  "2025-12-09": {
+   "dinner": {
+    "standard": [
+     "30",
+     "156",
+     "74",
+     "354",
+     "1473",
+     "427",
+     "legacy:secmeliler/makarna-salatasi"
+    ],
+    "vegetarian": [
+     "379"
+    ]
+   },
+   "lunch": {
+    "standard": [
+     "legacy:corbalar/toyga-corba",
+     "legacy:ana-yemekler/macar-gulas",
+     "legacy:yardimci-yemekler/fasulye-diblesi",
+     "22",
+     "378",
+     "72",
+     "468"
+    ],
+    "vegetarian": [
+     "1157"
+    ]
+   }
+  },
+  "2026-12-08": {
+   "breakfast": {
+    "standard": [
+     "870",
+     "1640",
+     "873",
+     "1743",
+     "883",
+     "1958",
+     "874",
+     "1659",
+     "1642",
+     "872",
+     "867",
+     "879"
+    ]
+   },
+   "dinner": {
+    "package": [
+     "37",
+     "498",
+     "568",
+     "72",
+     "65"
+    ],
+    "standard": [
+     "31",
+     "1528",
+     "18",
+     "498",
+     "69",
+     "342",
+     "72"
+    ],
+    "vegan": [
+     "31",
+     "222",
+     "498",
+     "69",
+     "72"
+    ]
+   },
+   "lunch": {
+    "package": [
+     "7",
+     "1771",
+     "1732",
+     "1575",
+     "1495"
+    ],
+    "standard": [
+     "25",
+     "156",
+     "401",
+     "354",
+     "264",
+     "384",
+     "72"
+    ],
+    "vegan": [
+     "25",
+     "379",
+     "354",
+     "264",
+     "384"
+    ]
+   }
+  },
+  "2026-12-09": {
+   "breakfast": {
+    "standard": [
+     "870",
+     "885",
+     "1769",
+     "1770",
+     "873",
+     "1645",
+     "1664",
+     "1793",
+     "1646",
+     "1138",
+     "1743",
+     "1660"
+    ]
+   },
+   "dinner": {
+    "package": [
+     "777",
+     "1771",
+     "72",
+     "1007",
+     "427"
+    ],
+    "standard": [
+     "1",
+     "101",
+     "1771",
+     "355",
+     "65",
+     "1007",
+     "568"
+    ],
+    "vegan": [
+     "203",
+     "1771",
+     "355",
+     "568"
+    ]
+   },
+   "lunch": {
+    "package": [
+     "1922",
+     "1944",
+     "97",
+     "72",
+     "1761",
+     "3"
+    ],
+    "standard": [
+     "9",
+     "1847",
+     "97",
+     "209",
+     "1732",
+     "411",
+     "1945"
+    ],
+    "vegan": [
+     "9",
+     "199",
+     "97",
+     "209",
+     "1732",
+     "411",
+     "72"
+    ]
+   }
+  },
+  "2026-12-10": {
+   "breakfast": {
+    "standard": [
+     "870",
+     "1769",
+     "919",
+     "873",
+     "874",
+     "880",
+     "1791",
+     "910",
+     "947",
+     "1632",
+     "1743",
+     "1640"
+    ]
+   },
+   "dinner": {
+    "package": [
+     "1501",
+     "1771",
+     "378",
+     "1575",
+     "72"
+    ],
+    "standard": [
+     "36",
+     "130",
+     "360",
+     "1771",
+     "79",
+     "72",
+     "69"
+    ],
+    "vegan": [
+     "36",
+     "352",
+     "1771",
+     "79",
+     "72",
+     "69"
+    ]
+   },
+   "lunch": {
+    "package": [
+     "314",
+     "1771",
+     "384",
+     "65",
+     "72"
+    ],
+    "standard": [
+     "8",
+     "1557",
+     "54",
+     "354",
+     "281",
+     "427",
+     "1946"
+    ],
+    "vegan": [
+     "8",
+     "221",
+     "54",
+     "354",
+     "427",
+     "1946"
+    ]
+   }
+  }
+ },
+ "screenings": [
+  {
+   "date": "2026-12-05",
+   "time": "13:30",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "16:15",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "19:00",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-05",
+   "time": "21:30",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "13:30",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:15",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "19:00",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "21:30",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "16:15",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "19:00",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "21:30",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "16:15",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "19:00",
+   "title": "AKIRA"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "21:30",
+   "title": "EN SEVDİĞİM / THE BELOVED"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "16:00",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "18:45",
+   "title": "BURUK NOEL / BITTER CHRISTMAS"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "21:30",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "13:15",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "16:00",
+   "title": "BURUK NOEL / BITTER CHRISTMAS"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "18:45",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "21:30",
+   "title": "BURUK NOEL / BITTER CHRISTMAS"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "13:15",
+   "title": "BURUK NOEL / BITTER CHRISTMAS"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:45",
+   "title": "BURUK NOEL / BITTER CHRISTMAS"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "21:30",
+   "title": "DEVRİNİN ADAMI / A MAN OF HIS TIME"
+  }
+ ],
+ "keys": {
+  "arpa şehriyeli pilav": "arpa şehriyeli pirinç pilav",
+  "arpa şehriyeli çorba": "arpa şehriye çorba",
+  "biber kızartma": "biber kızartması",
+  "etli biber dolma": "etli dolma",
+  "etli mantar sote": "mantarlı et sote",
+  "etsiz biber dolma": "etsiz dolma",
+  "etsiz patates yemeği": "patates yemeği",
+  "kabak beğendili tas kebabı": "kabak beğendili kebap",
+  "kabak dolma": "etsiz kabak dolma",
+  "kabak tatlısı": "kabak tatlı",
+  "karışık sebze kızartma": "karışık kızartma",
+  "karışık sebze sote": "sebze sote",
+  "kuru fasulye": "etsiz kuru fasulye",
+  "kuru fasulye yemeği": "etsiz kuru fasulye",
+  "kıbrıs tatlısı": "kıbrıs tatlı",
+  "kıymalı karışık dolma": "etli karışık dolma",
+  "kıymalı mercimek": "kıymalı yeşil mercimek",
+  "kıymalı ıspanak yemeği": "kıymalı ıspanak",
+  "labne peynir": "labne",
+  "mantar soslu tavuk sote": "mantarlı tavuk sote",
+  "mercimek salata": "yeşil mercimek salata",
+  "mısırlı yeşil salata": "mısırlı salata",
+  "napoliten makarna": "napoliten soslu makarna",
+  "pirin pilav": "pirinç pilav",
+  "portakallı kereviz yemeği": "portakallı kereviz",
+  "salat": "salata",
+  "sebze yemeği": "etsiz türlü",
+  "sebzeli bulgur": "sebzeli bulgur pilav",
+  "spagetti makarna": "spagetti",
+  "taze fasulye": "etsiz taze fasulye",
+  "taze fasulye yemeği": "etsiz taze fasulye",
+  "yeşil mercimek": "yeşil mercimek yemeği",
+  "yeşil mercimekli bulgur pilav": "mercimekli bulgur pilav",
+  "z kereviz": "zeytinyağlı kereviz",
+  "ıce": "ıce tea",
+  "şehriyeli bulgur pilav": "tel şehriyeli bulgur pilav",
+  "şehriyeli pilav": "şehriyeli pirinç pilav"
+ }
+}

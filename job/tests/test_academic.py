@@ -118,6 +118,30 @@ def test_a_new_id_for_the_same_date_keeps_both_entries():
     ]
 
 
+@pytest.mark.parametrize(("known", "gone", "fails"), [(8, 5, True), (9, 5, True), (10, 5, False), (5, 4, False)])
+def test_more_than_half_and_at_least_five_dates_gone_at_once_is_a_broken_answer(known, gone, fails):
+    # The university removes a date or two at a time; near the end of the
+    # list, four of the last five may well go together.
+    entries = [entry(str(13000 + n), f"Tarih {n}", "2026-12-20") for n in range(known)]
+    doc = academic.document(entries, None, TODAY)
+    if fails:
+        with pytest.raises(RuntimeError, match=f"{gone} of {known} coming dates"):
+            academic.document(entries[gone:], doc, TODAY)
+    else:
+        after = academic.document(entries[gone:], doc, TODAY)
+        assert sum("gone_since" in e for e in after["events"]) == gone
+
+
+def test_dates_that_ended_or_were_gone_before_do_not_count_as_vanished():
+    past = [entry(str(12000 + n), f"Biten {n}", "2026-12-08") for n in range(9)]
+    ahead = [entry(str(13000 + n), f"Tarih {n}", "2026-12-20") for n in range(9)]
+    doc = academic.document(past + ahead, None, TODAY)
+    later = datetime.date(2026, 12, 9)
+    doc = academic.document(ahead[4:], doc, later)  # four removed; the nine past ones have simply ended
+    doc = academic.document(ahead[4:], doc, later)
+    assert sum("gone_since" in e for e in doc["events"]) == 4
+
+
 def test_a_date_listed_again_is_no_longer_gone():
     e, finals = entry("13101", "Derslerin son günü", "2026-12-11"), entry("13100", "Final sınavları", "2026-12-14")
     doc = academic.document([finals], academic.document([e], None, TODAY), datetime.date(2026, 12, 8))
@@ -227,6 +251,16 @@ def test_ics_escapes_text_and_keeps_uids_stable_when_a_title_changes():
     assert "SUMMARY:Kayıt\\; ders seçimi\\, onay" in unfold(feed)
     assert "UID:akademik-13101@boun.app" in unfold(feed)
     assert "UID:akademik-13101@boun.app" in unfold(again)
+
+
+def test_a_line_break_in_the_sources_link_or_category_adds_no_line_to_the_feed():
+    # The schema's uri check lets a line break through (urlsplit drops it), and
+    # URL and a bare \r are not escaped as TEXT is.
+    item = {"adi": "Kayıt", "start_date": "2027-02-01 03:00:00", "end_date": "2027-02-01 23:59:00",
+            "link": "https://x/a/1\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nSUMMARY:sahte", "kategoriadi": "Lisans\rSUMMARY:sahte"}
+    lines = [part for line in unfold(academic.ics([academic.event(item)])) for part in re.split(r"[\r\n]", line)]
+    assert lines.count("BEGIN:VEVENT") == 1
+    assert [x for x in lines if x.startswith("SUMMARY")] == ["SUMMARY:Kayıt"]
 
 
 def test_long_turkish_summary_folds_between_characters():

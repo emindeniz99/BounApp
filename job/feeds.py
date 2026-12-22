@@ -112,9 +112,14 @@ def add_item(chan, title, link, guid, published, description="", permalink=True)
         ET.SubElement(item, "description").text = description
 
 
+# Text pasted into a site can carry control characters (Word's \x02). XML 1.0
+# has no way to write them, and one makes a reader refuse the whole feed.
+NOT_XML = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
 def document(root):
     ET.indent(root, space=" ")
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + NOT_XML.sub("", ET.tostring(root, encoding="unicode")) + "\n"
 
 
 def latest_months(months):

@@ -3,8 +3,8 @@
 # openapi-spec-validator: test_openapi.py checks the published openapi.json.
 # icalendar: test_feeds.py reads sinebu.ics with a real iCalendar parser.
 -r requirements.in
-pytest==9.1.1
+pytest==9.2.0
 certifi==2026.11.20
 cryptography==51.0.1
 openapi-spec-validator==0.9.0
-icalendar==7.3.2
+icalendar==7.3.3

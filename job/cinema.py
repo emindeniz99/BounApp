@@ -18,7 +18,9 @@ keeps what the file already has, and a day the program no longer lists
 stays as it was (a new program file can start where the old one ended).
 """
 
+import calendar
 import datetime
+import html
 import re
 import urllib.parse
 import zipfile
@@ -108,7 +110,9 @@ def show_date(value, today):
         return datetime.date(int(m[1]), int(m[2]), int(m[3]))
     if (m := re.match(r"(\d{1,2})\s+(\w+)", text)) and m[2] in MONTHS:
         # No year: take the one that puts the date nearest to today.
-        candidates = [datetime.date(today.year + d, MONTHS[m[2]], int(m[1])) for d in (-1, 0, 1)]
+        day, month = int(m[1]), MONTHS[m[2]]
+        years = [y for y in (today.year - 1, today.year, today.year + 1) if day <= calendar.monthrange(y, month)[1]]
+        candidates = [datetime.date(y, month, day) for y in years]  # 29 February is not in every year
         return min(candidates, key=lambda d: abs(d - today))
     return None
 
@@ -150,8 +154,10 @@ def parse(data, today):
 
 
 def program_files(page, base=PROGRAM_PAGE):
-    links = re.findall(r'href="([^"]+\.xlsx)"', page, re.I)
-    return list(dict.fromkeys(urllib.parse.urljoin(base, link) for link in links))
+    # A link may hold a space or a Turkish letter ("Program Ocak Şubat 2027.xlsx"),
+    # which a browser encodes and urllib refuses; an encoded one ("%20") stays as it is.
+    links = (html.unescape(link) for link in re.findall(r'href="([^"]+\.xlsx)"', page, re.I))
+    return list(dict.fromkeys(urllib.parse.quote(urllib.parse.urljoin(base, link), safe="%/:?&=#+,;@!$'()*~") for link in links))
 
 
 def fetch_program(get, today):

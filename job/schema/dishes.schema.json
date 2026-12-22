@@ -84,7 +84,7 @@
               ]
             },
             "uniqueItems": true,
-            "description": "Hints found by keyword in the ingredients. 'May contain, per the list'; never a guarantee."
+            "description": "Hints found by keyword in the ingredients and the name. 'May contain, per the list'; never a guarantee. Absent when there is no ingredient list and the name says nothing."
           },
           "url": {
             "type": "string",

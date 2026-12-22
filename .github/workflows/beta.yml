@@ -1,13 +1,14 @@
-# Checks the new app (app/, served at the site root): unit tests, the DESIGN.md lint
-# and a production build. Publishing is pages.yml's job.
+# Checks the new app (app/, served at the site root): unit tests, the DESIGN.md lint,
+# a production build and the browser tests of that build (app/e2e). Publishing is
+# pages.yml's job.
 name: beta app
 
 on:
   push:
     branches-ignore: [data]
-    paths: [app/**, job/tests/fixtures/dish_keys.json, .github/workflows/beta.yml]
+    paths: [app/**, job/tests/fixtures/dish_keys.json, job/tests/fixtures/allergens.txt, job/allergens.json, job/health.py, .github/workflows/beta.yml]
   pull_request:
-    paths: [app/**, job/tests/fixtures/dish_keys.json, .github/workflows/beta.yml]
+    paths: [app/**, job/tests/fixtures/dish_keys.json, job/tests/fixtures/allergens.txt, job/allergens.json, job/health.py, .github/workflows/beta.yml]
 
 permissions:
   contents: read
@@ -38,3 +39,6 @@ jobs:
           pnpm run build
           echo "### Beta bundle" >> "$GITHUB_STEP_SUMMARY"
           du -h dist/assets/* | sort -h | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+      # The headless Chromium alone; the runner image has the libraries it needs.
+      - run: pnpm exec playwright install --only-shell chromium
+      - run: pnpm run test:browser

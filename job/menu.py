@@ -120,6 +120,21 @@ def fetch(get, months):
     return feeds, errors
 
 
+def drop_emptied(feeds, days, today):
+    """Take out of feeds each month with an empty feed whose meals the files still have
+    from today on, and return the errors: build_days would write those days without them,
+    and a day without lunch and dinner sends no Telegram post or push either."""
+    errors = []
+    for (year, month), by_kind in list(feeds.items()):
+        ahead = [day["meals"] for d, day in days.items() if d >= today.isoformat() and d[:7] == f"{year}-{month:02d}"]
+        for kind, items in by_kind.items():
+            slots = [slot for (k, _), slot in SLOTS.items() if k == kind]
+            if not items and any(variant in meals.get(meal, {}) for meals in ahead for meal, variant in slots):
+                errors.append(f"{year}-{month:02d}: json_calendar type={kind!r} is empty, but had days ahead; kept them")
+                feeds.pop((year, month), None)
+    return errors
+
+
 def group(feeds):
     """({date: {(meal, variant): [item]}}, errors) in the feeds' order."""
     days, unknown = defaultdict(lambda: defaultdict(list)), set()
@@ -190,7 +205,13 @@ def build_day(date, slots):
 def build_days(feeds):
     """({date: day without kcal and ingredients}, errors)."""
     grouped, errors = group(feeds)
-    return {date: build_day(date, slots) for date, slots in sorted(grouped.items())}, errors
+    days = {}
+    for date, slots in sorted(grouped.items()):
+        try:
+            days[date] = build_day(date, slots)
+        except Exception as e:  # a dish without a link or a name costs its own day, not every month
+            errors.append(f"{date}: {type(e).__name__}: {e}")
+    return days, errors
 
 
 def regular_days(feeds, today):

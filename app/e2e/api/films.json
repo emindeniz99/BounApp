@@ -1,0 +1,132 @@
+{
+ "films": {
+  "AKIRA": {
+   "checked": "2026-12-07",
+   "sinebu": {
+    "minutes": 125,
+    "year": 1988
+   },
+   "tmdb": {
+    "checked": "2026-12-07",
+    "genres": {
+     "en": [
+      "Animation",
+      "Science Fiction",
+      "Action"
+     ],
+     "tr": [
+      "Animasyon",
+      "Bilim-Kurgu",
+      "Aksiyon"
+     ]
+    },
+    "id": 149,
+    "imdb": "tt0094625",
+    "match": "wikidata",
+    "minutes": 124
+   },
+   "wikidata": {
+    "id": "Q1905968",
+    "imdb": "tt0094625",
+    "letterboxd": "akira",
+    "match": "title+director+year",
+    "tmdb": 149,
+    "year": 1988
+   }
+  },
+  "BURUK NOEL / BITTER CHRISTMAS": {
+   "checked": "2026-12-07",
+   "sinebu": {
+    "minutes": 111,
+    "year": 2026
+   },
+   "tmdb": {
+    "checked": "2026-12-07",
+    "genres": {
+     "en": [
+      "Drama",
+      "Comedy"
+     ],
+     "tr": [
+      "Dram",
+      "Komedi"
+     ]
+    },
+    "id": 1088548,
+    "imdb": "tt28088049",
+    "match": "wikidata",
+    "minutes": 111
+   },
+   "wikidata": {
+    "id": "Q134839394",
+    "imdb": "tt28088049",
+    "letterboxd": "bitter-christmas",
+    "match": "title+director+year",
+    "tmdb": 1088548,
+    "year": 2026
+   }
+  },
+  "EN SEVDİĞİM / THE BELOVED": {
+   "checked": "2026-12-07",
+   "sinebu": {
+    "minutes": 135,
+    "year": 2026
+   },
+   "tmdb": {
+    "checked": "2026-12-07",
+    "genres": {
+     "en": [
+      "Drama"
+     ],
+     "tr": [
+      "Dram"
+     ]
+    },
+    "id": 1074074,
+    "imdb": "tt33451014",
+    "match": "wikidata",
+    "minutes": 136
+   },
+   "wikidata": {
+    "id": "Q132240260",
+    "imdb": "tt33451014",
+    "letterboxd": "the-beloved-2026",
+    "match": "title+director+year",
+    "tmdb": 1074074,
+    "year": 2026
+   }
+  },
+  "DEVRİNİN ADAMI / A MAN OF HIS TIME": {
+   "checked": "2026-12-07",
+   "sinebu": {
+    "minutes": 159,
+    "year": 2026
+   },
+   "tmdb": {
+    "checked": "2026-12-07",
+    "genres": {
+     "en": [
+      "History",
+      "Drama"
+     ],
+     "tr": [
+      "Tarih",
+      "Dram"
+     ]
+    },
+    "id": 1318864,
+    "imdb": "tt41593304",
+    "match": "wikidata",
+    "minutes": 155
+   },
+   "wikidata": {
+    "id": "Q139078156",
+    "imdb": "tt41593304",
+    "letterboxd": "a-man-of-his-time",
+    "match": "title+director+year",
+    "tmdb": 1318864,
+    "year": 2026
+   }
+  }
+ }
+}

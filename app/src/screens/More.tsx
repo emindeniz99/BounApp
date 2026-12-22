@@ -1,19 +1,19 @@
 // Daha: favorite dishes and when each comes back, the settings in full,
-// notifications, adding the app to the home screen, whether the data is
-// fresh, boun.app's other pages, and who makes it (the classic page's contact
+// notifications, adding the app to the home screen, boun.app's other pages
+// (the data status among them), and who makes it (the classic page's contact
 // and thanks).
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
 import { Switch } from "@base-ui/react/switch"
-import { Bell, BellOff, ChevronRight, CircleAlert, CircleCheck, Download, Heart, HeartOff, Share, X } from "lucide-react"
+import { Bell, BellOff, ChevronRight, Download, Heart, HeartOff, Share, X } from "lucide-react"
 import { Suspense, use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { all, catalog, dishName, entryOf, status } from "../lib/api"
-import { dayMonthYear, daysBetween, istanbul, longDate, minutesBetween } from "../lib/dates"
+import { all, catalog, dishName, entryOf } from "../lib/api"
+import { dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { favoriteDishes, withoutDish } from "../lib/favorites"
 import { films, usesTmdb } from "../lib/films"
-import { CAMPUSES, campus as campusOf, hhmm } from "../lib/hours"
+import { CAMPUSES, campus as campusOf } from "../lib/hours"
 import { install, platform, standalone, useCanInstall } from "../lib/install"
 import { pickFromLocation, stopAutoCampus, useLocateStatus } from "../lib/locate"
 import { togglePush, usePushState } from "../lib/onesignal"
@@ -80,17 +80,11 @@ export function More() {
       <Install />
 
       <section className={section}>
-        <h2 className={h2}>{t.statusTitle}</h2>
-        <Load skeleton={<Skeleton height="240px" />}>
-          <DataStatus />
-        </Load>
-      </section>
-
-      <section className={section}>
         <h2 className={h2}>{t.linksTitle}</h2>
         <Links
           items={[
             { href: "/2019/", title: t.links.page2019, detail: "boun.app/2019" },
+            { href: "/status/", title: t.statusTitle, detail: `boun.app/status · ${t.statusDetail}`, from: { fromMore: true } },
             { href: "/api/", title: t.links.api, detail: `boun.app/api · ${t.links.apiDetail}` },
             { href: "https://t.me/BounApp", title: t.links.telegram, detail: "t.me/BounApp" },
             { href: "https://github.com/emindeniz99/BounApp", title: t.links.github, detail: `github.com/emindeniz99/BounApp · ${t.links.githubDetail}` },
@@ -442,42 +436,6 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
           </label>
         ))}
       </RadioGroup>
-    </div>
-  )
-}
-
-function DataStatus() {
-  const t = useStrings()
-  const { lang } = usePrefs()
-  const now = useNow()
-  const s = use(status())
-  if (!s) return <p className={hint}>{t.statusMissing}</p>
-  const run = istanbul(new Date(s.run_at))
-  // A phone whose clock runs behind the server's would otherwise read "-3 min ago".
-  const ago = t.ago(Math.max(0, minutesBetween(run, now)))
-
-  return (
-    <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "3" })}`}>
-      <p className={css({ textStyle: "body-md", fontWeight: "600" })}>{t.lastUpdate(`${longDate(run.date, lang)}, ${hhmm(run.minute)}`, ago)}</p>
-      <ul className={css({ display: "flex", flexDirection: "column" })}>
-        {Object.entries(s.sources).map(([key, src]) => {
-          const Icon = src.ok ? CircleCheck : CircleAlert
-          return (
-            <li key={key} className={css({ display: "flex", alignItems: "flex-start", gap: "2", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
-              <Icon size={18} aria-hidden className={css({ flexShrink: "0", mt: "0.5", color: src.ok ? "accent" : "fg" })} />
-              <span className={css({ display: "flex", flexDirection: "column" })}>
-                <span className={css({ textStyle: "label-md", fontWeight: "600" })}>{t.sources[key] ?? key}</span>
-                <span className={css({ textStyle: "label-sm", color: "muted", overflowWrap: "anywhere" })}>{src.ok ? t.sourceOk(src.items) : t.sourceError(src.error)}</span>
-              </span>
-            </li>
-          )
-        })}
-      </ul>
-      {s.run_url && (
-        <a href={s.run_url} target="_blank" rel="noreferrer" className={css({ textStyle: "label-md", fontWeight: "600", color: "accent", alignSelf: "flex-start", minHeight: "44px", display: "flex", alignItems: "center" })}>
-          {t.runLog}
-        </a>
-      )}
     </div>
   )
 }

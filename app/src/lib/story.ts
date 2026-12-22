@@ -4,14 +4,15 @@
 // context (tests pass a fake one), storyPng and shareImage do the browser part.
 import { colors, fontFamily } from "../design/tokens"
 import type { Strings } from "../i18n"
+import { ANIMALS, NOT_VEGETARIAN, animals } from "./animal"
 import { type Catalog, type Day, dayDishName } from "./api"
 import type { Meal } from "./hours"
-import { linesOf, mealView } from "./meal"
+import { ingredientsOf, linesOf, mealView } from "./meal"
 
 export const STORY = { width: 1080, height: 1920 } as const
 
 export type StoryRow = { name: string; detail: string }
-export type StoryMeal = { heading: string; rows: StoryRow[]; note?: string }
+export type StoryMeal = { heading: string; rows: StoryRow[]; note?: string; warnings?: string[] }
 export type Story = { lang: "tr" | "en"; title: string; tagline: string; meals: StoryMeal[]; link: string }
 
 const SHARED: readonly Meal[] = ["lunch", "dinner"]
@@ -19,6 +20,8 @@ const SHARED: readonly Meal[] = ["lunch", "dinner"]
 /** What the image of a day says: its lunch and dinner as the menu lists them
  * (lib/meal.ts), the dishes that lead each line, with the dishes under them as
  * a note ("Vegan: ..."). With `vegan` the vegan dishes lead, as in the app.
+ * A dish the image calls vegan whose own list names an animal product is
+ * named in a warning, as on its row in the app.
  * Null when the day has neither meal. */
 export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t: Strings, title: string, vegan = false): Story | null {
   const name = (id: string) => dayDishName(d, cat, id, lang)
@@ -35,7 +38,20 @@ export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t
     })
     const under = lines.flatMap(({ main, sub }) => (sub ? [sub] : main.alone && !vegan ? [main] : []))
     const label = view.kind && t.kinds[vegan ? "standard" : view.kind]
-    meals.push({ heading: t.meals[meal], rows, ...(label && under.length ? { note: `${label}: ${under.map((e) => name(e.id)).join(", ")}` } : {}) })
+    const called = vegan ? lines.flatMap(({ main }) => (main.missing || main.side === "standard" ? [] : [main])) : under
+    const warned = new Map<string, string[]>() // "İçindekilerde süt ürünü var" -> the dishes
+    for (const e of view.kind ? called : []) {
+      const found = animals(ingredientsOf(d, cat, e.twin ?? e.id), view.kind === "vegetarian" ? NOT_VEGETARIAN : ANIMALS)
+      if (!found.length) continue
+      const text = t.contains(found.map((a) => t.animals[a]).join(", "))
+      warned.set(text, [...(warned.get(text) ?? []), name(e.id)])
+    }
+    meals.push({
+      heading: t.meals[meal],
+      rows,
+      ...(label && under.length ? { note: `${label}: ${under.map((e) => name(e.id)).join(", ")}` } : {}),
+      warnings: [...warned].map(([text, dishes]) => `${text}: ${dishes.join(", ")}`),
+    })
   }
   if (!meals.length) return null
   return { lang, title, tagline: t.storyTagline, meals, link: `boun.app/menu/?date=${date}` }
@@ -102,11 +118,17 @@ function mealHeight(ctx: StoryCanvas, meal: Drawn, s: Sizes, lines: number): num
     h += (i ? s.gap : 0) + nameLines(ctx, row, s, lines).length * s.name * 1.25
   })
   if (meal.more) h += s.gap + s.detail * 1.35
-  if (meal.note) {
-    ctx.font = font(600, s.detail)
-    h += s.gap + wrap(ctx, meal.note, TEXT_W, 2).length * s.detail * 1.35
-  }
+  for (const { lines } of notesOf(ctx, meal, s)) h += s.gap + lines.length * s.detail * 1.35
   return h + PAD
+}
+
+/** What stands under a meal's rows: the other menu's dishes, then the warnings. */
+function notesOf(ctx: StoryCanvas, meal: Drawn, s: Sizes): { color: string; lines: string[] }[] {
+  ctx.font = font(600, s.detail)
+  return [
+    ...(meal.note ? [{ color: c("accent"), lines: wrap(ctx, meal.note, TEXT_W, 2) }] : []),
+    ...(meal.warnings ?? []).map((w) => ({ color: c("fg"), lines: wrap(ctx, w, TEXT_W, 3) })),
+  ]
 }
 
 const GAP_BETWEEN = 28 // between the two cards
@@ -200,11 +222,10 @@ export function drawStory(ctx: StoryCanvas, story: Story): { nameSize: number } 
       ctx.font = font(650, s.detail)
       ctx.fillText(`+${meal.more}`, M + PAD, at - s.detail * 0.3)
     }
-    if (meal.note) {
+    for (const { color, lines } of notesOf(ctx, meal, s)) {
       at += s.gap
-      ctx.fillStyle = c("accent")
-      ctx.font = font(600, s.detail)
-      for (const line of wrap(ctx, meal.note, TEXT_W, 2)) {
+      ctx.fillStyle = color
+      for (const line of lines) {
         at += s.detail * 1.35
         ctx.fillText(line, M + PAD, at - s.detail * 0.3)
       }

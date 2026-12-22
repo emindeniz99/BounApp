@@ -45,6 +45,7 @@ describe("meatHint", () => {
     ["Mercimek Köfte", ["Köftelik Bulgur", "Kırmızı Mercimek", "Yeşil Soğan", "Biber Salçası"]],
     ["Mısırlı Patates Köftesi", ["Patates", "Yoğurt", "Mısır", "Un"]],
     ["Çiğ Köfte", ["İnce Bulgur", "Göbek", "Sıvıyağ", "İsot"]],
+    ["Harput Köfte", ["Bulgur", "Salça", "Un", "Sıvıyağ", "Domates", "Sarımsak", "Soğan", "Reyhan"]],
     ["Etsiz Mantı", ["Yoğurt", "Donuk Mantı", "Sıvıyağ", "Nane"]],
     ["Vegan Hamburger", ["Yeşil Mercimek", "Galeta Unu", "Soğan"]],
     ["Zy.Sarma", ["Salamura Yaprak", "Pirinç", "Sıvıyağ"]], // brined leaves, not salami
@@ -87,6 +88,14 @@ describe("reasons", () => {
     expect(reasons(f, { name: "Mücver", ingredients: MUCVER, allergens: ["gluten", "milk"] })).toEqual([{ kind: "allergens", allergens: ["gluten", "milk"] }])
     expect(reasons(f, { name: "Sade Pirinç Pilavı", ingredients: ["Pirinç", "Sıvıyağ", "Tuz"], allergens: [] })).toEqual([])
     expect(reasons(f, { name: "Simit" })).toEqual([{ kind: "noList" }])
+  })
+
+  test("an allergen the name gives away is named, and the missing list too while another chosen one is open", () => {
+    // Simit has no list: its name says gluten, and nothing says whether it has milk
+    const simit = { name: "Simit", allergens: ["gluten", "sesame"] }
+    expect(reasons({ ...filters, without: ["gluten"] }, simit)).toEqual([{ kind: "allergens", allergens: ["gluten"] }])
+    expect(reasons({ ...filters, without: ["gluten", "milk"] }, simit)).toEqual([{ kind: "allergens", allergens: ["gluten"] }, { kind: "noList" }])
+    expect(reasons({ ...filters, without: ["milk"] }, { ...simit, ingredients: [] })).toEqual([{ kind: "noList" }])
   })
 
   test("every failed filter is named, and a missing list is named once", () => {

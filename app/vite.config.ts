@@ -8,13 +8,13 @@ import { defineConfig } from "vitest/config"
 import { PRECACHED_FONTS, fontSubset, leftOutFont } from "./src/fonts.ts"
 import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
-import { TAB_PATHS } from "./src/routes.ts"
+import { PAGE_PATHS } from "./src/routes.ts"
 
 // The screen each tab loads on first use (src/tabs.tsx).
-const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More" }
+const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More", status: "Status" }
 // A file a tab's screen reads first, fetched while the code loads. Kampüs's
 // academic year files depend on the phone's date; their index does not.
-const DATA: Record<string, string[]> = { campus: ["academic/index.json"] }
+const DATA: Record<string, string[]> = { campus: ["academic/index.json"], status: ["status.json"] }
 
 /** The files a tab's screen needs beyond the main bundle, so its page can
  * preload them instead of waiting for the main bundle to ask. */
@@ -48,7 +48,7 @@ function tabPages(): Plugin {
       const html = bundle["index.html"]
       if (html?.type !== "asset") throw new Error("index.html is missing from the bundle")
       const source = String(html.source)
-      for (const path of TAB_PATHS.filter(Boolean)) {
+      for (const path of PAGE_PATHS.filter(Boolean)) {
         const data = (DATA[path] ?? []).map((file) => API + file)
         this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path, { modules: screenFiles(bundle, path), data }) })
       }
@@ -116,7 +116,7 @@ function serviceWorker(): Plugin {
       const hashes = Object.fromEntries(
         names.filter((name) => !name.startsWith("assets/")).map((name) => [name, createHash("sha256").update(files.get(name)!).digest("hex").slice(0, 16)]),
       )
-      const build = { version: hash.digest("hex").slice(0, 12), files: names, hashes, pages: TAB_PATHS }
+      const build = { version: hash.digest("hex").slice(0, 12), files: names, hashes, pages: PAGE_PATHS }
       const source = readFileSync(join(root, "src/sw.js"), "utf8")
       const marker = "const BUILD = __BUILD__"
       if (!source.includes(marker)) throw new Error(`src/sw.js has no "${marker}" to fill in`)
@@ -148,6 +148,7 @@ export default defineConfig({
   base: "/",
   plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaWorker()],
   server: {
+    fs: { allow: [".."] }, // src/lib/allergens.ts reads job/allergens.json
     // the live data, so `pnpm dev` shows today's menu
     proxy: { "/api": { target: "https://boun.app", changeOrigin: true } },
   },

@@ -25,12 +25,21 @@ export function istanbulDate(ms) {
   return new Date(ms + 3 * 60 * 60 * 1000).toISOString().slice(0, 10)
 }
 
-/** The day's file, or null when the site has none (a day without a menu). */
-async function dayFile(date, fetch) {
-  const res = await fetch(`${SITE}/notify/${date}.json`)
+/** A file of the site's notify/ folder, or null when it is not there. */
+async function siteFile(name, fetch) {
+  const res = await fetch(`${SITE}/notify/${name}.json`)
   if (res.status === 404) return null
-  if (!res.ok) throw new Error(`notify/${date}.json: HTTP ${res.status}`)
+  if (!res.ok) throw new Error(`notify/${name}.json: HTTP ${res.status}`)
   return res.json()
+}
+
+/** Why a day has no file, from index.json; throws when it should have one, as the deploy can fail to make them. */
+async function whyNoFile(date, fetch) {
+  const index = await siteFile("index", fetch)
+  if (!index) throw new Error("notify/index.json is missing: the last deploy made no notify files")
+  if (date > index.last) return `no menu published after ${index.last}`
+  if (date < index.first || index.no_menu.includes(date)) return "no menu that day"
+  throw new Error(`notify/${date}.json is missing, and notify/index.json lists no day without a menu there`)
 }
 
 async function sendTelegram(token, text, fetch) {
@@ -63,14 +72,18 @@ async function sendPush(key, body, fetch) {
   return `notification ${reply.id}`
 }
 
-/** Send one cron's slot. Telegram and OneSignal are tried apart; throws after both when either failed. */
-export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, log = console }) {
+/**
+ * Send one cron's slot. Telegram and OneSignal are tried apart; throws after both when either failed.
+ * noRetry is called before anything is sent: Telegram has no idempotency key, so a run that Cloudflare
+ * repeats because the push failed would post the menu to the channel a second time.
+ */
+export async function run({ cron, scheduledTime, env, noRetry = () => {}, fetch = globalThis.fetch, log = console }) {
   const slot = slotOf(cron)
   const date = istanbulDate(scheduledTime)
-  const day = await dayFile(date, fetch)
+  const day = await siteFile(date, fetch)
   const entry = day?.slots?.[slot]
   if (!entry) {
-    log.log(`${date} ${slot}: ${day ? "no menu for these meals" : "no notify file"}, sending nothing`)
+    log.log(`${date} ${slot}: ${day ? "no menu for these meals" : await whyNoFile(date, fetch)}, sending nothing`)
     return
   }
 
@@ -86,6 +99,7 @@ export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, 
     jobs.onesignal = () => sendPush(env.ONESIGNAL_REST_API_KEY, entry.onesignal, fetch)
   }
 
+  noRetry()
   const failed = []
   await Promise.all(
     Object.entries(jobs).map(async ([name, send]) => {
@@ -102,6 +116,6 @@ export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, 
 
 export default {
   async scheduled(controller, env) {
-    await run({ cron: controller.cron, scheduledTime: controller.scheduledTime, env })
+    await run({ cron: controller.cron, scheduledTime: controller.scheduledTime, env, noRetry: () => controller.noRetry() })
   },
 }

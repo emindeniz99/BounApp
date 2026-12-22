@@ -120,8 +120,9 @@ export type Ramadan = { source: string; announcements: RamadanAnnouncement[] }
 export type EventText = { tr?: string; en?: string }
 export type CampusEvent = { title: EventText; start: string; end?: string; place?: string; url: EventText }
 export type Events = { source: { tr: string; en: string }; events: CampusEvent[] }
-/** status.json: the last data run, and for each source whether it worked. */
-export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string }> }
+/** status.json: the last data run that changed something or failed, and for each source whether it
+ * worked. failed_runs (in a row) and failing_since are only on a failing source. */
+export type Status = { run_at: string; run_url?: string; sources: Record<string, { ok: boolean; items?: number; error?: string; url?: string; failed_runs?: number; failing_since?: string }> }
 
 /** all.json: every day's meals with current dish ids, the dish list, every screening. Made at deploy. */
 export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Day["meals"]>; screenings: Screening[]; keys?: Record<string, string> }
@@ -129,6 +130,23 @@ export type All = { dishes: Record<string, CatalogDish>; days: Record<string, Da
 export const API = "/api/v2/" // beside the app on boun.app; `pnpm dev` proxies it
 
 const cache = new Map<string, Promise<unknown>>()
+
+/** How long a failed read stays cached. React renders again when the promise use() waits for fails,
+ * and must be handed that same promise to reach the error boundary: a new one there means a new
+ * request and more waiting, over and over. After this, the file is read again when asked for. */
+export const KEEP_FAILED_MS = 1000
+const failed = new Map<string, Promise<unknown>>()
+
+/** Drop a failed read, unless the file was asked for again since. */
+function forget(path: string, p: Promise<unknown>) {
+  if (cache.get(path) === p) cache.delete(path)
+}
+
+/** Drop every failed read now, for a retry (ui/Load.tsx). */
+export function forgetFailed() {
+  failed.forEach((p, path) => forget(path, p))
+  failed.clear()
+}
 
 // The dish groups, as dishes.json and all.json publish them ("keys"): a
 // spelling key -> its group's key, for the spellings judged one dish
@@ -158,7 +176,11 @@ export function load<T>(path: string): Promise<T | null> {
         return doc
       })
     })
-    p.catch(() => cache.delete(path)) // a failed read may work on the next try
+    const read = p
+    p.catch(() => {
+      failed.set(path, read)
+      setTimeout(() => forget(path, read), KEEP_FAILED_MS)
+    })
     cache.set(path, p)
   }
   return p

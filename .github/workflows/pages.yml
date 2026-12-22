@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15 # over the limits of the steps below that have one, or a hanging one stops the deploy
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,9 +35,10 @@ jobs:
           site="$RUNNER_TEMP/site"
           mkdir -p "$site"
           # tracked files only, without the code and tests that build the site
+          # and the README, which is for the repository's own page
           # (notify/ is the Worker's code; /notify/ gets its files below)
           git archive HEAD | tar -x -C "$site"
-          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/app" "$site/notify" "$site/.gitignore"
+          rm -rf "$site/.github" "$site/job" "$site/tests" "$site/app" "$site/notify" "$site/.gitignore" "$site/README.md"
           mkdir -p "$site/api/v2/schema"
           cp job/schema/*.json "$site/api/v2/schema/"
           if git fetch --depth=1 origin data; then
@@ -70,14 +71,14 @@ jobs:
       # the Cloudflare Worker in notify/ sends at 11:15 and 16:45 Istanbul
       # time (job/notify.py). Made from the data like the feeds, outside
       # /api/v2. Like them it cannot hold back the deploy, but without these
-      # files the Worker sends nothing until the next deploy.
+      # files the Worker's runs fail and send nothing until the next deploy.
       - name: Make the notify Worker's daily messages
         id: notify
         continue-on-error: true
         run: python3 -m job.notify "$RUNNER_TEMP/site/api/v2" "$RUNNER_TEMP/site/notify"
       - name: Note missing notify files
         if: ${{ steps.notify.outcome != 'success' }}
-        run: echo "::warning::job/notify.py failed; the site is published without /notify/, so the Worker sends no menu to Telegram or OneSignal until a deploy has the files"
+        run: echo "::warning::job/notify.py failed; the site is published without /notify/, so the Worker's runs fail and send no menu to Telegram or OneSignal until a deploy has the files"
       # openapi.json describes every file under /api/v2 with the schemas
       # copied above, so it is made from them here rather than kept in git.
       - name: Describe /api/v2 in openapi.json
@@ -100,6 +101,7 @@ jobs:
         id: app
         if: ${{ steps.node.outcome == 'success' }}
         continue-on-error: true
+        timeout-minutes: 4 # it takes seconds; npm can hang when its registry does
         working-directory: app
         run: |
           set -euo pipefail
