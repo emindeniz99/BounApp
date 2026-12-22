@@ -90,3 +90,9 @@ describe("the most served dishes", () => {
     expect(html).not.toMatch(/<ol/)
   })
 })
+
+test("every group of toggles in the dish view has a name: without one a screen reader only says \"group\"", async () => {
+  const names = (html: string) => [...html.matchAll(/<div[^>]*role="group"[^>]*>/g)].map((m) => /aria-label="([^"]*)"/.exec(m[0])?.[1])
+  expect(names(await render("/menu/?view=dishes", "2026-12-08"))).toEqual(["Görünüm", "Dönem", "Yemek türü"])
+  expect(names(await render("/menu/?view=dishes", "2026-12-08", { lang: "en" }))).toEqual(["View", "Period", "Kind of dish"])
+})

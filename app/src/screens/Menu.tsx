@@ -338,12 +338,12 @@ function Top({ onOpen }: { onOpen: (id: string) => void }) {
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
       <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "2" })}>
         <h2 className={css({ textStyle: "title-md" })}>{t.topTitle}</h2>
-        <ToggleGroup value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
+        <ToggleGroup aria-label={t.topPeriod} value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as "year" | "all")} className={css({ display: "flex", gap: "1" })}>
           <Toggle value="year" className={chip}>{t.thisYear}</Toggle>
           <Toggle value="all" className={chip}>{t.allTime}</Toggle>
         </ToggleGroup>
       </div>
-      <ToggleGroup value={[category]} onValueChange={(v) => v[0] && setCategory(v[0] as Category | "all")} className={chipRow}>
+      <ToggleGroup aria-label={t.topCategory} value={[category]} onValueChange={(v) => v[0] && setCategory(v[0] as Category | "all")} className={chipRow}>
         {CATEGORIES.map((c) => (
           <Toggle key={c} value={c} className={chip}>{t.categories[c]}</Toggle>
         ))}
