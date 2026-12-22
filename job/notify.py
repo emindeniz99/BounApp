@@ -19,7 +19,9 @@ and has no copy of the formatting:
 
 "lunch,dinner" is the 11:15 slot and "dinner" the 16:45 one. A slot whose
 meals have no menu is left out, and a day with neither has no file, so the
-Worker sends nothing, as the old poster did. The OneSignal body carries
+Worker sends nothing, as the old poster did. index.json tells it such a day
+from files the deploy failed to make: {"first", "last", "no_menu"}, the first
+and last date with a file and the dates between them without a menu. The OneSignal body carries
 push.py's idempotency key, made from the date and meals, so a manual push.yml
 run on the same day does not send again. A file is written for every day the
 data has, the coming weeks included: a late data run does not matter, as the
@@ -28,6 +30,7 @@ cafeteria publishes the month ahead.
 Standard library only: the deploy job installs nothing.
 """
 
+import datetime
 import json
 import sys
 from pathlib import Path
@@ -55,14 +58,19 @@ def main(root, out):
     root, out = Path(root), Path(out)
     catalog = telegram.catalog_of(root)
     out.mkdir(parents=True, exist_ok=True)
-    written = 0
+    written = []
     for path in sorted(root.glob("days/*/*-*-*.json")):
         doc = document(json.loads(path.read_text(encoding="utf-8")), path.stem, catalog)
         if doc:
             text = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
             (out / f"{path.stem}.json").write_text(text, encoding="utf-8")
-            written += 1
-    print(f"notify: {written} days")
+            written.append(path.stem)
+    if written:  # last, so a run that stops halfway leaves no index
+        first, last = map(datetime.date.fromisoformat, (written[0], written[-1]))
+        between = [(first + datetime.timedelta(days=n)).isoformat() for n in range((last - first).days)]
+        index = {"first": written[0], "last": written[-1], "no_menu": sorted(set(between) - set(written))}
+        (out / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
+    print(f"notify: {len(written)} days")
     return 0
 
 
