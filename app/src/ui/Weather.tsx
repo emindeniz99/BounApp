@@ -67,8 +67,8 @@ export function Weather() {
             {c.name[prefs.lang]} · {t.sky[s]}
           </span>
           <span className={css({ display: "block", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums" })}>
-            {/* each part on one line; a narrow screen breaks between them */}
-            <span className={css({ whiteSpace: "nowrap" })}>{t.highLow(r(w.high), r(w.low))}</span>
+            {/* a line breaks at a dot, never between a word and its number */}
+            {t.highLow(r(w.high), r(w.low)).split(" · ").map((part) => part.replaceAll(" ", "\u00a0")).join(" · ")}
             {w.rain !== null && (
               <>
                 {" · "}

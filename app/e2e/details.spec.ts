@@ -178,6 +178,19 @@ test.describe("the weather", () => {
     expect(await box(under(page))).toEqual(before)
   })
 
+  // "En yüksek 13° · en düşük 8°" did not break, and its end was past the card's edge.
+  test("stays inside its card on the narrowest phone", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 })
+    await page.goto("/")
+    const line = card(page).getByText("En yüksek 13°")
+    await expect(line).toBeVisible()
+    expect(await line.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      return range.getBoundingClientRect().right - el.getBoundingClientRect().right
+    })).toBeLessThan(1)
+  })
+
   test.describe("out of reach", () => {
     test.use({ expected: /open-meteo|cinema\/2027-01/ })
     test("leaves no hole", async ({ page, context }) => {
