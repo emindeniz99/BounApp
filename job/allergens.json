@@ -1,0 +1,82 @@
+{
+  "about": "Words that hint at an allergen, looked for at the start of a word in a dish's name and its ingredient list (job/dishes.py allergens, app/src/lib/allergens.ts; both check job/tests/fixtures/allergens.txt). Judged against every ingredient and dish name of 2019-01-01 to 2026-12-31. A word is here when the list or the name says the allergen, or when the food usually has it: a missed allergen is worse than one too many. 'not': phrases taken out first, where a word means something else (coconut, thyme, button mushrooms). Not here, because the word alone does not say: margarine, salami, sucuk, curry powder, ketchup, stock, caramel, plain 'helva'.",
+  "allergens": {
+    "gluten": {
+      "words": [
+        "un", "bulgur", "buğday", "yarma", "dövmeli", "aşure", "firik", "irmik",
+        "arpa", "yulaf", "makarna", "spagetti", "penne", "lazanya", "mac and cheese", "erişte",
+        "şehriye", "kuskus", "mantı", "ekmek", "ekmeğ", "pide", "lavaş", "dürüm",
+        "sandviç", "burger", "hamburger", "pizza", "kroton", "kruton", "grissini", "simit",
+        "açma", "poğaça", "pişi", "yufka", "börek", "böreğ", "kadayıf", "galeta",
+        "galete", "pane", "şinitzel", "şinitsel", "şnitzel", "schnitzel", "schnitsel", "cordon bleu",
+        "nugget", "kroket", "çıtır", "corn flakes", "mısır gevreği", "köfte harcı", "içli köfte", "mücver",
+        "mücever", "graten", "beşamel", "beğendi", "iskender", "sezar", "tarhana", "soya sos",
+        "çin usul", "stir fry", "kısır", "tabule", "tabbule", "çiğ köfte", "çiğköfte", "mercimek köfte",
+        "fellah köfte", "harput köfte", "aside", "bisküvi", "petibör", "kek", "pasta", "browni",
+        "cheesecake", "cheescake", "tiramisu", "tramisu", "magnol", "trileçe", "triliçe", "ekler",
+        "profiterol", "revani", "tulumba", "halka tatlı", "lokma", "şekerpare", "kalburabastı", "kalbura bastı",
+        "baklava", "şöbiyet", "sütlü nuriye", "bülbül yuvası", "sarı burma", "samsa", "kemalpaşa", "peynir tatlısı",
+        "hayrabolu", "höşmerim", "nevzine", "güllaç"
+      ],
+      "not": ["mısır unu", "pirinç unu", "arpacık", "kekik"]
+    },
+    "eggs": {
+      "words": [
+        "yumurta", "mayonez", "mayanoz", "rus salata", "coleslaw", "menemen", "omlet", "terbiyeli",
+        "erişte", "mantı", "börek", "böreğ", "poğaça", "açma", "pane", "şinitzel",
+        "şinitsel", "şnitzel", "schnitzel", "schnitsel", "cordon bleu", "kroket", "çıtır", "kadınbudu",
+        "sezar", "kek", "pasta", "browni", "cheesecake", "cheescake", "tiramisu", "tramisu",
+        "trileçe", "triliçe", "ekler", "profiterol", "revani", "tulumba", "halka tatlı", "şekerpare",
+        "kemalpaşa", "peynir tatlısı"
+      ],
+      "not": ["kekik", "mozaik pasta", "vegan mantı"]
+    },
+    "fish": {
+      "words": [
+        "balık", "balığ", "alabalık", "alabalığ", "mezgit", "uskumru", "hamsi", "palamut",
+        "somon", "levrek", "çupra", "sardalya"
+      ]
+    },
+    "peanuts": {
+      "words": ["yer fıstı", "kuruyemiş", "snickers"]
+    },
+    "soy": {
+      "words": [
+        "soya", "çin usul", "stir fry", "etsiz mantı", "vegan mantı", "vejetaryen mantı", "vejeteryan mantı", "çikolata",
+        "lotus", "snickers"
+      ]
+    },
+    "milk": {
+      "words": [
+        "süt", "yoğurt", "yoğurd", "yoğut", "peynir", "lorlu", "kaşar", "labne",
+        "labna", "tereyağ", "krema", "şanti", "ayran", "kefir", "dondurm", "cacık",
+        "haydari", "tarator", "borani", "mütebbel", "yayla", "toyga", "tarhana", "püre",
+        "graten", "beşamel", "beğendi", "alinazik", "iskender", "stroganof", "straganof", "strogonof",
+        "böfstroganof", "böfstraganof", "böfstrogonof", "beefstrogonof", "paris sos", "pesto", "sezar", "cordon bleu",
+        "mantı", "pizza", "lazanya", "mac and cheese", "börek", "böreğ", "poğaça", "açma",
+        "puding", "muhallebi", "kazandibi", "keşkül", "supangle", "spangle", "şokola", "çikolata",
+        "kek", "pasta", "latte", "browni", "cheesecake", "cheescake", "tiramisu", "tramisu",
+        "magnol", "trileçe", "triliçe", "ekler", "profiterol", "şöbiyet", "kemalpaşa", "hayrabolu",
+        "höşmerim", "güllaç"
+      ],
+      "not": ["kekik", "vegan mantı"]
+    },
+    "nuts": {
+      "words": [
+        "ceviz", "fındık", "fındığ", "badem", "antep fıstı", "kaju", "pralin", "kuruyemiş",
+        "gavurdağı", "pesto", "içli köfte", "aşure", "keşkül", "güllaç", "baklava", "şöbiyet",
+        "sütlü nuriye", "bülbül yuvası", "sarı burma", "samsa", "nevzine", "dubai"
+      ],
+      "not": ["hindistan cevi", "muskat cevizi", "fındık mantar", "aşurelik", "kajun", "kaju baharat"]
+    },
+    "celery": {
+      "words": ["kereviz"]
+    },
+    "mustard": {
+      "words": ["hardal"]
+    },
+    "sesame": {
+      "words": ["susam", "tahin", "simit", "humus", "mütebbel", "nevzine"]
+    }
+  }
+}

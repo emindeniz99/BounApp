@@ -1,0 +1,1645 @@
+Every ingredient and every dish name of the menu history with the allergens its
+words hint at (job/allergens.json); "-" is none. A dish's hints are those of its
+name and of its ingredients together, so a name with "-" may still get hints
+from its list. After a change to the words, read the diff of this file and
+accept it with `pnpm test -u`; app/scripts/allergens.ts adds new names.
+
+# Ingredients
+
+acı toz biber | -
+acı tozbiber | -
+akdeniz kıvırcığı | -
+arpa şehriye | gluten
+arpacık soğan | -
+ayva | -
+ayçiçek | -
+ayçiçek yağ | -
+ayçiçek yağı | -
+aşurelik buğday | gluten
+badem | nuts
+badem içi | nuts
+bal | -
+bal kabağı | -
+balık pane mezgit | gluten, eggs, fish
+bamya | -
+barbunya | -
+beyaz lahana | -
+beyaz peynir | milk
+bezelye | -
+biber | -
+biber salçası | -
+bisküvi | gluten
+bisküvi petibör | gluten
+bitter çikolata | soy, milk
+bostan patlıcan | -
+brokoli | -
+brownie | gluten, eggs, milk
+brüksel lahana | -
+brüksel lahanası | -
+bulgur | gluten
+bulgur köftelik | gluten
+buğday | gluten
+börülce | -
+bütün tavuk | -
+ceviz | nuts
+ceviz içi | nuts
+corn flakes | gluten
+dana ciğer | -
+dana eti | -
+dana eti kıyma | -
+dana kuşbaşı | -
+dana kıyma | -
+dana kıyma pişmiş döner | -
+dana sucuk | -
+defne yaprağı | -
+dere otu | -
+dereotu | -
+dereotu sarımsak | -
+dolmalık biber | -
+dolmalık fıstık | -
+domates | -
+domates salça | -
+domates salçası | -
+domates tuz | -
+donuk adana köfte | -
+donuk mantı | gluten, eggs, milk
+donuk tavuk döner | -
+donuk vişne | -
+ekmek | gluten
+enginar | -
+enginar kalibre | -
+erişte | gluten, eggs
+erişte makarna | gluten, eggs
+et suyu | -
+fesleğen | -
+firik | gluten
+fındık içi | nuts
+fırın makarna | gluten
+galeta | gluten
+galeta unu | gluten
+galete unu | gluten
+garnitür | -
+garnitür gramajı: | -
+göbek | -
+göbek marul | -
+havuç | -
+hazır pane | gluten, eggs
+haşlanmış sebze | -
+hindi fileto | -
+hindi fleto | -
+hindistan cevizi | -
+ince bulgur | gluten
+irmik | gluten
+isot | -
+isteğe bağlı | -
+isteğe göre | -
+jöle | -
+k | -
+kabak | -
+kabartma tozu | -
+kadayıf | gluten
+kaju baharat | -
+kajun baharatı | -
+kakao | -
+kapya | -
+kapya biber | -
+kapya biberi | -
+karabiber | -
+karabiiber | -
+karamel | -
+karamel jöle | -
+karanfil | -
+karbonat | -
+karnabahar | -
+karışık turşu | -
+kaşar | milk
+kaşar peynir | milk
+kaşar peyniri | milk
+kekik | -
+kereviz | celery
+kereviz yaprağı | celery
+ketçap | -
+kimon | -
+kimyon | -
+kornişon turşu | -
+krem şanti tozu | milk
+krema | milk
+kroton ekmek | gluten
+krutonlu ekmek | gluten
+kuru biber dolmalık | -
+kuru ekmek kadayıfı | gluten
+kuru fasulye | -
+kuru kayısı | -
+kuru nane | -
+kuru palıcan | -
+kuru patlıcan | -
+kuru soğan | -
+kuru üzüm | -
+kuskus | gluten
+kuskus makarna | gluten
+kutu soğan | -
+kuzu boşluk | -
+kuzu eti | -
+kuzu kulağı | -
+kuş üzümü | -
+kuşbaşı et | -
+köfte harcı | gluten
+köftelik bulgur | gluten
+kök kanat | -
+köri | -
+kırmızı biber | -
+kırmızı kapi biber | -
+kırmızı kapya biber | -
+kırmızı kapı biber | -
+kırmızı lahana | -
+kırmızı mercimek | -
+kırmızı pancar | -
+kırmızı toz | -
+kırmızı toz biber | -
+kırmızı tozbiber | -
+kırmızı şerit biber | -
+kısırlık bulgur | gluten
+kıyma | -
+labna | milk
+labne peynir | milk
+lazanya | gluten, milk
+limon | -
+limon sosu | -
+limon soyu | -
+limon suyu | -
+limon tuz | -
+lor peyniri | milk
+makarna | gluten
+makarna fiyonk | gluten
+makarna kalem kesme | gluten
+mantar | -
+mantar graten | gluten, milk
+mantı | gluten, eggs, milk
+margarin | -
+maya | -
+mayanoz | eggs
+mayda | -
+maydandoz | -
+maydanoz | -
+maydonoz | -
+mayonez | eggs
+meksika biber | -
+mevsim sebzesi | -
+meyve | -
+mezgit fileto | fish
+mezgit fileto pane | gluten, eggs, fish
+muzlu puding | milk
+muzlu puding toz | milk
+mısır | -
+mısır nişastası | -
+nane | -
+nar ekşisi | -
+nescafe | -
+nişasta | -
+nohut | -
+nugget | gluten
+orbit fasulye | -
+ovalex | -
+pane harcı | gluten, eggs
+patates | -
+patates püre | milk
+patlıcan | -
+pazı | -
+penne makarna | gluten
+petibör biküvi | gluten
+peynir | milk
+peynir tatlısı | gluten, eggs, milk
+pide | gluten
+pirinç | -
+pirinç unu | -
+pizza dilim | gluten, milk
+portakal | -
+pralin | nuts
+pudra şekeri | -
+pul biber | -
+pul biber limon suyu | -
+pulbiber | -
+püre | milk
+püre gramajları | milk
+püre gramajı | milk
+püre patates | milk
+püresi | milk
+pırasa | -
+reyhan | -
+roka | -
+salam | -
+salamura yaprak | -
+salatalık | -
+salça | -
+sarımsak | -
+sarımsak tuz | -
+sarımsark | -
+semiz otu | -
+semizotu | -
+sirke | -
+sivri biber | -
+siyah zeytin | -
+soya | soy
+soya dolgulu | soy
+soya sosu | gluten, soy
+soğan | -
+spagetti makarna | gluten
+su | -
+susam | sesame
+suvıyağ | -
+süt | milk
+sütlaç | milk
+süzme yoğurt | milk
+sıvı krema | milk
+sıvı yağ | -
+sıvı şanti | milk
+sıvıyağ | -
+tahin | sesame
+tarçın | -
+tavuk | -
+tavuk baget | -
+tavuk bonfile | -
+tavuk but | -
+tavuk but bonfile | -
+tavuk eti | -
+tavuk fileto | -
+tavuk gögüs | -
+tavuk göğüs | -
+tavuk göğüs eti | -
+tavuk göğüs fileto | -
+tavuk göğüs fleto | -
+tavuk kanat | -
+taze bakla | -
+taze fasulye | -
+taze nane | -
+taze soğan | -
+tel şehriye | gluten
+tereyağı | milk
+toz biber | -
+toz kazandibi | milk
+toz krema | milk
+toz şeker | -
+turp | -
+turşu | -
+tuz | -
+tvauk eti | -
+tırnak pide | gluten
+un | gluten
+uskumru fileto | fish
+vanilya | -
+vegan mantı | gluten, soy
+yağ | -
+yaş maya | -
+yenibahar | -
+yeşil biber | -
+yeşil mercimek | -
+yeşil soğan | -
+yoğurt | milk
+yufka | gluten
+yumurta | eggs
+yumurta kaloridir | eggs
+yumurtanın gramında kalori bulunmaktadır | eggs
+yıldız şehriye | gluten
+zencefil | -
+zerdeçal | -
+zeytin | -
+zeytin yağ | -
+zeytinyağ | -
+zeytinyağı | -
+zeytiyağı | -
+ç | -
+çam fıstık | -
+çam fıstığı | -
+çarliston | -
+çarliston biber | -
+çeri domates | -
+çikolata | soy, milk
+çilekli puding toz | milk
+ıspanak | -
+şehriye | gluten
+şeker | -
+şekerpare kuru | gluten, eggs
+şerbet için | -
+şerbeti için : su | -
+şili biber | -
+şinitzel | gluten, eggs
+
+# Dish names
+
+acem köfte | -
+acılı ezme | -
+ada çaylı tavuk kavurma | -
+adana kebap | -
+adana köfte | -
+adana köfte + elma dilim patates | -
+adana köfte dürüm | gluten
+adana köfte sandviç | gluten
+adaçaylı kremalı tavuk sote | milk
+akdeniz köfte | -
+akdeniz salata | -
+akdeniz yeşilliği | -
+akçaabat köfte | -
+alaca çorba | -
+alinazik kebabı | milk
+alman tiramisu | gluten, eggs, milk
+amerikan salata | -
+anadolu çorbası | -
+andaloz çorba | -
+ankara tava | -
+antep çorba | -
+antep çorbası | -
+arabiata soslu makarna | gluten
+arabiata soslu spagetti | gluten
+armut | -
+arnavut ciğeri | -
+arnavut köfte | -
+arnavut usulü piliç | -
+arpa şehriye pilavı | gluten
+arpa şehriye çorba | gluten
+arpa şehriyeli pilav | gluten
+arpa şehriyeli pirinç pilavı | gluten
+arpa şehriyeli salata | gluten
+arpa şehriyeli çorba | gluten
+aside tatlısı | gluten
+ayran | milk
+ayran aşı çorba | milk
+ayranaşı çorba | milk
+ayva tatlı | -
+ayva tatlısı | -
+açma | gluten, eggs, milk
+aşure | gluten, nuts
+aşçıbaşı çorba | -
+babagannuş | -
+bahar pilavı | -
+baharatlı fırın patates | -
+bahçevan kebabı | -
+bahçıvan kebabı | -
+bakla yemeği | -
+baklava | gluten, nuts
+bakliyat salatası | -
+bakliyat çorba | -
+bal | -
+balkabaklı magnolia | gluten, milk
+balkabağı mücver | gluten
+balkabağı tatlısı | -
+balkabağı çorbası | -
+balkan köfte | -
+ballı balım | -
+ballı balım tatlısı | -
+balık | fish
+balık kroket | gluten, eggs, fish
+balık kızartma | fish
+balık pane | gluten, eggs, fish
+balık tava | fish
+bamya yemeği | -
+bamya çorba | -
+barbekü soslu kanat | -
+barbekü soslu köfte | -
+barbekü soslu kök kanat | -
+barbekü soslu mitite köfte | -
+barbekü soslu tavuk | -
+barbekü soslu tavuk biftek | -
+barbekü soslu tavuk ızgara | -
+barbunya | -
+barbunya pilaki | -
+barbunya salatası | -
+barbunya yemeği | -
+barbunyalı ıspanak yemeği | -
+beef navarin | -
+beef stroganoff | milk
+beefstrogonof | milk
+belen tava | -
+beyaz peynir | milk
+bezelye graten | gluten, milk
+bezelye yemeği | -
+bezelyeli pirinç pilavı | -
+beğendili et sote | gluten, milk
+beğendili köfte | gluten, milk
+beşamel soslu et sote | gluten, milk
+beşamel soslu karnabahar | gluten, milk
+beşamel soslu mantar sote | gluten, milk
+beşamel soslu sebze sote | gluten, milk
+beşamel soslu tavuk | gluten, milk
+biber borani | milk
+biber dolma | -
+biber kızartma | -
+biber kızartması | -
+biberli patates yemeği | -
+bisküvili muhallebi | gluten, milk
+bodrum köfte | -
+bolenez soslu makarna | gluten
+bolonez soslu makarna | gluten
+bolonez soslu spagetti | gluten
+boncuk makarna | gluten
+bostana salata | -
+bostana salatası | -
+brokoli salatası | -
+brokoli yemeği | -
+brokoli çorba | -
+browni | gluten, eggs, milk
+brownie | gluten, eggs, milk
+brüksel lahana | -
+brüksel lahana yemeği | -
+buhara pilavı | -
+bulgur köfte | gluten
+bulgur pilavı | gluten
+bulgur pilavı. melek pilavı | gluten
+bulgur çorba | gluten
+bulgurlu pazı yemeği | gluten
+bulgurlu semizotu | gluten
+bulgurlu ıspanak | gluten
+burgu makarna | gluten
+buğday salata | gluten
+buğday salatası | gluten
+buğday çorba | gluten
+buğdaylı nohutlu ıspanak | gluten
+buğdaylı pazı | gluten
+buğdaylı semizotu yemeği | gluten
+buğdaylı ıspanak yemeği | gluten
+buğu kebabı | -
+böfstrogonof | milk
+börülce salatası | -
+börülce yemeği | -
+bülbül yuvası | gluten, nuts
+cacık | milk
+cafe de paris soslu tavuk | milk
+cantık pide | gluten
+cennet çorba | -
+cevizli baklava | gluten, nuts
+cevizli erişte | gluten, eggs, nuts
+cevizli kadayıf | gluten, nuts
+cevizli makarna | gluten, nuts
+cevizli salata | nuts
+cheescake | gluten, eggs, milk
+cheesecake | gluten, eggs, milk
+cheesecake frambuazlı | gluten, eggs, milk
+cheesecake limonlu | gluten, eggs, milk
+chili con carne | -
+cihili con carne | -
+coleslaw salata | eggs
+cordon bleu | gluten, eggs, milk
+cordon bleu + domates biber söğüş | gluten, eggs, milk
+cordon bleu + püre | gluten, eggs, milk
+damla sakızlı muhallebi | milk
+dana haşlama | -
+dana stir fry | gluten, soy
+dana stroganof | milk
+davutpaşa köfte | -
+dere otlu bezelye | -
+dere otlu havuçlu tarator | milk
+dere otlu poğaça | gluten, eggs, milk
+dereotlu kabak | -
+dereotlu pirinç pilavı | -
+dereotlu poğaça | gluten, eggs, milk
+domates | -
+domates soslu fesleğenli makarna | gluten
+domates soslu izmir köfte | -
+domates soslu makarna | gluten
+domates soslu spagetti | gluten
+domates çorba | -
+domatesli arpa şehriye pilavı | gluten
+domatesli bulgur pilavı | gluten
+domatesli buğday çorba | gluten
+domatesli kuskus | gluten
+domatesli makarna | gluten
+domatesli pirinç pilavı | -
+domatesli pirinç çorba | -
+dondurm | milk
+dondurma | milk
+dubai magnolia | gluten, milk, nuts
+dövmeli alaca çorba | gluten
+dövmeç | -
+düğün çorba | -
+ekler | gluten, eggs, milk
+ekler pasta | gluten, eggs, milk
+ekmek kadayıfı | gluten
+ekşili köfte | -
+elbasan tava | -
+elma | -
+elmalı soda | -
+elvankız çorba | -
+enginar | -
+enginar yemeği | -
+enginarlı bahar pilavı | -
+enginarlı pirinç pilavı | -
+erik | -
+erişte | gluten, eggs
+erişte makarna | gluten, eggs
+erişte salata | gluten, eggs
+erişte çorba | gluten, eggs
+erişteli bulgur pilavı | gluten, eggs
+erişteli mercimek çorba | gluten, eggs
+erişteli nohut çorba | gluten, eggs
+erişteli yeşil mercimek yemeği | gluten, eggs
+erişteli yeşil mercimek çorbası | gluten, eggs
+et döner | -
+et döner + ay dilim patates | -
+et döner + fırın patates | -
+et döner + patates | -
+et döner + patates kızartma | -
+et döner - kuzu incik | -
+et döner sandviç | gluten
+et fajita | -
+et haşlama | -
+et sote | -
+et tantuni | -
+et yahni | -
+etli barbunya | -
+etli bezelye | -
+etli bezelye yemeği | -
+etli biber dolma | -
+etli dereotlu bezelye | -
+etli dolma | -
+etli fajita | -
+etli güveç | -
+etli kabak dolma | -
+etli kabak musakka | -
+etli kapuska | -
+etli karışık dolma | -
+etli karışık güveç | -
+etli karışık musakka | -
+etli kuru fasulye | -
+etli kuru patlıcan dolma | -
+etli kış türlü | -
+etli mantar sote | -
+etli mantı | gluten, eggs, milk
+etli mevsim türlü | -
+etli nohut | -
+etli nohut yemeği | -
+etli patates musakka | -
+etli patates oturtma | -
+etli patates yemeği | -
+etli patlıcan dolma | -
+etli patlıcan kebabı | -
+etli patlıcan musakka | -
+etli patlıcan yemeği | -
+etli sebze güveç | -
+etli sebze musakka | -
+etli sebze türlü | -
+etli sebzeli güveç | -
+etli sinop mantı | gluten, eggs, milk
+etli taze fasulye | -
+etli türlü | -
+etli yahni | -
+etli yaprak sarma | -
+etmi mantı | gluten, eggs, milk
+etsiz barbunya | -
+etsiz bezelye | -
+etsiz bezelye yemeği | -
+etsiz biber dolma | -
+etsiz dereotlu bezelye | -
+etsiz dolma | -
+etsiz fırın patates | -
+etsiz güveç | -
+etsiz kabak dolma | -
+etsiz kabak musakka | -
+etsiz kapuska | -
+etsiz karışık musakka | -
+etsiz kuru fasulye | -
+etsiz mantı | gluten, eggs, soy, milk
+etsiz nohut | -
+etsiz nohut yemeği | -
+etsiz patates graten | gluten, milk
+etsiz patates oturtma | -
+etsiz patates yemeği | -
+etsiz patlıcan musakka | -
+etsiz taze fasulye | -
+etsiz türlü | -
+ezme salata | -
+ezogelin çorba | -
+falafel | -
+falafelli akdeniz salata | -
+fanta | -
+fasulye diblesi | -
+fasulye kavurması | -
+fellah köfte | gluten
+fesleğen soslu köfte | -
+fesleğen soslu makarna | gluten
+fesleğen soslu misket köfte | -
+fesleğen soslu spagetti | gluten
+fesleğen soslu tavuk | -
+firik pilavı | gluten
+frambuazlı cheesecake | gluten, eggs, milk
+fındık ezme | nuts
+fındık kreması | milk, nuts
+fındık mantarlı köfte | -
+fındık mantarlı tavuk | -
+fındıklı kakaolu puding | milk, nuts
+fındıklı puding | milk, nuts
+fındıklı supangle | milk, nuts
+fırın baget | -
+fırın baget + ay dilim patates | -
+fırın baget + elma dilim patates | -
+fırın baget + püre | milk
+fırın but tavuk + elma dilim patates | -
+fırın hindi | -
+fırın hindi + püre | milk
+fırın köfte | -
+fırın köfte + patates | -
+fırın makarna | gluten
+fırın mücver | gluten
+fırın patates | -
+fırın patates musakka | -
+fırın patates oturma | -
+fırın patates oturtma | -
+fırın patates yemeği | -
+fırın sebze | -
+fırın sebze graten | gluten, milk
+fırın special but | -
+fırın sütlaç | milk
+fırın sütlaç+supangle | milk
+fırın tavuk | -
+fırın tavuk baget | -
+fırın tavuk but | -
+fırın tavuk but + elma dilim patates | -
+fırın tavuk but + fırın patates | -
+fırın tavuk şiş | -
+fırında patates+köfte | -
+fırında sebze türlü | -
+fırında sebzeli patates yemeği | -
+fırında soslu tavuk | -
+fırında zerdeçallı sebze sote | -
+fırınlanmış sebze garnitür | -
+garnitürlü bulgur pilavı | gluten
+garnitürlü fırın baget | -
+garnitürlü hasanpaşa köfte | -
+garnitürlü köfte | -
+garnitürlü makarna | gluten
+garnitürlü pirinç pilavı | -
+garnitürlü salata | -
+garnitürlü tavuk sarma | -
+garnitürlü tavuk sote | -
+gavurdağı salata | nuts
+gazoz | -
+gazpacho çorbası | -
+gemici usulü kuru fasulye | -
+gendime çorba | -
+granül kaplamalı piliç | -
+grissini | gluten
+göbek + roka | -
+göbek salata | -
+göbek+tere/roka/kuzu kulağı | -
+gökkuşağı pilavı | -
+gökkuşağı pirinç pilavı | -
+gökkuşağı salatası | -
+göçmen pilavı | -
+gül böreği | gluten, eggs, milk
+güllaç | gluten, milk, nuts
+halka tatlısı | gluten, eggs
+hamburger | gluten
+hamsi tava | fish
+harput köfte | gluten
+hasanpaşa köfte | -
+havuç borani | milk
+havuç dilim baklava | gluten, nuts
+havuç salata | -
+havuç tarator | milk
+havuç tatlı | -
+havuç çorba | -
+havuçlu kabak yemeği | -
+havuçlu pirinç pilavı | -
+havuçlu turp salatası | -
+haydari | milk
+hayrabolu tatlı | gluten, milk
+hayrabolu tatlısı | gluten, milk
+haşhaşlı irmik tatlısı | gluten
+haşhaşlı portakallı revani | gluten, eggs
+haşhaşlı revani | gluten, eggs
+helva | -
+hindi külbastı | -
+hindi sote | -
+hindistan cevizli muhallebi | milk
+humus | sesame
+höşmerim | gluten, milk
+hünkar beğendi | gluten, milk
+iki renkli muhallebi | milk
+imam bayıldı | -
+imambayıldı | -
+incirli muhallebi | milk
+incirli puding | milk
+inegöl köfte | -
+inegöl köfte + fırın patates | -
+inegöl köfte sandviç | gluten
+irmik helva | gluten
+irmik helvası | gluten
+irmik tatlı | gluten
+iskender | gluten, milk
+iskender kebap | gluten, milk
+islim köfte | -
+isveç köfte | -
+italyan soslu köfte | -
+izmir köfte | -
+iç pilav | -
+iç pilavı | -
+içli köfte | gluten, nuts
+içli köfte + püre | gluten, milk, nuts
+içli köfte + sebze garnitür | gluten, nuts
+içli köfte+garnitür | gluten, nuts
+jalapeno soslu köfte | -
+jalapeno soslu tavuk | -
+julyen kebap | -
+julyen tavuk sote | -
+jülyen havuç | -
+jülyen tavuk | -
+kabak beğendi | gluten, milk
+kabak beğendili et sote | gluten, milk
+kabak beğendili kebap | gluten, milk
+kabak beğendili köfte | gluten, milk
+kabak beğendili tas kebabı | gluten, milk
+kabak borani | milk
+kabak dolma | -
+kabak graten | gluten, milk
+kabak kalye | -
+kabak musakka | -
+kabak tarator | milk
+kabak tatlı | -
+kabak tatlısı | -
+kabak yemeği | -
+kabak çorba | -
+kadayıf tatlısı | gluten
+kadayıflı muhallebi | gluten, milk
+kadınbudu köfte | eggs
+kafkas çorba | -
+kakao soslu muhallebi | milk
+kakaolu puding | milk
+kalbura bastı | gluten
+kalburabastı | gluten
+kanat ızgara | -
+kapuska | -
+karamelli latte pasta | gluten, eggs, milk
+karnabahar graten | gluten, milk
+karnabahar kızartma | -
+karnabahar yemeği | -
+karnıbahar yemeği | -
+karnıyarık | -
+karpuz | -
+karışık antep dolma | -
+karışık dolma | -
+karışık kızartma | -
+karışık musakka | -
+karışık oturtma | -
+karışık salata | -
+karışık sebze kızartma | -
+karışık sebze sote | -
+karışık soda | -
+karışık turşu | -
+karışık ızgara | -
+kasap köfte | -
+kat kat | -
+kavun | -
+kavurma | -
+kayısı | -
+kayısılı puding | milk
+kazandibi | milk
+kazandibi+ vegan tatlı | milk
+kağıt kebabı | -
+kaşar peynir | milk
+kaşar peyniri | milk
+kaşarlı köfte | milk
+kefir | milk
+kek | gluten, eggs, milk
+kekik soslu makarna | gluten
+kekik soslu spagetti | gluten
+kekikli köfte | -
+kekikli köfte+fırın patates | -
+kekikli makarna | gluten
+kekikli misket köfte | -
+kekikli penne makarna | gluten
+kekikli piliç kavurma | -
+kekikli tavuk bonfile | -
+kekikli tavuk sote | -
+kekikli yayla çorbası | milk
+kemalpaşa | gluten, eggs, milk
+kemalpaşa tatlı | gluten, eggs, milk
+kendime çorba | -
+kereviz salata | celery
+kereviz salatası | celery
+kereviz yemeği | celery
+kereviz çorba | celery
+keşkül | milk, nuts
+kibrit kebabı | -
+kiraz | -
+kol böreği | gluten, eggs, milk
+kola | -
+komposto | -
+kornişonlu salata | -
+krem şokola | milk
+kremalı domates çorba | milk
+kremalı kabak çorba | milk
+kremalı kabak çorba + vegan çorba | milk
+kremalı makarna | gluten, milk
+kremalı mantar soslu tavuk | milk
+kremalı mantar çorba | milk
+kremalı mantarlı makarna | gluten, milk
+kremalı mantarlı tavuk | milk
+kremalı sebze çorba | milk
+kremalı sebzeli makarna | gluten, milk
+kremalı spagetti | gluten, milk
+kremalı tavuk sote | milk
+kremalı tavuk suyu çorba | milk
+krotonlu domates çorba | gluten
+krotonlu mercimek çorba | gluten
+krotonlu süzme mercimek çorba | gluten
+krutonlu antep çorba | gluten
+krutonlu domates çorba | gluten
+krutonlu domates çorbası | gluten
+krutonlu ezogelin çorba | gluten
+krutonlu kremalı domates çorba | gluten, milk
+krutonlu mercimek çorba | gluten
+krutonlu süzme mercimek çorba | gluten
+kuru cacık | milk
+kuru fasulye | -
+kuru fasülye yemeği | -
+kuru köfte | -
+kuru köfte + fırın patates | -
+kuru meyveli pilav | -
+kuru patlıcan dolma | -
+kuruyemiş | peanuts, nuts
+kuskus | gluten
+kuskus makarna | gluten
+kuskus salata | gluten
+kuzu fırın | -
+kuzu incik | -
+kuş üzümlü pirinç pilavı | -
+kök kanat | -
+kök kanat + fırın patates | -
+kök kanat + patates | -
+kök kanat + sebze garnitür | -
+köri soslu makarna | gluten
+köri soslu penne makarna | gluten
+köri soslu piliç | -
+köri soslu piliç sote | -
+köri soslu tavuk | -
+köri soslu tavuk sote | -
+körili makarna | gluten
+körili sebze sote | -
+körili tavuk | -
+köy biberi | -
+köy çorba | -
+köy çorbası | -
+köylü çorba | -
+köz biber çorbası | -
+kıbrıs tatlı | -
+kıbrıs tatlısı | -
+kırmızı lahana salata | -
+kırmızı pancar salata | -
+kısır | gluten
+kıymalı bamya | -
+kıymalı bezelye | -
+kıymalı dere otlu bezelye | -
+kıymalı karnabahar | -
+kıymalı karnabahar graten | gluten, milk
+kıymalı karışık dolma | -
+kıymalı karışık musakka | -
+kıymalı kibrit kebabı | -
+kıymalı kuru fasulye | -
+kıymalı kuru patlıcan dolma | -
+kıymalı mantı | gluten, eggs, milk
+kıymalı mercimek | -
+kıymalı patates oturtma | -
+kıymalı patlıcan musakka | -
+kıymalı patlıcan oturtma | -
+kıymalı patlıcan yemeği | -
+kıymalı pazı yemeği | -
+kıymalı pide | gluten
+kıymalı semizotu | -
+kıymalı taze fasulye | -
+kıymalı yeşil mercimek | -
+kıymalı çökertme kebabı | -
+kıymalı ıspanak | -
+kıymalı ıspanak graten | gluten, milk
+kıymalı ıspanak yemeği | -
+kıymasız karnabahar | -
+kıymasız karışık musakka | -
+kıymasız kuru fasulye | -
+kıymasız taze fasulye | -
+kış sebzeli çorba | -
+kış türlüsü | -
+kış çorba | -
+kış çorbası | -
+labne | milk
+labne peynir | milk
+lazanya | gluten, milk
+limonata | -
+limonlu soda | -
+lokma tatlısı | gluten
+lorlu makarna | gluten, milk
+mac and cheese | gluten, milk
+macar gulaş | -
+madalyon köfte | -
+magnolia | gluten, milk
+magnolia blueberry | gluten, milk
+magnolia lotus | gluten, soy, milk
+magnolya | gluten, milk
+mahluta çorba | -
+mahmudiye çorba | -
+makarna | gluten
+makarna salatası | gluten
+malta eriği | -
+mandalina | -
+manisa kırkağaç köfte | -
+mantar graten | gluten, milk
+mantar güveç | -
+mantar soslu köfte | -
+mantar soslu makarna | gluten
+mantar soslu misket köfte | -
+mantar soslu penne makarna | gluten
+mantar soslu piliç | -
+mantar soslu tavuk | -
+mantar soslu tavuk biftek | -
+mantar soslu tavuk sote | -
+mantar soslu tavuk ızgara | -
+mantar soslu tavuk şinitzel | gluten, eggs
+mantar sote | -
+mantar tantuni | -
+mantar yemeği | -
+mantar çorba | -
+mantarlı bulgur pilavı | gluten
+mantarlı et sote | -
+mantarlı karnabahar graten | gluten, milk
+mantarlı makarna | gluten
+mantarlı pirinç pilavı | -
+mantarlı sebze sote | -
+mantarlı soslu mitite köfte | -
+mantarlı tavuk sote | -
+mantarlı tavuk şinitzel | gluten, eggs
+mantı | gluten, eggs, milk
+mantı makarna | gluten, eggs, milk
+maydanozlu şehriye çorbası | gluten
+maydonozlu şehriye çorba | gluten
+maydonozlu şehriye çorbası | gluten
+meksika köfte | -
+meksika pilav | -
+meksika soslu hindi sote | -
+meksika soslu köfte | -
+meksika soslu tavuk | -
+meksika usulü tavuk | -
+melek pilavı | -
+melek pilavı. soslu makarna | gluten
+menemen | eggs
+mengen çorba | -
+mercimek köfte | gluten
+mercimek salata | -
+mercimek yemeği | -
+mercimek çorba | -
+mercimek çorbası | -
+mercimekli bulgur pilavı | gluten
+mercimekli kuskus salatası | gluten
+mevlana çorba | -
+mevsim kızartma | -
+mevsim salata | -
+mevsim salatası | -
+meyhane pilavı | -
+meyve | -
+meyve suyu | -
+meyve şekerpare | gluten, eggs
+meyveli bar | -
+meyveli gazoz | -
+meyveli içecek | -
+meyveli kefir | milk
+meyveli puding | milk
+meyveli soda | -
+meyveli yoğurt | milk
+mezgit fileto | fish
+mezgit pane | gluten, eggs, fish
+mezgit tava | fish
+minestrone çorba | -
+misket köfte | -
+misket peynir | milk
+mitite köfte | -
+mor dünya | -
+mor lahana salatası | -
+mor lahana tarator | milk
+mor salata | -
+mozaik pasta | gluten, milk
+moğol tavuk | -
+muradiye çorba | -
+muz | -
+muzlu bisküvi şöleni | gluten
+muzlu puding | milk
+mücever | gluten
+mücver | gluten
+mürdüm eriği | -
+mütebbel | milk, sesame
+mısır gevreği+süt | gluten, milk
+mısır çorba | -
+mısırlı akdeniz salata | -
+mısırlı erişte | gluten, eggs
+mısırlı kırmızı lahana salatası | -
+mısırlı kırmızı pancar salatası | -
+mısırlı lahana salatası | -
+mısırlı makarna | gluten
+mısırlı mevsim salata | -
+mısırlı mor lahana salata | -
+mısırlı mor salata | -
+mısırlı mücver | gluten
+mısırlı patates köftesi | -
+mısırlı pirinç pilavı | -
+mısırlı roka salata | -
+mısırlı roka salatası | -
+mısırlı salata | -
+mısırlı semizotu salatası | -
+mısırlı yeşil salata | -
+naneli yoğurt çorba | milk
+napoliten makarna | gluten
+napoliten soslu makarna | gluten
+napoliten soslu spagetti | gluten
+nektari | -
+nektarin | -
+nevzine tatlısı | gluten, nuts, sesame
+nohut salatası | -
+nohut tava | -
+nohut türlü | -
+nohut yemeği | -
+nohutlu akdeniz salata | -
+nohutlu brüksel lahana | -
+nohutlu bulgur pilavı | gluten
+nohutlu kabak | -
+nohutlu kabak kalye | -
+nohutlu kabak yemeği | -
+nohutlu kapuska | -
+nohutlu kıymalı ıspanak yemeği | -
+nohutlu misket köfte | -
+nohutlu pazı yemeği | -
+nohutlu pilav | -
+nohutlu pirinç pilavı | -
+nohutlu sebze güveç | -
+nohutlu sebze sote | -
+nohutlu sebze türlü | -
+nohutlu sezar salata | gluten, eggs, milk
+nohutlu türlü | -
+nohutlu yoğurt çorba | milk
+nohutlu ıspanak yemeği | -
+nugget | gluten
+nugget + patates | gluten
+nugget + söğüş | gluten
+nugget+sebze garnitür | gluten
+orbit fasulye | -
+orman kebabı | -
+otlu lor peynir | milk
+padişah lokumu | -
+palamut | fish
+pancar salatası | -
+paneli karnabahar | gluten, eggs
+paneli çıtır tavuk | gluten, eggs
+paris soslu tavuk | milk
+patates graten | gluten, milk
+patates köfte | -
+patates kızartması | -
+patates oturtma | -
+patates püreli schnitsel | gluten, eggs, milk
+patates püresi | milk
+patates salata | -
+patates salatası | -
+patates yemeği | -
+patates çorba | -
+patatesli gül böreği | gluten, eggs, milk
+patatesli julyen kebap | -
+patatesli kol böreği | gluten, eggs, milk
+patatesli mantar graten | gluten, milk
+patatesli sebze yemeği | -
+patatesli tas kebabı | -
+patatesli tepsi böreği | gluten, eggs, milk
+patlıcan beğendili kebap | gluten, milk
+patlıcan dolma | -
+patlıcan kebabı | -
+patlıcan kebap | -
+patlıcan musakka | -
+patlıcan oturtma | -
+patlıcan tava | -
+patlıcan yemeği | -
+patlıcanlı pirinç pilavı | -
+pazı borani | milk
+pazı yemeği | -
+pazı çorba | -
+pembe sultan | -
+penne makarna | gluten
+pesto soslu makarna | gluten, milk, nuts
+peynir tatlısı | gluten, eggs, milk
+peynirli erişte | gluten, eggs, milk
+peynirli gül böreği | gluten, eggs, milk
+peynirli kalem börek | gluten, eggs, milk
+peynirli kol böreği | gluten, eggs, milk
+peynirli makarna | gluten, milk
+peynirli paçanga böreği | gluten, eggs, milk
+peynirli penne makarna | gluten, milk
+peynirli tepsi böreği | gluten, eggs, milk
+peynirli yüksük makarna | gluten, milk
+pideli köfte | gluten
+pideli parmak köfte | gluten
+piliç cordon bleu | gluten, eggs, milk
+piliç elbasan tava | -
+piliç emense | -
+piliç forşmak | -
+piliç kavurma | -
+piliç köfte | -
+piliç köfte + patates | -
+piliç külbastı | -
+piliç meksika | -
+piliç nugget + patates | gluten
+piliç pane | gluten, eggs
+piliç portekiz | -
+piliç roti | -
+piliç samanyolu kebabı | -
+piliç sote | -
+piliç special but | -
+piliç straganof | milk
+piliç sultan kebabı | -
+piliç tava | -
+piliç topkapı | -
+piliç topkapı kapama | -
+piliç şiş | -
+piliç şiş + domates + biber | -
+piliçli patlıcan kebap | -
+pirin. pilavı | -
+pirinç | -
+pirinç pilav | -
+pirinç pilavı | -
+pirinç pilavı. domatesli bulgur pilavı | gluten
+pirinçli kabak yemeği | -
+piyaz | -
+pizza | gluten, milk
+pizza + patates | gluten, milk
+pişi | gluten
+portakal | -
+portakal dilim | -
+portakallı gazoz | -
+portakallı kereviz | celery
+portakallı kereviz yemeği | celery
+portakallı revani | gluten, eggs
+poğaça | gluten, eggs, milk
+prenses tatlısı | -
+profiterol | gluten, eggs, milk
+puding | milk
+puf börek | gluten, eggs, milk
+püreli davutpaşa köfte | milk
+püreli et sote | milk
+püreli hasanpaşa köfte | milk
+püreli izmir köfte | milk
+püreli kebap | milk
+püreli köfte | milk
+püreli misket köfte | milk
+püreli rosto köfte | milk
+püreli sini kebabı | milk
+püreli tas kebabı | milk
+püreli çoban kavurma | milk
+pırasa yemeği | -
+ratatuy | -
+revani | gluten, eggs
+reyhanlı kuskus | gluten
+reçel | -
+roka | -
+roka salata | -
+roka salatası | -
+roka+turp salata | -
+romen çorba | -
+rosto köfte | -
+rulo börek | gluten, eggs, milk
+rus salata | eggs
+rus salatası | eggs
+sade pirinç pilavı | -
+sade soda | -
+safranlı pilav | -
+sahan köfte | -
+sakızlı muhallebi | milk
+salat | -
+salata | -
+salatalık | -
+salça soslu etli mantı | gluten, eggs, milk
+salçalı buğday çorbası | gluten
+salçalı fırın köfte | -
+salçalı köfte | -
+samanyolu kebabı | -
+samsa tatlı | gluten, nuts
+sandal sefası | -
+saray köfte | -
+saray muhallebisi | milk
+saray sarma | -
+saray çorba | -
+sarı burma | gluten, nuts
+schnitsel + patates | gluten, eggs
+sebze buketi | -
+sebze graten | gluten, milk
+sebze güveç | -
+sebze haşlama | -
+sebze köfte | -
+sebze musakka | -
+sebze sote | -
+sebze türlü | -
+sebze yemeği | -
+sebze çorba | -
+sebzeli bahar pilavı | -
+sebzeli bulgur | gluten
+sebzeli bulgur köfte | gluten
+sebzeli bulgur pilavı | gluten
+sebzeli erişte | gluten, eggs
+sebzeli et kavurma | -
+sebzeli et sote | -
+sebzeli fırın tavuk | -
+sebzeli hasanpaşa köfte | -
+sebzeli kağıt kebabı | -
+sebzeli kebap | -
+sebzeli kuskus | gluten
+sebzeli köfte | -
+sebzeli lazanya | gluten, milk
+sebzeli makarna | gluten
+sebzeli mantar graten | gluten, milk
+sebzeli mantar sote | -
+sebzeli misket köfte | -
+sebzeli patates köfte | -
+sebzeli patates oturtma | -
+sebzeli patates yemeği | -
+sebzeli piliç kebap | -
+sebzeli piliç sote | -
+sebzeli pirinç pilavı | -
+sebzeli pirinç pillavı | -
+sebzeli spagetti | gluten
+sebzeli tavuk | -
+sebzeli tavuk kavurma | -
+sebzeli tavuk sarma | -
+sebzeli tavuk sote | -
+sebzeli tavuklu yufka kebabı | gluten
+sebzeli türlü | -
+sebzeli çoban kavurma | -
+semizotu borani | milk
+semizotu salata | -
+semizotu yemeği | -
+sezar salata | gluten, eggs, milk
+sigara böreği | gluten, eggs, milk
+simit | gluten, sesame
+sini kebabı | -
+sivas köfte | -
+sivri biber | -
+siyah zeytin | -
+snickers pasta | gluten, eggs, peanuts, soy, milk
+soda | -
+soslu burgu makarna | gluten
+soslu dilim zeytin | -
+soslu etli sinop mantı | gluten, eggs, milk
+soslu fırın köfte | -
+soslu hindi | -
+soslu hindi sote | -
+soslu irmik tatlı | gluten
+soslu köfte | -
+soslu makarna | gluten
+soslu misket köfte | -
+soslu mitite köfte | -
+soslu muhallebi | milk
+soslu penne | gluten
+soslu sinop mantı | gluten, eggs, milk
+soslu spagetti | gluten
+soslu tavuk biftek | -
+soslu zeytin | -
+soslu şakşuka | -
+soya kıymalı mantı | gluten, eggs, soy, milk
+soya kıymalı mercimek yemeği | soy
+soya soslu köfte | gluten, soy
+soya soslu piliç | gluten, soy
+soya soslu sebze sote | gluten, soy
+soya soslu tavuk | gluten, soy
+soya soslu tavuk kavurma | gluten, soy
+soya soslu tavuk sote | gluten, soy
+soğan halkası | -
+soğan çorbası | -
+soğuk ayranaşı çorba | milk
+soğuk meşrubat | -
+soğuk çay | -
+soğuk çorba | -
+spagetti | gluten
+spagetti makarna | gluten
+spangle | milk
+speciyal but + fırın patates | -
+spoonful | -
+sriracha soslu tavuk | -
+su böreği | gluten, eggs, milk
+sucuklu kuru fasulye | -
+sucuklu kuru fasülye yemeği | -
+sultan mahmut çorba | -
+sultan çorba | -
+sulu köfte | -
+supangle | milk
+sweet chili soslu tavuk | -
+söğüş salata | -
+süleymaniye çorba | -
+sütlaç | milk
+sütlü irmik tatlı | gluten, milk
+sütlü irmik tatlısı | gluten, milk
+sütlü nuriye | gluten, milk, nuts
+süzme mercimek çorba | -
+süzme mercimek çorbası | -
+sıcak barbunya | -
+tabbule | gluten
+tabule | gluten
+tahin helva | sesame
+tahin helvası | sesame
+tahin pekmez | sesame
+tahin-pekmez | sesame
+tahinli muhallebi | milk, sesame
+tahinli puding | milk, sesame
+tahinli saray muhallebi | milk, sesame
+tarator | milk
+tarhana çorba | gluten, milk
+tas kebabı | -
+tas kebabı+garnitür küp patates | -
+tatlı | -
+tava patlıcan yemeği | -
+tavuk baget | -
+tavuk baget + patates | -
+tavuk baget haşlama | -
+tavuk burger | gluten
+tavuk but haşlama | -
+tavuk döner | -
+tavuk döner + patates | -
+tavuk döner + sebze garnitür | -
+tavuk döner dürüm | gluten
+tavuk döner sandviç | gluten
+tavuk döner/garnitür | -
+tavuk fajita | -
+tavuk fajita sandviç | gluten
+tavuk fileminyon | -
+tavuk göğsü | -
+tavuk haşlama | -
+tavuk kanat | -
+tavuk kapama | -
+tavuk kavurma | -
+tavuk kavurma + sebze garnitür | -
+tavuk kök kanat | -
+tavuk külbastı | -
+tavuk pirzola + cips patates | -
+tavuk sac kavurma | -
+tavuk sandal | -
+tavuk sarma | -
+tavuk schnitzel | gluten, eggs
+tavuk sote | -
+tavuk stroganoff | milk
+tavuk suyu çorba | -
+tavuk tantuni | -
+tavuk tantuni + lavaş | gluten
+tavuk tantuni dürüm | gluten
+tavuk tantuni sandviç | gluten
+tavuk tantuni+lavaş | gluten
+tavuk tikka | -
+tavuk yahni | -
+tavuk çöp şiş | -
+tavuk ızgara | -
+tavuk şinitzel | gluten, eggs
+tavuk şiş | -
+tavuk şiş + domates + biber | -
+tavuk şiş + patates | -
+tavuk şiş+fırında köz biber domates | -
+tavuklu abant kebabı | -
+tavuklu arpa şehriye çorbası | gluten
+tavuklu bezelye | -
+tavuklu böfstraganof | milk
+tavuklu kabak sandal | -
+tavuklu mantar sote | -
+tavuklu sebze güveç | -
+tavuklu sebze sote | -
+tavuklu sezar salata | gluten, eggs, milk
+tavuklu sultan kebabı | -
+tavuklu şehzade kebabı | -
+taze börülce yemeği | -
+taze fasulye | -
+taze fasulye yemeği | -
+tekirdağ köfte | -
+tel şehriye çorba | gluten
+tel şehriyeli bulgur pilavı | gluten
+tel şehriyeli pilav | gluten
+tepsi böreği | gluten, eggs, milk
+tepsi kebabı | -
+terbiyeli arpa şehriye çorba | gluten, eggs
+terbiyeli et haşlama | eggs
+terbiyeli sulu köfte | eggs
+terbiyeli tavuksuyu çorba | eggs
+tere/roka/kuzu kulağı | -
+tereyağı | milk
+tiramisu | gluten, eggs, milk
+ton balıklı salata | fish
+toyga çorba | milk
+tramisu | gluten, eggs, milk
+trileçe | gluten, eggs, milk
+triliçe | gluten, eggs, milk
+trüflü tavuk | -
+tulumba | gluten, eggs
+tulumba tatlısı | gluten, eggs
+turp salata | -
+turşu | -
+tutmaç çorba | -
+un helvası | gluten
+uskumru pane | gluten, eggs, fish
+vegan burger | gluten
+vegan hamburger | gluten
+vegan harput köfte | gluten
+vegan köfte | -
+vegan mantı | gluten, soy
+vegan misket köfte | -
+vegan sebze çorba | -
+vegan tatlı | -
+vejetaryen mantı | gluten, eggs, soy, milk
+vejeteryan mantı | gluten, eggs, soy, milk
+vezirparmağı | -
+vitamin çorba | -
+vişne komposto | -
+vişne soslu muhallebi | milk
+vişne soslu revani | gluten, eggs
+vişneli brownie | gluten, eggs, milk
+vişneli kazandibi | milk
+vişneli muhallebi | milk
+vişneli soda | -
+vişneli tayfir | -
+vişneli yaş pasta | gluten, eggs, milk
+vişnovski | -
+yarma çorba | gluten
+yayla soslu tavuk | milk
+yayla çorba | milk
+yaz türlüsü | -
+yaz çorba | -
+yağlı buğday çorba | gluten
+yaş pasta | gluten, eggs, milk
+yeşil erik | -
+yeşil mercimek | -
+yeşil mercimek köfte | gluten
+yeşil mercimek salata | -
+yeşil mercimek salatası | -
+yeşil mercimek yemeği | -
+yeşil mercimek çorba | -
+yeşil mercimekli bulgur pilavı | gluten
+yeşil mercimekli kuskus | gluten
+yeşil mercimekli kuskus salatası | gluten
+yeşil mercimekli nohut çorba | -
+yeşil mercimekli pirinç pilavı | -
+yeşil orman çorba | -
+yeşil salata | -
+yeşil zeytin | -
+yeşillik | -
+yoğurt | milk
+yoğurt çorba | milk
+yoğurtlu buğday çorba | gluten, milk
+yoğurtlu kabak | milk
+yoğurtlu kereviz salata | milk, celery
+yoğurtlu kırmızı lahana salata | milk
+yoğurtlu kızartma | milk
+yoğurtlu mor lahana | milk
+yoğurtlu nane çorba | milk
+yoğurtlu nohutlu salata | milk
+yoğurtlu pancar salata | milk
+yoğurtlu patlıcan salata | milk
+yoğurtlu semizotu | milk
+yoğurtlu semizotu salatası | milk
+yoğut | milk
+yumurta | eggs
+yumurtalı ıspanak | eggs
+yörük çorba | -
+yıldız çorba | -
+z.kereviz | celery
+z.sarma | -
+zerde | -
+zerde tatlısı | -
+zerdeçallı makarna | gluten
+zerdeçallı penne makarna | gluten
+zerdeçallı pirinç pilavı | -
+zeytinyağlı barbunya | -
+zeytinyağlı dolma | -
+zt. barbunya | -
+zy. bamya | -
+zy. barbunya | -
+zy. barbunya pilaki | -
+zy. brokoli | -
+zy. brüksel lahana | -
+zy. brüksel lahanası | -
+zy. dolma | -
+zy. enginar | -
+zy. fasulye | -
+zy. kabak | -
+zy. kabak yemeği | -
+zy. kereviz | celery
+zy. kuru patlıcan dolma | -
+zy. mantar | -
+zy. mantar yemeği | -
+zy. orbit fasulye | -
+zy. patlıcan dolma | -
+zy. pendik pilaki | -
+zy. pırasa | -
+zy. pırasa yemeği | -
+zy. sarma | -
+zy. taze fasulye | -
+zy. yaprak sarma | -
+zy.bamya | -
+zy.barbunya | -
+zy.bezelye | -
+zy.biber dolma | -
+zy.brokoli | -
+zy.brüksel lahana | -
+zy.dolma | -
+zy.enginar | -
+zy.kabak dolma | -
+zy.kabak kalye | -
+zy.karnabahar | -
+zy.karışık dolma | -
+zy.kereviz | celery
+zy.mantar | -
+zy.orbit fasulye | -
+zy.patlıcan dolma | -
+zy.pırasa | -
+zy.sarma | -
+zy.taze fasulye | -
+zy.türlü | -
+zy.yaprak sarma | -
+zy.ıspanak | -
+çerkez çorba | -
+çeçil peynir | milk
+çeşmi nigar çorba | -
+çeşminigâr çorba | -
+çiftlik kebabı | -
+çiftlik köfte | -
+çikolata soslu muhallebi | soy, milk
+çikolatalı magnolia | gluten, soy, milk
+çikolatalı meyve salatası | soy, milk
+çikolatalı puding | soy, milk
+çilek | -
+çilekli kazandibi | milk
+çilekli puding | milk
+çilekli semizotu salatası | -
+çin usulü piliç kavurma | gluten, soy
+çin usulü sebzeli tavuk | gluten, soy
+çin usulü tavuk | gluten, soy
+çin usulü tavuk kavurma | gluten, soy
+çin usulü tavuk sote | gluten, soy
+çiğ köfte | gluten
+çiğköfte | gluten
+çoban kavurma | -
+çoban köfte | -
+çoban payı | -
+çoban pie | -
+çoban salata | -
+çorba | -
+çökertme kebabı | -
+çökertme kebabı ( kıymalı ) | -
+çıtır balık | gluten, eggs, fish
+çıtır balık + sebze garnitür | gluten, eggs, fish
+çıtır piliç | gluten, eggs
+çıtır tavuk | gluten, eggs
+çıtır tavuk + fırın patates | gluten, eggs
+çıtır tavuk + patates | gluten, eggs
+çıtır tavuk fleto | gluten, eggs
+çıtır tavuk sandviç | gluten, eggs
+çıtır tavuk+ sebze garnitür | gluten, eggs
+üzüm | -
+üzüm hoşafı | -
+üçgen peynir | milk
+ıce | -
+ıce tea | -
+ıslak kek | gluten, eggs, milk
+ıslama köfte | -
+ıslama köfte sandviç | gluten
+ıspanak beğendili et sote | gluten, milk
+ıspanak beğendili köfte | gluten, milk
+ıspanak beğendili tavuk | gluten, milk
+ıspanak borani | milk
+ıspanak graten | gluten, milk
+ıspanak kavurma | -
+ıspanak soslu tavuk | -
+ıspanak tarator | milk
+ıspanak yemeği | -
+ıspanak çorba | -
+ıspanaklı beşamel soslu tavuk | gluten, milk
+ıspanaklı gül böreği | gluten, eggs, milk
+ıspanaklı hasanpaşa köfte | -
+ıspanaklı kol böreği | gluten, eggs, milk
+ıspanaklı tavuk sarma | -
+ıspanaklı tepsi böreği | gluten, eggs, milk
+ızgara köfte | -
+ızgara köfte + biber | -
+ızgara köfte + biber + domates | -
+ızgara köfte + elma dilim patates | -
+ızgara köfte+sebze garnitür | -
+ızgara tavuk | -
+ızgara zeytin | -
+şafak çorba | -
+şakşuka | -
+şark pilavı | -
+şef'in köftesi | -
+şef'in pasta | gluten, eggs, milk
+şef'in çorbası | -
+şef'in özel döneri | -
+şef'in özel iskenderi | gluten, milk
+şefim çorba | -
+şefin pasta | gluten, eggs, milk
+şefin çorba | -
+şefin çorbası | -
+şeftali | -
+şehriye çorba | gluten
+şehriyeli bulgur pilavı | gluten
+şehriyeli domates çorba | gluten
+şehriyeli pilav | gluten
+şehriyeli pirinç pilavı | gluten
+şehriyeli tavuk suyu çorba | gluten
+şehriyeli yoğurt çorba | gluten, milk
+şehzade kebabı | -
+şekerpare | gluten, eggs
+şifa çorba | -
+şinitsel | gluten, eggs
+şinitsel + ay dilim patates | gluten, eggs
+şinitsel+püre | gluten, eggs, milk
+şnitzel | gluten, eggs
+şöbiyet | gluten, milk, nuts
