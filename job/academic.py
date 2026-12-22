@@ -43,6 +43,11 @@ CALENDAR_TYPE = 4  # the site's own hidden "calendar-type" field
 # The longest gap between two entries since 2022 was 39 days; half a year
 # always reaches the next entries.
 WINDOW = datetime.timedelta(days=180)
+# An answer that lacks this many of the coming dates, and more than half of
+# them, is a broken answer, not that many dates cancelled: academic.ics would
+# tell every subscriber they were. If the calendar was really renumbered, the
+# source fails until someone looks (job/health.py opens an issue).
+VANISHED = 5
 # Matched against the lowercased title. Checked by hand against all 269
 # entries from 2026-08 to 2027-09: it removes 111.
 NOT_FOR_STUDENTS = re.compile(
@@ -144,6 +149,11 @@ def document(items, old, today, confirmed=None):
         raise RuntimeError(f"no academic calendar entries from {today} in {JSON_URL}")
     day = (confirmed or today).isoformat()
     kept = [{"first_seen": day, **e} for e in old["events"]] if old else []
+    ids = {uid(e) for e in listed}
+    coming = [e for e in kept if e["end"] >= today.isoformat() and "gone_since" not in e]
+    vanished = sum(uid(e) not in ids for e in coming)
+    if vanished >= VANISHED and vanished * 2 > len(coming):
+        raise RuntimeError(f"{vanished} of {len(coming)} coming dates are not in the answer of {JSON_URL}; kept them all")
     return {"source": CALENDAR, "events": mark_gone(merge(kept, listed, today), listed, today)}
 
 

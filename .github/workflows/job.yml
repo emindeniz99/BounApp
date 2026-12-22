@@ -6,9 +6,9 @@ name: job tests
 on:
   push:
     branches-ignore: [data]
-    paths: [job/**, .github/workflows/job.yml]
+    paths: [job/**, .github/workflows/job.yml, .github/workflows/pages.yml]
   pull_request:
-    paths: [job/**, .github/workflows/job.yml]
+    paths: [job/**, .github/workflows/job.yml, .github/workflows/pages.yml]
 
 permissions:
   contents: read

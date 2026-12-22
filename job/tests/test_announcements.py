@@ -156,6 +156,14 @@ def test_a_failing_page_is_reported_left_out_and_read_on_the_next_run():
     assert [a["id"] for a in again["announcements"]] == ["8981", "6973", "6742"]
 
 
+def test_a_list_of_half_the_known_ones_or_more_is_taken_as_it_is():
+    # The site may take announcements down; only a sudden drop is a broken list.
+    first, _ = document(Site(sitemap=announcement_sitemap(("6973", "6742"))))
+    second, errors = document(Site(sitemap=announcement_sitemap(("6973",))), previous=first)
+    assert errors == []
+    assert [a["id"] for a in second["announcements"]] == ["6973"]
+
+
 def test_nothing_readable_raises_instead_of_writing_an_empty_file():
     with pytest.raises(OSError, match="connection reset"):
         document(Site(broken=set(ANNOUNCEMENTS)))
