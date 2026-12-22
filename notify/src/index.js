@@ -63,8 +63,12 @@ async function sendPush(key, body, fetch) {
   return `notification ${reply.id}`
 }
 
-/** Send one cron's slot. Telegram and OneSignal are tried apart; throws after both when either failed. */
-export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, log = console }) {
+/**
+ * Send one cron's slot. Telegram and OneSignal are tried apart; throws after both when either failed.
+ * noRetry is called before anything is sent: Telegram has no idempotency key, so a run that Cloudflare
+ * repeats because the push failed would post the menu to the channel a second time.
+ */
+export async function run({ cron, scheduledTime, env, noRetry = () => {}, fetch = globalThis.fetch, log = console }) {
   const slot = slotOf(cron)
   const date = istanbulDate(scheduledTime)
   const day = await dayFile(date, fetch)
@@ -86,6 +90,7 @@ export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, 
     jobs.onesignal = () => sendPush(env.ONESIGNAL_REST_API_KEY, entry.onesignal, fetch)
   }
 
+  noRetry()
   const failed = []
   await Promise.all(
     Object.entries(jobs).map(async ([name, send]) => {
@@ -102,6 +107,6 @@ export async function run({ cron, scheduledTime, env, fetch = globalThis.fetch, 
 
 export default {
   async scheduled(controller, env) {
-    await run({ cron: controller.cron, scheduledTime: controller.scheduledTime, env })
+    await run({ cron: controller.cron, scheduledTime: controller.scheduledTime, env, noRetry: () => controller.noRetry() })
   },
 }

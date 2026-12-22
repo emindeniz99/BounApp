@@ -3,7 +3,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { istanbulDate, run, slotOf } from "../src/index.js"
+import worker, { istanbulDate, run, slotOf } from "../src/index.js"
 
 const TOKEN = "123456:SECRET-token"
 const KEY = "os_v2_app_SECRETKEY"
@@ -163,6 +163,26 @@ test("a OneSignal failure does not stop the channel post", async () => {
   )
   assert.equal(sent(calls, "api.telegram.org").length, 1)
   assert.ok(log.lines.every((l) => !l.includes("SECRET")))
+})
+
+test("a run is not retried once it has begun to send, so the channel gets the menu once", async (t) => {
+  // workerd reports a scheduled run as retryable unless the handler called
+  // noRetry(), and a run whose push failed throws after the channel has its post.
+  const { fetch, calls } = fake({ onesignal: 500 })
+  t.mock.method(globalThis, "fetch", fetch)
+  t.mock.method(console, "log", () => {})
+  t.mock.method(console, "error", () => {})
+  const sentBefore = []
+  const controller = { cron: "15 8 * * *", scheduledTime: MORNING, noRetry: () => sentBefore.push(sent(calls, "api.").length) }
+  await assert.rejects(worker.scheduled(controller, { TELEGRAM_BOT_TOKEN: TOKEN, ONESIGNAL_REST_API_KEY: KEY }), /onesignal failed/)
+  assert.deepEqual(sentBefore, [0])
+  assert.equal(sent(calls, "api.telegram.org").length, 1)
+})
+
+test("a run that could not read the day's file has sent nothing and may be retried", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }))
+  const controller = { cron: "15 8 * * *", scheduledTime: MORNING, noRetry: () => assert.fail("a retry could still send the menu") }
+  await assert.rejects(worker.scheduled(controller, { TELEGRAM_BOT_TOKEN: TOKEN }), /HTTP 503/)
 })
 
 test("a push OneSignal accepts but sends to no one counts as a failure", async () => {
