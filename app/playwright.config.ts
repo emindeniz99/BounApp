@@ -14,7 +14,7 @@ export default defineConfig({
     baseURL,
     locale: "tr-TR",
     timezoneId: "Europe/Istanbul",
-    // A page's service worker makes requests page.route cannot answer.
+    // Only the offline test needs it; it would download the whole app in each of the others.
     serviceWorkers: "block",
     contextOptions: { reducedMotion: "reduce" },
     trace: "off",
@@ -22,7 +22,7 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
   webServer: {
-    command: "pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    command: "node e2e/server.ts",
     url: baseURL,
   },
 })

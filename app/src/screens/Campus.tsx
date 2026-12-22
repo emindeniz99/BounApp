@@ -612,7 +612,7 @@ function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
     const when = p.period ? schoolYear(p.period) : p.approximate ? `≈ ${shortMonthYear(p.from, lang)}` : shortMonthYear(p.from, lang)
     const spoken = p.period ? t.priceRowYear(schoolYear(p.period)) : p.approximate ? t.priceRowBy(monthYear(p.from, lang)) : monthYear(p.from, lang)
     const dinnerText = p.dinner !== undefined ? t.priceRowDinner(lira(p.dinner, lang)) : p.only ? t.priceRowDinnerOnly : undefined
-    const notes = [p.source && t.priceSources[p.source], p.approximate && t.priceApprox, p.campus && t.priceRowCampus(p.campus), p.unnamedMeal && t.priceRowUnnamedMeal]
+    const notes = [p.approximate && t.priceApprox, p.campus && t.priceRowCampus(p.campus), p.unnamedMeal && t.priceRowUnnamedMeal]
       .filter(Boolean)
       .join(", ")
     const marks = [p.source && t.priceSources[p.source], p.campus, dinnerText].filter(Boolean).join(" · ")
@@ -622,13 +622,14 @@ function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
           href={p.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${spoken}: ${lira(p.amount, lang)}${dinnerText ? `, ${dinnerText}` : ""}${notes ? ` (${notes})` : ""}`}
+          // the row's text first, so saying it finds the row (WCAG 2.5.3), then the date in full
+          aria-label={`${when} ${lira(p.amount, lang)}${marks ? ` ${marks}` : ""}, ${spoken}${notes ? ` (${notes})` : ""}`}
           className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
         >
-          <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>
+          <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>{" "}
           <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
             <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `max(2px, calc((100% - 56px) * ${p.amount / max}))` }} />
-            <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>
+            <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>{" "}
             {marks && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{marks}</span>}
           </span>
         </a>

@@ -34,13 +34,14 @@ export function SinebuHistory() {
   }, [])
   // One step back when Kampüs or the archive opened the page; a shared link goes to Kampüs.
   const back = () => (state?.from ? navigate(-1) : navigate({ search: "" }, { replace: true }))
+  const origin = state?.from === "archive" ? t.archiveShort : t.tabs.campus
 
   return (
     <div className={css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })}>
       <div className={css({ display: "flex", flexDirection: "column", gap: "4" })}>
-        <button type="button" onClick={back} aria-label={t.back} className={`${css({ display: "flex", alignItems: "center", gap: "1", alignSelf: "flex-start", minHeight: "36px", ml: "-1.5", pr: "2", textStyle: "label-md", fontWeight: "600", color: "accent" })} ${tapTarget}`}>
+        <button type="button" onClick={back} aria-label={`${origin}, ${t.back}`} className={`${css({ display: "flex", alignItems: "center", gap: "1", alignSelf: "flex-start", minHeight: "36px", ml: "-1.5", pr: "2", textStyle: "label-md", fontWeight: "600", color: "accent" })} ${tapTarget}`}>
           <ChevronLeft size={20} aria-hidden />
-          {state?.from === "archive" ? t.archiveShort : t.tabs.campus}
+          {origin}
         </button>
         <h1 className={css({ textStyle: "headline-md" })}>{t.historyTitle}</h1>
       </div>

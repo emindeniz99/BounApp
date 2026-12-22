@@ -1,17 +1,16 @@
 import AxeBuilder from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
-import { TABS } from "../src/routes.ts"
+import { PAGES } from "../src/routes.ts"
 import { expect, settled, test } from "./test.ts"
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
-// Text each tab shows only once it is there: from its data, or for Diğer, which
+// Text each page shows only once it is there: from its data, or for Diğer, which
 // may read none, from its links.
-const LOADED = { today: "Barbekü Soslu Tavuk", menu: "Barbekü Soslu Tavuk", campus: "Deneme etkinliği", more: "Açık veri" } as const
+const LOADED = { today: "Barbekü Soslu Tavuk", menu: "Barbekü Soslu Tavuk", campus: "Deneme etkinliği", more: "Açık veri", status: "9 Aralık" } as const
 
-// The price history's rows show "Eyl 2024" and are named "Eylül 2024: 30 ₺"
-// for screen readers (Prices.test.ts), which WCAG 2.5.3 counts as a mismatch.
-const KNOWN = /^label-content-name-mismatch: a\[aria-label=".* ₺/
+/** The note a part of a page shows when its file cannot be read. */
+const OFFLINE = "Bağlantı yok."
 
 const dish = (page: Page) => page.getByRole("button", { name: "Barbekü Soslu Tavuk" }).first()
 
@@ -32,7 +31,7 @@ const cutOff = (page: Page) =>
 for (const [size, viewport] of Object.entries({ phone: PHONE, desktop: DESKTOP })) {
   test.describe(size, () => {
     test.use({ viewport })
-    for (const { key, path } of TABS) {
+    for (const { key, path } of PAGES) {
       test(`${key} opens and fits the ${size}`, async ({ page }) => {
         await page.goto(`/${path && `${path}/`}`)
         await expect(page.getByRole("main")).toContainText(LOADED[key])
@@ -54,11 +53,10 @@ for (const colorScheme of ["light", "dark"] as const) {
       const bad = violations
         .filter((v) => v.impact === "serious" || v.impact === "critical")
         .flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")}`))
-        .filter((problem) => !KNOWN.test(problem))
       expect(bad).toEqual([])
     }
 
-    for (const { key, path } of TABS) {
+    for (const { key, path } of PAGES) {
       test(`${key} has no serious accessibility problem in ${colorScheme}`, async ({ page }) => {
         await page.goto(`/${path && `${path}/`}`)
         await expect(page.getByRole("main")).toContainText(LOADED[key])
@@ -120,5 +118,60 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("heading", { name: "9 Aralık 2025" })).toBeVisible()
     await expect(page.getByRole("main")).toContainText("Macar Gulaş")
     await expect(page.getByRole("main")).not.toContainText("Barbekü Soslu Tavuk")
+  })
+
+  test.describe("the short address for /status/", () => {
+    test.use({ expected: /\/durum\/$/ }) // GitHub Pages serves the app there as its 404 page
+
+    test("/durum/ opens /status/", async ({ page }) => {
+      await page.goto("/durum/")
+      await expect(page).toHaveURL("/status/")
+      await expect(page.getByRole("main")).toContainText(LOADED.status)
+    })
+  })
+
+  test.describe("with a service worker", () => {
+    test.use({ serviceWorkers: "allow" })
+
+    // One visit is all it may take: a student opens the app once on campus
+    // Wi-Fi, then again in a basement cafeteria without signal.
+    test("a page seen once opens offline with today's menu", async ({ page, context }) => {
+      await page.goto("/")
+      await expect(dish(page)).toBeVisible()
+      await settled(page)
+      // The worker installs and keeps the data after the page has loaded.
+      const lacking = () =>
+        page.evaluate(async () => {
+          const files = performance.getEntriesByType("resource").map((e) => e.name).filter((url) => url.includes("/api/v2/"))
+          const kept = await Promise.all(files.map((url) => caches.match(url)))
+          return files.length ? files.filter((_, i) => !kept[i]) : ["everything"]
+        })
+      await expect.poll(lacking).toEqual([])
+      await context.setOffline(true)
+      await page.reload()
+      await expect(dish(page)).toBeVisible()
+      await settled(page)
+      await expect(page.getByText(OFFLINE)).toHaveCount(0)
+    })
+  })
+
+  test.describe("without the data", () => {
+    test.use({ expected: /\/api\/v2\/|TypeError: Failed to fetch/ })
+
+    // The app once asked again for as long as it got no answer, and never
+    // showed the note.
+    test("a first visit says so and does not keep asking", async ({ page }) => {
+      const asked: Record<string, number> = {}
+      await page.route("**/api/v2/**", (route) => {
+        const { pathname } = new URL(route.request().url())
+        asked[pathname] = (asked[pathname] ?? 0) + 1
+        return route.abort()
+      })
+      await page.goto("/")
+      await expect(page.getByText(OFFLINE).first()).toBeVisible()
+      await page.waitForTimeout(2000) // long enough for a loop to show
+      expect(Object.keys(asked)).toContain("/api/v2/days/2026/2026-12-09.json")
+      expect(Object.entries(asked).filter(([, times]) => times > 2)).toEqual([])
+    })
   })
 })
