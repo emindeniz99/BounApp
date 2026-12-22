@@ -368,7 +368,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 - Photo view: an open meal shows its dishes as a list (the default) or as
   photo tiles, by a toggle in the meal's heading row after "Filtre": a 32px
   circle with an image icon in `accent`, on `accent-soft` when on, a 44px
-  tap target. One choice for every meal on Bugün and Menü, kept on the
+  tap target. Where the heading leaves them no room (320px, or a filter
+  on), "Filtre", the toggle and "Tüm menü" take a line of their own at the
+  right; the heading never breaks in two for them. One choice for every meal on Bugün and Menü, kept on the
   phone. The list stays the default: it shows a meal on one screen, and the
   tiles cost data and show placeholders where no photo exists yet. The
   tiles sit two to a row, 12px apart, each a `card` with tile radius 16px:
@@ -591,7 +593,9 @@ Pills (chips, the campus button, the active tab) are fully round.
   bir"), with the same repeat icon as on Kampüs.
 - Weather: a small `card` on Bugün with an `icon-tile`, the temperature in
   `stat-sm`, and "Hava verisi: Open-Meteo.com", as Open-Meteo's licence
-  (CC BY 4.0) asks.
+  (CC BY 4.0) asks. Until the answer comes, a `surface-2` box laid out with
+  ordinary values holds its place, so the dates below do not move; when no
+  answer comes in 5 seconds the box goes and leaves no gap.
 
 ## Do's and Don'ts
 

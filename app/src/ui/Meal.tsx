@@ -5,7 +5,7 @@
 // the dish sheet. The dishes show as a list or, by the student's choice
 // (prefs.mealView), as photo tiles with the same marks and buttons.
 import { Ban, Check, ChevronUp, Coffee, Heart, Image as ImageIcon, Leaf, Plus, Salad, SlidersHorizontal, Soup, TriangleAlert, Utensils, UtensilsCrossed, Wheat } from "lucide-react"
-import { Suspense, lazy, use, useId, useState } from "react"
+import { Suspense, lazy, use, useId, useRef, useState } from "react"
 import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
@@ -47,12 +47,14 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const filters = useFilters()
   const [filtering, setFiltering] = useState(false)
   const panelId = useId()
+  const fold = useRef<HTMLButtonElement>(null)
   const tray = useTray(date, meal)
 
   const entry = openId ? entryOf(cat, openId) : undefined
   const open = d && openId ? sheetDish(d, cat, openId) : null
   // Breakfast was not recorded before 2026-10, so its history would call old dishes new.
   const breakfast = meal === "breakfast"
+  const served = Boolean(d?.meals[meal])
   const view = d ? mealView(d, meal) : null
   const lines = view ? linesOf(view, vegan) : []
   const listed = lines.flatMap((l) => [l.main, l.sub].flatMap((e) => (e ? [e.id] : [])))
@@ -75,10 +77,11 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}>
+      {/* Filtre, photos and "Tüm menü" go to a line of their own when the heading leaves them no room */}
+      <div className={css({ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", columnGap: "3", rowGap: "1" })}>
         <h2 className={css({ textStyle: "title-md" })}>
           {onFold ? (
-            <button type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
+            <button ref={fold} type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
               {heading}
               <ChevronUp size={18} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
             </button>
@@ -86,56 +89,56 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
             heading
           )}
         </h2>
-        <div className={css({ display: "flex", alignItems: "baseline", gap: "3" })}>
-          <button
-            type="button"
-            aria-expanded={filtering}
-            aria-controls={filtering ? panelId : undefined}
-            onClick={() => setFiltering(!filtering)}
-            className={`${css({
-              display: "flex",
-              alignItems: "center",
-              gap: "1",
-              alignSelf: "center",
-              height: "32px",
-              px: "2.5",
-              rounded: "full",
-              textStyle: "label-md",
-              fontWeight: "600",
-              color: "accent",
-              whiteSpace: "nowrap",
-              "&[data-on]": { bg: "accent-soft" },
-            })} ${tapTarget}`}
-            data-on={on > 0 ? "" : undefined}
-          >
-            <SlidersHorizontal size={15} aria-hidden />
-            {on > 0 ? `${t.filter} · ${on}` : t.filter}
-          </button>
-          {/* after Filtre: a row takes its baseline from its first item, and this one has no text */}
-          <button
-            type="button"
-            aria-pressed={photoView}
-            aria-label={t.photoView}
-            onClick={() => setPrefs({ mealView: photoView ? "list" : "photos" })}
-            // a 32px circle with a 44px tap target, drawn into the gaps beside
-            // it: Bugün's row also holds "Tüm menü", and a wider button made
-            // "Şimdi · Kahvaltı" wrap at 390px (measured 2026-12-07)
-            className={css({
-              position: "relative",
-              display: "grid",
-              placeItems: "center",
-              alignSelf: "center",
-              width: "32px",
-              height: "32px",
-              mx: "-1",
-              rounded: "full",
-              color: "accent",
-              "&[aria-pressed=true]": { bg: "accent-soft" },
-              _before: { content: '""', position: "absolute", inset: "-6px" },
-            })}
-          >
-            <ImageIcon size={17} aria-hidden />
-          </button>
+        <div className={css({ display: "flex", alignItems: "center", gap: "3", ml: "auto" })}>
+          {served && (
+            <>
+              <button
+                type="button"
+                aria-expanded={filtering}
+                aria-controls={filtering ? panelId : undefined}
+                onClick={() => setFiltering(!filtering)}
+                className={`${css({
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "1",
+                  height: "32px",
+                  rounded: "full",
+                  textStyle: "label-md",
+                  fontWeight: "600",
+                  color: "accent",
+                  whiteSpace: "nowrap",
+                  "&[data-on]": { bg: "accent-soft", px: "2" }, // no space without a pill: Bugün's row needs it at 390px
+                })} ${tapTarget}`}
+                data-on={on > 0 ? "" : undefined}
+              >
+                <SlidersHorizontal size={15} aria-hidden />
+                {on > 0 ? `${t.filter} · ${on}` : t.filter}
+              </button>
+              <button
+                type="button"
+                aria-pressed={photoView}
+                aria-label={t.photoView}
+                onClick={() => setPrefs({ mealView: photoView ? "list" : "photos" })}
+                // a 32px circle with a 44px tap target, drawn into the gaps beside
+                // it: Bugün's row also holds "Tüm menü", and a wider button made
+                // "Şimdi · Kahvaltı" wrap at 390px (measured 2026-12-07)
+                className={css({
+                  position: "relative",
+                  display: "grid",
+                  placeItems: "center",
+                  width: "32px",
+                  height: "32px",
+                  mx: "-1",
+                  rounded: "full",
+                  color: "accent",
+                  "&[aria-pressed=true]": { bg: "accent-soft" },
+                  _before: { content: '""', position: "absolute", inset: "-6px" },
+                })}
+              >
+                <ImageIcon size={17} aria-hidden />
+              </button>
+            </>
+          )}
           {link && (
             <Link to={`/menu?date=${date}`} className={`${css({ textStyle: "label-md", color: "accent", fontWeight: "600", whiteSpace: "nowrap" })} ${tapTarget}`}>
               {t.fullMenu}
@@ -143,9 +146,9 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
           )}
         </div>
       </div>
-      {filtering && <FilterPanel id={panelId} />}
+      {served && filtering && <FilterPanel id={panelId} />}
 
-      {!view || !rowProps || !d?.meals[meal] ? (
+      {!served || !view || !rowProps ? (
         <p className={hint}>{notYet(cat, date, today) ? t.notPublished : t.noMenu}</p>
       ) : (
         <>
@@ -153,12 +156,13 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
           {photoView && <p className={css({ textStyle: "caption", color: "muted" })}>{t.photoNote}</p>}
           <Dishes lines={lines} {...rowProps} />
           {view.takeaway.length > 0 && (
-            <section aria-label={t.takeaway} className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+            <section className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
               <h3 className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted", px: "1" })}>{t.takeaway}</h3>
               <Dishes lines={view.takeaway.map((id) => ({ main: { id, side: "standard", missing: false }, sub: null }))} {...rowProps} />
             </section>
           )}
-          <TrayBar date={date} meal={meal} total={trayTotal} />
+          {/* "Boşalt" goes with the bar, so the focus moves to the meal */}
+          <TrayBar date={date} meal={meal} total={trayTotal} onCleared={() => fold.current?.focus({ preventScroll: true })} />
         </>
       )}
       <Suspense fallback={null}>
@@ -330,7 +334,9 @@ function TrayButton({ picked, label, onClick, onPhoto = false }: { picked: boole
         rounded: "full",
         color: "accent",
         "& > span": { display: "grid", placeItems: "center", width: "30px", height: "30px", rounded: "full", bg: "surface-2" },
-        "&[data-on-photo] > span": { bg: "surface", boxShadow: "card" },
+        "&[data-on-photo] > span": { boxShadow: "card" },
+        // not once pressed: the two rules weigh the same, and this one won over the accent
+        "&[data-on-photo]:not([aria-pressed=true]) > span": { bg: "surface" },
         "&[aria-pressed=true] > span": { bg: "accent", color: "on-accent" },
       })}
     >
@@ -346,7 +352,7 @@ function DishGrid({ lines, ...props }: { lines: Line[] } & RowProps) {
   return (
     <ul className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
       {lines.map((l) => (
-        <li key={l.main.id} className={`${card} ${css({ display: "flex", flexDirection: "column", rounded: "lg", overflow: "hidden" })}`}>
+        <li key={l.main.id} className={`${card} ${css({ display: "flex", flexDirection: "column", rounded: "lg", overflow: "clip" })}`}>
           <DishTile entry={l.main} {...props} />
           {l.sub && <SubRow entry={l.sub} {...props} />}
         </li>
@@ -369,7 +375,7 @@ function DishTile(props: { entry: Entry } & RowProps) {
     <div className={css({ position: "relative", flex: "1", display: "flex" })} data-dimmed={dimmed ? "" : undefined}>
       <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", textAlign: "start" })}>
         {/* fixed 3:2, the photos' own shape, so nothing moves when one arrives */}
-        <span className={css({ position: "relative", display: "block", width: "100%", aspectRatio: "3 / 2", bg: "surface-2", overflow: "hidden" })}>
+        <span className={css({ position: "relative", display: "block", width: "100%", aspectRatio: "3 / 2", bg: "surface-2", overflow: "clip" })}>
           <Suspense fallback={null}>
             <TilePhoto
               name={dish.name}
@@ -417,7 +423,7 @@ function SubRow(props: { entry: Entry } & RowProps) {
 
   return (
     <div className={css({ display: "flex", alignItems: "flex-start", mx: "3", borderTop: "1px solid token(colors.line)" })} data-dimmed={dimmed ? "" : undefined}>
-      <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", minHeight: "44px", py: "2.5", textAlign: "start" })}>
+      <button type="button" onClick={() => onOpen(id)} className={css({ flex: "1", minWidth: "0", display: "flex", minHeight: "44px", py: "2", textAlign: "start" })}>
         <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
           {/* the mark sits in the text, not in a column of its own, so the name has the tile's width */}
           <span className={css({ textStyle: "label-sm", fontWeight: "600", "[data-dimmed] &": { color: "muted", fontWeight: "500" } })}>

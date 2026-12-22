@@ -120,6 +120,54 @@ test.describe("on a phone", () => {
     await expect(page.getByRole("main")).not.toContainText("Barbekü Soslu Tavuk")
   })
 
+  // The cafeteria corrects a menu during the day, and the image on "Paylaş" is drawn before the tap:
+  // it once kept the dishes of the first reading while the list under it had the new ones.
+  test("a menu corrected while the page is open is what gets shared", async ({ page }) => {
+    await page.addInitScript(() => {
+      const { fillText } = CanvasRenderingContext2D.prototype
+      const drawn: string[] = []
+      Object.assign(globalThis, { drawn })
+      CanvasRenderingContext2D.prototype.fillText = function (...args) {
+        drawn.push(args[0])
+        fillText.apply(this, args)
+      }
+    })
+    /** The words on the image the button hands over; headless Chromium cannot share, so it downloads. */
+    const shared = async () => {
+      const file = page.waitForEvent("download")
+      await page.getByRole("button", { name: /resim olarak paylaş$/ }).click()
+      await file
+      return page.evaluate(() => (globalThis as unknown as { drawn: string[] }).drawn.splice(0).join(" "))
+    }
+    await page.goto("/menu/")
+    await expect(dish(page)).toBeVisible()
+    expect(await shared()).toContain("Barbekü Soslu Tavuk")
+
+    await page.route("**/days/2026/2026-12-09.json", async (route) => {
+      const day = await (await route.fetch()).json()
+      const { standard } = day.meals.lunch
+      const wrong = standard.findIndex((id: string) => day.dishes[id].name === "Barbekü Soslu Tavuk")
+      standard[wrong] = "new"
+      day.dishes.new = { name: "Izgara Köfte", category: "main" }
+      await route.fulfill({ json: day })
+    })
+    await page.evaluate(() => {
+      const Frozen = Date
+      const later = Date.now() + 16 * 60_000 // past FRESH_MS (lib/api.ts)
+      globalThis.Date = new Proxy(Frozen, {
+        construct: (target, args) => Reflect.construct(target, args.length ? args : [later]),
+        get: (target, key) => (key === "now" ? () => later : Reflect.get(target, key)),
+      })
+      document.dispatchEvent(new Event("visibilitychange")) // back to the tab
+    })
+    await expect(page.getByRole("button", { name: "Izgara Köfte" }).first()).toBeVisible()
+    await expect(async () => { // the image follows the list a moment later
+      const image = await shared()
+      expect(image).toContain("Izgara Köfte")
+      expect(image).not.toContain("Barbekü Soslu Tavuk")
+    }).toPass()
+  })
+
   test.describe("the short address for /status/", () => {
     test.use({ expected: /\/durum\/$/ }) // GitHub Pages serves the app there as its 404 page
 
@@ -172,6 +220,23 @@ test.describe("on a phone", () => {
       await page.waitForTimeout(2000) // long enough for a loop to show
       expect(Object.keys(asked)).toContain("/api/v2/days/2026/2026-12-09.json")
       expect(Object.entries(asked).filter(([, times]) => times > 2)).toEqual([])
+    })
+
+    // Each part of Bugün fails on its own, and five notes said the same thing.
+    test("Bugün says it once, and its button brings every part back", async ({ page }) => {
+      await page.route("**/api/v2/**", (route) => route.abort())
+      await page.goto("/")
+      const notes = page.getByText(OFFLINE).filter({ visible: true })
+      await expect(notes).toHaveCount(1)
+      await settled(page)
+      await expect(notes).toHaveCount(1)
+      expect(await page.getByText(OFFLINE).count()).toBeGreaterThan(1) // the others are there, unseen
+      await page.unroute("**/api/v2/**")
+      await notes.locator("..").getByRole("button", { name: "Yeniden dene" }).click()
+      await expect(dish(page)).toBeVisible()
+      await expect(page.getByRole("link", { name: /Derslerin son günü$/ })).toBeVisible()
+      await expect(page.getByRole("button", { name: /AKIRA/ })).toBeVisible()
+      await expect(page.getByText(OFFLINE)).toHaveCount(0)
     })
   })
 })

@@ -92,3 +92,14 @@ test("a dish with an unknown category, or none, is listed with a plain icon and 
     expect(html).not.toContain("undefined")
   }
 })
+
+test("a meal without a menu offers no filter and no photo view, which would change nothing", async () => {
+  const day = JSON.parse(DAY)
+  delete day.meals.lunch
+  const html = await render("tr", [], "list", JSON.stringify(day))
+  expect(html).toContain("Bu gün için menü yok")
+  for (const label of ["Filtre", "Fotoğraflı göster"]) {
+    expect(html).not.toContain(label)
+    expect(await render("tr", [])).toContain(label)
+  }
+})

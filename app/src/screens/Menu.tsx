@@ -28,6 +28,8 @@ function isDate(text: string): boolean {
   const d = new Date(`${text}T12:00:00Z`)
   return /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(text)
 }
+/** Dishes a search shows before "Tümünü göster". */
+const FIRST = 30
 const CATEGORIES: readonly Category[] = ["main", "soup", "side", "extra"]
 
 const chip = `${css({
@@ -332,24 +334,38 @@ function Results({ query, onOpen }: { query: string; onOpen: (id: string) => voi
   const { lang } = usePrefs()
   const { date: today } = useNow()
   const data = use(all())
+  const [expanded, setExpanded] = useState("") // the query whose every dish shows, so the next one starts short
   if (!data) return <p className={hint}>{t.offline}</p>
   const ids = search(data, query)
   if (ids.length === 0) return <p className={hint}>{t.noResults}</p>
+  const open = expanded === query
   return (
-    <ul className={card}>
-      {ids.map((id) => {
-        const { last } = around(servedOn(data, id), today)
-        const times = data.dishes[id]?.times_served ?? 0
-        return (
-          <DishRow
-            key={id}
-            id={id}
-            onOpen={onOpen}
-            detail={[t.categories[data.dishes[id]!.category], t.timesShort(times), last ? `${t.lastServed.toLocaleLowerCase(lang === "tr" ? "tr" : "en")} ${dayMonthYear(last, lang)} (${t.daysAgo(daysBetween(last, today))})` : ""].filter(Boolean).join(" · ")}
-          />
-        )
-      })}
-    </ul>
+    <>
+      <ul className={card}>
+        {(open ? ids : ids.slice(0, FIRST)).map((id) => {
+          const { last } = around(servedOn(data, id), today)
+          const times = data.dishes[id]?.times_served ?? 0
+          return (
+            <DishRow
+              key={id}
+              id={id}
+              onOpen={onOpen}
+              detail={[t.categories[data.dishes[id]!.category], t.timesShort(times), last ? `${t.lastServed.toLocaleLowerCase(lang === "tr" ? "tr" : "en")} ${dayMonthYear(last, lang)} (${t.daysAgo(daysBetween(last, today))})` : ""].filter(Boolean).join(" · ")}
+            />
+          )
+        })}
+      </ul>
+      {ids.length > FIRST && (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setExpanded(open ? "" : query)}
+          className={css({ minHeight: "44px", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "accent" })}
+        >
+          {open ? t.showFewer : t.showAll(ids.length)}
+        </button>
+      )}
+    </>
   )
 }
 
@@ -411,11 +427,11 @@ function ThisDay({ onOpen }: { onOpen: (id: string) => void }) {
       <h2 className={css({ textStyle: "title-md" })}>{t.onThisDay}</h2>
       <ul className={css({ bg: "surface", rounded: "xl", boxShadow: "card", px: "4", py: "1" })}>
         {years.map((y) => (
-          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2.5", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
+          <li key={y.date} className={css({ display: "flex", gap: "3", py: "2", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })}>
             <span className={css({ textStyle: "label-md", fontWeight: "700", color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "40px", pt: "0.5" })}>{y.date.slice(0, 4)}</span>
             <span className={css({ display: "flex", flexWrap: "wrap", gap: "2" })}>
               {y.ids.map((id) => (
-                <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "2.5", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>
+                <button key={id} type="button" onClick={() => onOpen(id)} className={`${css({ textStyle: "label-md", px: "3", minHeight: "36px", rounded: "full", bg: "surface-2", textAlign: "start" })} ${tapTarget}`}>
                   {data.dishes[id] && dishName(data.dishes[id], lang)}
                 </button>
               ))}

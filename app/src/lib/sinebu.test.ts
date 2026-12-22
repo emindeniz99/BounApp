@@ -16,9 +16,9 @@ describe("one film under the spellings the programs used", () => {
       s("2019-11-01", "PAIN AND GLORY / ACI VE ZAFER", "16:15"),
     ])
     expect(groups.map((g) => [g.title, g.titles, g.screenings.length])).toEqual([
-      ["PARASITE / PARAZİT", ["PARASITE / PARAZİT", "PARAZİT", "PARAZİT SİYAH BEYAZ"], 3],
+      ["PARAZİT / PARASITE", ["PARASITE / PARAZİT", "PARAZİT", "PARAZİT SİYAH BEYAZ"], 3],
       // Two original titles, one Turkish: the one shown most wins.
-      ["DOLOR Y GLORIA / ACI VE ZAFER", ["DOLOR Y GLORIA / ACI VE ZAFER", "PAIN AND GLORY / ACI VE ZAFER"], 3],
+      ["ACI VE ZAFER / DOLOR Y GLORIA", ["DOLOR Y GLORIA / ACI VE ZAFER", "PAIN AND GLORY / ACI VE ZAFER"], 3],
     ])
   })
 
@@ -35,7 +35,7 @@ describe("one film under the spellings the programs used", () => {
       s("2022-11-10", "BEBEK SERVİSİ"),
       s("2020-03-01", "8 1/2"),
     ])
-    expect(groups.map((g) => g.title).sort()).toEqual(["8 1/2", "BROKER / BEBEK SERVİSİ", "MATTHIAS & MAXIME", "WHO YOU THINK I AM / HANGİ KADIN?"])
+    expect(groups.map((g) => g.title).sort()).toEqual(["8 1/2", "BEBEK SERVİSİ / BROKER", "HANGİ KADIN? / WHO YOU THINK I AM", "MATTHIAS & MAXIME"])
     expect(titleParts("8 1/2")).toEqual(["8 1/2"])
     expect(titleParts("NOCHE DE FUEGO/ YANGIN GECESİ")).toEqual(["NOCHE DE FUEGO", "YANGIN GECESİ"])
     expect(partKey("L’IMMENSITA")).toBe("l immensita")
@@ -57,6 +57,21 @@ describe("one film under the spellings the programs used", () => {
     // LITTLE JOE and KÜÇÜK JOE: nothing in the data links them, so no guess does either.
     expect(filmGroups([s("2019-12-04", "LITTLE JOE"), s("2020-01-10", "KÜÇÜK JOE")])).toHaveLength(2)
     expect(filmGroups([s("2019-06-01", "GÜVERCİN HIRSIZLARI"), s("2019-10-01", "GÜVERCİN")])).toHaveLength(2)
+  })
+})
+
+describe("the title shown", () => {
+  const shown = (title: string, date: string) => filmGroups([s(date, title)])[0]!.title
+
+  // The film sheet sets the first title large and the second under it, so a program's order decides which
+  // one a student reads: old films had the English title there, this term's the Turkish one.
+  test("is the Turkish one first, whichever order the program used that year", () => {
+    expect(shown("THE FAREWELL / ELVEDA", "2020-01-31")).toBe("ELVEDA / THE FAREWELL")
+    expect(shown("BROKER/BEBEK SERVİSİ", "2022-12-03")).toBe("BEBEK SERVİSİ / BROKER")
+    expect(shown("CLOSE / YAKIN", "2023-06-16")).toBe("YAKIN / CLOSE") // the last program in the old order
+    expect(shown("KEFARET / ATONEMENT", "2026-11-27")).toBe("KEFARET / ATONEMENT")
+    // the one pair of 2019 to 2023 that the program wrote the other way round
+    expect(shown("CESARETİN VAR MI AŞKA / JEUX D'ENFANTS", "2020-02-14")).toBe("CESARETİN VAR MI AŞKA / JEUX D'ENFANTS")
   })
 })
 
@@ -106,12 +121,17 @@ describe("search", () => {
   ])
 
   test("finds a film by any of its spellings, Turkish letters or not", () => {
-    expect(searchFilms(groups, "parazit").map((g) => g.title)).toEqual(["PARASITE / PARAZİT"])
-    expect(searchFilms(groups, "PARASITE").map((g) => g.title)).toEqual(["PARASITE / PARAZİT"])
+    expect(searchFilms(groups, "parazit").map((g) => g.title)).toEqual(["PARAZİT / PARASITE"])
+    expect(searchFilms(groups, "PARASITE").map((g) => g.title)).toEqual(["PARAZİT / PARASITE"])
     expect(searchFilms(groups, "karganın").map((g) => g.title)).toEqual(["KARGANIN UYKUSU"])
     expect(searchFilms(groups, "karganin").map((g) => g.title)).toEqual(["KARGANIN UYKUSU"])
     expect(searchFilms(groups, "başka çarşamba").map((g) => g.title)).toEqual(["EMA"])
     expect(searchFilms(groups, "  ")).toEqual([])
+  })
+
+  test("returns every match: the page has no way to say that some are missing", () => {
+    const many = filmGroups(Array.from({ length: 45 }, (_, i) => s("2019-10-08", `FİLM ${String.fromCharCode(65 + (i % 26))}${i}`)))
+    expect(searchFilms(many, "film")).toHaveLength(45)
   })
 
   test("puts a match at a word's start before one inside a word, then the most screened", () => {

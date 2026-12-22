@@ -4,7 +4,7 @@
 // shown. Reads all.json's screenings and films.json (lib/sinebuHistory.ts
 // counts them); a film opens the film sheet.
 import { ChevronLeft, Clapperboard } from "lucide-react"
-import { Suspense, lazy, use, useEffect, useMemo, useState } from "react"
+import { Suspense, lazy, use, useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -28,9 +28,13 @@ export function SinebuHistory() {
   const t = useStrings()
   const navigate = useNavigate()
   const { state } = useLocation()
+  const opened = useRef(Boolean(state)) // from inside the app, not from a shared link
+  const title = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    // the tapped link is gone: the focus goes on from the title, not from the top of the page
+    if (opened.current) title.current?.focus({ preventScroll: true })
   }, [])
   // One step back when Kampüs or the archive opened the page; a shared link goes to Kampüs.
   const back = () => (state?.from ? navigate(-1) : navigate({ search: "" }, { replace: true }))
@@ -43,7 +47,7 @@ export function SinebuHistory() {
           <ChevronLeft size={20} aria-hidden />
           {origin}
         </button>
-        <h1 className={css({ textStyle: "headline-md" })}>{t.historyTitle}</h1>
+        <h1 ref={title} tabIndex={-1} className={css({ textStyle: "headline-md", _focusVisible: { outline: "none" } })}>{t.historyTitle}</h1>
       </div>
       <Load skeleton={<Skeleton height="900px" />}>
         <History />
@@ -288,7 +292,7 @@ function Frame({ src, title, small = false }: { src?: string; title: string; sma
           <Clapperboard size={18} />
         </span>
       ) : (
-        <span aria-hidden className={css({ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", p: "2.5" })}>
+        <span aria-hidden className={css({ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", p: "2" })}>
           <Clapperboard size={16} className={css({ color: "muted" })} />
           <span className={css({ lineClamp: "5", overflowWrap: "anywhere", textStyle: "label-md", fontWeight: "800", lineHeight: "1.15", letterSpacing: "-0.01em", color: "fg" })}>{title}</span>
           {/* The cinema's own spelling, not set in capitals: Turkish would make it "SİNEBU". */}

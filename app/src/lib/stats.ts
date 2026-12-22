@@ -30,7 +30,7 @@ function rankIn(name: string, q: string): number | null {
  * query is also matched by spellingKey ("zy.taze" finds "Zy. Taze Fasulye", "iç pilavı" finds "İç Pilav")
  * and by dishKey, so a whole name of another spelling in the dish's group finds it ("Zy. Mantar Yemeği").
  */
-export function search(all: All, query: string, limit = 30): string[] {
+export function search(all: All, query: string): string[] {
   const q = fold(query)
   if (!q) return []
   const qs = fold(spellingKey(query))
@@ -45,7 +45,6 @@ export function search(all: All, query: string, limit = 30): string[] {
   }
   return hits
     .sort((a, b) => a.rank - b.rank || b.times - a.times)
-    .slice(0, limit)
     .map((h) => h.id)
 }
 
