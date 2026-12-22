@@ -114,6 +114,11 @@ describe("search", () => {
     expect(searchFilms(groups, "  ")).toEqual([])
   })
 
+  test("returns every match: the page has no way to say that some are missing", () => {
+    const many = filmGroups(Array.from({ length: 45 }, (_, i) => s("2019-10-08", `FİLM ${String.fromCharCode(65 + (i % 26))}${i}`)))
+    expect(searchFilms(many, "film")).toHaveLength(45)
+  })
+
   test("puts a match at a word's start before one inside a word, then the most screened", () => {
     const more = filmGroups([s("2019-10-08", "ANONS"), s("2024-07-05", "KARGANIN UYKUSU"), s("2024-07-06", "KARGANIN UYKUSU")])
     // KARGANIN UYKUSU has more screenings, but "an" only sits inside its first word.

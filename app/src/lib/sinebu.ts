@@ -135,7 +135,7 @@ export function archive(groups: readonly FilmGroup[]): ArchiveEntry[] {
 }
 
 /** Films whose title or any program spelling contains the query: at a word's start first, then the most screened. */
-export function searchFilms(groups: readonly FilmGroup[], query: string, limit = 40): FilmGroup[] {
+export function searchFilms(groups: readonly FilmGroup[], query: string): FilmGroup[] {
   const q = fold(query)
   if (!q) return []
   const hits: { film: FilmGroup; rank: number }[] = []
@@ -151,6 +151,5 @@ export function searchFilms(groups: readonly FilmGroup[], query: string, limit =
   }
   return hits
     .sort((a, b) => a.rank - b.rank || b.film.screenings.length - a.film.screenings.length)
-    .slice(0, limit)
     .map((h) => h.film)
 }

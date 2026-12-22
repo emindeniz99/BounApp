@@ -34,7 +34,9 @@ for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "K
 // The link is 16px tall, the only one on the site under WCAG's 24px (2.5.8).
 test("the weather's source is easy to tap", async ({ page }) => {
   await page.goto("/")
-  const { x, y, height } = await box(page.getByRole("link", { name: /Open-Meteo/ }))
+  const link = page.getByRole("link", { name: /Open-Meteo/ })
+  await link.evaluate((el) => el.scrollIntoView({ block: "center" }))
+  const { x, y, height } = await box(link)
   for (const at of [y - 13, y + height + 13]) {
     expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest("a")?.href, [x + 20, at])).toBe("https://open-meteo.com/")
   }
@@ -63,4 +65,17 @@ test("a SineBU archive search is in the address, as Menü's is", async ({ page }
   await expect(page).toHaveURL(/\/campus\/?$/)
   await page.goForward()
   await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim") // one step back, not a new page
+})
+
+// A common word finds about 100 dishes, and the list stopped at 30 without a word.
+test("a dish search says how many it found, and shows them all", async ({ page }) => {
+  await page.goto("/menu/?view=dishes&q=e")
+  const rows = page.getByRole("main").getByRole("listitem")
+  await expect(rows).toHaveCount(30)
+  const more = page.getByRole("button", { name: /^Tümünü göster \(\d+\)$/ })
+  const found = Number((await more.textContent())!.match(/\d+/)![0])
+  await more.click()
+  await expect(rows).toHaveCount(found)
+  await page.getByRole("button", { name: "Daha az göster" }).click()
+  await expect(rows).toHaveCount(30)
 })
