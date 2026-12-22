@@ -4,7 +4,7 @@
 // of a film whose title, director and year agree with them; TMDB, when the
 // job has a token, the poster, overview and genres. Anything may be missing:
 // a film nobody could match still has its title, screenings and a search link.
-import { type Screening, load } from "./api"
+import { KEEP_FAILED_MS, type Screening, load } from "./api"
 
 export type FilmFacts = {
   sinebu?: { year: number; directors?: string[]; minutes?: number }
@@ -30,7 +30,7 @@ let cache: Promise<Films | null> | undefined
 export function films(): Promise<Films | null> {
   if (!cache) {
     const p: Promise<Films | null> = load<Films>("films.json").catch(() => {
-      cache = undefined // a failed read may work on the next try
+      setTimeout(() => (cache = undefined), KEEP_FAILED_MS) // may work on a later try, but not at once (api.ts says why)
       return null
     })
     // Marked the way React's use() reads a settled promise, so a sheet opened

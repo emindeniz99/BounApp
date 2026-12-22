@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest"
-import { type Catalog, type Day, catalog as loadCatalog, dayDishName, dishName, entryOf } from "./api"
+import { type Catalog, type Day, KEEP_FAILED_MS, catalog as loadCatalog, dayDishName, dishName, entryOf, forgetFailed, load } from "./api"
 import { dishKey } from "./favorites"
 
 // An archive day names Saray Çorba by its old key; its history lives under
@@ -61,4 +61,30 @@ test("reading dishes.json teaches dishKey the dish groups", async () => {
   await loadCatalog()
   expect(dishKey("Zy. Mantar Yemeği")).toBe("zeytinyağlı mantar")
   vi.unstubAllGlobals()
+})
+
+// Offline, every screen once asked for its files about 40 times a second and
+// never got to "offline, try again": React renders again when a read fails,
+// and load() answered with a new request instead of the failure.
+test("a failed read stays failed until a retry or a moment later, so the screen can say so", async () => {
+  vi.useFakeTimers()
+  try {
+    const fetch = vi.fn(async () => new Response("", { status: 500 }))
+    vi.stubGlobal("fetch", fetch)
+    const first = load("status.json")
+    await expect(first).rejects.toThrow("HTTP 500")
+    expect(load("status.json")).toBe(first) // React's render after the failure
+    expect(fetch).toHaveBeenCalledTimes(1)
+
+    forgetFailed() // "Try again", or the phone is back online
+    const second = load("status.json")
+    expect(second).not.toBe(first)
+    await expect(second).rejects.toThrow("HTTP 500")
+    vi.advanceTimersByTime(KEEP_FAILED_MS)
+    fetch.mockResolvedValue(new Response("{}"))
+    await expect(load("status.json")).resolves.toEqual({})
+  } finally {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  }
 })

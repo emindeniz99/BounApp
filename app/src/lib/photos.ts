@@ -6,6 +6,7 @@
 // keeps its photo across the cafeteria's renumbering, and found by dish
 // group (dishKey), so one entry serves every spelling of the dish. A photo
 // shows what the dish looks like, never the cafeteria's own plate.
+import { KEEP_FAILED_MS } from "./api"
 import { dishKey, nameKey } from "./favorites"
 
 export type Photo = {
@@ -46,7 +47,7 @@ export function photos(): Promise<Photos> {
     const p: Promise<Photos> = fetch(`${PHOTO_DIR}photos.json`)
       .then((r) => (r.ok ? (r.json() as Promise<Photos>) : { photos: {} }))
       .catch(() => {
-        cache = undefined // a failed read may work on the next try
+        setTimeout(() => (cache = undefined), KEEP_FAILED_MS) // may work on a later try, but not at once (api.ts says why)
         return { photos: {} }
       })
     // Marked the way React's use() reads a settled promise, so a sheet opened
