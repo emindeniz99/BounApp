@@ -53,7 +53,7 @@ export type History = {
   slots: number
   /** Months with a program, in order. */
   months: string[]
-  /** First to last year with a program (or `today`'s year, if later), each year once. */
+  /** First to last year with a program, each year once. */
   years: YearRow[]
   /** Academic seasons with a program, by their first year (September to August). */
   seasons: number[]
@@ -109,7 +109,7 @@ export function history(screenings: readonly Screening[], facts: Films | null, t
 
   const months = [...new Set(screenings.map((s) => s.date.slice(0, 7)))].sort()
   const first = Number(months[0]?.slice(0, 4) ?? today.slice(0, 4))
-  const last = Math.max(Number(months.at(-1)?.slice(0, 4) ?? first), Number(today.slice(0, 4)))
+  const last = Number(months.at(-1)?.slice(0, 4) ?? first)
   const years: YearRow[] = []
   for (let year = first; year <= last; year++) {
     const y = String(year)
