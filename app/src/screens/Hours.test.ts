@@ -97,10 +97,21 @@ test("a Ramadan without an announcement (2027 until one is published) keeps the 
   expect(fetched).toEqual(["/api/v2/ramadan.json"])
   expect(rows).toEqual(USUAL_KUZEY)
   expect(html).not.toContain("tarihli duyuru")
+  // and says so: a student who knows the hours move in Ramadan must not take the table for this year's
+  expect(html).toContain("Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor")
+  expect((await render(at("2027-02-10", 17, 30), { lang: "en" })).html).toContain("Ramadan hours are not announced yet; showing the usual hours")
+})
+
+test("the note is only for a Ramadan without an announcement", async () => {
+  expect((await render(at("2026-03-05", 17, 30))).html).not.toContain("henüz duyurulmadı") // announced
+  expect((await render(at("2027-02-05", 17, 30))).html).not.toContain("henüz duyurulmadı") // three days before
+  expect((await render(at("2027-02-07", 17, 30))).html).toContain("henüz duyurulmadı") // the eve: tonight's sahur is the question
 })
 
 test("no ramadan.json yet (404) keeps the usual hours", async () => {
-  expect((await render(at("2026-03-05", 17, 30), { ramadan: null })).rows).toEqual(USUAL_KUZEY)
+  const { html, rows } = await render(at("2026-03-05", 17, 30), { ramadan: null })
+  expect(rows).toEqual(USUAL_KUZEY)
+  expect(html).not.toContain("henüz duyurulmadı") // without the file nobody knows
 })
 
 test("an announcement the job could not read: its link and a note, the usual hours kept", async () => {

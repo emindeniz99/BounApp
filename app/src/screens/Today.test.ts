@@ -4,6 +4,7 @@
 // only to a meal that has a menu, and must not call the cafeteria closed
 // either: a missing menu does not prove that. Rendered to HTML with a stubbed
 // fetch, at fixed dates, never the phone's clock.
+import { readFileSync } from "node:fs"
 import { createElement } from "react"
 import { prerender } from "react-dom/static"
 import { afterEach, describe, expect, test, vi } from "vitest"
@@ -13,6 +14,7 @@ import type { Meal } from "../lib/hours"
 const at = (date: string, h: number, m = 0): Clock => ({ date, weekday: new Date(`${date}T12:00:00Z`).getUTCDay(), minute: h * 60 + m })
 const dishes = { "1": { name: "Alaca Çorba", category: "soup", last_served: "2026-12-31" } }
 const menu = (...meals: Meal[]) => ({ meals: Object.fromEntries(meals.map((m) => [m, { standard: ["1"] }])), dishes })
+const RAMADAN = JSON.parse(readFileSync(new URL("../lib/fixtures/ramadan-2026-12-08.json", import.meta.url), "utf8"))
 const ALL_DAY = menu("breakfast", "lunch", "dinner")
 
 afterEach(() => {
@@ -128,4 +130,18 @@ test("a meal with a menu counts down as ever", async () => {
   const { hero, meals } = await render(at("2026-12-22", 17, 30), { "2026-12-22": ALL_DAY })
   expect(hero).toEqual(["Şimdi", "17:00–19:15", "Akşam", "1 sa 45 dk kaldı", "19:15'te kapanıyor"])
   expect(meals[2]).toBe("open | Şimdi · Akşam")
+})
+
+test("in a Ramadan whose hours are not announced, the usual ones come with a note", async () => {
+  const note = "Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor"
+  const files = { "ramadan.json": RAMADAN }
+  const { html, hero } = await render(at("2027-02-10", 12, 30), { "2027-02-10": ALL_DAY }, { files })
+  expect(hero[2]).toBe("Öğle")
+  expect(html).toContain(note)
+  expect((await render(at("2026-03-05", 12, 30), { "2026-03-05": ALL_DAY }, { files })).html).not.toContain(note) // announced
+})
+
+test("during sahur the card counts down though sahur has no menu, even on a day without a file", async () => {
+  const { hero } = await render(at("2026-03-05", 5), {}, { files: { "ramadan.json": RAMADAN } })
+  expect(hero.slice(0, 3)).toEqual(["Şimdi", "04:30–06:30", "Sahur"])
 })

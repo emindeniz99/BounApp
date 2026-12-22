@@ -16,7 +16,7 @@ import { type Day, MEALS, type Slot } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { hoursOn, inForce, nearAnnouncement, ramadanNear } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
-import { Load, Skeleton } from "../ui/Load"
+import { Load, Skeleton, hint } from "../ui/Load"
 import { MealFold } from "../ui/MealFold"
 import { type Menus, type Shown, menusOf, notServed, shownAt } from "../ui/menus"
 import { NextShuttle } from "../ui/Shuttle"
@@ -53,11 +53,13 @@ export function Today() {
 }
 
 function RamadanServing({ now }: { now: Clock }) {
-  return <ServingNow now={now} announcement={nearAnnouncement(use(ramadan()), now.date)} />
+  const doc = use(ramadan())
+  const announcement = nearAnnouncement(doc, now.date)
+  return <ServingNow now={now} announcement={announcement} unannounced={!!doc && !announcement} />
 }
 
 /** The hero, in Ramadan the announced hours, the new announcements, and the meals of the day shown. */
-function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanAnnouncement }) {
+function ServingNow({ now, announcement, unannounced = false }: { now: Clock; announcement?: RamadanAnnouncement; unannounced?: boolean }) {
   const t = useStrings()
   const { campus } = usePrefs()
   const windowsOn = (date: string): Day => hoursOn(campus, date, announcement)
@@ -72,6 +74,7 @@ function ServingNow({ now, announcement }: { now: Clock; announcement?: RamadanA
         <Hero {...props} menusOn={(date) => use(menusOf(date, now.date))} />
       </Suspense>
       {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
+      {unannounced && <p className={hint}>{t.ramadan.unannounced}</p>}
       <Load skeleton={null}>
         <News today={now.date} />
       </Load>

@@ -556,8 +556,11 @@ Pills (chips, the campus button, the active tab) are fully round.
   17 Şubat 2026 tarihli duyuru". On the evening before the first fast,
   once the day's service is over, the table turns to tomorrow's hours and
   its badge says "Yarın". An unread announcement adds the note and the
-  link under the usual table. Outside Ramadan nothing waits for
-  `ramadan.json`.
+  link under the usual table. In a Ramadan the cafeteria has not announced
+  hours for, and on the evening before it, the usual hours stand with a
+  note: a `hint` under Bugün's hero, a `caption` under Kampüs's table
+  ("Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor").
+  Outside Ramadan nothing waits for `ramadan.json`.
 - Data status: `/status/`, a page of its own opened from the first links on
   Daha, with the SineBU archive's back link and `headline-md` title. The
   answer comes first, in a `card`: a 24px icon in `accent` and one line in

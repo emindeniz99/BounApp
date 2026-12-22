@@ -352,10 +352,12 @@ export function Hours() {
 }
 
 function RamadanHoursTable({ now }: { now: Clock }) {
-  return <HoursTable now={now} announcement={nearAnnouncement(use(ramadan()), now.date)} />
+  const doc = use(ramadan())
+  const announcement = nearAnnouncement(doc, now.date)
+  return <HoursTable now={now} announcement={announcement} unannounced={!!doc && !announcement} />
 }
 
-function HoursTable({ now, announcement: a }: { now: Clock; announcement?: RamadanAnnouncement }) {
+function HoursTable({ now, announcement: a, unannounced = false }: { now: Clock; announcement?: RamadanAnnouncement; unannounced?: boolean }) {
   const t = useStrings()
   const { campus: id, lang } = usePrefs()
   const c = campus(id)
@@ -420,6 +422,7 @@ function HoursTable({ now, announcement: a }: { now: Clock; announcement?: Ramad
           ))}
         </tbody>
       </table>
+      {unannounced && <p className={caption}>{t.ramadan.unannounced}</p>}
       {announced && !announced.hours && <p className={caption}>{t.ramadan.unread}</p>}
       {announced && (
         <a href={announced.url} target="_blank" rel="noreferrer" className={`${source} ${tapTarget}`}>

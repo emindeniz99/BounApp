@@ -56,6 +56,7 @@ const tr = {
     // 6734: "akşam yemeği saatleri içerisinde yemekhanelerimizden; kiosk büfe kapanış saatine kadar ise kiosk büfeden"
     package: (kiosk: string | undefined) => `Sahur paket olarak da alınabilir: akşam servisinde yemekhanelerden${kiosk ? `, kiosk büfe kapanana (${kiosk}) kadar kiosk büfeden` : ""}.`,
     unread: "Ramazan saatleri duyuruda; okunamadığı için olağan saatler gösteriliyor.",
+    unannounced: "Ramazan saatleri henüz duyurulmadı; olağan saatler gösteriliyor",
     source: (date: string) => `${date} tarihli duyuru`,
   },
   tonight: "SineBU bugün",
@@ -402,6 +403,7 @@ const en: Strings = {
     campuses: (names) => `${names} cafeterias`,
     package: (kiosk) => `Suhoor can also be taken away as a package: from the cafeterias during the evening service${kiosk ? `, and from the kiosk until it closes at ${kiosk}` : ""}.`,
     unread: "The Ramadan hours are in the announcement; it could not be read, so the usual hours are shown.",
+    unannounced: "Ramadan hours are not announced yet; showing the usual hours",
     source: (date) => `Announcement of ${date}, in Turkish`,
   },
   tonight: "SineBU today",
