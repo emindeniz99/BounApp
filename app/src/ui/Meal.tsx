@@ -75,7 +75,8 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "baseline" })}>
+      {/* Filtre, photos and "Tüm menü" go to a line of their own when the heading leaves them no room */}
+      <div className={css({ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", columnGap: "3", rowGap: "1" })}>
         <h2 className={css({ textStyle: "title-md" })}>
           {onFold ? (
             <button type="button" aria-expanded autoFocus={focus} onClick={onFold} className={`${css({ display: "flex", alignItems: "center", gap: "1.5", textAlign: "start" })} ${tapTarget}`}>
@@ -86,7 +87,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
             heading
           )}
         </h2>
-        <div className={css({ display: "flex", alignItems: "baseline", gap: "3" })}>
+        <div className={css({ display: "flex", alignItems: "center", gap: "3", ml: "auto" })}>
           <button
             type="button"
             aria-expanded={filtering}
@@ -96,22 +97,19 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
               display: "flex",
               alignItems: "center",
               gap: "1",
-              alignSelf: "center",
               height: "32px",
-              px: "2",
               rounded: "full",
               textStyle: "label-md",
               fontWeight: "600",
               color: "accent",
               whiteSpace: "nowrap",
-              "&[data-on]": { bg: "accent-soft" },
+              "&[data-on]": { bg: "accent-soft", px: "2" }, // no space without a pill: Bugün's row needs it at 390px
             })} ${tapTarget}`}
             data-on={on > 0 ? "" : undefined}
           >
             <SlidersHorizontal size={15} aria-hidden />
             {on > 0 ? `${t.filter} · ${on}` : t.filter}
           </button>
-          {/* after Filtre: a row takes its baseline from its first item, and this one has no text */}
           <button
             type="button"
             aria-pressed={photoView}
@@ -124,7 +122,6 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
               position: "relative",
               display: "grid",
               placeItems: "center",
-              alignSelf: "center",
               width: "32px",
               height: "32px",
               mx: "-1",

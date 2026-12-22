@@ -79,3 +79,21 @@ test("a dish search says how many it found, and shows them all", async ({ page }
   await page.getByRole("button", { name: "Daha az göster" }).click()
   await expect(rows).toHaveCount(30)
 })
+
+for (const width of [320, 390]) {
+  test.describe(`at ${width}px`, () => {
+    test.use({ viewport: { width, height: 844 } })
+
+    // "Tüm menü" stood 6px over "Filtre", and at 320px "Şimdi · Öğle" broke in two.
+    test("a meal's heading is one line, and so are its buttons", async ({ page }) => {
+      await page.goto("/")
+      const heading = page.getByRole("button", { name: "Şimdi · Öğle" })
+      const row = page.locator("section", { has: heading }).last()
+      const middle = async (it: Locator) => ((b) => b.y + b.height / 2)(await box(it))
+      const filter = await middle(row.getByRole("button", { name: "Filtre" }))
+      expect(Math.abs((await middle(row.getByRole("link", { name: "Tüm menü" }))) - filter)).toBeLessThan(1)
+      expect(Math.abs((await middle(row.getByRole("button", { name: "Fotoğraflı göster" }))) - filter)).toBeLessThan(1)
+      expect((await box(heading)).height).toBeLessThan(30)
+    })
+  })
+}
