@@ -42,6 +42,16 @@ export function titleParts(film: string): string[] {
     .filter(Boolean)
 }
 
+/** The programs up to June 2023 write the original (or English) title first, those since November 2026 the
+ * Turkish one; between them no title has two parts. Checked against all 70 such titles in the month files
+ * (2026-12-22): one breaks the rule. */
+const TURKISH_FIRST_SINCE = "2024"
+const TURKISH_FIRST = new Set(["CESARETİN VAR MI AŞKA"])
+
+/** A title's parts, the Turkish one first. `date`: when a program wrote it so. */
+const turkishFirst = (parts: string[], date: string): string[] =>
+  parts.length === 2 && date < TURKISH_FIRST_SINCE && !TURKISH_FIRST.has(parts[0]!) ? [parts[1]!, parts[0]!] : parts
+
 /** A part compared across spellings: "WHO YOU THİNK I AM?" and "Who you think I am" match, "&" is "ve". */
 export const partKey = (part: string): string =>
   fold(part)
@@ -50,7 +60,7 @@ export const partKey = (part: string): string =>
     .trim()
 
 export type FilmGroup = {
-  /** The spelling shown: the one with the most parts, then the most screenings; parts joined by " / ". */
+  /** The spelling shown: the one with the most parts, then the most screenings; parts joined by " / ", the Turkish one first. */
   title: string
   /** Every program title that is this film, as the cinema files write it. */
   titles: string[]
@@ -97,7 +107,7 @@ export function filmGroups(screenings: readonly Screening[]): FilmGroup[] {
         .map((t) => ({ parts: titleParts(stripMarker(t).film), count: byTitle.get(t)!.length, last: byTitle.get(t)!.map((s) => s.date).sort().at(-1)! }))
         .sort((a, b) => b.parts.length - a.parts.length || b.count - a.count || b.last.localeCompare(a.last))[0]!
       const list = titles.flatMap((t) => byTitle.get(t)!).sort(byTime)
-      return { title: shown.parts.join(" / "), titles: titles.sort(), screenings: list, first: list[0]!.date, last: list.at(-1)!.date }
+      return { title: turkishFirst(shown.parts, shown.last).join(" / "), titles: titles.sort(), screenings: list, first: list[0]!.date, last: list.at(-1)!.date }
     })
     .sort((a, b) => b.last.localeCompare(a.last) || a.title.localeCompare(b.title, "tr"))
 }
