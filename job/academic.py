@@ -153,7 +153,11 @@ def text(value):
 
 
 def fold(line):
-    """Split a content line into lines of at most 75 octets, never inside a UTF-8 character."""
+    """Split a content line into lines of at most 75 octets, never inside a UTF-8 character.
+
+    Control characters go first, a line break above all: one inside a link or a
+    category of the source would end the line and start a property of its own."""
+    line = re.sub(r"[\x00-\x08\x0a-\x1f\x7f]", "", line)
     lines, current, size = [], "", 0
     for ch in line:
         n = len(ch.encode("utf-8"))
