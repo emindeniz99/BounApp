@@ -148,6 +148,7 @@ export default defineConfig({
   base: "/",
   plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaWorker()],
   server: {
+    fs: { allow: [".."] }, // src/lib/allergens.ts reads job/allergens.json
     // the live data, so `pnpm dev` shows today's menu
     proxy: { "/api": { target: "https://boun.app", changeOrigin: true } },
   },
