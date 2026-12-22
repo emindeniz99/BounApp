@@ -108,6 +108,14 @@ def test_reads_a_hand_made_sheet_with_another_layout():
     }
 
 
+def test_a_date_without_a_year_is_the_nearest_one_across_new_year_and_on_leap_day():
+    december, january = datetime.date(2026, 12, 29), datetime.date(2027, 1, 3)
+    assert cinema.show_date("2 Ocak Cumartesi", december) == datetime.date(2027, 1, 2)
+    assert cinema.show_date("30 Aralık Çarşamba", january) == datetime.date(2026, 12, 30)
+    # 29 February failed the whole program: the years around 2028 have none.
+    assert cinema.show_date("29 Şubat Salı", datetime.date(2028, 2, 20)) == datetime.date(2028, 2, 29)
+
+
 def test_unreadable_program_fails_instead_of_writing_nothing():
     pages = {
         cinema.PROGRAM_PAGE: b'<a href="https://mediastore.example/Program.xlsx">Program</a>',
