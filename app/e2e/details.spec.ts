@@ -47,3 +47,20 @@ test("a screen reader can tell the menu page's regions apart", async ({ page }) 
   const { violations } = await new AxeBuilder({ page }).withRules(["landmark-unique"]).analyze()
   expect(violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ")))).toEqual([])
 })
+
+// The search was lost on a reload and on the way back from the history page.
+test("a SineBU archive search is in the address, as Menü's is", async ({ page }) => {
+  await page.goto("/campus/")
+  await page.getByRole("link", { name: "Arşiv: geçmiş programlar" }).click()
+  await page.getByRole("searchbox").fill("sevdiğim")
+  const found = page.getByRole("button", { name: /^EN SEVDİĞİM/ })
+  await expect(found).toBeVisible()
+  await expect(page).toHaveURL(/q=sevdi/)
+  await page.reload()
+  await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim")
+  await expect(found).toBeVisible()
+  await page.getByRole("button", { name: "Kampüs, Geri" }).click()
+  await expect(page).toHaveURL(/\/campus\/?$/)
+  await page.goForward()
+  await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim") // one step back, not a new page
+})

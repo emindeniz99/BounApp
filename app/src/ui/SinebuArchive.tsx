@@ -5,7 +5,7 @@
 // SineBU's history (ui/SinebuHistory.tsx).
 import { ChartColumn, ChevronLeft, ChevronRight, CircleHelp, Search } from "lucide-react"
 import { Suspense, lazy, use, useDeferredValue, useEffect, useMemo, useState } from "react"
-import { Link, useLocation, useNavigate } from "react-router"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all } from "../lib/api"
@@ -26,8 +26,18 @@ export function SinebuArchive() {
   const t = useStrings()
   const navigate = useNavigate()
   const { state } = useLocation()
-  const [query, setQuery] = useState("")
+  const [params, setParams] = useSearchParams()
+  const [query, setQuery] = useState(params.get("q") ?? "")
   const deferred = useDeferredValue(query)
+
+  const type = (q: string) => {
+    setQuery(q)
+    setParams((p) => {
+      if (q) p.set("q", q)
+      else p.delete("q")
+      return p
+    }, { replace: true, state }) // state: a step back still leads to Kampüs
+  }
 
   // A new view starts at its top, as a new page would.
   useEffect(() => {
@@ -49,7 +59,7 @@ export function SinebuArchive() {
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => type(e.target.value)}
           placeholder={t.archiveSearchHint}
           aria-label={t.archiveSearchLabel}
           enterKeyHint="search"
