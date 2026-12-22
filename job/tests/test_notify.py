@@ -54,4 +54,22 @@ def test_a_day_without_lunch_or_dinner_has_no_file(tmp_path):
     write(tmp_path, {"meals": {"breakfast": {"standard": ["870"]}}, "dishes": DAY["dishes"]}, "2026-11-15")
     write(tmp_path, DAY, "2026-12-07")
     notify.main(tmp_path, tmp_path / "out")
-    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["2026-12-07.json"]
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["2026-12-07.json", "index.json"]
+
+
+def test_the_index_tells_a_day_without_a_menu_from_a_file_the_deploy_did_not_make(tmp_path):
+    # The Worker gets the same 404 for both. The cafeteria closes on summer
+    # weekends (2026-09-12 and 13 have no menu), so a gap alone is no fault.
+    for date in ("2026-12-04", "2026-12-07", "2026-12-08"):
+        write(tmp_path, DAY, date)
+    write(tmp_path, {"meals": {"breakfast": {"standard": ["870"]}}, "dishes": DAY["dishes"]}, "2026-12-06")
+    notify.main(tmp_path, tmp_path / "out")
+    index = json.loads((tmp_path / "out/index.json").read_text(encoding="utf-8"))
+    # Dates of the data only, so the file is the same whenever the deploy runs.
+    assert index == {"first": "2026-12-04", "last": "2026-12-08", "no_menu": ["2026-12-05", "2026-12-06"]}
+
+
+def test_without_a_day_there_is_no_index_so_the_worker_fails(tmp_path):
+    write(tmp_path, {"meals": {}, "dishes": {}})
+    notify.main(tmp_path, tmp_path / "out")
+    assert list((tmp_path / "out").iterdir()) == []
