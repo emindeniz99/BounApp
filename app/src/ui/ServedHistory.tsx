@@ -78,17 +78,20 @@ export function ServedHistory({ id }: { id: string }) {
               </span>
             ))}
           </div>
-          <table className={srOnly}>
-            <caption>{t.perYearLabel}</caption>
-            <tbody>
-              {years.map((y) => (
-                <tr key={y.year}>
-                  <th scope="row">{y.year}</th>
-                  <td>{y.count}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {/* a box around it hides it: a table ignores a width under its content's */}
+          <div className={srOnly}>
+            <table>
+              <caption>{t.perYearLabel}</caption>
+              <tbody>
+                {years.map((y) => (
+                  <tr key={y.year}>
+                    <th scope="row">{y.year}</th>
+                    <td>{y.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </figure>
       )}
 
