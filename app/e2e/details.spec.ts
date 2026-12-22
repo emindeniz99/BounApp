@@ -1,5 +1,6 @@
 // What a student meets past the first screen, each one a mistake the live site
 // had on 2026-12-22.
+import AxeBuilder from "@axe-core/playwright"
 import type { Locator } from "@playwright/test"
 import { expect, test } from "./test.ts"
 
@@ -37,4 +38,12 @@ test("the weather's source is easy to tap", async ({ page }) => {
   for (const at of [y - 13, y + height + 13]) {
     expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest("a")?.href, [x + 20, at])).toBe("https://open-meteo.com/")
   }
+})
+
+// Lunch's and dinner's take-away were two regions with one name.
+test("a screen reader can tell the menu page's regions apart", async ({ page }) => {
+  await page.goto("/menu/")
+  await expect(page.getByRole("heading", { name: "Paket menü" })).toHaveCount(2)
+  const { violations } = await new AxeBuilder({ page }).withRules(["landmark-unique"]).analyze()
+  expect(violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ")))).toEqual([])
 })

@@ -150,7 +150,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
           {photoView && <p className={css({ textStyle: "caption", color: "muted" })}>{t.photoNote}</p>}
           <Dishes lines={lines} {...rowProps} />
           {view.takeaway.length > 0 && (
-            <section aria-label={t.takeaway} className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
+            <section className={css({ display: "flex", flexDirection: "column", gap: "2" })}>
               <h3 className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted", px: "1" })}>{t.takeaway}</h3>
               <Dishes lines={view.takeaway.map((id) => ({ main: { id, side: "standard", missing: false }, sub: null }))} {...rowProps} />
             </section>
