@@ -15,7 +15,7 @@ export function TrayBar({ date, meal, total, onCleared }: { date: string; meal: 
       data-tray="" // panda.config.ts leaves room for it
       className={css({
         position: "sticky",
-        bottom: "calc(80px + env(safe-area-inset-bottom))",
+        bottom: "calc(64px + 1rem + env(safe-area-inset-bottom))",
         zIndex: "5",
         display: "flex",
         alignItems: "center",

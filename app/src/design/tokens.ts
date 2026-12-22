@@ -37,21 +37,21 @@ export const fontFamily = "Inter Variable, Inter, system-ui, sans-serif"
 type Type = { fontSize: string; fontWeight: number; lineHeight: number; letterSpacing: string }
 
 export const typography = {
-  wordmark: { fontSize: "19px", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" },
-  display: { fontSize: "34px", fontWeight: 750, lineHeight: 1, letterSpacing: "-0.04em" },
-  "headline-lg": { fontSize: "30px", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.035em" },
-  "headline-md": { fontSize: "28px", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.035em" },
-  stat: { fontSize: "32px", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.05em" },
-  "stat-sm": { fontSize: "22px", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.03em" },
-  "title-lg": { fontSize: "24px", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" },
-  "title-md": { fontSize: "20px", fontWeight: 750, lineHeight: 1.25, letterSpacing: "-0.025em" },
-  "body-lg": { fontSize: "16px", fontWeight: 600, lineHeight: 1.35, letterSpacing: "-0.015em" },
-  "body-md": { fontSize: "15px", fontWeight: 400, lineHeight: 1.5, letterSpacing: "-0.011em" },
-  "label-md": { fontSize: "14px", fontWeight: 650, lineHeight: 1.35, letterSpacing: "-0.011em" },
-  "label-sm": { fontSize: "13px", fontWeight: 650, lineHeight: 1.35, letterSpacing: "-0.011em" },
-  caption: { fontSize: "12px", fontWeight: 650, lineHeight: 1.35, letterSpacing: "0em" },
-  overline: { fontSize: "12px", fontWeight: 700, lineHeight: 1.35, letterSpacing: "0.07em" },
-  badge: { fontSize: "11px", fontWeight: 750, lineHeight: 1.2, letterSpacing: "0.02em" },
+  wordmark: { fontSize: "1.1875rem", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" },
+  display: { fontSize: "2.125rem", fontWeight: 750, lineHeight: 1, letterSpacing: "-0.04em" },
+  "headline-lg": { fontSize: "1.875rem", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.035em" },
+  "headline-md": { fontSize: "1.75rem", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.035em" },
+  stat: { fontSize: "2rem", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.05em" },
+  "stat-sm": { fontSize: "1.375rem", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.03em" },
+  "title-lg": { fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2, letterSpacing: "-0.03em" },
+  "title-md": { fontSize: "1.25rem", fontWeight: 750, lineHeight: 1.25, letterSpacing: "-0.025em" },
+  "body-lg": { fontSize: "1rem", fontWeight: 600, lineHeight: 1.35, letterSpacing: "-0.015em" },
+  "body-md": { fontSize: "0.9375rem", fontWeight: 400, lineHeight: 1.5, letterSpacing: "-0.011em" },
+  "label-md": { fontSize: "0.875rem", fontWeight: 650, lineHeight: 1.35, letterSpacing: "-0.011em" },
+  "label-sm": { fontSize: "0.8125rem", fontWeight: 650, lineHeight: 1.35, letterSpacing: "-0.011em" },
+  caption: { fontSize: "0.75rem", fontWeight: 650, lineHeight: 1.35, letterSpacing: "0em" },
+  overline: { fontSize: "0.75rem", fontWeight: 700, lineHeight: 1.35, letterSpacing: "0.07em" },
+  badge: { fontSize: "0.6875rem", fontWeight: 750, lineHeight: 1.2, letterSpacing: "0.02em" },
 } as const satisfies Record<string, Type>
 
 export const rounded = {

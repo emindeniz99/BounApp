@@ -74,7 +74,7 @@ function LineCard({ line }: { line: IettLine }) {
   return (
     <div className={`${card} ${css({ p: "4", display: "flex", flexDirection: "column", gap: "3" })}`}>
       <div className={css({ display: "flex", flexDirection: "column", gap: "1" })}>
-        <div className={css({ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "3" })}>
+        <div className={css({ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "3", _largeText: { flexWrap: "wrap" } })}>
           <h3 className={css({ textStyle: "body-lg", fontWeight: "800" })}>{line.code}</h3>
           <a
             href={line.url}
@@ -113,7 +113,7 @@ function LineCard({ line }: { line: IettLine }) {
           <h4 className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted", mb: "2" })}>
             {t.iettNext} · {t.dayTypes[dayType(now.weekday)]}
           </h4>
-          <ol className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2" })}>
+          <ol className={css({ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2", _largeText: { gridTemplateColumns: "1fr" } })}>
             {next.map((d, i) => (
               <li key={d.minute} className={css({ display: "flex", flexDirection: "column", gap: "0.5" })}>
                 <span className={css({ textStyle: "stat-sm", fontVariantNumeric: "tabular-nums", color: i === 0 ? "accent" : "fg" })}>

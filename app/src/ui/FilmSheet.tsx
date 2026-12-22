@@ -71,9 +71,9 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
   return (
     <Drawer.Content className={css({ px: "5", pt: "3", display: "flex", flexDirection: "column", gap: "4" })}>
       <div aria-hidden className={css({ width: "40px", height: "5px", rounded: "full", bg: "line", mx: "auto" })} />
-      <div className={css({ display: "flex", alignItems: "flex-start", gap: "3" })}>
+      <div className={css({ display: "flex", alignItems: "flex-start", gap: "3", _largeText: { flexWrap: "wrap" } })}>
         {f.poster && <Poster key={f.poster} src={f.poster} alt={t.posterOf(f.title)} />}
-        <div className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1" })}>
+        <div className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1", _largeText: { flexBasis: "100%", order: "1" } })}>
           {/* The cinema's own spelling, not set in capitals: Turkish would make it "SİNEBU". */}
           <p className={css({ textStyle: "overline", color: "muted" })}>SineBU</p>
           <Drawer.Title className={css({ textStyle: "title-lg", overflowWrap: "anywhere" })}>{f.title}</Drawer.Title>
@@ -81,7 +81,7 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
           {line && <p className={css({ textStyle: "label-sm", color: "muted" })}>{line}</p>}
           {f.genres.length > 0 && <p className={css({ textStyle: "label-sm", color: "muted" })}>{f.genres.join(", ")}</p>}
         </div>
-        <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0" })}>
+        <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0", ml: "auto" })}>
           <X size={18} aria-hidden />
         </Drawer.Close>
       </div>
@@ -109,11 +109,12 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
                   textStyle: "label-md",
                   borderTop: "1px solid token(colors.line)",
                   _first: { borderTop: "none" },
+                  _largeText: { flexDirection: "column", alignItems: "flex-start", gap: "1" },
                   "&[data-past]": { color: "muted", fontWeight: "500" },
                 })}
               >
                 <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
-                  <span className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+                  <span className={css({ display: "flex", alignItems: "center", columnGap: "2", flexWrap: "wrap" })}>
                     {d.date.slice(0, 4) === today.slice(0, 4) ? longDate(d.date, lang) : dayMonthYear(d.date, lang)}
                     {d.date === today && <span className={badge}>{t.today}</span>}
                   </span>
@@ -143,7 +144,7 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
         </section>
       )}
 
-      <div className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2" })}>
+      <div className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2", _largeText: { gridTemplateColumns: "1fr" } })}>
         {f.links.map((l) => (
           <a key={l.key} href={l.href} target="_blank" rel="noreferrer" className={action}>
             {l.key === "google" ? <Search size={16} aria-hidden /> : <ExternalLink size={16} aria-hidden />}
@@ -171,7 +172,7 @@ function AddScreening({ event, label }: { event: ScreeningEvent; label: string }
           {event.time}
         </>
       }
-      className={`${css({ display: "flex", alignItems: "center", gap: "1", height: "30px", px: "3", rounded: "full", bg: "surface", color: "accent", textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums" })} ${tapTarget}`}
+      className={`${css({ display: "flex", alignItems: "center", gap: "1", minHeight: "30px", px: "3", rounded: "full", bg: "surface", color: "accent", textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums" })} ${tapTarget}`}
     />
   )
 }

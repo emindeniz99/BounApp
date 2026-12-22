@@ -31,7 +31,7 @@ export function EventsSection() {
 
   return (
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3", _largeText: { flexWrap: "wrap", rowGap: "0" } })}>
         <h2 className={css({ textStyle: "title-md" })}>{t.eventsTitle}</h2>
         <SubscribeMenu feed={FEEDS.events} label={`${t.eventsTitle}: ${t.addToCalendar}`} heading={t.calSubscribeEvents} />
       </div>
@@ -69,8 +69,8 @@ function EventRow({ event: e, add }: { event: CampusEvent; add: boolean }) {
 
   return (
     <li className={`${row} ${css({ display: "flex", alignItems: "center", gap: "1" })}`}>
-      <a href={inLang(e.url, lang)} target="_blank" rel="noreferrer" className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3" })}>
-        <span className={css({ width: "68px", flexShrink: "0", display: "flex", flexDirection: "column", alignItems: "center", color: "accent" })}>
+      <a href={inLang(e.url, lang)} target="_blank" rel="noreferrer" className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3", _largeText: { flexDirection: "column", alignItems: "stretch", gap: "1" } })}>
+        <span className={css({ width: "4.25rem", flexShrink: "0", display: "flex", flexDirection: "column", alignItems: "center", color: "accent", _largeText: { width: "auto", flexDirection: "row", alignItems: "baseline", gap: "2" } })}>
           <span className={css({ textStyle: "stat-sm", fontVariantNumeric: "tabular-nums" })}>{noon.getUTCDate()}</span>
           <span className={css({ textStyle: "caption" })}>{noon.toLocaleDateString(locale, { month: "short", timeZone: "UTC" })}</span>
         </span>

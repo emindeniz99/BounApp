@@ -38,7 +38,7 @@ function CalendarMenu({ label, heading, choices, trigger, className }: { label: 
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={6} align="end" collisionPadding={12} className={css({ zIndex: "50" })}>
-          <Menu.Popup className={css({ minWidth: "236px", py: "1", bg: "surface", color: "fg", rounded: "md", boxShadow: "card", border: "1px solid token(colors.line)", outline: "none" })}>
+          <Menu.Popup className={css({ minWidth: "236px", _largeText: { maxWidth: "calc(100vw - 24px)", maxHeight: "var(--available-height)", overflowY: "auto" }, py: "1", bg: "surface", color: "fg", rounded: "md", boxShadow: "card", border: "1px solid token(colors.line)", outline: "none" })}>
             <Menu.Group>
               <Menu.GroupLabel className={css({ px: "3", pt: "2", pb: "1", textStyle: "caption", color: "muted" })}>{heading}</Menu.GroupLabel>
               {choices.map((c) =>

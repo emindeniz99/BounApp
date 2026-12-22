@@ -126,7 +126,7 @@ function RamadanHours({ announcement: a }: { announcement: RamadanAnnouncement }
       </h2>
       {a.campuses && <p className={note}>{t.ramadan.campuses(a.campuses.join(", "))}</p>}
       {a.hours ? (
-        <dl className={css({ display: "grid", gridTemplateColumns: "1fr auto", columnGap: "3", rowGap: "1", textStyle: "body-md" })}>
+        <dl className={css({ display: "grid", gridTemplateColumns: "1fr auto", columnGap: "3", rowGap: "1", textStyle: "body-md", _largeText: { gridTemplateColumns: "1fr" } })}>
           {rows.map(([slot, w]) =>
             w && (
               <div key={slot} className={css({ display: "contents" })}>
@@ -178,7 +178,7 @@ function Hero({ now, windowsOn, name, menusOn }: Props & { menusOn: (date: strin
   const open = state.state === "open"
   return (
     <section className={box} aria-live="polite">
-      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center" })}>
+      <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", _largeText: { flexWrap: "wrap" } })}>
         <span className={css({ textStyle: "overline", textTransform: "uppercase", color: "hero-muted", display: "flex", alignItems: "center", gap: "1.5" })}>
           {open && <span aria-hidden className={css({ width: "8px", height: "8px", rounded: "full", bg: "hero-ok" })} />}
           {open ? t.now : t.next}
@@ -229,7 +229,7 @@ function Countdowns({ today }: { today: string }) {
   events = events.slice(0, 2)
   if (events.length === 0) return null
   return (
-    <section className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
+    <section className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3", _largeText: { gridTemplateColumns: "1fr" } })}>
       {events.map((e) => (
         <a
           key={e.url ?? e.title + e.start} // what academic.ics's UID is made of: two entries can share a title and start
@@ -294,11 +294,11 @@ function Tonight({ today }: { today: string }) {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setOpen(f.title)}
-              className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })}
+              className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md", _largeText: { flexWrap: "wrap", rowGap: "0", py: "2" } })}
             >
-              <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{f.time}</span>
-              <span className={css({ flex: "1", minWidth: "0" })}>{f.title}</span>
-              <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+              <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "2.75rem" })}>{f.time}</span>
+              <span className={css({ flex: "1", minWidth: "0", _largeText: { flexBasis: "100%", order: "1" } })}>{f.title}</span>
+              <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0", _largeText: { ml: "auto" } })} />
             </button>
           </li>
         ))}

@@ -7,8 +7,8 @@
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { CalendarX, ChartColumn, ChevronRight, ExternalLink, History } from "lucide-react"
-import { Suspense, lazy, use, useState } from "react"
-import { Link, useSearchParams } from "react-router"
+import { Suspense, lazy, use, useEffect, useRef, useState } from "react"
+import { Link, useNavigationType, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type AcademicEvent, type RamadanAnnouncement, academicYear, academicYears, announcements, cinema, prices, ramadan } from "../lib/api"
@@ -47,13 +47,22 @@ const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { 
 const caption = css({ textStyle: "caption", color: "muted" })
 const badge = css({ textStyle: "badge", bg: "accent-soft", color: "accent", rounded: "sm", px: "1.5", py: "0.5", whiteSpace: "nowrap" })
 const pill = css({ display: "flex", alignItems: "center", gap: "2", minHeight: "44px", px: "4", rounded: "full", bg: "surface-2", textStyle: "label-md", fontWeight: "600", color: "fg", "& > svg": { color: "muted" } })
-const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md" })
+const filmRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "44px", textAlign: "start", textStyle: "body-md", _largeText: { flexWrap: "wrap", rowGap: "0", py: "2" } })
 
 export function Campus() {
   const t = useStrings()
   const { date: today } = useNow()
   const [params] = useSearchParams()
   const view = params.get("view")
+  // Back from the archive or the history, the focus goes to the link that opened it, not to the top of
+  // the page. Only for a step back (POP): the Kampüs tab keeps its own, and no link opened a shared one.
+  const step = useNavigationType()
+  const links = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const left = useRef(view)
+  useEffect(() => {
+    if (!view && left.current && step === "POP") links.current[left.current]?.focus()
+    left.current = view
+  }, [view, step])
   if (view === "sinebu" || view === "sinebu-history") {
     return <Suspense fallback={<Skeleton height="640px" />}>{view === "sinebu" ? <SinebuArchive /> : <SinebuHistory />}</Suspense>
   }
@@ -62,7 +71,7 @@ export function Campus() {
       <h1 className={css({ textStyle: "headline-md" })}>{t.tabs.campus}</h1>
 
       <section className={section}>
-        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3", _largeText: { flexWrap: "wrap", rowGap: "0" } })}>
           <h2 className={h2}>{t.academicTitle}</h2>
           <SubscribeMenu feed={FEEDS.academic} label={`${t.academicTitle}: ${t.addToCalendar}`} heading={t.calSubscribeAcademic} />
         </div>
@@ -74,19 +83,19 @@ export function Campus() {
       </section>
 
       <section className={section}>
-        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3" })}>
+        <div className={css({ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "3", _largeText: { flexWrap: "wrap", rowGap: "0" } })}>
           <h2 className={h2}>SineBU</h2>
           <SubscribeMenu feed={FEEDS.sinebu} label={`SineBU: ${t.addToCalendar}`} heading={t.calSubscribe} />
         </div>
         <Load skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
-        <Link to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
+        <Link ref={(el) => void (links.current.sinebu = el)} to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
           <History size={17} aria-hidden />
           <span className={css({ flex: "1" })}>{t.sinebuArchive}</span>
           <ChevronRight size={18} aria-hidden />
         </Link>
-        <Link to="?view=sinebu-history" state={{ from: "campus" }} className={pill}>
+        <Link ref={(el) => void (links.current["sinebu-history"] = el)} to="?view=sinebu-history" state={{ from: "campus" }} className={pill}>
           <ChartColumn size={17} aria-hidden />
           <span className={css({ flex: "1" })}>{t.sinebuHistory}</span>
           <ChevronRight size={18} aria-hidden />
@@ -223,7 +232,7 @@ function Countdown({ days }: { days: number }) {
   const t = useStrings()
   if (days < 2) return <span className={css({ textStyle: "label-md", fontWeight: "800", color: "accent" })}>{days === 0 ? t.today : t.tomorrow}</span>
   return (
-    <span className={css({ display: "flex", flexDirection: "column", alignItems: "center", color: "accent" })}>
+    <span className={css({ display: "flex", flexDirection: "column", alignItems: "center", color: "accent", _largeText: { flexDirection: "row", alignItems: "baseline", gap: "2" } })}>
       <span className={css({ textStyle: "stat-sm", fontVariantNumeric: "tabular-nums" })}>{days}</span>
       <span className={css({ textStyle: "caption" })}>{t.days}</span>
     </span>
@@ -240,7 +249,7 @@ function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; 
   const body = (
     <>
       {lead && (
-        <span className={css({ width: "68px", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center" })}>
+        <span className={css({ width: "4.25rem", flexShrink: "0", display: "grid", placeItems: "center", textAlign: "center", _largeText: { width: "auto", justifyItems: "start" } })}>
           {gone ? <CalendarX size={22} aria-hidden className={css({ color: "muted" })} /> : lead}
         </span>
       )}
@@ -250,7 +259,7 @@ function EventRow({ event, lead, detail, add = false }: { event: AcademicEvent; 
       </span>
     </>
   )
-  const layout = css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3" })
+  const layout = css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "3", minHeight: "54px", py: "3", _largeText: { flexDirection: "column", alignItems: "stretch", gap: "1" } })
   return (
     <li className={`${row} ${css({ display: "flex", alignItems: "center", gap: "1" })}`}>
       {event.url ? (
@@ -311,12 +320,12 @@ function Program({ days, today, onOpen }: { days: ScreeningDay[]; today: string;
                 <li key={(s.time ?? "") + s.title}>
                   {/* Opens the film sheet; a 44px row, as every tap target. */}
                   <button type="button" aria-haspopup="dialog" onClick={() => onOpen(s.title)} className={filmRow}>
-                    <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "44px" })}>{s.time ?? ""}</span>
-                    <span className={css({ flex: "1", minWidth: "0" })}>
+                    <span className={css({ color: "muted", fontVariantNumeric: "tabular-nums", minWidth: "2.75rem" })}>{s.time ?? ""}</span>
+                    <span className={css({ flex: "1", minWidth: "0", _largeText: { flexBasis: "100%", order: "1" } })}>
                       {s.title}
                       {s.minutes ? <span className={css({ color: "muted" })}> · {t.minutes(s.minutes)}</span> : null}
                     </span>
-                    <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0" })} />
+                    <ChevronRight size={16} aria-hidden className={css({ color: "faint", flexShrink: "0", _largeText: { ml: "auto" } })} />
                   </button>
                 </li>
               ))}
@@ -383,7 +392,7 @@ function HoursTable({ now, announcement: a, unannounced = false }: { now: Clock;
     return state.state === "open" ? `${t.now}: ${meal}, ${t.closesAt(state.window[1])}` : `${t.next}: ${meal}, ${t.startsAt(state.window[0])}`
   }
   const cell = css({ py: "3", px: "3", textAlign: "start", fontVariantNumeric: "tabular-nums", "&[data-current]": { bg: "accent-soft", color: "accent", fontWeight: "700" } })
-  const source = css({ textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })
+  const source = css({ overflowWrap: "anywhere", textStyle: "caption", color: "muted", textDecoration: "underline", textUnderlineOffset: "2px" })
   // The announcement is the source of the windows it changed; one the job could not read is its link and a note.
   const announced = inForce(a, date) && (ramadanHours || !a.hours) ? a : undefined
 
@@ -394,10 +403,10 @@ function HoursTable({ now, announcement: a, unannounced = false }: { now: Clock;
           <Status date={now.date} text={status} />
         </Suspense>
       </p>
-      <table className={`${card} ${css({ width: "100%", borderCollapse: "separate", borderSpacing: "0", overflow: "hidden", textStyle: "label-md" })}`}>
+      <table className={`${card} ${css({ width: "100%", borderCollapse: "separate", borderSpacing: "0", overflow: "hidden", textStyle: "label-md", _largeText: { display: "block", "& > thead, & > tbody": { display: "block" }, "& tr": { display: "grid", gridTemplateColumns: "1fr 1fr" } } })}`}>
         <thead>
           <tr className={css({ "& > th": { textStyle: "caption", color: "muted", borderBottom: "1px solid token(colors.line)" } })}>
-            <th scope="col" className={cell}>{t.meal}</th>
+            <th scope="col" className={`${cell} ${css({ _largeText: { display: "none" } })}`}>{t.meal}</th>
             {columns.map((col) => (
               <th key={col.key} scope="col" className={cell} data-current={col.current ? "" : undefined}>
                 {col.label}
@@ -409,7 +418,7 @@ function HoursTable({ now, announcement: a, unannounced = false }: { now: Clock;
         <tbody>
           {slots.map((m) => (
             <tr key={m}>
-              <th scope="row" className={cell}>{name(m, ramadanHours)}</th>
+              <th scope="row" className={`${cell} ${css({ _largeText: { gridColumn: "1 / -1", pb: "0" } })}`}>{name(m, ramadanHours)}</th>
               {columns.map((col) => {
                 const w = col.day[m]
                 return (
@@ -468,7 +477,7 @@ export function Prices() {
       {student && studentPrices && (
         <div className={`${card} ${css({ display: "flex", flexDirection: "column", gap: "3", p: "4" })}`}>
           <h3 className={css({ textStyle: "label-md", fontWeight: "700" })}>{t.priceAudiences.student}</h3>
-          <dl className={css({ display: "grid", gap: "2" })} style={{ gridTemplateColumns: `repeat(${tiles.length}, 1fr)` }}>
+          <dl className={css({ display: "grid", gap: "2", gridTemplateColumns: "repeat(var(--tiles), 1fr)", _largeText: { gridTemplateColumns: "1fr" } })} style={{ "--tiles": tiles.length } as React.CSSProperties}>
             {tiles.map((p) => (
               <div key={p.meal} className={css({ display: "flex", flexDirection: "column", gap: "0.5", bg: "surface-2", rounded: "lg", px: "3", py: "2" })}>
                 <dt className={css({ textStyle: "caption", color: "muted" })}>{p.meal === "lunchDinner" ? t.lunchAndDinner : t.meals[p.meal]}</dt>
@@ -569,7 +578,7 @@ function PriceHistory({ series }: { series: Record<Series, PricePoint[]> }) {
             <Toggle
               key={v}
               value={v}
-              className={`${css({ height: "32px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
+              className={`${css({ minHeight: "32px", rounded: "full", textStyle: "label-md", fontWeight: "600", color: "muted", _pressed: { bg: "surface", color: "fg", boxShadow: "card" } })} ${tapTarget}`}
             >
               {v === "main" ? t.lunchAndDinner : t.meals.breakfast}
             </Toggle>
@@ -624,11 +633,11 @@ function PriceRows({ points, max }: { points: PricePoint[]; max: number }) {
           rel="noreferrer"
           // the row's text first, so saying it finds the row (WCAG 2.5.3), then the date in full
           aria-label={`${when} ${lira(p.amount, lang)}${marks ? ` ${marks}` : ""}, ${spoken}${notes ? ` (${notes})` : ""}`}
-          className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" } })}
+          className={css({ display: "flex", alignItems: "center", gap: "3", minHeight: "44px", mx: "-2", px: "2", rounded: "md", _hover: { bg: "surface-2" }, _focusVisible: { bg: "surface-2" }, _largeText: { flexDirection: "column", alignItems: "stretch", gap: "0", py: "2" } })}
         >
-          <span className={css({ width: "76px", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>{" "}
-          <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2" })}>
-            <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `max(2px, calc((100% - 56px) * ${p.amount / max}))` }} />
+          <span className={css({ width: "4.75rem", flexShrink: "0", textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{when}</span>{" "}
+          <span className={css({ flex: "1", minWidth: "0", display: "flex", alignItems: "center", gap: "2", _largeText: { flexWrap: "wrap", rowGap: "0" } })}>
+            <span className={css({ height: "12px", bg: "chart", borderRadius: "0 3px 3px 0" })} style={{ width: `max(2px, calc((100% - 3.5rem) * ${p.amount / max}))` }} />
             <span className={css({ textStyle: "label-md", fontWeight: "700", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{lira(p.amount, lang)}</span>{" "}
             {marks && <span className={css({ textStyle: "caption", color: "muted", whiteSpace: "nowrap" })}>{marks}</span>}
           </span>

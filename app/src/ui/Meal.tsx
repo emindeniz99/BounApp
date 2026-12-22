@@ -89,7 +89,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
             heading
           )}
         </h2>
-        <div className={css({ display: "flex", alignItems: "center", gap: "3", ml: "auto" })}>
+        <div className={css({ display: "flex", alignItems: "center", gap: "3", ml: "auto", _largeText: { flexWrap: "wrap", justifyContent: "flex-end" } })}>
           {served && (
             <>
               <button
@@ -101,7 +101,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
                   display: "flex",
                   alignItems: "center",
                   gap: "1",
-                  height: "32px",
+                  minHeight: "32px",
                   rounded: "full",
                   textStyle: "label-md",
                   fontWeight: "600",
@@ -350,7 +350,7 @@ function TrayButton({ picked, label, onClick, onPhoto = false }: { picked: boole
  * list (the other menu's) is the tile's last row, as in the list. */
 function DishGrid({ lines, ...props }: { lines: Line[] } & RowProps) {
   return (
-    <ul className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3" })}>
+    <ul className={css({ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3", _largeText: { gridTemplateColumns: "1fr" } })}>
       {lines.map((l) => (
         <li key={l.main.id} className={`${card} ${css({ display: "flex", flexDirection: "column", rounded: "lg", overflow: "clip" })}`}>
           <DishTile entry={l.main} {...props} />

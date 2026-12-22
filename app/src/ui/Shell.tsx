@@ -17,13 +17,13 @@ const CampusMenu = lazy(() => import("./CampusMenu").then((m) => ({ default: m.C
 
 const TAB_ICONS: Record<TabKey, typeof House> = { today: House, menu: UtensilsCrossed, campus: Compass, more: Ellipsis }
 
-const column = css({ maxWidth: "480px", mx: "auto", px: "4" })
+const column = css({ maxWidth: "30rem", mx: "auto", px: "4" })
 
 export const campusTrigger = `${css({
   display: "flex",
   alignItems: "center",
   gap: "1",
-  height: "36px",
+  minHeight: "36px",
   pl: "3",
   pr: "2",
   rounded: "full",
@@ -48,7 +48,7 @@ const iconButton = css({
   display: "grid",
   placeItems: "center",
   minWidth: "44px",
-  height: "44px",
+  minHeight: "44px",
   rounded: "full",
   color: "muted",
   textStyle: "label-md",
@@ -65,10 +65,10 @@ export function Shell() {
   const campusName = `${t.campusLabel}: ${name}`
 
   return (
-    <div className={css({ minHeight: "100dvh", pb: "calc(76px + env(safe-area-inset-bottom))" })}>
+    <div className={css({ minHeight: "100dvh", pb: "calc(60px + 1rem + env(safe-area-inset-bottom))" })}>
       <header className={column}>
-        <div className={css({ display: "flex", alignItems: "center", gap: "1", pt: "4", pb: "3" })}>
-          <div className={css({ flex: "1", minWidth: "0" })}>
+        <div className={css({ display: "flex", alignItems: "center", gap: "1", pt: "4", pb: "3", _largeText: { flexWrap: "wrap" } })}>
+          <div className={css({ flex: "1", minWidth: "0", _largeText: { flexBasis: "100%" } })}>
             <p className={css({ textStyle: "wordmark" })}>boun.app</p>
             <p className={css({ textStyle: "label-sm", color: "muted" })}>{longDate(now.date, prefs.lang)}</p>
           </div>
@@ -129,7 +129,7 @@ export function Shell() {
           pb: "env(safe-area-inset-bottom)",
         })}
       >
-        <ul className={css({ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", maxWidth: "480px", mx: "auto", px: "2", py: "2" })}>
+        <ul className={css({ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", maxWidth: "30rem", mx: "auto", px: "2", py: "2", _largeText: { gridTemplateColumns: "repeat(4, auto)", justifyContent: "space-between", px: "1" } })}>
           {TABS.map((tab) => {
             const Icon = TAB_ICONS[tab.key]
             return (

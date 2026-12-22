@@ -154,6 +154,21 @@ test.describe("the focus", () => {
       await page.getByRole("link", { name: link }).press("Enter")
       await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
     })
+
+    // Both links sit two screens down Kampüs, and going back started the keyboard at the top again.
+    test(`is back on the link after "${title}"`, async ({ page }) => {
+      const opener = page.getByRole("link", { name: link })
+      await page.goto("/campus/")
+      await settled(page)
+      await opener.press("Enter")
+      await page.getByRole("button", { name: "Kampüs, geri" }).press("Enter")
+      await expect(opener).toBeFocused()
+      await expect(opener).toBeInViewport()
+      await opener.press("Enter")
+      await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
+      await page.goBack()
+      await expect(opener).toBeFocused()
+    })
   }
 })
 
@@ -176,6 +191,21 @@ test.describe("the weather", () => {
     answer()
     await expect(page.getByText("Open-Meteo.com")).toBeVisible()
     expect(await box(under(page))).toEqual(before)
+  })
+
+  // "En yüksek 13° · en düşük 8°" did not break, and its end was past the card's edge.
+  test("stays inside its card on the narrowest phone", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 })
+    await page.goto("/")
+    const line = card(page).getByText("En yüksek 13°")
+    await expect(line).toBeVisible()
+    // the end of the text, against the card's padding
+    expect(await line.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const card = el.closest("section")!
+      return range.getBoundingClientRect().right - (card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight))
+    })).toBeLessThan(1)
   })
 
   test.describe("out of reach", () => {
@@ -214,5 +244,19 @@ test.describe("on a day with long titles", () => {
     const title = page.getByRole("link", { name: /^Bugün.*Kültür ve dil dersleri/ }).locator("span").last()
     await expect(title).toBeVisible()
     expect(await title.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThan(2)
+  })
+})
+
+// "Wednesday 9 December" and the badge are wider than the room a 320px phone leaves beside the times.
+test.describe("on the smallest phone, in English", () => {
+  test.use({ viewport: { width: 320, height: 844 } })
+  test("a film's Today mark does not cover its first time", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("boun.app:prefs", JSON.stringify({ lang: "en" })))
+    await page.goto("/campus/")
+    await page.getByRole("button", { name: /EN SEVDİĞİM/ }).first().click()
+    const row = page.getByRole("dialog").getByRole("listitem").filter({ hasText: "Today" })
+    const mark = await box(row.getByText("Today", { exact: true }))
+    const time = await box(row.getByRole("button").first())
+    expect(mark.x + mark.width <= time.x || mark.y >= time.y + time.height).toBe(true)
   })
 })

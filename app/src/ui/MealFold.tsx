@@ -34,7 +34,7 @@ export function MealFold({ date, meal, heading, hours, open: openFirst, link = f
           className={`${card} ${css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", px: "4", py: "3", textAlign: "start" })}`}
         >
           <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "0.5" })}>
-            <span className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3" })}>
+            <span className={css({ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "3", _largeText: { flexWrap: "wrap" } })}>
               <span className={css({ textStyle: "body-lg" })}>{heading}</span>
               {hours && <span className={css({ textStyle: "label-sm", color: "muted", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" })}>{hours}</span>}
             </span>

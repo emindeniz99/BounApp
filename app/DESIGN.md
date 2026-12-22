@@ -35,91 +35,91 @@ colors:
 typography:
   wordmark:
     fontFamily: Inter
-    fontSize: 19px
+    fontSize: 1.1875rem
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: -0.03em
   display:
     fontFamily: Inter
-    fontSize: 34px
+    fontSize: 2.125rem
     fontWeight: 750
     lineHeight: 1
     letterSpacing: -0.04em
   headline-lg:
     fontFamily: Inter
-    fontSize: 30px
+    fontSize: 1.875rem
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: -0.035em
   headline-md:
     fontFamily: Inter
-    fontSize: 28px
+    fontSize: 1.75rem
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: -0.035em
   stat:
     fontFamily: Inter
-    fontSize: 32px
+    fontSize: 2rem
     fontWeight: 800
     lineHeight: 1
     letterSpacing: -0.05em
   stat-sm:
     fontFamily: Inter
-    fontSize: 22px
+    fontSize: 1.375rem
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: -0.03em
   title-lg:
     fontFamily: Inter
-    fontSize: 24px
+    fontSize: 1.5rem
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: -0.03em
   title-md:
     fontFamily: Inter
-    fontSize: 20px
+    fontSize: 1.25rem
     fontWeight: 750
     lineHeight: 1.25
     letterSpacing: -0.025em
   body-lg:
     fontFamily: Inter
-    fontSize: 16px
+    fontSize: 1rem
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: -0.015em
   body-md:
     fontFamily: Inter
-    fontSize: 15px
+    fontSize: 0.9375rem
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: -0.011em
   label-md:
     fontFamily: Inter
-    fontSize: 14px
+    fontSize: 0.875rem
     fontWeight: 650
     lineHeight: 1.35
     letterSpacing: -0.011em
   label-sm:
     fontFamily: Inter
-    fontSize: 13px
+    fontSize: 0.8125rem
     fontWeight: 650
     lineHeight: 1.35
     letterSpacing: -0.011em
   caption:
     fontFamily: Inter
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 650
     lineHeight: 1.35
     letterSpacing: 0em
   overline:
     fontFamily: Inter
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0.07em
   badge:
     fontFamily: Inter
-    fontSize: 11px
+    fontSize: 0.6875rem
     fontWeight: 750
     lineHeight: 1.2
     letterSpacing: 0.02em
@@ -282,6 +282,11 @@ Turkish), with `cv11` (single-storey a) on. Headings use tight negative
 tracking; small labels open up. Numbers that change in place (time left,
 countdowns, times) use tabular figures.
 
+Sizes are in `rem`: 1rem is the text size set in the student's browser, 16px
+unless changed, so the text grows with it (WCAG 1.4.4). Icons and spacing
+stay in px. A width that holds text (a date column, a time) is in `rem` too,
+and a box around text has a minimum height, not a fixed one.
+
 `overline` is set in capitals by the component, not in the text.
 
 ## Layout
@@ -290,7 +295,15 @@ A single column, 16px from the screen edges, on a 4px grid (`spacing`). The
 bottom tab bar holds four tabs: Bugün, Menü, Kampüs, Daha. Touch targets are
 at least 44px; list rows are at least 54px.
 
-On a wide screen the column stays phone-wide (480px max) and centred.
+On a wide screen the column stays phone-wide (30rem max, 480px at the usual
+text size) and centred.
+
+Every screen holds at twice the usual text size, down to a 320px phone:
+nothing cut, overlapping or past the sides. Where a row made for a phone no
+longer fits, the `largeText` condition (`panda.config.ts`) stacks it: tiles
+and countdowns in one column, a date above its title, "Takvime ekle" under
+its heading, the hours table with each meal's name above its two times. It
+never applies at the usual size.
 
 ## Elevation & Depth
 
