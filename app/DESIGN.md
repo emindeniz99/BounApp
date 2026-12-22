@@ -577,7 +577,7 @@ components use.
 
 ## Linter
 
-`pnpm run lint:design` runs `@google/design.md` (pinned). Accepted warnings
-(0.4.0, 2026-12-07): `contrast-ratio` on `chevron` (3.06:1) and
+`pnpm run lint:design` runs Google's `design.md` linter (pinned). Accepted
+warnings (0.5.0, 2026-12-22): `contrast-ratio` on `chevron` (3.06:1) and
 `chevron-dark` (4.21:1). The linter treats every pair as text; the chevron
 is an icon, which WCAG asks 3:1 of, and `tokens.test.ts` checks it at that.
