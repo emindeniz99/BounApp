@@ -179,13 +179,23 @@ test.describe("on a phone", () => {
   })
 
   test.describe("an address with no page of its own", () => {
-    test.use({ expected: /\/beta\/menu\/\?date=2025-12-09$/ }) // the 404 page, as above
+    test.use({ expected: /\/(beta\/menu\/\?date=2025-12-09|yok)$/ }) // the 404 page, as above
 
     // The app was at /beta/, and its links to a day are still in chats.
     test("opens the same day at the root when it is the beta's", async ({ page }) => {
       await page.goto("/beta/menu/?date=2025-12-09")
       await expect(page).toHaveURL("/menu/?date=2025-12-09")
       await expect(page.getByRole("heading", { name: "9 Aralık 2025" })).toBeVisible()
+    })
+
+    // Its page is a copy of the first one, which alone belongs in a search.
+    test("opens Bugün, and only its own page tells search engines to leave it out", async ({ page, request }) => {
+      const noindex = '<meta name="robots" content="noindex" />'
+      expect(await (await request.get("/yok")).text()).toContain(noindex)
+      for (const { path } of PAGES) expect(await (await request.get(`/${path && `${path}/`}`)).text()).not.toContain(noindex)
+      await page.goto("/yok")
+      await expect(page).toHaveURL("/")
+      await expect(page.getByRole("main")).toContainText(LOADED.today)
     })
   })
 
