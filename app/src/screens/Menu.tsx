@@ -9,7 +9,7 @@ import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { type Category, all, catalog, day, dayDishes, dishName, entryOf } from "../lib/api"
-import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { addDays, dateFormat, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { isFavorite } from "../lib/favorites"
 import { usePrefs } from "../lib/prefs"
@@ -96,7 +96,7 @@ function DayView() {
   // The strip shows the days around today, or around a date picked outside them.
   const near = date >= addDays(now.date, -3) && date <= addDays(now.date, 10)
   const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
-  const shortWeekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })
+  const shortWeekday = (d: string) => dateFormat(lang, { weekday: "short" }).format(new Date(`${d}T12:00:00Z`))
   const title = date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)
   const strip = useRef<HTMLDivElement>(null)
   // Centre the picked day by scrolling the strip alone: scrollIntoView also
