@@ -4,24 +4,26 @@
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { CalendarDays, ChevronRight, Heart, Search, Share } from "lucide-react"
-import { Suspense, use, useDeferredValue, useEffect, useRef, useState } from "react"
+import { Suspense, lazy, use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, all, catalog, day, dishName, entryOf } from "../lib/api"
-import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
+import { type Category, all, catalog, day, dayDishes, dishName, entryOf } from "../lib/api"
+import { addDays, dateFormat, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { isFavorite } from "../lib/favorites"
 import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
 import type { Story } from "../lib/story"
 import { useNow } from "../lib/useNow"
-import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { MealFold, Quiet } from "../ui/MealFold"
 import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
+
+// With its drawer, 30 kB that no list needs to show (as in ui/Meal.tsx).
+const DishSheet = lazy(() => import("../ui/DishSheet").then((m) => ({ default: m.DishSheet })))
 
 /** A day that exists: not month 13 (an "Invalid Date" screen), nor 30 February (Date makes it 2 March). */
 function isDate(text: string): boolean {
@@ -94,7 +96,7 @@ function DayView() {
   // The strip shows the days around today, or around a date picked outside them.
   const near = date >= addDays(now.date, -3) && date <= addDays(now.date, 10)
   const days = Array.from({ length: 14 }, (_, i) => addDays(near ? now.date : date, i - 3))
-  const shortWeekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "short", timeZone: "UTC" })
+  const shortWeekday = (d: string) => dateFormat(lang, { weekday: "short" }).format(new Date(`${d}T12:00:00Z`))
   const title = date.slice(0, 4) === now.date.slice(0, 4) ? longDate(date, lang) : dayMonthYear(date, lang)
   const strip = useRef<HTMLDivElement>(null)
   // Centre the picked day by scrolling the strip alone: scrollIntoView also
@@ -199,11 +201,11 @@ function ShareDay({ date, title }: { date: string; title: string }) {
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
   const menu = day(date)
-  const names = catalog()
+  const names = dayDishes(date)
 
   useEffect(() => {
     let live = true
-    Promise.all([menu, names.catch(() => null), import("../lib/story")])
+    Promise.all([menu, names.catch(() => null).then((some) => some ?? catalog()).catch(() => null), import("../lib/story")])
       .then(([d, cat, lib]) => {
         const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title, vegan)
         if (!live) return
@@ -298,7 +300,10 @@ function DishesView() {
             <ThisDay onOpen={setOpenId} />
           </>
         )}
-        <Sheet id={openId} onClose={() => setOpenId(null)} />
+        {/* it reads dishes.json, which the lists above do without */}
+        <Suspense fallback={null}>
+          <Sheet id={openId} onClose={() => setOpenId(null)} />
+        </Suspense>
       </Load>
     </>
   )

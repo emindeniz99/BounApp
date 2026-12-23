@@ -1,6 +1,6 @@
 // SineBU's history in numbers, for Kampüs's ?view=sinebu-history: films and
 // screenings per year, the directors shown most, and every film by the year
-// it was first shown. Read from all.json's screenings (grouped into films by
+// it was first shown. Read from screenings.json (grouped into films by
 // lib/sinebu.ts) and films.json's facts (lib/films.ts).
 //
 // Only what the data shows is counted. A year with no program file is

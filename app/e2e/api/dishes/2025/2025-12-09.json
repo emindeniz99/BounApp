@@ -1,0 +1,325 @@
+{
+ "aliases": {
+  "legacy:ana-yemekler/etli-karisik-dolma": "156",
+  "legacy:corbalar/safak-corba": "30",
+  "legacy:secmeliler/kibris-tatlisi": "1473",
+  "legacy:secmeliler/kola": "378",
+  "legacy:secmeliler/meyve": "72",
+  "legacy:secmeliler/misirli-mor-lahana-salata": "468",
+  "legacy:secmeliler/portakalli-gazoz": "427",
+  "legacy:vejetaryenvegan/portakalli-kereviz-yemegi": "1157",
+  "legacy:vejetaryenvegan/zydolma": "379",
+  "legacy:yardimci-yemekler/bulgur-pilavi": "22",
+  "legacy:yardimci-yemekler/su-boregi": "74",
+  "legacy:yardimci-yemekler/zybarbunya-0": "354"
+ },
+ "dishes": {
+  "1157": {
+   "category": "main",
+   "display_name": "Portakallı Kereviz",
+   "first_served": "2024-12-26",
+   "ingredients": [],
+   "last_served": "2026-12-22",
+   "name": "Portakallı Kereviz",
+   "name_en": "Celeriac with Orange",
+   "times_served": 9,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-kereviz/1157"
+  },
+  "1473": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk",
+    "nuts"
+   ],
+   "category": "extra",
+   "display_name": "Kıbrıs Tatlısı",
+   "first_served": "2020-06-25",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Galeta Unu",
+    "ceviz",
+    "Hindistan Cevizi",
+    "Yumurta"
+   ],
+   "last_served": "2026-12-11",
+   "name": "Kıbrıs Tatlısı",
+   "name_en": "Cyprus Dessert (coconut cake)",
+   "times_served": 27,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kibris-tatlisi/1473"
+  },
+  "156": {
+   "allergens": [],
+   "category": "main",
+   "display_name": "Etli Karışık Dolma",
+   "first_served": "2019-01-13",
+   "ingredients": [
+    "Dana Eti",
+    "Dolmalık Biber",
+    "Kuru Patlıcan",
+    "Domates",
+    "Pirinç",
+    "Soğan",
+    "Salça",
+    "Karabiber",
+    "Nane",
+    "Dereotu",
+    "Maydanoz",
+    "Taze Nane",
+    "Tuz"
+   ],
+   "kcal": 390,
+   "last_served": "2026-12-23",
+   "name": "Etli Karışık Dolma",
+   "name_en": "Mixed Dolma with Meat",
+   "times_served": 64,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-karisik-dolma/156"
+  },
+  "22": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "side",
+   "display_name": "Bulgur Pilavı",
+   "first_served": "2019-01-01",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ],
+   "kcal": 345,
+   "last_served": "2026-12-30",
+   "name": "Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf",
+   "times_served": 1221,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
+  },
+  "30": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "category": "soup",
+   "display_name": "Şafak Çorbası",
+   "first_served": "2019-04-05",
+   "ingredients": [
+    "Arpa Şehriye",
+    "Domates Salçası",
+    "Sıvıyağ",
+    "Domates",
+    "Süt",
+    "Un",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 161,
+   "last_served": "2026-12-28",
+   "name": "Şafak Çorba",
+   "name_en": "Şafak Soup (orzo and tomato)",
+   "times_served": 130,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/safak-corba/30"
+  },
+  "354": {
+   "allergens": [],
+   "category": "side",
+   "display_name": "Zeytinyağlı Barbunya",
+   "first_served": "2019-01-03",
+   "ingredients": [
+    "Barbunya",
+    "Soğan",
+    "Havuç",
+    "Patates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Limon suyu",
+    "Tuz",
+    "Şeker",
+    "Maydanoz",
+    "Sarımsak"
+   ],
+   "kcal": 255,
+   "last_served": "2026-12-27",
+   "name": "Zy.Barbunya",
+   "name_en": "Borlotti Beans in Olive Oil",
+   "times_served": 226,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybarbunya/354"
+  },
+  "378": {
+   "category": "extra",
+   "display_name": "Kola",
+   "first_served": "2019-01-07",
+   "ingredients": [],
+   "kcal": 105,
+   "last_served": "2026-12-30",
+   "name": "Kola",
+   "name_en": "Cola",
+   "times_served": 649,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kola/378"
+  },
+  "379": {
+   "allergens": [],
+   "category": "main",
+   "display_name": "Zeytinyağlı Biber Dolması",
+   "first_served": "2019-01-13",
+   "ingredients": [
+    "Pirinç",
+    "Dolmalık Biber",
+    "Domates",
+    "Sıvıyağ",
+    "Soğan",
+    "Limon",
+    "Kuş Üzümü",
+    "Çam Fıstık",
+    "Yenibahar",
+    "Dereotu",
+    "Tarçın",
+    "Karabiber",
+    "Toz Şeker",
+    "Maydanoz",
+    "Nane",
+    "Taze Nane"
+   ],
+   "kcal": 273,
+   "last_served": "2026-12-24",
+   "name": "Zy.Dolma",
+   "name_en": "Stuffed Peppers in Olive Oil",
+   "times_served": 136,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zydolma/379"
+  },
+  "427": {
+   "category": "extra",
+   "display_name": "Portakallı Gazoz",
+   "first_served": "2019-01-04",
+   "ingredients": [],
+   "last_served": "2026-12-27",
+   "name": "Portakallı Gazoz",
+   "name_en": "Orange Soda",
+   "times_served": 233,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
+  },
+  "468": {
+   "category": "extra",
+   "display_name": "Mısırlı Kırmızı Lahana Salatası",
+   "first_served": "2019-01-20",
+   "ingredients": [],
+   "last_served": "2026-11-25",
+   "name": "Mısırlı Mor Salata",
+   "name_en": "Red Cabbage Salad with Corn",
+   "times_served": 36,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-mor-salata/468"
+  },
+  "72": {
+   "category": "extra",
+   "display_name": "Meyve",
+   "first_served": "2019-04-04",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Meyve",
+   "name_en": "Fruit",
+   "times_served": 1733,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "74": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "category": "side",
+   "display_name": "Su Böreği",
+   "first_served": "2019-01-23",
+   "ingredients": [
+    "Un",
+    "Süt",
+    "Beyaz Peynir",
+    "Sıvıyağ",
+    "Yumurta",
+    "Tereyağı",
+    "Maydanoz",
+    "Tuz"
+   ],
+   "kcal": 360,
+   "last_served": "2026-12-21",
+   "name": "Su Böreği",
+   "name_en": "Su Börek (layered pastry)",
+   "times_served": 251,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/su-boregi/74"
+  },
+  "legacy:ana-yemekler/macar-gulas": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "main",
+   "display_name": "Macar Gulaş",
+   "first_served": "2019-01-20",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Patates",
+    "Havuç",
+    "Soğan",
+    "Sıvıyağ",
+    "Un",
+    "Domates Salçası",
+    "Tuz"
+   ],
+   "kcal": 419,
+   "last_served": "2026-08-27",
+   "name": "Macar Gulaş",
+   "name_en": "Hungarian Goulash",
+   "times_served": 54
+  },
+  "legacy:corbalar/toyga-corba": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "category": "soup",
+   "display_name": "Toyga Çorbası",
+   "first_served": "2019-01-06",
+   "ingredients": [
+    "Yoğurt",
+    "Nohut",
+    "Aşurelik Buğday",
+    "Ayçiçek yağı",
+    "Un",
+    "Limon suyu",
+    "Tuz",
+    "Nane",
+    "Yumurta"
+   ],
+   "kcal": 186,
+   "last_served": "2026-10-25",
+   "name": "Toyga Çorba",
+   "name_en": "Toyga Soup (yogurt and wheat)",
+   "times_served": 105
+  },
+  "legacy:secmeliler/makarna-salatasi": {
+   "category": "extra",
+   "display_name": "Makarna Salatası",
+   "first_served": "2025-11-11",
+   "last_served": "2026-01-17",
+   "name": "Makarna Salatası",
+   "name_en": "Pasta Salad",
+   "times_served": 4
+  },
+  "legacy:yardimci-yemekler/fasulye-diblesi": {
+   "category": "side",
+   "display_name": "Fasulye Diblesi",
+   "first_served": "2025-08-26",
+   "last_served": "2025-12-09",
+   "name": "Fasulye Diblesi",
+   "name_en": "Bean Diblesi (beans with bulgur)",
+   "times_served": 3
+  }
+ },
+ "keys": {
+  "kıbrıs tatlısı": "kıbrıs tatlı",
+  "kıymalı karışık dolma": "etli karışık dolma",
+  "portakallı kereviz yemeği": "portakallı kereviz"
+ }
+}

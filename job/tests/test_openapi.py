@@ -38,8 +38,8 @@ def test_every_published_json_schema_is_a_response():
     described = {f.removesuffix(".schema.json") for f in openapi.load()}
     # all.json, days/, cinema/ and the files named after their schema
     assert {"all", "day", "cinema", "dishes", "films", "academic", "academic-index", "events", "announcements",
-            "prices", "ramadan", "shuttle", "iett", "status"} == described
-    assert len(files) == len(described) + 1  # academic.json and academic/{year}.json share a schema
+            "prices", "ramadan", "screenings", "shuttle", "iett", "status"} == described
+    assert len(files) == len(described) + 2  # academic.json and academic/{year}.json share a schema, as do dishes.json and dishes/
     ops = [op["get"]["operationId"] for op in DOC["paths"].values()]
     assert len(set(ops)) == len(ops)
 

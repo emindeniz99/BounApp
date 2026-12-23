@@ -6,7 +6,7 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
 import { Switch } from "@base-ui/react/switch"
 import { Bell, BellOff, ChevronRight, Download, Heart, HeartOff, Share, X } from "lucide-react"
-import { Suspense, use, useId, useState } from "react"
+import { Suspense, lazy, use, useId, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { all, catalog, dishName, entryOf } from "../lib/api"
@@ -19,12 +19,14 @@ import { pickFromLocation, stopAutoCampus, useLocateStatus } from "../lib/locate
 import { togglePush, usePushState } from "../lib/onesignal"
 import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
-import { DishSheet } from "../ui/DishSheet"
 import { Links } from "../ui/Links"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { PhotoCredits } from "../ui/PhotoCredits"
 import { tapTarget } from "../ui/target"
+
+// With its drawer, 30 kB that only a tap on a favorite needs (as in ui/Meal.tsx).
+const DishSheet = lazy(() => import("../ui/DishSheet").then((m) => ({ default: m.DishSheet })))
 
 const stack = css({ display: "flex", flexDirection: "column", gap: "6", pb: "6" })
 const section = css({ display: "flex", flexDirection: "column", gap: "3" })

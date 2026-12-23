@@ -1,14 +1,14 @@
 // Kampüs ?view=sinebu-history: SineBU's history from its programs. Headline
 // numbers, films per year as a column chart, the directors with the most
 // films shown, and every film as a poster card under the year it was first
-// shown. Reads all.json's screenings and films.json (lib/sinebuHistory.ts
+// shown. Reads screenings.json and films.json (lib/sinebuHistory.ts
 // counts them); a film opens the film sheet.
 import { ChevronLeft, Clapperboard } from "lucide-react"
 import { Suspense, lazy, use, useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { all } from "../lib/api"
+import { all, screenings } from "../lib/api"
 import { film, films } from "../lib/films"
 import { usePrefs } from "../lib/prefs"
 import { type HistoryFilm, type YearRow, byFirstYear, history } from "../lib/sinebuHistory"
@@ -59,8 +59,9 @@ export function SinebuHistory() {
 function History() {
   const t = useStrings()
   const { date: today } = useNow()
-  const data = use(all())
-  const facts = use(films())
+  const read = films() // asked for beside the screenings, not after them
+  const data = use(screenings()) ?? use(all())
+  const facts = use(read)
   const h = useMemo(() => history(data?.screenings ?? [], facts, today), [data, facts, today])
   const [open, setOpen] = useState<HistoryFilm | null>(null)
   if (!data) return <p className={hint}>{t.offline}</p>

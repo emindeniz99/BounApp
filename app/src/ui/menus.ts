@@ -6,7 +6,7 @@
 // what it knows: no menu.
 import { use } from "react"
 import type { Strings } from "../i18n"
-import { type Catalog, catalog, day } from "../lib/api"
+import { type Catalog, catalog, day, dayDishes } from "../lib/api"
 import { type Clock, addDays } from "../lib/dates"
 import { type Day, MEALS, type Meal, type Serving, type Slot, serving } from "../lib/hours"
 
@@ -41,6 +41,10 @@ function readQuietly<T>(file: Promise<T>): T | undefined {
   if (!quiet.has(file)) quiet.set(file, file.catch(() => undefined))
   return use(quiet.get(file) as Promise<T | undefined>)
 }
+
+/** The catalog entries of one day's dishes: the day's small file, else the whole catalog, which a phone
+ * that is offline may still hold. Suspends until they are here. */
+export const dishesOf = (date: string): Catalog => readQuietly(dayDishes(date)) ?? use(catalog()) ?? { dishes: {} }
 
 /** The menus of `date`, undefined when its file is out of reach: then nobody knows, and the usual hours
  * stand. Suspends until the file is here. */

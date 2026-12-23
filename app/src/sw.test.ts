@@ -489,11 +489,10 @@ describe("service worker update", () => {
   // never matches and is downloaded on every update; the hashed assets/
   // need none (vite.config.ts's plugin, on a bundle and public/).
   it("gets a hash of each unhashed file's bytes from the build", async () => {
-    // the plugin insists on both precached Inter subsets
+    // the plugin insists on the precached Inter subset
     const { files, hashes } = await builtWorker({
       "index.html": { type: "asset", source: "<html>" },
       "assets/inter-latin-wght-normal-Dx4kXJAl.woff2": { type: "asset", source: "font" },
-      "assets/inter-latin-ext-wght-normal-Dx4kXJAl.woff2": { type: "asset", source: "font" },
     })
     const sha = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex").slice(0, 16)
     expect(Object.keys(hashes).sort()).toEqual(files.filter((f) => !f.startsWith("assets/")).sort())
@@ -531,27 +530,32 @@ async function builtWorker(bundle: Record<string, object>): Promise<{ files: str
 }
 
 // Inter ships one file per subset and the CSS lists all seven. Precaching
-// all of them downloads about 85 kB that no Turkish or English page loads;
-// precaching too few loses letters offline (ğ, ş and İ are in latin-ext).
+// all of them downloads about 170 kB that no Turkish or English page loads;
+// precaching too few loses letters offline (ğ, ş, İ and ₺ are in index.css's
+// own face, whose file is small enough for Vite to write into the CSS).
 describe("precached fonts", () => {
+  const rangesOf = (css: string) => [...css.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/gi)].map(([, a, b]) => [parseInt(a!, 16), parseInt(b ?? a!, 16)])
   const css = readFileSync(createRequire(import.meta.url).resolve("@fontsource-variable/inter"), "utf8")
   const faces = [...css.matchAll(/url\(\.\/files\/([^)]+)\.woff2\)[^;]*;\s*unicode-range:([^;]+);/g)].map(([, file, ranges]) => ({
     // the name Vite gives the file in the build
     built: `assets/${file}-Ab_c-123.woff2`,
-    ranges: [...ranges!.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/gi)].map(([, a, b]) => [parseInt(a!, 16), parseInt(b ?? a!, 16)]),
+    ranges: rangesOf(ranges!),
   }))
-  const covers = (face: (typeof faces)[number], ch: string) => face.ranges.some(([a, b]) => ch.codePointAt(0)! >= a! && ch.codePointAt(0)! <= b!)
+  const turkish = { ranges: rangesOf(/inter-turkish\.woff2[^;]*;\s*unicode-range:([^;]+);/.exec(readFileSync(new URL("./index.css", import.meta.url), "utf8"))![1]!) }
+  const covers = (face: { ranges: number[][] }, ch: string) => face.ranges.some(([a, b]) => ch.codePointAt(0)! >= a! && ch.codePointAt(0)! <= b!)
 
   // vite.config.ts's plugin, run on a bundle with the seven font files
-  it("leaves every subset but latin and latin-ext out of BUILD.files", async () => {
+  it("leaves every subset but latin out of BUILD.files", async () => {
     const bundle: Record<string, object> = { "index.html": { type: "asset", source: "<html>" } }
     for (const f of faces) bundle[f.built] = { type: "asset", source: f.built }
     const { files } = await builtWorker(bundle)
     expect(faces).toHaveLength(7)
-    expect(files.filter((f) => f.includes("inter-"))).toEqual([
-      "assets/inter-latin-ext-wght-normal-Ab_c-123.woff2",
-      "assets/inter-latin-wght-normal-Ab_c-123.woff2",
-    ])
+    expect(files.filter((f) => f.includes("inter-"))).toEqual(["assets/inter-latin-wght-normal-Ab_c-123.woff2"])
+  })
+
+  // Vite writes a file under assetsInlineLimit (4 kB) into the CSS; a larger one would be a file nobody precaches.
+  it("keeps the Turkish letters' face small enough to come with the CSS", () => {
+    expect(readFileSync(new URL("./inter-turkish.woff2", import.meta.url)).length).toBeLessThan(4096)
   })
 
   it("keeps every Inter letter Turkish, English and the app's own text use", () => {
@@ -559,7 +563,7 @@ describe("precached fonts", () => {
       "abcçdefgğhıijklmnoöprsştuüvyzABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZqwxQWX0123456789₺€.,:;!?'\"()-–—…" +
       readFileSync(new URL("./i18n.ts", import.meta.url), "utf8") +
       readFileSync(new URL("./meta.ts", import.meta.url), "utf8")
-    const kept = faces.filter((f) => !leftOutFont(f.built))
+    const kept = [turkish, ...faces.filter((f) => !leftOutFont(f.built))]
     const lost = [...new Set(text)].filter((ch) => faces.some((f) => covers(f, ch)) && !kept.some((f) => covers(f, ch)))
     expect(lost).toEqual([])
   })

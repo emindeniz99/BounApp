@@ -1,4 +1,4 @@
-// SineBU's history from all.json's screenings: films grouped across the
+// SineBU's history from screenings.json: films grouped across the
 // spellings the programs used, months newest first with the months nobody
 // has a program for, and search over every title.
 //

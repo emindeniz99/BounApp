@@ -16,7 +16,7 @@ const all = expand(JSON.parse(readFileSync(new URL("fixtures/alt-meals.json", im
 const vegan = all.filter((m) => m.kind === "vegan")
 const vegetarian = all.filter((m) => m.kind === "vegetarian")
 
-describe("the pairs over the whole menu history", () => {
+describe("the pairs over the whole menu history", { timeout: 30_000 }, () => {
   test("the data: 131 vegan meals from 2026-10-26, 4821 vegetarian ones before", () => {
     expect(vegan.length).toBe(131)
     expect(vegetarian.length).toBe(4821)

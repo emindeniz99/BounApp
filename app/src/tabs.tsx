@@ -4,6 +4,8 @@
 // paint shows the whole tab, not the frame and then the tab. Measured with
 // Lighthouse, the two-step paint put Menü's LCP after its data requests.
 import { type ComponentType, lazy } from "react"
+import { all } from "./lib/api"
+import { films } from "./lib/films"
 import type { PageKey } from "./routes"
 import { Today } from "./screens/Today"
 
@@ -25,6 +27,19 @@ const LAZY = {
 /** Loads a tab's screen, so rendering it does not suspend. */
 export async function preload(tab: PageKey): Promise<void> {
   if (tab !== "today" && !loaded[tab]) loaded[tab] = await LOAD[tab]()
+}
+
+// What a view in the address (?view=...) waits for beyond its tab: its own code, and files too large to load
+// beside the app's code (index.html). Asked for as soon as the app runs, not once the tab has rendered.
+const VIEWS: Record<string, () => Promise<unknown>[]> = {
+  dishes: () => [all()],
+  sinebu: () => [import("./ui/SinebuArchive")],
+  "sinebu-history": () => [import("./ui/SinebuHistory"), films()],
+}
+
+/** Starts loading what the view in the address needs. */
+export function preloadView(search: string) {
+  void Promise.allSettled(VIEWS[new URLSearchParams(search).get("view") ?? ""]?.() ?? [])
 }
 
 /** A tab's screen: loaded already, or lazy (Shell's Suspense waits for it

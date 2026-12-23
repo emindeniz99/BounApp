@@ -7,12 +7,13 @@ import { ChevronDown } from "lucide-react"
 import { Component, type ReactNode, Suspense, use, useRef, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { all, catalog, day, dishName, entryOf } from "../lib/api"
+import { all, day, dishName, entryOf } from "../lib/api"
 import { highlightOf, historyOfAll } from "../lib/highlights"
 import type { Meal } from "../lib/hours"
 import { mealView } from "../lib/meal"
 import { usePrefs } from "../lib/prefs"
 import { MealList, card } from "./Meal"
+import { dishesOf } from "./menus"
 
 export function MealFold({ date, meal, heading, hours, open: openFirst, link = false }: { date: string; meal: Meal; heading: string; hours?: string; open: boolean; link?: boolean }) {
   const [open, setOpen] = useState(openFirst)
@@ -60,7 +61,7 @@ function Highlight({ date, meal }: { date: string; meal: Meal }) {
   const d = use(day(date))
   if (!d?.meals[meal]) return <span className={line}>{t.noMenu}</span>
   const history = use(all())
-  const cat = use(catalog()) ?? { dishes: {} }
+  const cat = dishesOf(date)
   if (!history) return null
   const ids = highlightOf(d, meal, mealView(d, meal), vegan, historyOfAll(history))
   if (ids.length === 0) return null

@@ -76,6 +76,45 @@
         addEventListener("vite:preloadError", recover)
       })()
     </script>
+    <script>
+      // Ask for the data the opening screen shows first while the app's code
+      // still loads: which files those are depends on today's date and the
+      // address, so the build cannot write the links. The app's own fetch
+      // (src/lib/api.ts) takes the answers, and main.tsx waits a moment for them.
+      // Small files only: all.json here would halve the code's share of a slow
+      // connection, and the page would show later. src/tabs.tsx asks for those.
+      ;(function () {
+        var query = new URLSearchParams(location.search)
+        var view = query.get("view")
+        var tab = location.pathname.split("/")[1]
+        var istanbul = function (ms) { return new Date(ms + 108e5).toISOString() } // UTC+3 all year (src/lib/dates.ts)
+        var now = istanbul(Date.now())
+        var year = now.slice(0, 4) - (now.slice(5, 7) < "09" ? 1 : 0)
+        var academic = "academic/" + year + "-" + (year + 1) + ".json"
+        var day = function (date) { return ["days/", "dishes/"].map(function (dir) { return dir + date.slice(0, 4) + "/" + date.slice(0, 10) + ".json" }) }
+        var files = []
+        if (tab === "") {
+          files = day(now).concat("announcements.json", academic)
+          // the last dinner ends at 19:30, and then Bugün shows tomorrow
+          if (now.slice(11, 13) >= "19") files = files.concat(day(istanbul(Date.now() + 864e5)))
+        } else if (tab === "menu") {
+          var date = query.get("date") || ""
+          if (view !== "dishes") files = day(/^\d{4}-\d\d-\d\d$/.test(date) ? date : now)
+        } else if (tab === "campus") {
+          files = view === "sinebu" || view === "sinebu-history" ? ["screenings.json"] : ["academic/index.json", academic]
+        }
+        if (tab === "status") files = ["status.json"]
+        window.opening = files
+        files.forEach(function (file) {
+          var link = document.createElement("link")
+          link.rel = "preload"
+          link.as = "fetch"
+          link.crossOrigin = "" // as fetch() asks, or the browser downloads it twice
+          link.href = "/api/v2/" + file
+          document.head.appendChild(link)
+        })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"><div class="about">
