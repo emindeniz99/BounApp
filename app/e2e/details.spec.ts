@@ -219,6 +219,7 @@ test.describe("the weather", () => {
     await page.goto("/")
     await expect(under(page)).toBeVisible()
     await expect(page.locator("[aria-busy=true]")).toHaveCount(1) // the meals above are in; only the weather is not
+    await expect(page.getByText(/^Etli Taze Fasulye · /)).toBeVisible() // the closed meals' summaries wait for all.json
     await expect(card(page)).toHaveAttribute("aria-busy", "true")
     const before = await box(under(page))
     answer()
