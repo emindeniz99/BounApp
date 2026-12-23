@@ -46,6 +46,17 @@ describe("headFor", () => {
   })
 })
 
+describe("sitemap.xml", () => {
+  // Beside the app in the repository, as it also lists /api/.
+  const root = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8")
+
+  it("lists every page by its canonical address, and robots.txt names it", () => {
+    const listed = [...root("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1])
+    expect(listed).toEqual([...PAGES.map((p) => `${SITE}/${p.path ? `${p.path}/` : ""}`), `${SITE}/api/`])
+    expect(root("robots.txt")).toContain(`\nSitemap: ${SITE}/sitemap.xml\n`)
+  })
+})
+
 describe("tabOf", () => {
   it("finds the tab with or without the trailing slash, and Bugün for anything else", () => {
     expect(tabOf("/")).toBe("today")

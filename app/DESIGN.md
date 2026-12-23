@@ -433,7 +433,9 @@ Pills (chips, the campus button, the active tab) are fully round.
 - `bar`: a statistics bar, one colour for every bar (one series), rounded
   at its end and square at its baseline, at most 24px thick.
 - `sheet`: the dish sheet, with kcal and times-served tiles, allergen and
-  ingredient chips, and three actions.
+  ingredient chips, and three actions. The close button of this and the film
+  sheet ends the header row and stays at the sheet's top once that row has
+  scrolled away.
 - Dish photo: at the top of the sheet when the dish has one, a 3:2 frame
   (fixed, so nothing moves when the photo arrives) with tile radius 16px on
   `surface-2`, the photo cropped to fill it. A "Temsilî görsel" overline

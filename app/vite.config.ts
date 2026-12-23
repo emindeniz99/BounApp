@@ -55,8 +55,10 @@ function tabPages(): Plugin {
       html.source = headFor(source, "")
       // GitHub Pages answers any path it has no file for with /404.html. As
       // the app itself, it lets the router take every URL: an unknown one
-      // lands on Bugün (App.tsx) instead of a separate error page.
-      this.emitFile({ type: "asset", fileName: "404.html", source: html.source })
+      // lands on Bugün (App.tsx) instead of a separate error page. The noindex
+      // keeps it out of a search engine whatever status it is served with: it
+      // is a copy of the first page.
+      this.emitFile({ type: "asset", fileName: "404.html", source: html.source.replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`) })
     },
   }
 }
