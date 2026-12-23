@@ -60,7 +60,12 @@ export function Campus() {
   const links = useRef<Record<string, HTMLAnchorElement | null>>({})
   const left = useRef(view)
   useEffect(() => {
-    if (!view && left.current && step === "POP") links.current[left.current]?.focus()
+    if (!view && left.current && step === "POP") {
+      const link = links.current[left.current]
+      link?.focus()
+      // Safari scrolls to the focus a frame later, and its own way back can undo that: then the page stood at its top
+      requestAnimationFrame(() => link?.scrollIntoView({ block: "nearest" }))
+    }
     left.current = view
   }, [view, step])
   if (view === "sinebu" || view === "sinebu-history") {

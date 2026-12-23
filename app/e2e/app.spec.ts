@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
 import { PAGES } from "../src/routes.ts"
-import { expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, goOffline, settled, test } from "./test.ts"
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
@@ -106,6 +106,32 @@ test.describe("on a phone", () => {
     await expect(dish(page)).toBeFocused()
   })
 
+  // React drops every tap while the browser takes its picture for a view transition, which a slow phone can
+  // take long over: a button did nothing, and a tab loaded the whole page again.
+  test("a tap just as the menu arrives is not lost", async ({ page }) => {
+    await page.addInitScript(() => {
+      const doc = Document.prototype as unknown as { startViewTransition?: (how: { update: () => unknown }) => unknown }
+      const start = doc.startViewTransition
+      if (start) doc.startViewTransition = function (how) {
+        return start.call(this, { ...how, update: () => new Promise((done) => setTimeout(done, 1500)).then(how.update) })
+      }
+    })
+    let arrive = () => {}
+    const asked = new Promise<void>((done) => (arrive = done))
+    await page.route("**/days/2026/2026-12-09.json", async (route) => {
+      await asked
+      await route.fallback()
+    })
+    await page.goto("/", { waitUntil: "commit" })
+    const english = page.getByRole("button", { name: "Switch to English" })
+    await expect(english).toBeVisible()
+    await page.waitForTimeout(500) // the other files are in
+    arrive()
+    await page.waitForTimeout(500)
+    await english.evaluate((el: HTMLElement) => el.click()) // at once: click() waits for the next frame
+    await expect(page.getByRole("link", { name: "Today" })).toBeVisible()
+  })
+
   test("the language switch turns the page to English and stays", async ({ page }) => {
     await page.goto("/")
     await expect(page.getByRole("link", { name: "Bugün" })).toBeVisible()
@@ -176,6 +202,22 @@ test.describe("on a phone", () => {
     }).toPass()
   })
 
+  // index.html asks for the opening files before the app is there to do it. As preloads, WebKit gave their
+  // answers to nobody, and an iPhone downloaded each file twice.
+  test("no file is downloaded twice", async ({ page }) => {
+    const asked: string[] = []
+    page.on("request", (request) => asked.push(new URL(request.url()).pathname))
+    for (const [path, text] of [["/", LOADED.today], ["/menu/", LOADED.menu], ["/campus/", LOADED.campus], ["/status/", LOADED.status]] as const) {
+      asked.length = 0
+      await page.goto(path)
+      await expect(page.getByRole("main")).toContainText(text)
+      await settled(page)
+      const files = asked.filter((file) => file.startsWith("/api/v2/"))
+      expect(files.length).toBeGreaterThan(0)
+      expect(files.filter((file, i) => files.indexOf(file) !== i)).toEqual([])
+    }
+  })
+
   test.describe("the short address for /status/", () => {
     test.use({ expected: /\/durum\/$/ }) // GitHub Pages serves the app there as its 404 page
 
@@ -212,13 +254,13 @@ test.describe("on a phone", () => {
 
     // One visit is all it may take: a student opens the app once on campus
     // Wi-Fi, then again in a basement cafeteria without signal.
-    test("a page seen once opens offline with today's menu", async ({ page, context }) => {
+    test("a page seen once opens offline with today's menu", async ({ page }) => {
       await page.goto("/")
       await expect(dish(page)).toBeVisible()
       await settled(page)
       // The worker installs and keeps the data after the page has loaded.
       await expect.poll(() => lacking(page)).toEqual([])
-      await context.setOffline(true)
+      await goOffline(page)
       await page.reload()
       await expect(dish(page)).toBeVisible()
       await settled(page)
@@ -239,7 +281,7 @@ test.describe("on a phone", () => {
   })
 
   test.describe("without the data", () => {
-    test.use({ expected: /\/api\/v2\/|TypeError: Failed to fetch/ })
+    test.use({ expected: new RegExp(`/api/v2/|TypeError: (${NO_NETWORK})`) })
 
     // The app once asked again for as long as it got no answer, and never
     // showed the note.

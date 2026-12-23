@@ -12,6 +12,7 @@ const API = fileURLToPath(new URL("./api", import.meta.url))
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2" }
 
 createServer((req, res) => {
+  if (req.headers.cookie?.includes("offline")) return void req.socket.destroy() // test.ts
   const { pathname } = new URL(req.url ?? "/", "http://localhost")
   const path = pathname.startsWith("/api/v2/") ? API + pathname.slice("/api/v2".length) : DIST + pathname
   let file = path.endsWith("/") ? `${path}index.html` : path

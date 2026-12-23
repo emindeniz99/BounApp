@@ -11,16 +11,11 @@ import { loadTrackers } from "./lib/trackers"
 import { tabOf } from "./meta"
 import { preload, preloadView } from "./tabs"
 
-/** Files the page asked for before this ran (index.html), which the first screen shows. */
-declare global {
-  interface Window {
-    opening?: string[]
-  }
-}
-/** Usually they are here by now, and then the first paint is the menu itself: with a skeleton first, React
- * would keep it for 300 ms. On a network where they are not, the frame and the skeleton show after this long. */
+/** The files the page asked for before this ran (index.html) are the ones the first screen shows. Usually they are
+ * here by now, and then the first paint is the menu itself: with a skeleton first, React would keep it for 300 ms.
+ * On a network where they are not, the frame and the skeleton show after this long. */
 const WAIT_MS = 200
-const data = Promise.race([Promise.allSettled((window.opening ?? []).map((file) => load(file))), new Promise((done) => setTimeout(done, WAIT_MS))])
+const data = Promise.race([Promise.allSettled(Object.keys(globalThis.opening ?? {}).map((file) => load(file))), new Promise((done) => setTimeout(done, WAIT_MS))])
 
 // The first render waits for the opening tab's code (tabs.tsx), if it is not
 // Bugün's. If that fails, the app renders anyway and the tab loads lazily.

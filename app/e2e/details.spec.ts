@@ -2,7 +2,7 @@
 // had on 2026-12-22.
 import AxeBuilder from "@axe-core/playwright"
 import type { Locator, Page } from "@playwright/test"
-import { expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, goOffline, settled, test } from "./test.ts"
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -100,6 +100,7 @@ test("a SineBU archive search is in the address, as Menü's is", async ({ page }
   await expect(found).toBeVisible()
   await page.getByRole("button", { name: "Kampüs, Geri" }).click()
   await expect(page).toHaveURL(/\/campus\/?$/)
+  await expect(page.getByRole("link", { name: "Arşiv: geçmiş programlar" })).toBeVisible() // there, not only its address
   await page.goForward()
   await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim") // one step back, not a new page
 })
@@ -124,6 +125,7 @@ for (const width of [320, 390]) {
     // "Tüm menü" stood 6px over "Filtre", and at 320px "Şimdi · Öğle" broke in two.
     test("a meal's heading is one line, and so are its buttons", async ({ page }) => {
       await page.goto("/")
+      await settled(page)
       const heading = page.getByRole("button", { name: "Şimdi · Öğle" })
       const row = page.locator("section", { has: heading }).last()
       const middle = async (it: Locator) => ((b) => b.y + b.height / 2)(await box(it))
@@ -139,7 +141,9 @@ test.describe("the keyboard", () => {
   // The tab bar and the tray lie over the page, and the browser scrolls a focused
   // button only just into the window, so it stood behind them (WCAG 2.4.11).
   for (const tray of [false, true]) {
-    test(`reaches nothing behind the ${tray ? "tray" : "tab bar"}`, async ({ page }) => {
+    test(`reaches nothing behind the ${tray ? "tray" : "tab bar"}`, async ({ page, browserName }) => {
+      // Firefox leaves a control where it is as soon as any part of it shows, which WCAG allows
+      const whole = browserName !== "firefox"
       await page.goto("/")
       await settled(page)
       if (tray) await page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first().click()
@@ -148,14 +152,16 @@ test.describe("the keyboard", () => {
       const hidden: string[] = []
       for (let i = 0; i < 80; i++) {
         await page.keyboard.press("Tab")
-        const at = await focused(page).evaluate((el) => {
+        const at = await focused(page).evaluate(async (el, whole) => {
+          await new Promise(requestAnimationFrame) // WebKit scrolls to the focus with the next frame
           const bar = document.querySelector("[data-tray]")
           const { top, bottom } = el.getBoundingClientRect()
-          const under = bar && !bar.contains(el) && bar.getBoundingClientRect().top < bottom && bar.getBoundingClientRect().bottom > top
-          return { name: el.textContent, bottom, under, main: !!el.closest("main"), nav: !!el.closest("nav") }
-        })
+          const edge = whole ? bottom : top
+          const under = bar && !bar.contains(el) && bar.getBoundingClientRect().top < edge && bar.getBoundingClientRect().bottom > top
+          return { name: el.textContent, edge, under, main: !!el.closest("main"), nav: !!el.closest("nav") }
+        }, whole)
         if (at.nav) break
-        if (at.main && (at.bottom > top || at.under)) hidden.push(`${at.name}`)
+        if (at.main && (at.edge > top || at.under)) hidden.push(`${at.name}`)
       }
       await expect(page.getByRole("navigation").locator(":focus")).toHaveCount(1)
       expect(hidden).toEqual([])
@@ -213,6 +219,7 @@ test.describe("the weather", () => {
     await page.goto("/")
     await expect(under(page)).toBeVisible()
     await expect(page.locator("[aria-busy=true]")).toHaveCount(1) // the meals above are in; only the weather is not
+    await expect(page.getByText(/^Etli Taze Fasulye · /)).toBeVisible() // the closed meals' summaries wait for all.json
     await expect(card(page)).toHaveAttribute("aria-busy", "true")
     const before = await box(under(page))
     answer()
@@ -248,16 +255,16 @@ test.describe("the weather", () => {
 })
 
 test.describe("after the last meal", () => {
-  test.use({ now: "2026-12-09T21:00:00+03:00", serviceWorkers: "allow", expected: /(days|dishes)\/2026\/2026-12-10|cinema\/2027-01|all\.json|Failed to fetch/ })
+  test.use({ now: "2026-12-09T21:00:00+03:00", serviceWorkers: "allow", expected: new RegExp(`(days|dishes)/2026/2026-12-10|cinema/2027-01|all\\.json|${NO_NETWORK}`) })
 
   // Bugün turns to tomorrow by then, and once read tomorrow's file only, while Diğer promises the last
   // menu without internet. (all.json was not opened yet, so breakfast says nothing of itself.)
-  test("today's menu still opens offline", async ({ page, context }) => {
+  test("today's menu still opens offline", async ({ page }) => {
     await page.goto("/")
     await settled(page)
     const kept = () => page.evaluate(async () => (await Promise.all(["days", "dishes"].map((dir) => caches.match(`/api/v2/${dir}/2026/2026-12-09.json`)))).every(Boolean))
     await expect.poll(kept).toBe(true)
-    await context.setOffline(true)
+    await goOffline(page)
     await page.goto("/menu/")
     await expect(page.getByRole("main")).toContainText("Barbekü Soslu Tavuk")
   })

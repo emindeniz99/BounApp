@@ -58,7 +58,7 @@ export function storyOf(date: string, d: Day, cat: Catalog, lang: "tr" | "en", t
 }
 
 /** The parts of a 2D canvas context the drawing uses. */
-export type StoryCanvas = Pick<CanvasRenderingContext2D, "fillStyle" | "strokeStyle" | "lineWidth" | "font" | "textAlign" | "textBaseline" | "fillRect" | "fillText" | "measureText" | "beginPath" | "roundRect" | "fill" | "moveTo" | "lineTo" | "stroke">
+export type StoryCanvas = Pick<CanvasRenderingContext2D, "fillStyle" | "strokeStyle" | "lineWidth" | "font" | "textAlign" | "textBaseline" | "fillRect" | "fillText" | "measureText" | "beginPath" | "rect" | "roundRect" | "fill" | "moveTo" | "lineTo" | "stroke">
 
 const c = (name: keyof typeof colors) => colors[name].light // the image looks the same in light and dark mode
 const font = (weight: number, size: number) => `${weight} ${size}px ${fontFamily}`
@@ -182,7 +182,8 @@ export function drawStory(ctx: StoryCanvas, story: Story): { nameSize: number } 
     const h = mealHeight(ctx, meal, s, lines)
     ctx.fillStyle = c("surface")
     ctx.beginPath()
-    ctx.roundRect(M, y, CARD_W, h, 40)
+    if (ctx.roundRect) ctx.roundRect(M, y, CARD_W, h, 40)
+    else ctx.rect(M, y, CARD_W, h) // Safari before 16 draws square corners rather than no image
     ctx.fill()
 
     let at = y + PAD + s.heading

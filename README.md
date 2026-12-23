@@ -4,7 +4,8 @@
 serves today, with every menu since 2019. It also has the SineBU film
 program, university events, the academic calendar, the campus shuttle, İETT's
 59RK and 59HS, meal prices and Ramadan hours. The site is in Turkish and
-English and opens offline once visited.
+English and opens offline once visited. It needs iOS 15.4, Chrome 108,
+Firefox 121 or newer.
 
 It is a student project. The university does not run it.
 
@@ -66,6 +67,7 @@ pnpm dev               # the app with the live data of boun.app
 pnpm test
 pnpm run lint:design   # checks DESIGN.md
 pnpm run build         # also checks the types
+pnpm run test:browser  # the build in Chromium; CI also runs WebKit and Firefox
 ```
 
 ### Notify (Node 24, and pnpm as above)
