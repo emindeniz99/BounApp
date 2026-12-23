@@ -1,5 +1,5 @@
 // The oldest iPhones the site is for run Safari 15 (vite.config.ts). It throws at a regular expression with a
-// lookbehind, which no build lowers, so one in a file read at the start left every page empty there.
+// lookbehind, which no build lowers, so one in a file read at the start kept the whole app from starting there.
 import { globSync, readFileSync } from "node:fs"
 import { expect, test } from "vitest"
 

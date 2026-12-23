@@ -26,6 +26,9 @@ export const test = base.extend<{ expected: RegExp; now: string; page: Page }>({
     // Only Date: page.clock also empties performance.getEntriesByType, which
     // main.tsx reads to keep the first visit's data for offline use.
     await page.addInitScript((now) => {
+      // Firefox hands a logged error to the test as an object without its words
+      const { error } = console
+      console.error = (...args) => error.apply(console, args.map((arg) => (arg instanceof Error ? String(arg) : arg)))
       const Real = Date
       globalThis.Date = new Proxy(Real, {
         construct: (target, args) => (args.length ? Reflect.construct(target, args) : new Real(now)),
@@ -48,6 +51,10 @@ export const test = base.extend<{ expected: RegExp; now: string; page: Page }>({
 })
 
 export { expect }
+
+/** No answer from the network from now on, for the page and for its service worker. Firefox under
+ * Playwright's setOffline refuses a page before asking the worker, so here the server hangs up instead. */
+export const goOffline = (page: Page) => page.context().addCookies([{ name: "offline", value: "1", url: page.url() }])
 
 /** What fetch() says without a network: Chromium, Firefox, WebKit. */
 export const NO_NETWORK = "Failed to fetch|NetworkError when attempting|Load failed"

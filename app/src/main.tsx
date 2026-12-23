@@ -45,12 +45,17 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       .catch((err: unknown) => console.warn("service worker not registered:", err))
   })
   // On the first visit the data came before the worker; hand it the URLs so
-  // the menu just read also opens offline.
+  // the menu just read also opens offline. An observer, as a slow file can
+  // still be on its way when the worker is ready; what passes through the
+  // worker (workerStart) it keeps by itself.
   if (firstVisit) {
     void sw.ready.then((reg) => {
       const api = new URL(API, location.href).href
-      const urls = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.startsWith(api))
-      reg.active?.postMessage({ type: "keep-api", urls })
+      new PerformanceObserver((list) => {
+        const files = list.getEntries() as PerformanceResourceTiming[]
+        const urls = files.filter((f) => f.name.startsWith(api) && !f.workerStart).map((f) => f.name)
+        if (urls.length) reg.active?.postMessage({ type: "keep-api", urls })
+      }).observe({ type: "resource", buffered: true })
     })
   }
 }

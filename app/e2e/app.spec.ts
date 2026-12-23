@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
 import { PAGES } from "../src/routes.ts"
-import { NO_NETWORK, expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, goOffline, settled, test } from "./test.ts"
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
@@ -183,7 +183,12 @@ test.describe("on a phone", () => {
 
     // One visit is all it may take: a student opens the app once on campus
     // Wi-Fi, then again in a basement cafeteria without signal.
-    test("a page seen once opens offline with today's menu", async ({ page, context }) => {
+    test("a page seen once opens offline with today's menu", async ({ page }) => {
+      // The largest file is still on its way when the worker is ready, as it was in Firefox: it was never kept.
+      await page.route("**/dishes.json", async (route) => {
+        await page.evaluate(() => navigator.serviceWorker.ready.then(() => new Promise((done) => setTimeout(done, 300))))
+        await route.fallback()
+      })
       await page.goto("/")
       await expect(dish(page)).toBeVisible()
       await settled(page)
@@ -195,7 +200,7 @@ test.describe("on a phone", () => {
           return files.length ? files.filter((_, i) => !kept[i]) : ["everything"]
         })
       await expect.poll(lacking).toEqual([])
-      await context.setOffline(true)
+      await goOffline(page)
       await page.reload()
       await expect(dish(page)).toBeVisible()
       await settled(page)
