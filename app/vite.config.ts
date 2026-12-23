@@ -6,15 +6,11 @@ import react from "@vitejs/plugin-react"
 import type { Plugin, Rolldown } from "vite"
 import { defineConfig } from "vitest/config"
 import { PRECACHED_FONTS, fontSubset, leftOutFont } from "./src/fonts.ts"
-import { API } from "./src/lib/api.ts"
 import { headFor } from "./src/meta.ts"
 import { PAGE_PATHS } from "./src/routes.ts"
 
 // The screen each tab loads on first use (src/tabs.tsx).
 const SCREENS: Record<string, string> = { menu: "Menu", campus: "Campus", more: "More", status: "Status" }
-// A file a tab's screen reads first, fetched while the code loads. Kampüs's
-// academic year files depend on the phone's date; their index does not.
-const DATA: Record<string, string[]> = { campus: ["academic/index.json"], status: ["status.json"] }
 
 /** The files a tab's screen needs beyond the main bundle, so its page can
  * preload them instead of waiting for the main bundle to ask. */
@@ -49,8 +45,7 @@ function tabPages(): Plugin {
       if (html?.type !== "asset") throw new Error("index.html is missing from the bundle")
       const source = String(html.source)
       for (const path of PAGE_PATHS.filter(Boolean)) {
-        const data = (DATA[path] ?? []).map((file) => API + file)
-        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path, { modules: screenFiles(bundle, path), data }) })
+        this.emitFile({ type: "asset", fileName: `${path}/index.html`, source: headFor(source, path, screenFiles(bundle, path)) })
       }
       html.source = headFor(source, "")
       // GitHub Pages answers any path it has no file for with /404.html. As

@@ -247,10 +247,14 @@ export function load<T>(path: string): Promise<T | null> {
   }
   const entry: Entry = { p: Promise.resolve(), asked: now }
   const p = (entry.p = read(path, entry, Boolean(have)))
-  p.catch(() => {
-    failed.set(path, p)
-    setTimeout(() => forget(path, p), KEEP_FAILED_MS)
-  })
+  p.then(
+    // so a screen opened after the file arrived renders at once (settled)
+    (value) => Object.assign(p, { status: "fulfilled", value }),
+    () => {
+      failed.set(path, p)
+      setTimeout(() => forget(path, p), KEEP_FAILED_MS)
+    },
+  )
   cache.set(path, entry)
   return p as Promise<T | null>
 }

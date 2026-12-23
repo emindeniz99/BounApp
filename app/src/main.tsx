@@ -4,17 +4,28 @@ import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router"
 import { App } from "./App"
-import { API } from "./lib/api"
+import { API, load } from "./lib/api"
 import "./lib/install" // listens for the browser's install prompt from the first moment
 import { loadOneSignal, pushEnabled } from "./lib/onesignal"
 import { loadTrackers } from "./lib/trackers"
 import { tabOf } from "./meta"
-import { preload } from "./tabs"
+import { preload, preloadView } from "./tabs"
+
+/** Files the page asked for before this ran (index.html), which the first screen shows. */
+declare global {
+  interface Window {
+    opening?: string[]
+  }
+}
+/** Usually they are here by now, and then the first paint is the menu itself: with a skeleton first, React
+ * would keep it for 300 ms. On a network where they are not, the frame and the skeleton show after this long. */
+const WAIT_MS = 200
+const data = Promise.race([Promise.allSettled((window.opening ?? []).map((file) => load(file))), new Promise((done) => setTimeout(done, WAIT_MS))])
 
 // The first render waits for the opening tab's code (tabs.tsx), if it is not
 // Bugün's. If that fails, the app renders anyway and the tab loads lazily.
-void preload(tabOf(location.pathname))
-  .catch(() => undefined)
+preloadView(location.search)
+void Promise.allSettled([preload(tabOf(location.pathname)), data])
   .then(() =>
     createRoot(document.getElementById("root")!).render(
       <StrictMode>

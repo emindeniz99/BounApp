@@ -28,15 +28,10 @@ describe("headFor", () => {
 
   it("preloads a tab's own files once, and none the page already loads", () => {
     const page = INDEX.replace("</head>", '<link rel="modulepreload" crossorigin href="/assets/runtime.js">\n</head>')
-    const html = headFor(page, "menu", { modules: ["assets/Menu-1.js", "assets/runtime.js", "assets/DishSheet-2.js"] })
+    const html = headFor(page, "menu", ["assets/Menu-1.js", "assets/runtime.js", "assets/DishSheet-2.js"])
     expect(html.match(/assets\/runtime\.js/g)).toHaveLength(1)
     expect(html).toContain('<link rel="modulepreload" crossorigin href="/assets/Menu-1.js" />')
     expect(html).toContain('<link rel="modulepreload" crossorigin href="/assets/DishSheet-2.js" />')
-  })
-
-  it("preloads data in the mode fetch() uses, or the browser downloads it twice", () => {
-    const html = headFor(INDEX, "campus", { data: ["/api/v2/academic.json"] })
-    expect(html).toContain('<link rel="preload" as="fetch" crossorigin href="/api/v2/academic.json" />')
   })
 
   it("stops the build when index.html has nothing to fill in", () => {
