@@ -1,8 +1,8 @@
 // Served as /beta/sw.js. The app moved from boun.app/beta/ to boun.app/, and
 // a phone that opened the beta still has the beta's worker for /beta/. Its
 // next update check finds this file: it takes over, removes its own
-// registration, and reloads the beta's open pages, which /beta/'s redirect
-// pages then send to the same page at the root. It handles no requests.
+// registration, and reloads the beta's open pages, which the app then sends to
+// the same page at the root (App.tsx). It handles no requests.
 self.addEventListener("install", () => self.skipWaiting())
 
 self.addEventListener("activate", (event) => {

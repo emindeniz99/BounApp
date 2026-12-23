@@ -52,6 +52,13 @@ test("failures are told in words, with how long, and without the error text", as
   expect(html).not.toMatch(/URLError|timed out/)
 })
 
+test("a month whose menu is late does not read as a broken site", async () => {
+  const html = await render("tr", { menu: { ok: false, error: "no menu days for 2027-01 or the next month", failed_runs: 4, failing_since: "2026-12-20T08:30:46+00:00" } })
+  expect(html).toContain("Yeni menü henüz yayımlanmadı")
+  expect(html).not.toContain("Okunamıyor")
+  expect(html).not.toContain("Önceki veriler durur")
+})
+
 test("a source this build does not know shows its site, not its key", async () => {
   const html = await render("en", { new_thing: { ok: true, url: "https://kutuphane.bogazici.edu.tr/tr" }, other_thing: { ok: true } })
   expect(html).toContain("Another source (kutuphane.bogazici.edu.tr)")

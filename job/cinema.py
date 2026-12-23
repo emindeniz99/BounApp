@@ -13,9 +13,10 @@ table of distributors and DCP states, are ignored.
 
 A month file is written for each month the program covers. Months before
 the current one are frozen once written. In the current and later months a
-day the program lists follows the program from today on, an earlier day
-keeps what the file already has, and a day the program no longer lists
-stays as it was (a new program file can start where the old one ended).
+day the program lists follows the program from today on (one it lists without
+a film loses its screenings), an earlier day keeps what the file already has,
+and a day the program no longer lists stays as it was (a new program file can
+start where the old one ended).
 """
 
 import calendar
@@ -123,8 +124,12 @@ def is_film(value):
     return isinstance(value, str) and value != "-" and show_time(value) is None
 
 
+def has_film(shows):
+    return any(f != "-" for f in shows.values())
+
+
 def parse(data, today):
-    """{date: {"HH:MM": film or "-"}} for every day the spreadsheet lists."""
+    """{date: {"HH:MM": film or "-"}} for every day the spreadsheet lists, all "-" on a day without a film."""
     days = {}
     for rows in sheets(data):
         dated = {r: (col, show_date(cells[col], today)) for r, cells in rows.items() if (col := min(cells))}
@@ -139,7 +144,7 @@ def parse(data, today):
                 if not times:
                     continue  # a day before any time row: nothing to place it with
                 shows = {t: cells[c] if is_film(cells.get(c)) else "-" for c, t in sorted(times.items())}
-                if any(f != "-" for f in shows.values()):
+                if has_film(shows) or dated[r][1] not in days:
                     days[dated[r][1]] = shows
                 continue
             found = {c: t for c, v in cells.items() if (t := show_time(v))}
@@ -161,16 +166,17 @@ def program_files(page, base=PROGRAM_PAGE):
 
 
 def fetch_program(get, today):
-    """{date: (file url, {"HH:MM": film or "-"})} from every spreadsheet the page links; later links win."""
+    """{date: (file url, {"HH:MM": film or "-"})} from every spreadsheet the page links; later links win,
+    but a day without a film in one never hides the films another has for it."""
     page = get(PROGRAM_PAGE).decode("utf-8", "replace")
     days = {}
     for url in program_files(page):
         parsed = parse(get(url), today)
-        if not parsed:
+        if not any(map(has_film, parsed.values())):
             # A file that yields nothing means the layout changed beyond what
             # parse() recognises. Fail, so the run shows up as an error.
             raise ValueError(f"no screenings found in {url}")
-        days.update((d, (url, shows)) for d, shows in parsed.items())
+        days.update((d, (url, shows)) for d, shows in parsed.items() if has_film(shows) or d not in days)
     return days
 
 
@@ -203,6 +209,8 @@ def month_files(program, existing, today):
         for d, (_, shows) in sorted(days.items()):
             if d >= today or d.isoformat() not in by_date:
                 by_date[d.isoformat()] = screenings(d, shows)
+        if old is None and not any(by_date.values()):
+            continue  # a month without a program has no file
         docs[month] = {
             "month": month,
             "origin": "sinebu",

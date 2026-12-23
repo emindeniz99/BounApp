@@ -54,7 +54,7 @@ class Store:
     def __init__(self, root):
         self.root = Path(root)
         self.validators = validators()
-        self.changed = []  # paths written this run, relative to root
+        self.changed = []  # paths written or deleted this run, relative to root
 
     def read(self, rel):
         path = self.root / rel
@@ -84,3 +84,7 @@ class Store:
         path.write_bytes(data)
         self.changed.append(rel)
         return True
+
+    def delete(self, rel):
+        (self.root / rel).unlink()
+        self.changed.append(rel)
