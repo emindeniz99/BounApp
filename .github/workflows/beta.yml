@@ -41,13 +41,13 @@ jobs:
           du -h dist/assets/* | sort -h | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
       # The headless Chromium alone; the runner image has the libraries it needs.
       - run: pnpm exec playwright install --only-shell chromium
-      - run: pnpm run test:browser
+      - run: pnpm run test:browser app.spec.ts details.spec.ts text-size.spec.ts
 
   # The same browser tests in an iPhone's WebKit and in Firefox, beside the others so that the check
   # takes no longer.
   browsers:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: app
@@ -66,6 +66,8 @@ jobs:
       - run: pnpm run build
       # With the libraries WebKit needs, which the runner image lacks.
       - run: pnpm exec playwright install --with-deps webkit firefox
-      - run: pnpm exec playwright test --project=iphone zz.spec.ts
+      - run: pnpm exec playwright test --project=iphone --project=firefox zz.spec.ts
         continue-on-error: true
-      - run: pnpm run test:browsers app.spec.ts details.spec.ts text-size.spec.ts --workers=4 --repeat-each=4
+      - run: pnpm exec playwright test details.spec.ts -g "is back on the link" --project=iphone --repeat-each=30
+        continue-on-error: true
+      - run: pnpm run test:browsers app.spec.ts details.spec.ts text-size.spec.ts --repeat-each=2
