@@ -11,6 +11,12 @@ import { loadTrackers } from "./lib/trackers"
 import { tabOf } from "./meta"
 import { preload } from "./tabs"
 
+// While a tab or a page switch takes longer than 100 ms, React 19.3 asks the browser's Navigation API to go to
+// the page it is on, only for the loading sign, and catches that request itself. In Safari and Firefox the
+// request can come after React has stopped listening, and the page loaded again in the middle of the switch.
+// React has no option for it, and without the API it leaves it. Older browsers have none either.
+Object.defineProperty(window, "navigation", { value: undefined })
+
 // The first render waits for the opening tab's code (tabs.tsx), if it is not
 // Bugün's. If that fails, the app renders anyway and the tab loads lazily.
 void preload(tabOf(location.pathname))
