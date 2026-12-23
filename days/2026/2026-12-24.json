@@ -50,21 +50,6 @@
    "name": "Soğuk Çay",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soguk-cay/1178"
   },
-  "126": {
-   "category": "main",
-   "ingredients": [
-    "Donuk Tavuk Döner",
-    "Patates",
-    "Tuz",
-    "Karabiber",
-    "Kırmızı Toz Biber",
-    "Pulbiber",
-    "Kekik"
-   ],
-   "kcal": 410,
-   "name": "Tavuk Döner",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner/126"
-  },
   "1282": {
    "category": "soup",
    "ingredients": [
@@ -146,6 +131,12 @@
    "ingredients": [],
    "name": "Soslu Hindi Sote",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-hindi-sote/1913"
+  },
+  "1920": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Tavuk Döner Dürüm",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-doner-durum/1920"
   },
   "1955": {
    "category": "main",
@@ -368,8 +359,7 @@
   },
   "lunch": {
    "package": [
-    "126",
-    "1715",
+    "1920",
     "3",
     "72",
     "1575"
@@ -387,7 +377,6 @@
     "1282",
     "1955",
     "250",
-    "92",
     "69",
     "72"
    ]
