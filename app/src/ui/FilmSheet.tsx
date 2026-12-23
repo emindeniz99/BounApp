@@ -6,7 +6,7 @@
 // ?view=sinebu) opens it for a film of any year, with every spelling of its
 // title; a screening still to come can be added to a calendar.
 import { Drawer } from "@base-ui/react/drawer"
-import { CalendarPlus, ExternalLink, Search, X } from "lucide-react"
+import { CalendarPlus, ExternalLink, Search } from "lucide-react"
 import { Suspense, use, useState } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -18,7 +18,7 @@ import { usePrefs } from "../lib/prefs"
 import { stripMarker } from "../lib/sinebu"
 import { useNow } from "../lib/useNow"
 import { AddEventMenu } from "./CalendarMenu"
-import { Sheet } from "./Sheet"
+import { Sheet, SheetClose, closeSpace } from "./Sheet"
 import { tapTarget } from "./target"
 
 const action = css({
@@ -71,6 +71,7 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
   return (
     <Drawer.Content className={css({ px: "5", pt: "3", display: "flex", flexDirection: "column", gap: "4" })}>
       <div aria-hidden className={css({ width: "40px", height: "5px", rounded: "full", bg: "line", mx: "auto" })} />
+      <SheetClose />
       <div className={css({ display: "flex", alignItems: "flex-start", gap: "3", _largeText: { flexWrap: "wrap" } })}>
         {f.poster && <Poster key={f.poster} src={f.poster} alt={t.posterOf(f.title)} />}
         <div className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1", _largeText: { flexBasis: "100%", order: "1" } })}>
@@ -81,9 +82,7 @@ function Body({ title, titles, screenings, today, facts }: Props & { facts: Film
           {line && <p className={css({ textStyle: "label-sm", color: "muted" })}>{line}</p>}
           {f.genres.length > 0 && <p className={css({ textStyle: "label-sm", color: "muted" })}>{f.genres.join(", ")}</p>}
         </div>
-        <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0", ml: "auto" })}>
-          <X size={18} aria-hidden />
-        </Drawer.Close>
+        <div aria-hidden className={closeSpace} />
       </div>
 
       {f.overview && (

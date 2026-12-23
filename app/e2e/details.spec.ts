@@ -32,6 +32,25 @@ test("a photo tile stays put when its tray button is used", async ({ page }) => 
   expect(await tile.evaluate((el) => [el, ...el.querySelectorAll("*")].map((e) => e.scrollLeft).filter(Boolean))).toEqual([])
 })
 
+// The button was in the header, under the photo, and scrolled away with it: a
+// long sheet had to be scrolled back up to be closed.
+test("the dish sheet can be closed from its end", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 }) // so that the sheet scrolls well past its header
+  await page.goto("/")
+  await page.getByRole("button", { name: "Barbekü Soslu Tavuk" }).first().click()
+  const sheet = page.getByRole("dialog")
+  await settled(page)
+  const top = (await box(sheet)).y
+  await sheet.evaluate((el) => (el.scrollTop = el.scrollHeight))
+  expect(await sheet.evaluate((el) => el.scrollTop)).toBeGreaterThan(200)
+  const close = sheet.getByRole("button", { name: "Kapat" })
+  const { x, y, width, height } = await box(close)
+  expect(y).toBeGreaterThanOrEqual(top)
+  expect(await close.evaluate((el, [x, y]) => el.contains(document.elementFromPoint(x!, y!)), [x + width / 2, y + height / 2])).toBe(true)
+  await close.click()
+  await expect(sheet).toBeHidden()
+})
+
 // A shared link and a reload open /menu/, while the tab itself links to /menu.
 for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "Kampüs"], ["/more/", "Diğer"]] as const) {
   test(`${path} marks its tab, and only that one`, async ({ page }) => {
