@@ -12,11 +12,14 @@ const focused = (page: Page) => page.locator(":focus")
 // The check was white on a white circle, so a photo gave no sign of the tray.
 test("a dish on the tray looks the same on its photo as in the list", async ({ page }) => {
   await page.goto("/")
-  const circle = page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first().locator("span")
+  const button = page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first()
+  const circle = button.locator("span")
   const look = () => circle.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color])
   await circle.click()
+  await expect(button).toHaveAttribute("aria-pressed", "true") // drawn: look() does not wait
   const inList = await look()
   await page.getByRole("button", { name: "Fotoğraflı göster" }).first().click()
+  await expect(button).toHaveAttribute("data-on-photo", "")
   expect(await look()).toEqual(inList)
   expect(inList[0]).not.toBe(inList[1])
 })
@@ -158,14 +161,16 @@ test.describe("the focus", () => {
     // Both links sit two screens down Kampüs, and going back started the keyboard at the top again.
     test(`is back on the link after "${title}"`, async ({ page }) => {
       const opener = page.getByRole("link", { name: link })
+      const heading = page.getByRole("heading", { name: title, level: 1 })
       await page.goto("/campus/")
       await settled(page)
       await opener.press("Enter")
+      await expect(heading).toBeFocused() // or the title takes the focus between the button's and its key
       await page.getByRole("button", { name: "Kampüs, geri" }).press("Enter")
       await expect(opener).toBeFocused()
       await expect(opener).toBeInViewport()
       await opener.press("Enter")
-      await expect(page.getByRole("heading", { name: title, level: 1 })).toBeFocused()
+      await expect(heading).toBeFocused()
       await page.goBack()
       await expect(opener).toBeFocused()
     })
@@ -186,6 +191,7 @@ test.describe("the weather", () => {
     })
     await page.goto("/")
     await expect(under(page)).toBeVisible()
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(1) // the meals above are in; only the weather is not
     await expect(card(page)).toHaveAttribute("aria-busy", "true")
     const before = await box(under(page))
     answer()
