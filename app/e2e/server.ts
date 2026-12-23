@@ -22,4 +22,4 @@ createServer((req, res) => {
   res.setHeader("content-type", TYPES[extname(file)] ?? "application/octet-stream")
   res.setHeader("cache-control", "max-age=600")
   res.end(readFileSync(file))
-}).listen(4173, "127.0.0.1")
+}).listen(Number(process.env.E2E_PORT ?? 4173), "127.0.0.1") // playwright.config.ts
