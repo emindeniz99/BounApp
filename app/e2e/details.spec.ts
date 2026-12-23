@@ -67,6 +67,25 @@ for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "K
   })
 }
 
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } })
+
+  // The picture of the tab that fades out took the tap, so a quick second one was lost.
+  test("a tab tapped while another one opens is not lost", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "without a graphics card WebKit draws the fade for seconds (playwright.config.ts)")
+    await page.goto("/")
+    const tab = (name: string) => page.getByRole("navigation").getByRole("link", { name })
+    for (const name of ["Menü", "Kampüs", "Bugün"]) await tab(name).click() // their code is here now
+    await settled(page)
+    const { x, y } = await box(tab("Kampüs"))
+    await tab("Menü").click()
+    await page.waitForFunction(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith("::view-transition")))
+    await page.mouse.click(x + 30, y + 20)
+    await expect(page).toHaveURL(/\/campus$/)
+    await expect(page.locator("nav [aria-current=page]")).toHaveText(["Kampüs"])
+  })
+})
+
 // The link is 16px tall, the only one on the site under WCAG's 24px (2.5.8).
 test("the weather's source is easy to tap", async ({ page }) => {
   await page.goto("/")
@@ -90,6 +109,7 @@ test("a screen reader can tell the menu page's regions apart", async ({ page }) 
 // The search was lost on a reload and on the way back from the history page.
 test("a SineBU archive search is in the address, as Menü's is", async ({ page }) => {
   await page.goto("/campus/")
+  await settled(page) // the link moved as the parts above it came, and Firefox tapped where it had been
   await page.getByRole("link", { name: "Arşiv: geçmiş programlar" }).click()
   await page.getByRole("searchbox").fill("sevdiğim")
   const found = page.getByRole("button", { name: /^EN SEVDİĞİM/ })
@@ -101,6 +121,7 @@ test("a SineBU archive search is in the address, as Menü's is", async ({ page }
   await page.getByRole("button", { name: "Kampüs, Geri" }).click()
   await expect(page).toHaveURL(/\/campus\/?$/)
   await expect(page.getByRole("link", { name: "Arşiv: geçmiş programlar" })).toBeVisible() // there, not only its address
+  await expect(page.getByRole("link", { name: "Arşiv: geçmiş programlar" })).toBeFocused() // though Kampüs loads anew here
   await page.goForward()
   await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim") // one step back, not a new page
 })

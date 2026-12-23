@@ -62,9 +62,22 @@ export function Campus() {
   useEffect(() => {
     if (!view && left.current && step === "POP") {
       const link = links.current[left.current]
-      link?.focus()
-      // Safari scrolls to the focus a frame later, and its own way back can undo that: then the page stood at its top
-      requestAnimationFrame(() => link?.scrollIntoView({ block: "nearest" }))
+      left.current = view
+      if (!link) return
+      const back = () => {
+        link.focus()
+        // Safari scrolls to the focus a frame later, and its own way back can undo that: then the page stood at its top
+        requestAnimationFrame(() => link.scrollIntoView({ block: "nearest" }))
+      }
+      if (link.offsetParent) return back()
+      // after a reload of SineBU's page the link waits for the files above it (ui/Load.tsx, Hold)
+      const shown = new ResizeObserver(() => {
+        if (!link.offsetParent) return
+        shown.disconnect()
+        back()
+      })
+      shown.observe(link)
+      return () => shown.disconnect()
     }
     left.current = view
   }, [view, step])
@@ -82,7 +95,7 @@ export function Campus() {
         </div>
         {/* about six dates, the "show all" button and the note; a shorter
             skeleton made SineBU's heading jump down when the dates came */}
-        <Load skeleton={<Skeleton height="800px" />}>
+        <Load hold skeleton={<Skeleton height="800px" />}>
           <Academic today={today} />
         </Load>
       </section>
@@ -92,7 +105,7 @@ export function Campus() {
           <h2 className={h2}>SineBU</h2>
           <SubscribeMenu feed={FEEDS.sinebu} label={`SineBU: ${t.addToCalendar}`} heading={t.calSubscribe} />
         </div>
-        <Load skeleton={<Skeleton height="320px" />}>
+        <Load hold skeleton={<Skeleton height="320px" />}>
           <Cinema today={today} />
         </Load>
         <Link ref={(el) => void (links.current.sinebu = el)} to="?view=sinebu" state={{ fromCampus: true }} className={pill}>
@@ -107,21 +120,21 @@ export function Campus() {
         </Link>
       </section>
 
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <EventsSection />
       </Load>
 
       <Hours />
 
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <Prices />
       </Load>
 
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <ShuttleSection />
       </Load>
 
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <IettSection />
       </Load>
 
@@ -355,7 +368,7 @@ export function Hours() {
       </h2>
       {ramadanNear(now.date) ? (
         // the status line, the five-row table and both sources, measured at 390px wide
-        <Load skeleton={<Skeleton height="330px" />}>
+        <Load hold skeleton={<Skeleton height="330px" />}>
           <RamadanHoursTable now={now} />
         </Load>
       ) : (

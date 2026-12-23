@@ -54,15 +54,38 @@ export function Skeleton({ height }: { height: string }) {
   return <div aria-hidden className={css({ bg: "surface-2", rounded: "xl", animation: "pulse 1.4s ease-in-out infinite" })} style={{ height }} />
 }
 
+/** A part whose file is later than this no longer holds back the ones after it: a network that hangs must not hide them. */
+const PATIENCE = 2_500
+
+/** While this is in place, nothing after it shows (index.css). How tall a part gets is known only from its file, and
+ * one that arrived pushed everything under it away from the finger. The parts after it still ask for their files. */
+export function Hold() {
+  const [late, setLate] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => setLate(true), PATIENCE)
+    return () => clearTimeout(id)
+  }, [])
+  return late ? null : <div data-hold hidden />
+}
+
 /** Suspense and an error boundary around a part of a screen that reads a file.
- * A part with no skeleton (one that often turns out empty) takes no room while
- * it loads, so the screen does not move when it shows nothing. */
-export function Load({ children, skeleton }: { children: ReactNode; skeleton: ReactNode }) {
+ * hold: what comes after the part waits for it (Hold). Not for one that opens
+ * later, by a tap: the page under it would go and come back. Nor for a retry. */
+export function Load({ children, skeleton, hold = false }: { children: ReactNode; skeleton: ReactNode; hold?: boolean }) {
   const t = useStrings()
   const [attempt, setAttempt] = useState(0)
   return (
     <Catch key={attempt} onRetry={() => setAttempt((n) => n + 1)} fallback={(retry) => <Failed retry={retry} />}>
-      <Suspense fallback={skeleton === null ? null : <div aria-busy="true" aria-label={t.loading}>{skeleton}</div>}>{children}</Suspense>
+      <Suspense
+        fallback={
+          <>
+            {skeleton !== null && <div aria-busy="true" aria-label={t.loading}>{skeleton}</div>}
+            {hold && attempt === 0 && <Hold />}
+          </>
+        }
+      >
+        {children}
+      </Suspense>
     </Catch>
   )
 }

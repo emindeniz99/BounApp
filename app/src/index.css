@@ -16,12 +16,24 @@
   unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
 }
 
+/* While one tab fades into the next (ui/Shell.tsx), its picture lies over the page and took every tap: a second
+   tab tapped within a quarter of a second did nothing. */
+::view-transition {
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* What comes after a part of a screen that is still loading (ui/Load.tsx, Hold), in its own box or in a later one. */
+main [data-hold] ~ *,
+main :has([data-hold]) ~ * {
+  display: none !important;
 }
 
 /* Hotjar's survey (src/lib/trackers.ts) is hidden: on a phone it covered the

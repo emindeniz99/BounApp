@@ -20,7 +20,7 @@ import { togglePush, usePushState } from "../lib/onesignal"
 import { type Prefs, setPrefs, usePrefs } from "../lib/prefs"
 import { useNow } from "../lib/useNow"
 import { Links } from "../ui/Links"
-import { Load, Skeleton, hint } from "../ui/Load"
+import { Hold, Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { PhotoCredits } from "../ui/PhotoCredits"
 import { tapTarget } from "../ui/target"
@@ -33,6 +33,7 @@ const section = css({ display: "flex", flexDirection: "column", gap: "3" })
 const h2 = css({ textStyle: "title-md" })
 const row = css({ mx: "4", borderTop: "1px solid token(colors.line)", _first: { borderTop: "none" } })
 const caption = css({ textStyle: "caption", color: "muted" })
+const favoriteRow = css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })
 const PLAY = "https://play.google.com/store/apps/details?id=com.boun.app"
 const switchRoot = `${css({
   position: "relative",
@@ -71,9 +72,12 @@ export function More() {
             {t.noFavorites}
           </p>
         ) : (
-          <Load skeleton={<Skeleton height={`${favorites.length * 62}px`} />}>
-            <Favorites keys={favorites} />
-          </Load>
+          <>
+            <Load skeleton={<FavoritesSkeleton keys={favorites} />}>
+              <Favorites keys={favorites} />
+            </Load>
+            <p className={caption}>{t.favoritesNote}</p>
+          </>
         )}
       </section>
 
@@ -96,7 +100,7 @@ export function More() {
 
       <PhotoCredits />
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<Hold />}>
         <TmdbCredit />
       </Suspense>
 
@@ -172,6 +176,27 @@ function Install() {
   )
 }
 
+/** The list's rows, unseen, so the skeleton is as tall as the list at any width and text size. */
+function FavoritesSkeleton({ keys }: { keys: string[] }) {
+  const t = useStrings()
+  return (
+    <ul className={css({ bg: "surface-2", rounded: "xl", animation: "pulse 1.4s ease-in-out infinite", "& > *": { visibility: "hidden" } })}>
+      {keys.map((key) => (
+        <li key={key} className={row}>
+          <span className={favoriteRow}>
+            <span className={css({ width: "38px", height: "38px", flexShrink: "0" })} />
+            <span className={css({ flex: "1", minWidth: "0", display: "flex", flexDirection: "column" })}>
+              <span className={css({ textStyle: "body-md", fontWeight: "600" })}>{key}</span>
+              <span className={css({ textStyle: "label-sm" })}>{t.never}</span>
+            </span>
+            <ChevronRight size={18} aria-hidden className={css({ flexShrink: "0" })} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function Favorites({ keys }: { keys: string[] }) {
   const t = useStrings()
   const { lang } = usePrefs()
@@ -210,7 +235,7 @@ function Favorites({ keys }: { keys: string[] }) {
           const detail = f.today ? t.servedToday : f.next ? t.nextOn(longDate(f.next, lang), daysBetween(today, f.next)) : f.last ? t.lastOn(dayMonthYear(f.last, lang)) : t.never
           return (
             <li key={f.key} className={row}>
-              <button type="button" onClick={() => setOpenId(f.id!)} className={css({ display: "flex", alignItems: "center", gap: "3", width: "100%", minHeight: "54px", py: "2", textAlign: "start" })}>
+              <button type="button" onClick={() => setOpenId(f.id!)} className={favoriteRow}>
                 <span className={css({ display: "grid", placeItems: "center", width: "38px", height: "38px", flexShrink: "0", rounded: "md", bg: "accent-soft", color: "accent" })}>
                   <Heart size={18} aria-hidden fill="currentColor" />
                 </span>
@@ -224,7 +249,6 @@ function Favorites({ keys }: { keys: string[] }) {
           )
         })}
       </ul>
-      <p className={caption}>{t.favoritesNote}</p>
       <Load skeleton={null}>
         <Sheet id={openId} onClose={() => setOpenId(null)} />
       </Load>

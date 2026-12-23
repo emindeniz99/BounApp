@@ -16,7 +16,7 @@ export function PhotoCredits() {
     <section className={css({ display: "flex", flexDirection: "column", gap: "3" })}>
       <h2 className={css({ textStyle: "title-md" })}>{t.photosTitle}</h2>
       <p className={css({ textStyle: "body-md" })}>{t.photosText}</p>
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <List />
       </Load>
     </section>
