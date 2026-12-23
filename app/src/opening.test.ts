@@ -16,14 +16,17 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-/** The files the page asks for at an address and a moment, and the links it adds. */
+/** The files the page asks for at an address and a moment, and its requests. */
 function open(url: string, at: string) {
   vi.useFakeTimers({ now: Date.parse(at) })
-  const links: Record<string, string>[] = []
-  const document = { createElement: () => ({}), head: { appendChild: (link: Record<string, string>) => links.push(link) } }
-  const window: { opening?: string[] } = {}
-  new Function("window", "document", "location", SCRIPT)(window, document, new URL(url, "https://boun.app"))
-  return { files: window.opening!, links }
+  const asked: string[] = []
+  const fetch = async (url: string) => {
+    asked.push(url)
+    return new Response('{"from":"index.html"}')
+  }
+  const window: { opening?: typeof globalThis.opening } = {}
+  new Function("window", "location", "fetch", SCRIPT)(window, new URL(url, "https://boun.app"), fetch)
+  return { files: Object.keys(window.opening!), asked, opening: window.opening }
 }
 
 /** The files these reads ask the server for. */
@@ -72,9 +75,12 @@ test("a page without data asks for none, and Yemekler not yet", () => {
   }
 })
 
-test("asks as fetch() will, or the browser downloads each file twice", () => {
-  const { links } = open("/menu/", "2026-12-09T09:00:00Z")
-  expect(links).toHaveLength(2)
-  for (const link of links) expect(link).toMatchObject({ rel: "preload", as: "fetch", crossOrigin: "" })
-  expect(links[0]!.href).toBe(`${api.API}days/2026/2026-12-09.json`)
+// With <link rel="preload"> Safari kept the answer to itself, and an iPhone downloaded each file twice.
+test("the app takes the answers and does not ask again", async () => {
+  const { asked, opening } = open("/menu/?date=2025-03-05", "2026-12-09T09:00:00Z")
+  expect(asked).toEqual([`${api.API}days/2025/2025-03-05.json`, `${api.API}dishes/2025/2025-03-05.json`])
+  vi.stubGlobal("opening", opening)
+  expect(read(...menu("2025-03-05"))).toEqual([])
+  expect(await api.day("2025-03-05")).toEqual({ from: "index.html" })
+  expect(opening).toEqual({}) // an answer can be read once: the next reading asks the server
 })

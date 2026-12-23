@@ -190,10 +190,17 @@ export function onRefresh(listener: () => void) {
 }
 export const refreshes = () => version
 
+declare global {
+  /** The requests index.html sent before this code was here, by file. Each answer can be read once. */
+  var opening: Record<string, Promise<Response>> | undefined
+}
+
 /** Reads the file into the entry: null when it does not exist. again: ask the server even if the
  * browser's own copy (up to 10 minutes old) would do. */
 async function read(path: string, entry: Entry, again: boolean): Promise<unknown> {
-  const r = await (again ? fetch(API + path, { cache: "no-cache" }) : fetch(API + path))
+  const sent = globalThis.opening?.[path]
+  delete globalThis.opening?.[path]
+  const r = await (again ? fetch(API + path, { cache: "no-cache" }) : (sent ?? fetch(API + path)))
   if (!r.ok && r.status !== 404) throw new Error(`${path}: HTTP ${r.status}`)
   const doc = r.ok ? await r.json() : null
   // These carry the dish groups; dishKey needs them before any screen reads the file.

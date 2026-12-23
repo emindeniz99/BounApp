@@ -79,8 +79,10 @@
     <script>
       // Ask for the data the opening screen shows first while the app's code
       // still loads: which files those are depends on today's date and the
-      // address, so the build cannot write the links. The app's own fetch
+      // address, so the build cannot write the links. The app
       // (src/lib/api.ts) takes the answers, and main.tsx waits a moment for them.
+      // Requests, not <link rel=preload>: Safari keeps the answer to one from
+      // the app's own fetch() and downloads each file twice.
       // Small files only: all.json here would halve the code's share of a slow
       // connection, and the page would show later. src/tabs.tsx asks for those.
       ;(function () {
@@ -104,14 +106,10 @@
           files = view === "sinebu" || view === "sinebu-history" ? ["screenings.json"] : ["academic/index.json", academic]
         }
         if (tab === "status") files = ["status.json"]
-        window.opening = files
+        window.opening = {}
         files.forEach(function (file) {
-          var link = document.createElement("link")
-          link.rel = "preload"
-          link.as = "fetch"
-          link.crossOrigin = "" // as fetch() asks, or the browser downloads it twice
-          link.href = "/api/v2/" + file
-          document.head.appendChild(link)
+          window.opening[file] = fetch("/api/v2/" + file)
+          window.opening[file].catch(function () {}) // no network: the app says so
         })
       })()
     </script>

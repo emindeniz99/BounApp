@@ -202,19 +202,19 @@ test.describe("on a phone", () => {
     }).toPass()
   })
 
-  // index.html asks for the opening files before the app does (link rel=preload). If the two requests differ in
-  // the smallest thing, the phone downloads each file twice, and Safari has its own idea of what is the same.
-  test("the opening files are downloaded once", async ({ page }) => {
+  // index.html asks for the opening files before the app is there to do it. As preloads, WebKit gave their
+  // answers to nobody, and an iPhone downloaded each file twice.
+  test("no file is downloaded twice", async ({ page }) => {
     const asked: string[] = []
-    page.on("request", (request) => asked.push(new URL(request.url()).pathname.replace("/api/v2/", "")))
+    page.on("request", (request) => asked.push(new URL(request.url()).pathname))
     for (const [path, text] of [["/", LOADED.today], ["/menu/", LOADED.menu], ["/campus/", LOADED.campus], ["/status/", LOADED.status]] as const) {
       asked.length = 0
       await page.goto(path)
       await expect(page.getByRole("main")).toContainText(text)
       await settled(page)
-      const opening = await page.evaluate(() => (globalThis as unknown as { opening: string[] }).opening)
-      expect(opening.length).toBeGreaterThan(0)
-      expect(asked.filter((file) => opening.includes(file)).sort()).toEqual([...opening].sort())
+      const files = asked.filter((file) => file.startsWith("/api/v2/"))
+      expect(files.length).toBeGreaterThan(0)
+      expect(files.filter((file, i) => files.indexOf(file) !== i)).toEqual([])
     }
   })
 
