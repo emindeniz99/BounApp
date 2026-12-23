@@ -81,6 +81,7 @@ test("a SineBU archive search is in the address, as Menü's is", async ({ page }
   await expect(found).toBeVisible()
   await page.getByRole("button", { name: "Kampüs, Geri" }).click()
   await expect(page).toHaveURL(/\/campus\/?$/)
+  await expect(page.getByRole("link", { name: "Arşiv: geçmiş programlar" })).toBeVisible() // there, not only its address
   await page.goForward()
   await expect(page.getByRole("searchbox")).toHaveValue("sevdiğim") // one step back, not a new page
 })
