@@ -16,6 +16,9 @@
   // No fetch handler: the Worker needs no public URL.
   "workers_dev": false,
   "preview_urls": false,
-  // Keep the run logs in the dashboard (Workers Logs).
-  "observability": { "enabled": true }
+  // Keep the run logs in the dashboard (Workers Logs), but no traces: a trace
+  // records each request's full URL, and Telegram's holds the bot token.
+  // Said here because Cloudflare plans to turn tracing on with "enabled":
+  // https://developers.cloudflare.com/workers/observability/traces/
+  "observability": { "enabled": true, "traces": { "enabled": false } }
 }
