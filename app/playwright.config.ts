@@ -23,8 +23,9 @@ export default defineConfig({
   projects: [
     // CHROMIUM_PATH: an installed Chromium, where Playwright's own build cannot be downloaded.
     { name: "chromium", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath: process.env.CHROMIUM_PATH } } },
-    // WebKit has no setting for the text size, which text-size.spec.ts needs.
-    { name: "iphone", use: devices["iPhone 15"], testIgnore: "text-size.spec.ts" },
+    // WebKit has no setting for the text size, which text-size.spec.ts needs. Without a graphics card it draws the
+    // page for each view transition (ui/Shell.tsx) in up to 4 s, less with one pixel to a point, not an iPhone's three.
+    { name: "iphone", use: { ...devices["iPhone 15"], deviceScaleFactor: 1 }, testIgnore: "text-size.spec.ts", expect: { timeout: 15_000 } },
     { name: "firefox", use: devices["Desktop Firefox"] },
   ],
   webServer: {
