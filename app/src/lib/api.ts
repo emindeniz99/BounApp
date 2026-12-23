@@ -170,9 +170,9 @@ export function forgetFailed() {
 // files written before the groups, every spelling is its own group.
 let dishGroups = new Map<string, string>()
 
-/** Learn the published groups; a file without them leaves the ones known. */
-export function learnDishKeys(keys: Record<string, string> | undefined) {
-  if (keys) dishGroups = new Map(Object.entries(keys))
+/** Learn the published groups; a file without them leaves the ones known, and a day's file has only its own dishes'. */
+export function learnDishKeys(keys: Record<string, string> | undefined, some = false) {
+  if (keys) dishGroups = new Map([...(some ? dishGroups : []), ...Object.entries(keys)])
 }
 
 /** The group key of a spelling key, when the published groups put it in a group. */
@@ -196,8 +196,8 @@ async function read(path: string, entry: Entry, again: boolean): Promise<unknown
   const r = await (again ? fetch(API + path, { cache: "no-cache" }) : fetch(API + path))
   if (!r.ok && r.status !== 404) throw new Error(`${path}: HTTP ${r.status}`)
   const doc = r.ok ? await r.json() : null
-  // Both carry the dish groups; dishKey needs them before any screen reads either file.
-  if (doc && (path === "dishes.json" || path === "all.json")) learnDishKeys((doc as Catalog | All).keys)
+  // These carry the dish groups; dishKey needs them before any screen reads the file.
+  if (doc && (path === "all.json" || path.startsWith("dishes"))) learnDishKeys((doc as Catalog | All).keys, path.startsWith("dishes/"))
   entry.at = r.headers.has("X-From-Cache") ? 0 : Date.now() // the header: sw.js, when the network gave no answer
   entry.none = doc === null
   return doc
@@ -264,6 +264,9 @@ export type AcademicYears = { years: { year: string; events: number }[] }
 export const academicYear = (year: number) => load<Academic>(`academic/${year}-${year + 1}.json`)
 export const academicYears = () => load<AcademicYears>("academic/index.json")
 export const catalog = () => load<Catalog>("dishes.json")
+/** dishes.json's part for one day's dishes, made at deploy: 3 kB instead of 67. null for a day without a
+ * menu, and where the deploy could not make it: then the whole catalog has the dishes (ui/menus.ts dishesOf). */
+export const dayDishes = (date: string) => load<Catalog>(`dishes/${date.slice(0, 4)}/${date}.json`)
 export const all = () => load<All>("all.json")
 export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")

@@ -16,6 +16,7 @@ Answering questions:
 
 - [A day's menu](https://boun.app/api/v2/days/2026/2026-12-08.json): one date's meals, menu types and dishes with category, kcal and ingredients; replace the date as above
 - [Dish catalog](https://boun.app/api/v2/dishes.json): every dish since 2019 with English name, kcal, ingredients, allergen hints, first and last date served and times served (about 470 KB)
+- [A day's dishes](https://boun.app/api/v2/dishes/2026/2026-12-08.json): the catalog entries of one date's dishes only, same shape, about 12 KB
 - [Everything in one file](https://boun.app/api/v2/all.json): every day's meals with current dish ids, the dishes' search fields and every SineBU screening
 - [A year as CSV](https://boun.app/api/v2/csv/2026.csv): one row per date, meal, menu type and dish; `csv/2019.csv` to `csv/2026.csv`
 - [Menu RSS](https://boun.app/api/v2/menu.rss): lunch and dinner, one item per day of the latest two months in the data

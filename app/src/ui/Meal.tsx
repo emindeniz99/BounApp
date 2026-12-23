@@ -10,7 +10,7 @@ import { Link } from "react-router"
 import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
 import { ANIMALS, NOT_VEGETARIAN, animals } from "../lib/animal"
-import { type Category, type Day, catalog, day, dayDishName, entryOf } from "../lib/api"
+import { type Category, type Day, day, dayDishName, entryOf } from "../lib/api"
 import { isFavorite } from "../lib/favorites"
 import { type DishFacts, type Reason, active, reasons } from "../lib/filters"
 import type { Meal } from "../lib/hours"
@@ -21,7 +21,7 @@ import { useNow } from "../lib/useNow"
 import { TilePhoto } from "./DishPhoto"
 import { FilterPanel, count, reasonText, useFilters } from "./Filters"
 import { hint } from "./Load"
-import { notYet } from "./menus"
+import { dishesOf, notYet } from "./menus"
 import { tapTarget } from "./target"
 import { TrayBar } from "./Tray"
 
@@ -42,7 +42,7 @@ export function MealList({ date, meal, heading, link = false, onFold, focus = fa
   const photoView = prefs.mealView === "photos"
   const Dishes = photoView ? DishGrid : DishList
   const d = use(day(date))
-  const cat = use(catalog()) ?? { dishes: {} }
+  const cat = dishesOf(date)
   const [openId, setOpenId] = useState<string | null>(null)
   const filters = useFilters()
   const [filtering, setFiltering] = useState(false)

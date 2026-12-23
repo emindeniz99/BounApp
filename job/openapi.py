@@ -109,6 +109,16 @@ def paths(schema_files):
             "first and last date served and times served; 'aliases' maps the other ids day files use for it "
             "(older numbers, other spellings) to the current one. About 470 KB. " + FRESH,
             "Dishes"),
+        "/dishes/{year}/{date}.json": json_file(
+            "getDayDishes", "The catalog entries of one date's dishes",
+            "The part of dishes.json that one day file needs, in the same shape: the entry of each dish on that "
+            "date's menus, the aliases of the ids the day file uses, and every spelling of those dishes. About "
+            "12 KB instead of 470 KB. A date without a day file answers 404. " + FRESH,
+            "Dishes",
+            [YEAR, {"name": "date", "in": "path", "required": True,
+                    "description": "The Istanbul date, YYYY-MM-DD; its year must equal {year}.",
+                    "schema": {"type": "string", "format": "date"}, "example": "2026-12-08"}],
+            missing=True),
         "/all.json": json_file(
             "getAll", "Every menu and screening in one file",
             "Every day's meals with current dish ids, the dish catalog's search fields and every SineBU "

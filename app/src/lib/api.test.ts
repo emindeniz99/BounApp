@@ -63,6 +63,23 @@ test("reading dishes.json teaches dishKey the dish groups", async () => {
   vi.unstubAllGlobals()
 })
 
+// The heart on a dish compares groups. A day's file has only its own dishes' spellings, so opening one after
+// all.json must not take the others away: a favorite under another spelling would lose its heart elsewhere.
+test("a day's dishes add to the dish groups known, never replace them", async () => {
+  const files: Record<string, object> = {
+    "all.json": { dishes: {}, days: {}, screenings: [], keys: { "zeytinyağlı mantar yemeği": "zeytinyağlı mantar" } },
+    "dishes/2026/2026-12-08.json": { dishes: {}, keys: { "ayva tatlısı": "ayva tatlı" } },
+  }
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(files[url.replace("/api/v2/", "")])))
+  vi.resetModules() // nothing read yet
+  const [{ all, dayDishes }, { dishKey }] = [await import("./api"), await import("./favorites")]
+  await all()
+  await dayDishes("2026-12-08")
+  expect(dishKey("Ayva Tatlısı")).toBe("ayva tatlı")
+  expect(dishKey("Zy. Mantar Yemeği")).toBe("zeytinyağlı mantar")
+  vi.unstubAllGlobals()
+})
+
 // Offline, every screen once asked for its files about 40 times a second and
 // never got to "offline, try again": React renders again when a read fails,
 // and load() answered with a new request instead of the failure.

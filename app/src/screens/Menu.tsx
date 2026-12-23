@@ -8,7 +8,7 @@ import { Suspense, use, useDeferredValue, useEffect, useRef, useState } from "re
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { type Category, all, catalog, day, dishName, entryOf } from "../lib/api"
+import { type Category, all, catalog, day, dayDishes, dishName, entryOf } from "../lib/api"
 import { addDays, dayMonthYear, daysBetween, longDate } from "../lib/dates"
 import { MEALS } from "../lib/hours"
 import { isFavorite } from "../lib/favorites"
@@ -199,11 +199,11 @@ function ShareDay({ date, title }: { date: string; title: string }) {
   const [busy, setBusy] = useState(false)
   const png = useRef<Promise<Blob> | null>(null)
   const menu = day(date)
-  const names = catalog()
+  const names = dayDishes(date)
 
   useEffect(() => {
     let live = true
-    Promise.all([menu, names.catch(() => null), import("../lib/story")])
+    Promise.all([menu, names.catch(() => null).then((some) => some ?? catalog()).catch(() => null), import("../lib/story")])
       .then(([d, cat, lib]) => {
         const story = d && lib.storyOf(date, d, cat ?? { dishes: {} }, lang, t, title, vegan)
         if (!live) return

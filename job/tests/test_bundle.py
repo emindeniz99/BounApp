@@ -72,6 +72,25 @@ def test_screenings_of_every_month_come_in_date_and_time_order():
     assert titles == ["MASUM", "EN SEVDİĞİM / THE BELOVED", "AKIRA"]
 
 
+def test_a_days_dishes_name_every_dish_of_that_day_and_no_other():
+    # The app shows the day by this file alone, so a dish missing here loses
+    # its display name; a dish too many is weight on a slow phone.
+    doc = bundle.day_dishes(ARCHIVE_DAY, CATALOG)
+    assert doc["dishes"] == {"1": CATALOG["dishes"]["1"]}
+    assert doc["aliases"] == {"legacy:corbalar/saray-corba": "1"}
+    assert bundle.day_dishes(NEW_DAY, CATALOG)["dishes"] == CATALOG["dishes"]
+
+
+def test_a_days_dishes_carry_every_spelling_a_favorite_can_be_saved_under():
+    # The heart on the menu compares groups: a phone may hold the name the
+    # dish had last year, which no menu of this day writes.
+    keys = {"krotonlu domates çorba": "krutonlu domates çorba", "krutonlu domates çorba": "krutonlu domates çorba",
+            "arpa şehriyeli çorba": "arpa şehriye çorba"}
+    day = {"date": "2026-12-10", "meals": {}, "dishes": {"7": {"name": "Krutonlu Domates Çorbası", "category": "soup"}}}
+    doc = bundle.day_dishes(day, {**CATALOG, "keys": keys})
+    assert doc["keys"] == {"krotonlu domates çorba": "krutonlu domates çorba", "krutonlu domates çorba": "krutonlu domates çorba"}
+
+
 def test_main_writes_a_file_its_schema_accepts(tmp_path):
     store = Store(tmp_path)
     store.write("days/2019/2019-01-05.json", ARCHIVE_DAY, "day.schema.json")
@@ -83,3 +102,6 @@ def test_main_writes_a_file_its_schema_accepts(tmp_path):
     doc = json.loads((tmp_path / "all.json").read_text(encoding="utf-8"))
     assert list(validators()["all.schema.json"].iter_errors(doc)) == []
     assert doc["days"]["2019-01-05"] == {"lunch": {"standard": ["1"]}}
+    for date in ("2019/2019-01-05", "2026/2026-12-09"):
+        dishes = json.loads((tmp_path / f"dishes/{date}.json").read_text(encoding="utf-8"))
+        assert list(validators()["dishes.schema.json"].iter_errors(dishes)) == []
