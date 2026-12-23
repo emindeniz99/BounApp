@@ -14,6 +14,14 @@ const OFFLINE = "Bağlantı yok."
 
 const dish = (page: Page) => page.getByRole("button", { name: "Barbekü Soslu Tavuk" }).first()
 
+/** The data files the page has read that would not open offline. */
+const lacking = (page: Page) =>
+  page.evaluate(async () => {
+    const files = performance.getEntriesByType("resource").map((e) => e.name).filter((url) => url.includes("/api/v2/"))
+    const kept = await Promise.all(files.map((url) => caches.match(url)))
+    return files.length ? files.filter((_, i) => !kept[i]) : ["everything"]
+  })
+
 /** What reaches past the screen's sides, except inside a row that scrolls by
  * itself. The page clips its sides (panda.config.ts), so such content does not
  * make it scroll sideways any more: it is cut off, which this finds. */
@@ -209,18 +217,24 @@ test.describe("on a phone", () => {
       await expect(dish(page)).toBeVisible()
       await settled(page)
       // The worker installs and keeps the data after the page has loaded.
-      const lacking = () =>
-        page.evaluate(async () => {
-          const files = performance.getEntriesByType("resource").map((e) => e.name).filter((url) => url.includes("/api/v2/"))
-          const kept = await Promise.all(files.map((url) => caches.match(url)))
-          return files.length ? files.filter((_, i) => !kept[i]) : ["everything"]
-        })
-      await expect.poll(lacking).toEqual([])
+      await expect.poll(() => lacking(page)).toEqual([])
       await context.setOffline(true)
       await page.reload()
       await expect(dish(page)).toBeVisible()
       await settled(page)
       await expect(page.getByText(OFFLINE)).toHaveCount(0)
+    })
+
+    // On a slow phone a file can still be on its way when the worker has already kept the others.
+    test("a file that comes last is kept as well", async ({ page, context }) => {
+      const day = "/api/v2/days/2026/2026-12-09.json"
+      await context.route("**/api/v2/cinema/2026-12.json", async (route) => {
+        await expect.poll(() => page.evaluate(async (day) => Boolean(await caches.match(day)), day)).toBe(true)
+        await route.continue()
+      })
+      await page.goto("/")
+      await expect(page.getByRole("heading", { name: "SineBU bugün" })).toBeVisible()
+      await expect.poll(() => lacking(page)).toEqual([])
     })
   })
 

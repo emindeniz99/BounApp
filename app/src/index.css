@@ -1,5 +1,21 @@
 @layer reset, base, tokens, recipes, utilities;
 
+/* Inter's six letters outside its latin file that Turkish and prices use: Ğ ğ İ Ş ş ₺. Without this face they
+   come from the 85 kB latin-ext file, on every first visit. It is after the package's faces (main.tsx), so it
+   wins where both cover a letter. Cut from the package's file, so the letters look the same; after an update of
+   Inter, cut it again (fonttools 4.69.1):
+   pyftsubset node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2 --flavor=woff2
+     --unicodes=U+011E,U+011F,U+0130,U+015E,U+015F,U+20BA --layout-features='*' --name-IDs='*'
+     --output-file=src/inter-turkish.woff2 */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./inter-turkish.woff2") format("woff2-variations");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

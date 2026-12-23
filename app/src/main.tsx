@@ -4,17 +4,28 @@ import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router"
 import { App } from "./App"
-import { API } from "./lib/api"
+import { API, load } from "./lib/api"
 import "./lib/install" // listens for the browser's install prompt from the first moment
 import { loadOneSignal, pushEnabled } from "./lib/onesignal"
 import { loadTrackers } from "./lib/trackers"
 import { tabOf } from "./meta"
-import { preload } from "./tabs"
+import { preload, preloadView } from "./tabs"
+
+/** Files the page asked for before this ran (index.html), which the first screen shows. */
+declare global {
+  interface Window {
+    opening?: string[]
+  }
+}
+/** Usually they are here by now, and then the first paint is the menu itself: with a skeleton first, React
+ * would keep it for 300 ms. On a network where they are not, the frame and the skeleton show after this long. */
+const WAIT_MS = 200
+const data = Promise.race([Promise.allSettled((window.opening ?? []).map((file) => load(file))), new Promise((done) => setTimeout(done, WAIT_MS))])
 
 // The first render waits for the opening tab's code (tabs.tsx), if it is not
 // Bugün's. If that fails, the app renders anyway and the tab loads lazily.
-void preload(tabOf(location.pathname))
-  .catch(() => undefined)
+preloadView(location.search)
+void Promise.allSettled([preload(tabOf(location.pathname)), data])
   .then(() =>
     createRoot(document.getElementById("root")!).render(
       <StrictMode>
@@ -44,13 +55,17 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       })
       .catch((err: unknown) => console.warn("service worker not registered:", err))
   })
-  // On the first visit the data came before the worker; hand it the URLs so
-  // the menu just read also opens offline.
+  // On the first visit the data came before the worker, so the menu just read would not open offline; hand
+  // the worker each file's URL once the file is here. Not one list when the worker is ready: a file still on
+  // its way then, or asked for before the worker took over the page, would be in neither.
   if (firstVisit) {
     void sw.ready.then((reg) => {
       const api = new URL(API, location.href).href
-      const urls = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.startsWith(api))
-      reg.active?.postMessage({ type: "keep-api", urls })
+      new PerformanceObserver((list) => {
+        // workerStart: the worker answered this one, and keeps it by itself
+        const missed = (list.getEntries() as PerformanceResourceTiming[]).filter((e) => e.name.startsWith(api) && !e.workerStart)
+        if (missed.length > 0) reg.active?.postMessage({ type: "keep-api", urls: missed.map((e) => e.name) })
+      }).observe({ type: "resource", buffered: true })
     })
   }
 }

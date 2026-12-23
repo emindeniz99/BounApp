@@ -18,17 +18,27 @@ const SPELLINGS: Record<string, string> = {
   köftesi: "köfte",
 }
 
+const spelled = new Map<string, string>()
+
 /**
  * A name by the spelling rules alone: nameKey, then apostrophes dropped,
  * ".", "+" and "-" read as spaces ("Tahin-Pekmez" is "Tahin Pekmez") and the
  * SPELLINGS unified. job/names.py spelling_key is the same rule in Python;
  * both test suites check the vectors in job/tests/fixtures/dish_keys.json.
+ * Each name is worked out once: a closed meal's line (lib/highlights.ts) asks
+ * for the dishes of every meal since 2019, 39,000 of them with about 1,000 names.
  */
-export const spellingKey = (name: string) =>
-  nameKey(name.replace(/['’]/g, "").replace(/[.+-]/g, " "))
-    .split(" ")
-    .map((w) => SPELLINGS[w] ?? w)
-    .join(" ")
+export function spellingKey(name: string): string {
+  let key = spelled.get(name)
+  if (key === undefined) {
+    key = nameKey(name.replace(/['’]/g, "").replace(/[.+-]/g, " "))
+      .split(" ")
+      .map((w) => SPELLINGS[w] ?? w)
+      .join(" ")
+    spelled.set(name, key)
+  }
+  return key
+}
 
 /**
  * One dish, whatever spelling or id the menu gives it: the spelling key, then

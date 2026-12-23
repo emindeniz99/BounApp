@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boun.app/api/v2/schema/screenings.schema.json",
+  "title": "Every SineBU screening in one file",
+  "description": "File screenings.json, made from the cinema month files each time the site is deployed (job/bundle.py); it is not on the data branch. The same list as all.json's screenings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "screenings"
+  ],
+  "properties": {
+    "screenings": {
+      "$ref": "all.schema.json#/properties/screenings"
+    }
+  }
+}

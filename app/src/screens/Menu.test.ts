@@ -56,6 +56,21 @@ describe("a day without a menu", () => {
   })
 })
 
+describe("the day's dishes by the names the app shows", () => {
+  const [id, dish] = Object.entries(DAY.dishes).find(([, d]) => d.category === "soup")!
+  const named = { dishes: { [id]: { ...dish, display_name: "Adı Düzeltilmiş Çorba" } } }
+
+  // On a slow phone the whole catalog is what the menu used to wait for.
+  test("from the day's own file, without the whole catalog", async () => {
+    expect(await render("/menu/", "2026-12-08", { files: { "dishes/2026/2026-12-08.json": named } })).toContain("Adı Düzeltilmiş Çorba")
+    expect(fetch).not.toHaveBeenCalledWith("/api/v2/dishes.json")
+  })
+  // A deploy can miss that file (pages.yml), and a phone offline may hold only the catalog.
+  test("from the whole catalog when the day has no such file", async () => {
+    expect(await render("/menu/", "2026-12-08", { files: { "dishes.json": named } })).toContain("Adı Düzeltilmiş Çorba")
+  })
+})
+
 describe("a date in the address that does not exist opens today", () => {
   test.each(["2026-13-01", "2026-02-30", "2026-00-10", "yarın"])("%s", async (date) => {
     const html = await render(`/menu/?date=${encodeURIComponent(date)}`, "2026-12-08")

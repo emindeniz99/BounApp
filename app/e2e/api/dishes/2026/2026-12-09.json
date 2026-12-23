@@ -1,0 +1,530 @@
+{
+ "aliases": {
+  "1261": "411",
+  "592": "1771"
+ },
+ "dishes": {
+  "1": {
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "category": "soup",
+   "display_name": "Saray Çorbası",
+   "first_served": "2019-01-05",
+   "ingredients": [
+    "Yoğurt",
+    "Tavuk",
+    "Un",
+    "Havuç",
+    "Limon suyu",
+    "Tuz",
+    "Maydanoz",
+    "Yumurta"
+   ],
+   "kcal": 160,
+   "last_served": "2026-12-09",
+   "name": "Saray Çorba",
+   "name_en": "Saray Soup (chicken and yogurt)",
+   "times_served": 46,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/saray-corba/1"
+  },
+  "1007": {
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "category": "extra",
+   "display_name": "Magnolia",
+   "first_served": "2024-06-12",
+   "ingredients": [
+    "Süt",
+    "Meyve",
+    "Şeker",
+    "Un",
+    "Bisküvi",
+    "Nişasta",
+    "Karamel Jöle"
+   ],
+   "last_served": "2026-12-26",
+   "name": "Magnolia",
+   "name_en": "Magnolia (pudding with biscuits)",
+   "times_served": 33,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/magnolia/1007"
+  },
+  "101": {
+   "allergens": [],
+   "category": "main",
+   "display_name": "Etli Taze Fasulye",
+   "first_served": "2019-04-04",
+   "ingredients": [
+    "Taze Fasulye",
+    "Dana Kuşbaşı",
+    "Domates",
+    "Soğan",
+    "Çarliston",
+    "Sıvıyağ",
+    "Domates Salça",
+    "Tuz"
+   ],
+   "kcal": 325,
+   "last_served": "2026-12-09",
+   "name": "Etli Taze Fasulye",
+   "name_en": "Green Beans with Meat",
+   "times_served": 154,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-taze-fasulye/101"
+  },
+  "1138": {
+   "category": "extra",
+   "display_name": "Tahin Pekmez",
+   "first_served": "2026-10-28",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Tahin Pekmez",
+   "name_en": "Tahini and Grape Molasses",
+   "times_served": 19,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tahin-pekmez/1138"
+  },
+  "1645": {
+   "category": "extra",
+   "display_name": "Portakal Dilim",
+   "first_served": "2026-10-28",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Portakal Dilim",
+   "name_en": "Orange Slices",
+   "times_served": 20,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakal-dilim/1645"
+  },
+  "1646": {
+   "category": "extra",
+   "display_name": "Üçgen Peynir",
+   "first_served": "2026-10-28",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Üçgen Peynir",
+   "name_en": "Cheese Triangles",
+   "times_served": 10,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ucgen-peynir/1646"
+  },
+  "1660": {
+   "category": "extra",
+   "display_name": "Poğaça",
+   "first_served": "2026-10-26",
+   "ingredients": [],
+   "last_served": "2026-12-09",
+   "name": "Poğaça",
+   "name_en": "Poğaça (savoury pastry)",
+   "times_served": 13,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pogaca/1660"
+  },
+  "1664": {
+   "category": "extra",
+   "display_name": "Köy Biberi",
+   "first_served": "2026-10-28",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Köy Biberi",
+   "name_en": "Village Peppers",
+   "times_served": 10,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/koy-biberi/1664"
+  },
+  "1732": {
+   "category": "extra",
+   "display_name": "Soğuk Çay",
+   "first_served": "2025-01-26",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Ice Tea",
+   "name_en": "Iced Tea",
+   "times_served": 196,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1743": {
+   "category": "extra",
+   "display_name": "Mısır Gevreği ve Süt",
+   "first_served": "2026-10-26",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Mısır Gevreği+Süt",
+   "name_en": "Cornflakes with Milk",
+   "times_served": 66,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misir-gevregisut/1743"
+  },
+  "1761": {
+   "category": "extra",
+   "display_name": "Grissini",
+   "first_served": "2026-10-27",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Grissini",
+   "name_en": "Grissini",
+   "times_served": 26,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/grissini/1761"
+  },
+  "1769": {
+   "category": "extra",
+   "display_name": "Simit",
+   "first_served": "2026-10-26",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Simit",
+   "name_en": "Simit (sesame bread ring)",
+   "times_served": 33,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/simit/1769"
+  },
+  "1770": {
+   "category": "extra",
+   "display_name": "Soslu Zeytin",
+   "first_served": "2026-11-01",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Soslu Zeytin",
+   "name_en": "Dressed Olives",
+   "times_served": 14,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-zeytin/1770"
+  },
+  "1771": {
+   "category": "side",
+   "display_name": "Pirinç Pilavı",
+   "first_served": "2019-01-01",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Pirinç Pilavı",
+   "name_en": "Rice Pilaf",
+   "times_served": 1626,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pirinc-pilavi/1771"
+  },
+  "1793": {
+   "category": "extra",
+   "display_name": "Misket Peyniri",
+   "first_served": "2026-10-30",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Misket Peynir",
+   "name_en": "Mini Cheese Balls",
+   "times_served": 13,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
+  },
+  "1847": {
+   "category": "main",
+   "display_name": "Barbekü Soslu Tavuk",
+   "first_served": "2026-12-01",
+   "ingredients": [],
+   "last_served": "2026-12-28",
+   "name": "Barbekü Soslu Tavuk",
+   "name_en": "Chicken with Barbecue Sauce",
+   "times_served": 3,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/barbeku-soslu-tavuk/1847"
+  },
+  "1922": {
+   "category": "main",
+   "display_name": "Çıtır Tavuk ve Sebze Garnitürü",
+   "first_served": "2026-11-06",
+   "ingredients": [],
+   "last_served": "2026-12-29",
+   "name": "Çıtır Tavuk+ Sebze Garnitür",
+   "name_en": "Crispy Chicken with Vegetable Garnish",
+   "times_served": 4,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/citir-tavuk-sebze-garnitur/1922"
+  },
+  "1944": {
+   "category": "extra",
+   "display_name": "Ton Balıklı Salata",
+   "first_served": "2026-12-09",
+   "ingredients": [],
+   "last_served": "2026-12-09",
+   "name": "Ton Balıklı Salata",
+   "name_en": "Tuna Salad",
+   "times_served": 1,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ton-balikli-salata/1944"
+  },
+  "1945": {
+   "category": "extra",
+   "display_name": "Şefin Pastası",
+   "first_served": "2026-11-17",
+   "ingredients": [],
+   "last_served": "2026-12-09",
+   "name": "Şefin Pasta",
+   "name_en": "Chef's Cake",
+   "times_served": 2,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sefin-pasta/1945"
+  },
+  "199": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "main",
+   "display_name": "Fellah Köfte",
+   "first_served": "2019-06-20",
+   "ingredients": [
+    "Bulgur",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Maydanoz",
+    "Domates",
+    "Sarımsak"
+   ],
+   "kcal": 310,
+   "last_served": "2026-12-23",
+   "name": "Fellah Köfte",
+   "name_en": "Fellah Köfte (bulgur dumplings)",
+   "times_served": 44,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/fellah-kofte/199"
+  },
+  "203": {
+   "allergens": [],
+   "category": "main",
+   "display_name": "Etsiz Taze Fasulye",
+   "first_served": "2019-04-04",
+   "ingredients": [
+    "Taze Fasulye",
+    "Soğan",
+    "Salça",
+    "Domates",
+    "Pulbiber",
+    "Sıvıyağ",
+    "Tuz",
+    "Çarliston Biber"
+   ],
+   "kcal": 132,
+   "last_served": "2026-12-18",
+   "name": "Etsiz Taze Fasulye",
+   "name_en": "Meatless Green Beans",
+   "times_served": 164,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etsiz-taze-fasulye/203"
+  },
+  "209": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "side",
+   "display_name": "Mercimekli Bulgur Pilavı",
+   "first_served": "2019-01-22",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Çarliston",
+    "Soğan",
+    "Domates",
+    "Yeşil Mercimek",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 264,
+   "last_served": "2026-12-09",
+   "name": "Mercimekli Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf with Lentils",
+   "times_served": 82,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimekli-bulgur-pilavi/209"
+  },
+  "3": {
+   "allergens": [
+    "milk"
+   ],
+   "category": "extra",
+   "display_name": "Ayran",
+   "first_served": "2019-01-02",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "last_served": "2026-12-31",
+   "name": "Ayran",
+   "name_en": "Ayran (yogurt drink)",
+   "times_served": 1322,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
+  },
+  "355": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "side",
+   "display_name": "Sebzeli Bulgur Pilavı",
+   "first_served": "2019-04-17",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Bezelye",
+    "Soğan",
+    "Çarliston",
+    "Tuz",
+    "Nane"
+   ],
+   "kcal": 254,
+   "last_served": "2026-12-25",
+   "name": "Sebzeli Bulgur Pilavı",
+   "name_en": "Bulgur Pilaf with Vegetables",
+   "times_served": 124,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sebzeli-bulgur-pilavi/355"
+  },
+  "411": {
+   "allergens": [],
+   "category": "extra",
+   "display_name": "Mısırlı Salata",
+   "first_served": "2019-07-16",
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ],
+   "kcal": 94,
+   "last_served": "2026-12-22",
+   "name": "Mısırlı Salata",
+   "name_en": "Salad with Corn",
+   "times_served": 63,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-salata/411"
+  },
+  "427": {
+   "category": "extra",
+   "display_name": "Portakallı Gazoz",
+   "first_served": "2019-01-04",
+   "ingredients": [],
+   "last_served": "2026-12-27",
+   "name": "Portakallı Gazoz",
+   "name_en": "Orange Soda",
+   "times_served": 233,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
+  },
+  "568": {
+   "category": "extra",
+   "display_name": "Gazoz",
+   "first_served": "2021-11-17",
+   "ingredients": [],
+   "kcal": 100,
+   "last_served": "2026-12-27",
+   "name": "Gazoz",
+   "name_en": "Lemon Soda",
+   "times_served": 236,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/gazoz/568"
+  },
+  "65": {
+   "category": "extra",
+   "display_name": "Yoğurt",
+   "first_served": "2019-01-02",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Yoğurt",
+   "name_en": "Yogurt",
+   "times_served": 637,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "72": {
+   "category": "extra",
+   "display_name": "Meyve",
+   "first_served": "2019-04-04",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Meyve",
+   "name_en": "Fruit",
+   "times_served": 1733,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "777": {
+   "category": "main",
+   "display_name": "Soslu Köfte",
+   "first_served": "2026-12-09",
+   "ingredients": [],
+   "last_served": "2026-12-09",
+   "name": "Soslu Köfte",
+   "name_en": "Köfte in Sauce",
+   "times_served": 1,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soslu-kofte/777"
+  },
+  "870": {
+   "allergens": [
+    "eggs"
+   ],
+   "category": "extra",
+   "display_name": "Yumurta",
+   "first_served": "2026-10-26",
+   "ingredients": [
+    "Yumurtanın 100 gramında 143 kalori bulunmaktadır. 1 adet (50 gr) yumurta 72 kaloridir"
+   ],
+   "last_served": "2026-12-31",
+   "name": "Yumurta",
+   "name_en": "Egg",
+   "times_served": 67,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yumurta/870"
+  },
+  "873": {
+   "category": "extra",
+   "display_name": "Siyah Zeytin",
+   "first_served": "2026-10-26",
+   "ingredients": [],
+   "last_served": "2026-12-31",
+   "name": "Siyah Zeytin",
+   "name_en": "Black Olives",
+   "times_served": 67,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/siyah-zeytin/873"
+  },
+  "885": {
+   "category": "extra",
+   "display_name": "Patates Kızartması",
+   "first_served": "2024-07-13",
+   "ingredients": [],
+   "last_served": "2026-12-30",
+   "name": "Patates Kızartması",
+   "name_en": "French Fries",
+   "times_served": 21,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-kizartmasi/885"
+  },
+  "9": {
+   "allergens": [
+    "gluten"
+   ],
+   "category": "soup",
+   "display_name": "Brokoli Çorba",
+   "first_served": "2019-01-17",
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 135,
+   "last_served": "2026-12-09",
+   "name": "Brokoli Çorba",
+   "name_en": "Broccoli Soup",
+   "times_served": 98,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-corba/9"
+  },
+  "97": {
+   "allergens": [],
+   "category": "side",
+   "display_name": "Havuçlu Pirinç Pilavı",
+   "first_served": "2019-01-03",
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 376,
+   "last_served": "2026-12-26",
+   "name": "Havuçlu Pirinç Pilavı",
+   "name_en": "Rice Pilaf with Carrots",
+   "times_served": 114,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuclu-pirinc-pilavi/97"
+  }
+ },
+ "keys": {
+  "mısırlı yeşil salata": "mısırlı salata",
+  "sebzeli bulgur": "sebzeli bulgur pilav",
+  "taze fasulye": "etsiz taze fasulye",
+  "taze fasulye yemeği": "etsiz taze fasulye",
+  "yeşil mercimekli bulgur pilav": "mercimekli bulgur pilav",
+  "ıce": "ıce tea"
+ }
+}

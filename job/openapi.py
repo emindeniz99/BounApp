@@ -109,6 +109,16 @@ def paths(schema_files):
             "first and last date served and times served; 'aliases' maps the other ids day files use for it "
             "(older numbers, other spellings) to the current one. About 470 KB. " + FRESH,
             "Dishes"),
+        "/dishes/{year}/{date}.json": json_file(
+            "getDayDishes", "The catalog entries of one date's dishes",
+            "The part of dishes.json that one day file needs, in the same shape: the entry of each dish on that "
+            "date's menus, the aliases of the ids the day file uses, and every spelling of those dishes. About "
+            "12 KB instead of 470 KB. A date without a day file answers 404. " + FRESH,
+            "Dishes",
+            [YEAR, {"name": "date", "in": "path", "required": True,
+                    "description": "The Istanbul date, YYYY-MM-DD; its year must equal {year}.",
+                    "schema": {"type": "string", "format": "date"}, "example": "2026-12-08"}],
+            missing=True),
         "/all.json": json_file(
             "getAll", "Every menu and screening in one file",
             "Every day's meals with current dish ids, the dish catalog's search fields and every SineBU "
@@ -122,6 +132,10 @@ def paths(schema_files):
             [{"name": "month", "in": "path", "required": True, "description": "YYYY-MM.",
               "schema": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "example": "2026-12"}],
             missing=True),
+        "/screenings.json": json_file(
+            "getScreenings", "Every SineBU screening",
+            "The screenings of every cinema month file, by date and time: all.json's list alone, about 110 KB.",
+            "Screenings"),
         "/films.json": json_file(
             "getFilms", "Facts and links for each SineBU film",
             "Keyed by the title as the cinema files write it: year, director and runtime from SineBU, "

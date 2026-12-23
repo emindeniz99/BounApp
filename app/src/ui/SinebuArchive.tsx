@@ -1,6 +1,6 @@
 // Kampüs ?view=sinebu: every SineBU program in the data, months newest first,
 // the months without a program said as unknown, and search over every
-// title. Reads all.json's screenings (lib/sinebu.ts groups them by film); a
+// title. Reads screenings.json (lib/sinebu.ts groups them by film); a
 // film opens the film sheet with its screenings of every year. A link leads to
 // SineBU's history (ui/SinebuHistory.tsx).
 import { ChartColumn, ChevronLeft, ChevronRight, CircleHelp, Search } from "lucide-react"
@@ -8,7 +8,7 @@ import { Suspense, lazy, use, useDeferredValue, useEffect, useMemo, useRef, useS
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
-import { all } from "../lib/api"
+import { all, screenings } from "../lib/api"
 import { dateRange, dayMonthYear, monthYear } from "../lib/dates"
 import { usePrefs } from "../lib/prefs"
 import { type FilmGroup, archive, filmGroups, searchFilms } from "../lib/sinebu"
@@ -81,7 +81,7 @@ function Archive({ query }: { query: string }) {
   const t = useStrings()
   const { lang } = usePrefs()
   const { date: today } = useNow()
-  const data = use(all())
+  const data = use(screenings()) ?? use(all())
   const groups = useMemo(() => filmGroups(data?.screenings ?? []), [data])
   const entries = useMemo(() => archive(groups), [groups])
   const [open, setOpen] = useState<FilmGroup | null>(null)

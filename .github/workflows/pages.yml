@@ -47,9 +47,11 @@ jobs:
             echo "::warning::no data branch yet; /api/v2 has only the schemas"
           fi
           echo "files: $(find "$site" -type f | wc -l), api/v2 days: $(find "$site/api/v2" -path '*/days/*' -type f | wc -l)"
-      # all.json repeats the data branch's files in one, so it is made here and
-      # never committed. Like the beta below, it cannot hold back the deploy.
-      - name: Bundle every menu and screening into all.json
+      # all.json repeats the data branch's files in one, and dishes/ gives each
+      # day its part of dishes.json, so both are made here and never committed.
+      # Like the beta below, this cannot hold back the deploy: without dishes/
+      # the app reads the whole dishes.json.
+      - name: Bundle every menu and screening into all.json, and each day's dishes
         id: bundle
         continue-on-error: true
         run: python3 -m job.bundle "$RUNNER_TEMP/site/api/v2"
