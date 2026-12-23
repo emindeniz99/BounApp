@@ -2,7 +2,7 @@
 // had on 2026-12-22.
 import AxeBuilder from "@axe-core/playwright"
 import type { Locator, Page } from "@playwright/test"
-import { NO_NETWORK, expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, goOffline, settled, test } from "./test.ts"
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -118,7 +118,9 @@ test.describe("the keyboard", () => {
   // The tab bar and the tray lie over the page, and the browser scrolls a focused
   // button only just into the window, so it stood behind them (WCAG 2.4.11).
   for (const tray of [false, true]) {
-    test(`reaches nothing behind the ${tray ? "tray" : "tab bar"}`, async ({ page }) => {
+    test(`reaches nothing behind the ${tray ? "tray" : "tab bar"}`, async ({ page, browserName }) => {
+      // Firefox leaves a control where it is as soon as any part of it shows, which WCAG allows
+      const whole = browserName !== "firefox"
       await page.goto("/")
       await settled(page)
       if (tray) await page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first().click()
@@ -127,14 +129,15 @@ test.describe("the keyboard", () => {
       const hidden: string[] = []
       for (let i = 0; i < 80; i++) {
         await page.keyboard.press("Tab")
-        const at = await focused(page).evaluate((el) => {
+        const at = await focused(page).evaluate((el, whole) => {
           const bar = document.querySelector("[data-tray]")
           const { top, bottom } = el.getBoundingClientRect()
-          const under = bar && !bar.contains(el) && bar.getBoundingClientRect().top < bottom && bar.getBoundingClientRect().bottom > top
-          return { name: el.textContent, bottom, under, main: !!el.closest("main"), nav: !!el.closest("nav") }
-        })
+          const edge = whole ? bottom : top
+          const under = bar && !bar.contains(el) && bar.getBoundingClientRect().top < edge && bar.getBoundingClientRect().bottom > top
+          return { name: el.textContent, edge, under, main: !!el.closest("main"), nav: !!el.closest("nav") }
+        }, whole)
         if (at.nav) break
-        if (at.main && (at.bottom > top || at.under)) hidden.push(`${at.name}`)
+        if (at.main && (at.edge > top || at.under)) hidden.push(`${at.name}`)
       }
       await expect(page.getByRole("navigation").locator(":focus")).toHaveCount(1)
       expect(hidden).toEqual([])
@@ -231,11 +234,11 @@ test.describe("after the last meal", () => {
 
   // Bugün turns to tomorrow by then, and once read tomorrow's file only, while Diğer promises the last
   // menu without internet. (all.json was not opened yet, so breakfast says nothing of itself.)
-  test("today's menu still opens offline", async ({ page, context }) => {
+  test("today's menu still opens offline", async ({ page }) => {
     await page.goto("/")
     await settled(page)
     await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/api/v2/days/2026/2026-12-09.json")))).toBe(true)
-    await context.setOffline(true)
+    await goOffline(page)
     await page.goto("/menu/")
     await expect(page.getByRole("main")).toContainText("Barbekü Soslu Tavuk")
   })
