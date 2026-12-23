@@ -6,6 +6,7 @@ categories. The other fixtures are the feeds and trimmed dish pages as
 served on 2026-12-07; see fakes.py.
 """
 
+import datetime
 import json
 from collections import defaultdict
 
@@ -146,6 +147,20 @@ def test_a_failed_breakfast_feed_drops_the_whole_month():
     feeds, errors = menu.fetch(site, [(2026, 11), (2026, 12)])
     assert list(feeds) == [(2026, 11)]
     assert errors[0].startswith("2026-12: OSError")
+
+
+def test_an_answer_without_most_of_the_days_ahead_takes_none_of_them_back():
+    # Half a feed is a broken answer, not twenty cancelled days. A month that
+    # was not read says nothing about its days.
+    days = {f"2027-01-{n:02d}" for n in range(1, 32)} | {"2027-02-01"}
+    today = datetime.date(2027, 1, 4)
+
+    def feeds(listed):
+        return {(2027, 1): {"": [{"start_date": f"2027-01-{n:02d} 00:00:00"} for n in listed], "1": [], "2": []}}
+
+    assert menu.withdrawn(feeds(range(1, 12)), days, today) == (
+        [], ["20 of 28 coming days are not in json_calendar; kept them all"])
+    assert menu.withdrawn(feeds(set(range(1, 32)) - {2, 15}), days, today) == (["2027-01-15"], [])
 
 
 def test_zero_menu_days_is_an_error_not_a_quiet_success():
