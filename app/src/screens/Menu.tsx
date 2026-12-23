@@ -4,7 +4,7 @@
 import { Toggle } from "@base-ui/react/toggle"
 import { ToggleGroup } from "@base-ui/react/toggle-group"
 import { CalendarDays, ChevronRight, Heart, Search, Share } from "lucide-react"
-import { Suspense, use, useDeferredValue, useEffect, useRef, useState } from "react"
+import { Suspense, lazy, use, useDeferredValue, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -16,12 +16,14 @@ import { usePrefs } from "../lib/prefs"
 import { around, onThisDay, search, servedOn, top } from "../lib/stats"
 import type { Story } from "../lib/story"
 import { useNow } from "../lib/useNow"
-import { DishSheet } from "../ui/DishSheet"
 import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { MealFold, Quiet } from "../ui/MealFold"
 import { notYet } from "../ui/menus"
 import { tapTarget } from "../ui/target"
+
+// With its drawer, 30 kB that no list needs to show (as in ui/Meal.tsx).
+const DishSheet = lazy(() => import("../ui/DishSheet").then((m) => ({ default: m.DishSheet })))
 
 /** A day that exists: not month 13 (an "Invalid Date" screen), nor 30 February (Date makes it 2 March). */
 function isDate(text: string): boolean {
@@ -298,7 +300,10 @@ function DishesView() {
             <ThisDay onOpen={setOpenId} />
           </>
         )}
-        <Sheet id={openId} onClose={() => setOpenId(null)} />
+        {/* it reads dishes.json, which the lists above do without */}
+        <Suspense fallback={null}>
+          <Sheet id={openId} onClose={() => setOpenId(null)} />
+        </Suspense>
       </Load>
     </>
   )
