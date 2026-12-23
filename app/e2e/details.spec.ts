@@ -17,9 +17,11 @@ test("a dish on the tray looks the same on its photo as in the list", async ({ p
   const look = () => circle.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color])
   await circle.click()
   await expect(button).toHaveAttribute("aria-pressed", "true") // drawn: look() does not wait
+  await settled(page) // nor for the change of colour
   const inList = await look()
   await page.getByRole("button", { name: "Fotoğraflı göster" }).first().click()
   await expect(button).toHaveAttribute("data-on-photo", "")
+  await settled(page)
   expect(await look()).toEqual(inList)
   expect(inList[0]).not.toBe(inList[1])
 })
@@ -103,6 +105,7 @@ for (const width of [320, 390]) {
     // "Tüm menü" stood 6px over "Filtre", and at 320px "Şimdi · Öğle" broke in two.
     test("a meal's heading is one line, and so are its buttons", async ({ page }) => {
       await page.goto("/")
+      await settled(page)
       const heading = page.getByRole("button", { name: "Şimdi · Öğle" })
       const row = page.locator("section", { has: heading }).last()
       const middle = async (it: Locator) => ((b) => b.y + b.height / 2)(await box(it))
@@ -129,7 +132,8 @@ test.describe("the keyboard", () => {
       const hidden: string[] = []
       for (let i = 0; i < 80; i++) {
         await page.keyboard.press("Tab")
-        const at = await focused(page).evaluate((el, whole) => {
+        const at = await focused(page).evaluate(async (el, whole) => {
+          await new Promise(requestAnimationFrame) // WebKit scrolls to the focus with the next frame
           const bar = document.querySelector("[data-tray]")
           const { top, bottom } = el.getBoundingClientRect()
           const edge = whole ? bottom : top
