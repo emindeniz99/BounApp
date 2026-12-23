@@ -55,7 +55,7 @@ export function Skeleton({ height }: { height: string }) {
 }
 
 /** A part whose file is later than this no longer holds back the ones after it: a network that hangs must not hide them. */
-const PATIENCE = 5_000
+const PATIENCE = 2_500
 
 /** While this is in place, nothing after it shows (index.css). How tall a part gets is known only from its file, and
  * one that arrived pushed everything under it away from the finger. The parts after it still ask for their files. */

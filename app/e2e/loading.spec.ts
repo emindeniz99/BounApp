@@ -48,8 +48,8 @@ for (const { name, path, now = DAY, favorites = [] } of [
       }, favorites)
       await page.goto(path)
       await expect(page.locator("main")).toBeVisible()
-      for (let quiet = 0; quiet < 4; ) {
-        await page.waitForTimeout(100)
+      for (let quiet = 0; quiet < 8; ) {
+        await page.waitForTimeout(50) // all of them within the time a part is waited for (ui/Load.tsx)
         const route = waiting.pop()
         quiet = route ? 0 : quiet + 1
         await route?.continue()
@@ -60,3 +60,10 @@ for (const { name, path, now = DAY, favorites = [] } of [
     })
   })
 }
+
+// The menu is what the page is for: a side file that never comes may hold it back for a moment only.
+test("the menu shows although the announcements hang", async ({ page }) => {
+  await page.route("**/api/v2/announcements.json", () => {})
+  await page.goto("/")
+  await expect(page.getByRole("button", { name: "Tepsiye ekle: Barbekü Soslu Tavuk" }).first()).toBeVisible({ timeout: 4_000 })
+})
