@@ -165,6 +165,32 @@ def test_a_past_month_once_written_is_frozen(program):
     assert "2026-11" not in docs
 
 
+def test_a_day_whose_films_are_taken_off_loses_them():
+    # SineBU keeps a cancelled day in its sheet with dashes or empty cells. The
+    # day was read as not listed, so its screenings stayed in the app and in
+    # subscribers' calendars.
+    def sheet(films):
+        return xlsx({"B1": "13:30", "C1": "16:15", "A2": "20 Aralık Pazar", "B2": "FİLM A", "C2": "FİLM B", "A3": "21 Aralık Pazartesi", **films})
+
+    def published(old, *sheets):
+        page = "".join(f'<a href="/{n}.xlsx">x</a>' for n in range(len(sheets))).encode()
+        pages = {cinema.PROGRAM_PAGE: page, **{f"https://sinebu.bogazici.edu.tr/{n}.xlsx": s for n, s in enumerate(sheets)}}
+        return cinema.month_files(cinema.fetch_program(pages.__getitem__, TODAY), old, TODAY)
+
+    before = published({}, sheet({"B3": "FİLM A"}))
+    assert [s["date"] for s in before["2026-12"]["screenings"]] == ["2026-12-20", "2026-12-20", "2026-12-21"]
+    for cancelled in ({"B3": "-", "C3": "-"}, {}):
+        after = published(before, sheet(cancelled))
+        assert [s["date"] for s in after["2026-12"]["screenings"]] == ["2026-12-20", "2026-12-20"]
+    # Two programs can both list the day; the one that names a film counts, whichever is linked last.
+    assert published(before, sheet({"B3": "FİLM A"}), sheet({}))["2026-12"]["screenings"] == before["2026-12"]["screenings"]
+
+
+def test_a_month_listed_without_a_film_gets_no_file():
+    program = {datetime.date(2027, 1, 1): ("https://x/v1.xlsx", {"13:30": "-"})}
+    assert cinema.month_files(program, {}, TODAY) == {}
+
+
 def test_an_archive_month_is_never_touched(program):
     old = {"month": "2026-12", "origin": "archive:cati", "screenings": []}
     assert "2026-12" not in cinema.month_files(program_from(PROGRAM_FILE, program), {"2026-12": old}, TODAY)

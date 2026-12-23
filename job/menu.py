@@ -17,7 +17,8 @@ dishes.json has its kcal or its ingredients (an empty list records a page
 that lists none).
 
 Freezing: a day before today that has a file keeps it and only gains kcal or
-ingredients it lacked. Today and later follow the source. Files migrated from
+ingredients it lacked. Today and later follow the source: a day the source
+takes back loses its file, as a day with no menu has none. Files migrated from
 Firestore (origin archive:*) are never touched.
 """
 
@@ -60,6 +61,9 @@ SIDE = re.compile(r"pilav|makarna|spagetti|erişte|şehriye|kuskus|bulgur|börek
 # after that a run finds a few new ones.
 MAX_PAGES = 150
 PAGE_INTERVAL = 1.0  # seconds between the starts of two page requests
+# An answer that lacks this many of the days ahead, and more than half of them,
+# is a broken answer, not that many days without service (as in academic.py).
+VANISHED = 5
 
 
 def norm(name):
@@ -133,6 +137,17 @@ def drop_emptied(feeds, days, today):
                 errors.append(f"{year}-{month:02d}: json_calendar type={kind!r} is empty, but had days ahead; kept them")
                 feeds.pop((year, month), None)
     return errors
+
+
+def withdrawn(feeds, dates, today):
+    """(those of dates, from today on, that no feed of their month lists any more, errors).
+    Only the months in feeds count: one that was not read says nothing about its days."""
+    listed = {x["start_date"][:10] for by_kind in feeds.values() for items in by_kind.values() for x in items}
+    ahead = [d for d in sorted(dates) if d >= today.isoformat() and (int(d[:4]), int(d[5:7])) in feeds]
+    gone = [d for d in ahead if d not in listed]
+    if len(gone) >= VANISHED and len(gone) * 2 > len(ahead):
+        return [], [f"{len(gone)} of {len(ahead)} coming days are not in json_calendar; kept them all"]
+    return gone, []
 
 
 def group(feeds):

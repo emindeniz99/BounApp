@@ -64,6 +64,18 @@ def test_api_page_names_every_published_file():
     assert not missing
 
 
+def test_no_page_calls_a_quiet_status_the_last_run():
+    # run.py leaves status.json as it was when a run finds nothing new. A page
+    # that says "when the last run was" makes a day-old run_at look like a job
+    # that stopped, and over a holiday nothing new is normal.
+    root = Path(__file__).parents[2]
+    texts = [(root / name).read_text(encoding="utf-8") for name in ("api/index.html", "llms.txt")]
+    texts += [DOC["paths"]["/status.json"]["get"]["description"], DOC["components"]["schemas"]["Status"]["description"]]
+    for text in texts:
+        assert "found something new or failed" in text
+        assert not re.search(r"when (the last run was|the data was last read|the data job last ran|it ran)", text)
+
+
 def openapi_validator(name):
     return jsonschema.Draft202012Validator(
         {"components": DOC["components"], "$ref": f"#/components/schemas/{name}"},
