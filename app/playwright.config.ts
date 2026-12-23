@@ -2,7 +2,8 @@
 // data. Run `pnpm run build` first, then `pnpm run test:browser`.
 import { defineConfig, devices } from "@playwright/test"
 
-const baseURL = "http://127.0.0.1:4173"
+// E2E_PORT: another port, so that two checkouts can run their tests at once.
+const baseURL = `http://127.0.0.1:${process.env.E2E_PORT ?? 4173}`
 
 export default defineConfig({
   testDir: "e2e",
