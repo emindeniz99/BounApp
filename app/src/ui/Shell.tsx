@@ -2,7 +2,7 @@
 // theme) and the bottom tab bar. The tab's screen renders in between.
 import { ChevronDown, Compass, Ellipsis, House, MapPin, Moon, Sun, UtensilsCrossed } from "lucide-react"
 import { Suspense, ViewTransition, lazy } from "react"
-import { NavLink, Outlet } from "react-router"
+import { NavLink, Outlet, useLocation } from "react-router"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
 import { longDate } from "../lib/dates"
@@ -10,6 +10,7 @@ import { campus } from "../lib/hours"
 import { setPrefs, usePrefs } from "../lib/prefs"
 import { useTheme } from "../lib/theme"
 import { useNow } from "../lib/useNow"
+import { tabOf } from "../meta"
 import { TABS, type TabKey } from "../routes"
 import { tapTarget } from "./target"
 
@@ -60,6 +61,7 @@ export function Shell() {
   const prefs = usePrefs()
   const theme = useTheme()
   const now = useNow()
+  const { pathname } = useLocation()
   const name = campus(prefs.campus).name[prefs.lang]
   // the name holds the visible text, so voice control finds the button by it
   const campusName = `${t.campusLabel}: ${name}`
@@ -107,15 +109,17 @@ export function Shell() {
         </div>
       </header>
 
-      <ViewTransition>
-        <main className={column}>
-          {/* A tab's code arrives on first use (App.tsx); switching tabs is a
-              transition, so the old tab stays until the new one can show. */}
-          <Suspense fallback={null}>
+      {/* A tab's code arrives on first use (App.tsx); switching tabs is a
+          transition, so the old tab stays until the new one can show. */}
+      <Suspense fallback={null}>
+        {/* Only between tabs (key), not when a tab's data arrives (update): React ignores every tap from
+            the start of a view transition until the browser has its picture of the old page. */}
+        <ViewTransition key={tabOf(pathname)} update="none">
+          <main className={column}>
             <Outlet />
-          </Suspense>
-        </main>
-      </ViewTransition>
+          </main>
+        </ViewTransition>
+      </Suspense>
 
       <nav
         aria-label={t.sections}

@@ -106,6 +106,32 @@ test.describe("on a phone", () => {
     await expect(dish(page)).toBeFocused()
   })
 
+  // React drops every tap while the browser takes its picture for a view transition, which a slow phone can
+  // take long over: a button did nothing, and a tab loaded the whole page again.
+  test("a tap just as the menu arrives is not lost", async ({ page }) => {
+    await page.addInitScript(() => {
+      const doc = Document.prototype as unknown as { startViewTransition?: (how: { update: () => unknown }) => unknown }
+      const start = doc.startViewTransition
+      if (start) doc.startViewTransition = function (how) {
+        return start.call(this, { ...how, update: () => new Promise((done) => setTimeout(done, 1500)).then(how.update) })
+      }
+    })
+    let arrive = () => {}
+    const asked = new Promise<void>((done) => (arrive = done))
+    await page.route("**/days/2026/2026-12-09.json", async (route) => {
+      await asked
+      await route.fallback()
+    })
+    await page.goto("/", { waitUntil: "commit" })
+    const english = page.getByRole("button", { name: "Switch to English" })
+    await expect(english).toBeVisible()
+    await page.waitForTimeout(500) // the other files are in
+    arrive()
+    await page.waitForTimeout(500)
+    await english.evaluate((el: HTMLElement) => el.click()) // at once: click() waits for the next frame
+    await expect(page.getByRole("link", { name: "Today" })).toBeVisible()
+  })
+
   test("the language switch turns the page to English and stays", async ({ page }) => {
     await page.goto("/")
     await expect(page.getByRole("link", { name: "Bugün" })).toBeVisible()
