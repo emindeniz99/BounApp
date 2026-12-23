@@ -16,10 +16,12 @@ test("a dish on the tray looks the same on its photo as in the list", async ({ p
   const circle = button.locator("span")
   const look = () => circle.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color])
   await circle.click()
-  await expect(button).toHaveAttribute("aria-pressed", "true") // drawn: look() does not wait
+  await expect(button).toHaveAttribute("aria-pressed", "true")
+  await settled(page) // with less motion a colour still changes over 0.01ms (panda.config.ts), and look() does not wait
   const inList = await look()
   await page.getByRole("button", { name: "Fotoğraflı göster" }).first().click()
   await expect(button).toHaveAttribute("data-on-photo", "")
+  await settled(page)
   expect(await look()).toEqual(inList)
   expect(inList[0]).not.toBe(inList[1])
 })
