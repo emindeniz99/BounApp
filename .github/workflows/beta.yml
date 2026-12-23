@@ -68,6 +68,6 @@ jobs:
       - run: pnpm exec playwright install --with-deps webkit firefox
       - run: pnpm exec playwright test --project=iphone --project=firefox zz.spec.ts
         continue-on-error: true
-      - run: pnpm exec playwright test details.spec.ts -g "is back on the link" --project=iphone --repeat-each=30
+      - run: pnpm exec playwright test details.spec.ts -g "is back on the link|marks its tab|goes on from" --project=iphone --repeat-each=12
         continue-on-error: true
-      - run: pnpm run test:browsers app.spec.ts details.spec.ts text-size.spec.ts --repeat-each=2
+      - run: pnpm run test:browsers app.spec.ts details.spec.ts text-size.spec.ts --repeat-each=3
