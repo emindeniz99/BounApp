@@ -12,13 +12,14 @@ type Rule = { words: string[]; not?: string[] }
 /** Turkish lower case with single spaces, as the words are written. */
 export const lower = (text: string) => text.toLocaleLowerCase("tr").replace(/\s+/g, " ").trim()
 
-/** The words, each at the start of a word: "un" finds "Unu", not "Turunç". */
-const pattern = (words: string[]) => new RegExp(`(?<!\\p{L})(?:${words.join("|")})`, "gu")
+/** The words, each at the start of a word: "un" finds "Unu", not "Turunç". What stands before the word
+ * is $1: a lookbehind would be shorter, but Safari before 16.4 throws at one (browsers.test.ts). */
+const pattern = (words: string[]) => new RegExp(`(^|[^\\p{L}])(?:${words.join("|")})`, "gu")
 
 const RULES = Object.entries(table.allergens as Record<string, Rule>).map(([allergen, { words, not }]) => ({ allergen, find: pattern(words), not: not && pattern(not) }))
 
 /** The allergens the words of a dish's name and ingredient list hint at. */
 export function allergenHints(name: string, ingredients: readonly string[] = []): string[] {
   const text = lower([name, ...ingredients].join(" ; "))
-  return RULES.flatMap(({ allergen, find, not }) => ((not ? text.replace(not, " ") : text).search(find) >= 0 ? [allergen] : []))
+  return RULES.flatMap(({ allergen, find, not }) => ((not ? text.replace(not, "$1 ") : text).search(find) >= 0 ? [allergen] : []))
 }

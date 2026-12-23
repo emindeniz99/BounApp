@@ -37,7 +37,8 @@ export function stripMarker(title: string): { film: string; note?: string } {
 /** "BROKER/BEBEK SERVİSİ" → ["BROKER", "BEBEK SERVİSİ"]; "8 1/2" stays whole. */
 export function titleParts(film: string): string[] {
   return film
-    .split(/\s+\/\s*|\s*\/\s+|(?<=\D)\/(?=\D)/)
+    .replace(/(\D)\/(?=\D)/g, "$1 / ")
+    .split(/\s*\/\s+|\s+\/\s*/)
     .map((p) => p.trim())
     .filter(Boolean)
 }
