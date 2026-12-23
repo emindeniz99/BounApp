@@ -146,6 +146,9 @@ function betaWorker(): Plugin {
 
 export default defineConfig({
   base: "/",
+  // README.md names the phones. iOS 15 is the last one for an iPhone 6s, 7 and first SE. This lowers syntax
+  // only: what a browser lacks at run time is up to the code (src/browsers.test.ts).
+  build: { target: ["ios15.4", "safari15.4", "chrome108", "edge108", "firefox121"] },
   plugins: [pandacss(), react(), tabPages(), serviceWorker(), betaWorker()],
   server: {
     fs: { allow: [".."] }, // src/lib/allergens.ts reads job/allergens.json
