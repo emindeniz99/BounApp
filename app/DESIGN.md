@@ -298,6 +298,10 @@ at least 44px; list rows are at least 54px.
 On a wide screen the column stays phone-wide (30rem max, 480px at the usual
 text size) and centred.
 
+Nothing moves once it shows. A part whose height only its file tells holds
+back what comes after it (`hold` in ui/Load.tsx, at most 5 s); a line or a
+button that comes later has its room from the start.
+
 Every screen holds at twice the usual text size, down to a 320px phone:
 nothing cut, overlapping or past the sides. Where a row made for a phone no
 longer fits, the `largeText` condition (`panda.config.ts`) stacks it: tiles

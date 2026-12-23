@@ -189,6 +189,8 @@ function FavoriteMark({ date }: { date: string }) {
   )
 }
 
+const shareButton = css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", px: "4", flexShrink: "0", rounded: "full", bg: "surface-2", color: "accent", textStyle: "label-md", fontWeight: "700", _disabled: { opacity: "0.6" } })
+
 /** Shares the day's lunch and dinner as a story-sized image. It shows once the
  * day's file has arrived with a lunch or dinner, and draws the image ahead of the
  * tap, because a phone allows the share sheet only right after the tap. The
@@ -218,7 +220,15 @@ function ShareDay({ date, title }: { date: string; title: string }) {
     }
   }, [date, menu, names, lang, t, title, vegan])
 
-  if (!story) return null
+  if (!story) {
+    // its room, or the title and the meals below moved when it came
+    return (
+      <span aria-hidden className={`${shareButton} ${css({ visibility: "hidden" })}`}>
+        <Share size={17} />
+        {t.share}
+      </span>
+    )
+  }
   const prepare = () => (png.current ??= story.lib.storyPng(story.story))
   const share = async () => {
     setBusy(true)
@@ -238,7 +248,7 @@ function ShareDay({ date, title }: { date: string; title: string }) {
       onClick={share}
       disabled={busy}
       aria-label={t.shareDay(title)}
-      className={css({ display: "flex", alignItems: "center", gap: "1.5", minHeight: "44px", px: "4", flexShrink: "0", rounded: "full", bg: "surface-2", color: "accent", textStyle: "label-md", fontWeight: "700", _disabled: { opacity: "0.6" } })}
+      className={shareButton}
     >
       <Share size={17} aria-hidden />
       {t.share}

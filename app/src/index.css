@@ -24,6 +24,12 @@
   }
 }
 
+/* What comes after a part of a screen that is still loading (ui/Load.tsx, Hold), in its own box or in a later one. */
+main [data-hold] ~ *,
+main :has([data-hold]) ~ * {
+  display: none !important;
+}
+
 /* Hotjar's survey (src/lib/trackers.ts) is hidden: on a phone it covered the
    tray bar and half the screen on every visit (owner, 2026-12-07). Hotjar
    itself still loads. The selector is Hotjar's own markup (survey_<id>

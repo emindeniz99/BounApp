@@ -41,7 +41,9 @@ export function MealFold({ date, meal, heading, hours, open: openFirst, link = f
             </span>
             <Quiet>
               <Suspense fallback={null}>
-                <Highlight date={date} meal={meal} />
+                <Suspense fallback={<Highlight date={date} meal={meal} guess />}>
+                  <Highlight date={date} meal={meal} />
+                </Suspense>
               </Suspense>
             </Quiet>
           </span>
@@ -53,24 +55,25 @@ export function MealFold({ date, meal, heading, hours, open: openFirst, link = f
 }
 
 /** The dishes worth naming, as one muted line, or that the meal has no menu; nothing when no dish stands out
- * or the history is out of reach. */
-function Highlight({ date, meal }: { date: string; meal: Meal }) {
+ * or the history is out of reach. guess: unseen, what the line would be without the history, which comes a second
+ * after the meals. It takes the room of one or of two lines as the real one will, in 98 of 100 meals of 2026. */
+function Highlight({ date, meal, guess = false }: { date: string; meal: Meal; guess?: boolean }) {
   const t = useStrings()
   const { lang, vegan } = usePrefs()
   const line = css({ textStyle: "label-md", fontWeight: "500", color: "muted" })
   const d = use(day(date))
   if (!d?.meals[meal]) return <span className={line}>{t.noMenu}</span>
-  const history = use(all())
+  const history = guess ? null : use(all())
   const cat = dishesOf(date)
-  if (!history) return null
-  const ids = highlightOf(d, meal, mealView(d, meal), vegan, historyOfAll(history))
+  if (!history && !guess) return null
+  const ids = highlightOf(d, meal, mealView(d, meal), vegan, history ? historyOfAll(history) : { dates: [], meals: new Map() })
   if (ids.length === 0) return null
   // an English name's explanation ("Pişi (fried dough)") is for the list, not the summary
   const names = ids.map((id) => {
     const entry = entryOf(cat, id)
     return dishName({ name: d.dishes[id]!.name, display_name: entry?.display_name, name_en: entry?.name_en?.replace(/ \([^()]*\)$/, "") }, lang)
   })
-  return <span className={line}>{names.join(" · ")}</span>
+  return <span className={guess ? `${line} ${css({ visibility: "hidden" })}` : line}>{names.join(" · ")}</span>
 }
 
 /** An extra that cannot load (offline, all.json missing) is left out: a closed meal's summary, a day's heart. */

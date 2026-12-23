@@ -16,7 +16,7 @@ import { type Day, MEALS, type Slot } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
 import { hoursOn, inForce, nearAnnouncement, ramadanNear } from "../lib/ramadan"
 import { useNow } from "../lib/useNow"
-import { Load, Skeleton, hint } from "../ui/Load"
+import { Hold, Load, Skeleton, hint } from "../ui/Load"
 import { MealFold } from "../ui/MealFold"
 import { type Menus, type Shown, menusOf, notServed, shownAt } from "../ui/menus"
 import { NextShuttle } from "../ui/Shuttle"
@@ -38,17 +38,17 @@ export function Today() {
   return (
     <div className={stack} onClick={retryAll}>
       {ramadanNear(now.date) ? (
-        <Load skeleton={<Skeleton height="236px" />}>
+        <Load hold skeleton={<Skeleton height="236px" />}>
           <RamadanServing now={now} />
         </Load>
       ) : (
         <ServingNow now={now} />
       )}
-      <Load skeleton={null}>
+      <Load hold skeleton={null}>
         <NextShuttle />
       </Load>
       <Weather />
-      <Load skeleton={<Skeleton height="104px" />}>
+      <Load hold skeleton={<Skeleton height="104px" />}>
         <Countdowns today={now.date} />
       </Load>
       <Load skeleton={null}>
@@ -72,19 +72,29 @@ function ServingNow({ now, announcement, unannounced = false }: { now: Clock; an
   // A day with a sahur window has the Ramadan hours: its dinner is the evening (iftar) window.
   const name = (date: string, m: Slot) => (m === "dinner" && windowsOn(date).sahur ? t.ramadan.iftar : t.meals[m])
   const props = { now, windowsOn, name }
+  const meals = <Skeleton height="480px" />
 
   return (
     <>
-      {/* The usual hours stand until the day's file says otherwise, and when it is out of reach. */}
-      <Suspense fallback={<Hero {...props} menusOn={() => undefined} />}>
+      {/* The usual hours stand until the day's file says otherwise, and when it is out of reach. One skeleton
+          stands for all below: each of the Loads has it, and each holds back the next. */}
+      <Suspense
+        fallback={
+          <>
+            <Hero {...props} menusOn={() => undefined} />
+            {meals}
+            <Hold />
+          </>
+        }
+      >
         <Hero {...props} menusOn={(date) => menusOf(date, now.date)} />
       </Suspense>
       {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
       {unannounced && <p className={hint}>{t.ramadan.unannounced}</p>}
-      <Load skeleton={null}>
+      <Load hold skeleton={meals}>
         <News today={now.date} />
       </Load>
-      <Load skeleton={<Skeleton height="480px" />}>
+      <Load hold skeleton={meals}>
         <Meals {...props} />
       </Load>
     </>
