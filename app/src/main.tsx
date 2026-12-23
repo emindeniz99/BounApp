@@ -12,9 +12,9 @@ import { tabOf } from "./meta"
 import { preload } from "./tabs"
 
 // While a tab or a page switch takes longer than 100 ms, React 19.3 asks the browser's Navigation API to go to
-// the page it is on, only for the loading sign, and catches that request itself. In Safari and Firefox the
-// request can come after React has stopped listening, and the page loaded again in the middle of the switch.
-// React has no option for it, and without the API it leaves it. Older browsers have none either.
+// the page it is on, only for the loading sign, and answers that request itself. In WebKit and Firefox the page
+// sometimes really loaded again in the middle of the switch (3 of 24 taps on CI, none of 80 without the API).
+// React has no option for it, and does without the API in an older browser.
 Object.defineProperty(window, "navigation", { value: undefined })
 
 // The first render waits for the opening tab's code (tabs.tsx), if it is not
