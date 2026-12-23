@@ -67,6 +67,25 @@ for (const [path, tab] of [["/", "Bugün"], ["/menu/", "Menü"], ["/campus/", "K
   })
 }
 
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } })
+
+  // The picture of the tab that fades out took the tap, so a quick second one was lost.
+  test("a tab tapped while another one opens is not lost", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "without a graphics card WebKit draws the fade for seconds (playwright.config.ts)")
+    await page.goto("/")
+    const tab = (name: string) => page.getByRole("navigation").getByRole("link", { name })
+    for (const name of ["Menü", "Kampüs", "Bugün"]) await tab(name).click() // their code is here now
+    await settled(page)
+    const { x, y } = await box(tab("Kampüs"))
+    await tab("Menü").click()
+    await page.waitForFunction(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.startsWith("::view-transition")))
+    await page.mouse.click(x + 30, y + 20)
+    await expect(page).toHaveURL(/\/campus$/)
+    await expect(page.locator("nav [aria-current=page]")).toHaveText(["Kampüs"])
+  })
+})
+
 // The link is 16px tall, the only one on the site under WCAG's 24px (2.5.8).
 test("the weather's source is easy to tap", async ({ page }) => {
   await page.goto("/")
