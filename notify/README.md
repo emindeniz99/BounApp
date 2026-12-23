@@ -58,6 +58,8 @@ retry it (`controller.noRetry()`): Telegram has no idempotency key, so a retry
 after a failed push would post the menu twice. A run that could not fetch the
 day's file has sent nothing and may be retried. Logs never contain a secret or the Telegram URL, which
 holds the token. Run logs are kept in the dashboard under the Worker's Logs.
+Cloudflare's tracing stays off in `wrangler.jsonc`: it records the full URL of
+every request a Worker makes, so it would keep the token.
 
 ## Deploy
 
@@ -74,20 +76,32 @@ trigger changed in the dashboard.
 
 ## One-time setup (owner)
 
-1. In the Cloudflare dashboard, create an API token (My Profile > API Tokens >
-   Create Token) from the **Edit Cloudflare Workers** template, limited to
-   your account.
-2. In GitHub, Settings > Environments, create the environment `cloudflare`,
-   allow only the `master` branch to deploy to it, and add two environment
+1. In the Cloudflare dashboard, open the **Account API tokens** page
+   (<https://dash.cloudflare.com/?to=/:account/api-tokens>) and select **Create
+   Token**. Under **Permission policies**, open the **Custom** dropdown and
+   select **Edit Cloudflare Workers**. Limit it to this account; if the form
+   asks for a zone, choose boun.app alone (the Worker has no route, so it uses
+   none). Steps as in
+   <https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/>.
+2. In GitHub, Settings > Environments, open `cloudflare`, or create it. GitHub
+   makes it by itself when the deploy job first runs, open to every branch, so
+   check its rule either way: under **Deployment branches and tags** choose
+   **Selected branches and tags** and add only `master`. Then add two environment
    secrets: `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID`
    (see <https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/>).
-3. Deploy: merge the branch that adds `notify/`, or re-run the `notify`
-   workflow's deploy job on master if it ran before step 2. The Worker
-   `boun-app-notify` appears under Workers & Pages. It has no public URL.
-4. In the Worker's Settings > Variables and Secrets, add the secret
-   `TELEGRAM_BOT_TOKEN`: the bot that posts to the channel. Until it is set,
-   each run with a menu fails with "TELEGRAM_BOT_TOKEN is not set".
-5. Add the secret `ONESIGNAL_REST_API_KEY` (OneSignal's App API key) only
+3. Deploy: in GitHub, Actions > notify, open the latest run on master and
+   select **Re-run failed jobs**. The deploy job fails on every such run until
+   step 2 is done. GitHub re-runs a run for 30 days; after that, any merge that
+   changes `notify/` deploys. The Worker `boun-app-notify` then appears under
+   Workers & Pages. It has no public URL. A new cron can take 15 minutes to
+   start, and a time that passes before then is missed.
+4. In the Worker's Settings > Variables and Secrets, select **Add**, choose the
+   type **Secret**, name it `TELEGRAM_BOT_TOKEN`, paste the token of the bot that
+   posts to the channel, and select **Deploy**: without that last click nothing
+   is saved. GitHub does not show the copy `telegram.yml` uses; @BotFather does
+   (`/mybots`, the bot, API Token). Until the secret is set, each run with a menu
+   fails with "TELEGRAM_BOT_TOKEN is not set".
+5. Add the secret `ONESIGNAL_REST_API_KEY` (OneSignal's App API key) the same way, only
    after confirming the old AWS Lambda no longer sends, so subscribers do not
    get two pushes. Until then the Worker sends no push.
 6. Check the crons. The dashboard lists them under the Worker's Settings >

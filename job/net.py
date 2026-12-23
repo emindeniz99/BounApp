@@ -21,6 +21,20 @@ def tls_context():
     return ctx
 
 
+# The largest answer today is under 1 MB. One that never ends would fill the
+# runner until it is killed, and with it what the other sources had written.
+MAX_BYTES = 50_000_000
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    """urllib follows a redirect to plain http, where anyone on the way could change the answer."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise ValueError(f"{req.full_url} redirects to the non-https URL {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def get(url, form=None, headers=None):
     """The body at url; with form (a dict), a POST of it url-encoded, as a web page's script sends one.
     headers are added to the request and never logged (films.py sends a TMDB token in one)."""
@@ -29,5 +43,9 @@ def get(url, form=None, headers=None):
     data = urllib.parse.urlencode(form).encode() if form is not None else None
     headers = {"User-Agent": "boun.app data job", **(headers or {})}
     req = urllib.request.Request(url, data=data, headers=headers)  # noqa: S310 (https only)
-    with urllib.request.urlopen(req, timeout=30, context=tls_context()) as resp:  # noqa: S310
-        return resp.read()
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=tls_context()), HttpsOnly())
+    with opener.open(req, timeout=30) as resp:
+        body = resp.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise ValueError(f"{url} answered with more than {MAX_BYTES} bytes")
+    return body

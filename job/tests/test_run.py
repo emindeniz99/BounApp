@@ -116,6 +116,28 @@ def test_a_feed_that_was_never_there_is_not_an_error(tmp_path):
     assert go(tmp_path, Site(feeds=lunch_only))["sources"]["menu"]["ok"]
 
 
+def without(*dates):
+    """The saved feeds with every meal of these days taken out."""
+    return {key: [x for x in items if x["start_date"][:10] not in dates] for key, items in fakes.FEEDS.items()}
+
+
+def test_a_day_the_university_takes_back_leaves_the_app_and_a_past_one_stays(tmp_path):
+    # A day still to come kept its file for good once the feed dropped it: the
+    # app showed its menu and the Worker would have posted and pushed it, for a
+    # closed cafeteria or a menu first entered under the wrong date.
+    go(tmp_path)
+    past = files(tmp_path)["days/2026/2026-12-06.json"]
+    status = go(tmp_path, Site(feeds=without("2026-12-06", "2026-12-08")))
+    assert status["sources"]["menu"]["ok"]
+    after = files(tmp_path)
+    assert "days/2026/2026-12-08.json" not in after
+    assert max(d["last_served"] for d in read(tmp_path, "dishes.json")["dishes"].values()) == "2026-12-07"
+    assert after["days/2026/2026-12-06.json"] == past
+    # Back in the feed, it is back.
+    go(tmp_path)
+    assert "days/2026/2026-12-08.json" in files(tmp_path)
+
+
 def test_today_and_later_follow_the_source(tmp_path):
     stale = {
         "date": "2026-12-08",

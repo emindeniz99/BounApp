@@ -131,7 +131,12 @@ def run_menu(store, get, today, days, catalog, sleep):
         feeds, errors = menu.fetch(get, months)
         errors += menu.drop_emptied(feeds, days, today)
         fresh, label_errors = menu.build_days(feeds)
-        errors += label_errors
+        gone, gone_errors = menu.withdrawn(feeds, days, today)
+        errors += label_errors + gone_errors
+        for date in gone:
+            print(f"menu: {date} is not in the feed any more; removed its file")
+            store.delete(f"days/{date[:4]}/{date}.json")
+        days = {d: day for d, day in days.items() if d not in gone}
         # The status counts this and next month's days, which stay the same
         # from run to run; backfilled months only show in the log.
         upcoming = len(menu.regular_days(feeds, today))

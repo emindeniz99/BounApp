@@ -1,6 +1,7 @@
 // The Worker sends each slot once, at its time, to the right day, and a
 // failure in one channel neither hides nor stops the other.
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 
 import worker, { istanbulDate, run, slotOf } from "../src/index.js"
@@ -228,4 +229,8 @@ test("without the bot token the run fails loudly, and the push still goes", asyn
   await assert.rejects(run({ cron: "15 8 * * *", scheduledTime: MORNING, env: { ONESIGNAL_REST_API_KEY: KEY }, fetch, log }), /telegram failed/)
   assert.equal(sent(calls, "api.onesignal.com").length, 1)
   assert.ok(log.lines.some((l) => l.includes("TELEGRAM_BOT_TOKEN is not set")))
+})
+
+test("tracing stays off, as a trace records each request's full URL and Telegram's holds the token", () => {
+  assert.match(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"), /"traces": \{ "enabled": false \}/)
 })

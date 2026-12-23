@@ -96,8 +96,8 @@ def paths(schema_files):
             "Breakfast, lunch and dinner of one Istanbul date, each with its menu types (standard, vegan, "
             "package; vegetarian in the 2019-2026 archive), and every dish it names with category, kcal and "
             "ingredients. Dish names are Turkish. A date without a menu (weekends, holidays) has no file "
-            "and answers 404, as does a date whose month is not published yet (status.json says when the "
-            "data was last read). Past dates are never rewritten. The whole history is in all.json. " + FRESH,
+            "and answers 404, as does a date whose month is not published yet (status.json says "
+            "whether the menu source works). Past dates are never rewritten. The whole history is in all.json. " + FRESH,
             "Day",
             [YEAR, {"name": "date", "in": "path", "required": True,
                     "description": "The Istanbul date, YYYY-MM-DD; its year must equal {year}.",
@@ -215,7 +215,8 @@ def paths(schema_files):
             "Iett"),
         "/status.json": json_file(
             "getStatus", "The last data run",
-            "When the data job last ran and, for each source, whether it worked and how many items it read.",
+            "The last data run that found something new or failed: when it was and, for each source, whether it "
+            "worked and how many items it read. A later run that finds nothing new leaves it as it is.",
             "Status"),
         "/menu.rss": text_file(
             "getMenuFeed", "RSS: lunch and dinner",

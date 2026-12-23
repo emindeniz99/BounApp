@@ -3,7 +3,7 @@
 // and the name mention) and how often the dish was served, and links out. A dish with a
 // representative photo (lib/photos.ts) shows it at the top.
 import { Drawer } from "@base-ui/react/drawer"
-import { ExternalLink, Heart, Search, X } from "lucide-react"
+import { ExternalLink, Heart, Search } from "lucide-react"
 import { Suspense } from "react"
 import { css } from "../../styled-system/css"
 import { useStrings } from "../i18n"
@@ -16,7 +16,7 @@ import { setPrefs, usePrefs } from "../lib/prefs"
 import { DishPhoto } from "./DishPhoto"
 import { Load, Skeleton } from "./Load"
 import { ServedHistory } from "./ServedHistory"
-import { Sheet } from "./Sheet"
+import { Sheet, SheetClose, closeSpace } from "./Sheet"
 
 const tile = css({ flex: "1", bg: "surface-2", rounded: "lg", p: "3", display: "flex", flexDirection: "column", gap: "0.5" })
 const chip = css({ display: "inline-flex", alignItems: "center", minHeight: "30px", px: "3", rounded: "full", bg: "surface-2", textStyle: "label-sm" })
@@ -55,6 +55,7 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
       <Suspense fallback={null}>
         <DishPhoto name={dish.name} alt={dishName(dish, prefs.lang)} />
       </Suspense>
+      <SheetClose />
       <div className={css({ display: "flex", alignItems: "flex-start", gap: "3", _largeText: { flexWrap: "wrap" } })}>
         <div className={css({ flex: "1", _largeText: { flexBasis: "100%", order: "1" } })}>
           <p className={css({ textStyle: "overline", textTransform: "uppercase", color: "muted" })}>{t.categories[dish.category]}</p>
@@ -62,9 +63,7 @@ function Body({ dish, history, id }: { dish: Dish & Partial<CatalogDish>; histor
           {/* The cafeteria's own boards and the university's page use the Turkish name. */}
           {dishName(dish, prefs.lang) !== dishName(dish, "tr") && <p lang="tr" className={css({ textStyle: "label-md", color: "muted" })}>{dishName(dish, "tr")}</p>}
         </div>
-        <Drawer.Close aria-label={t.close} className={css({ display: "grid", placeItems: "center", width: "44px", height: "44px", rounded: "full", bg: "surface-2", color: "muted", flexShrink: "0", ml: "auto" })}>
-          <X size={18} aria-hidden />
-        </Drawer.Close>
+        <div aria-hidden className={closeSpace} />
       </div>
 
       <div className={css({ display: "flex", gap: "3", _largeText: { flexDirection: "column" } })}>

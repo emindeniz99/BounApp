@@ -8,6 +8,12 @@ import { META, tabOf } from "./meta"
 import { Screen } from "./tabs"
 import { Shell } from "./ui/Shell"
 
+/** The app was at /beta/ (vite.config.ts): an old link opens the same page at the root, with its day. */
+function FromBeta() {
+  const { pathname, search, hash } = useLocation()
+  return <Navigate to={{ pathname: pathname.replace(/^\/beta\/*/i, "/"), search, hash }} replace />
+}
+
 export function App() {
   useTheme()
   const { lang, favorites, autoCampus } = usePrefs()
@@ -32,6 +38,7 @@ export function App() {
         <Route path="more" element={<Screen tab="more" />} />
         <Route path="status" element={<Screen tab="status" />} />
         <Route path="durum" element={<Navigate to="/status/" replace />} />
+        <Route path="beta/*" element={<FromBeta />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

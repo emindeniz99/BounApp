@@ -13,13 +13,18 @@ export const COMING_DAYS = 7
 export const OLD_MINUTES = 3 * 1440
 
 export type Source = Status["sources"][string]
-/** "missed": failed fewer than FAILED_RUNS runs in a row. */
-export type SourceState = "ok" | "missed" | "failing"
+/** "missed": failed fewer than FAILED_RUNS runs in a row. "unpublished": the site answers, but this month's
+ * and the next month's menus are not on it (a run the job counts as failed, so that the owner hears of it). */
+export type SourceState = "ok" | "unpublished" | "missed" | "failing"
+
+/** The whole error of such a run, as run_menu in job/run.py words it (status.test.ts compares them). */
+export const UNPUBLISHED = /^no menu days for \d{4}-\d\d or the next month$/
 
 export const runsMissed = (src: Source): number => (src.ok ? 0 : (src.failed_runs ?? 1))
 
 export function stateOf(src: Source): SourceState {
   if (src.ok) return "ok"
+  if (UNPUBLISHED.test(src.error ?? "")) return "unpublished"
   return runsMissed(src) < FAILED_RUNS ? "missed" : "failing"
 }
 
@@ -29,7 +34,7 @@ export const minutesSince = (iso: string, now: Clock): number => Math.max(0, min
 
 /** The menus come first, as they are what a student asks about; then what fails, then the rest as status.json lists them. */
 export function listed(sources: Status["sources"]): [string, Source][] {
-  const rank = ([key, src]: [string, Source]) => (key === "menu" ? 0 : { failing: 1, missed: 2, ok: 3 }[stateOf(src)])
+  const rank = ([key, src]: [string, Source]) => (key === "menu" ? 0 : { failing: 1, missed: 2, unpublished: 2, ok: 3 }[stateOf(src)])
   return Object.entries(sources).sort((a, b) => rank(a) - rank(b))
 }
 
