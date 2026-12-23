@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { STRINGS } from "../i18n"
 import type { Status } from "./api"
 import { istanbul } from "./dates"
-import { COMING_DAYS, FAILED_RUNS, listed, stateOf, verdictOf } from "./status"
+import { COMING_DAYS, FAILED_RUNS, UNPUBLISHED, listed, stateOf, verdictOf } from "./status"
 
 const LIVE = JSON.parse(readFileSync(new URL("./fixtures/status-2026-12-22.json", import.meta.url), "utf8")) as Status
 const at = (iso: string) => istanbul(new Date(iso))
@@ -25,6 +25,23 @@ it("a source counts as failing from the third failed run, not before", () => {
   expect(stateOf(failed())).toBe("missed") // a status.json from before the count
   expect(stateOf(failed(2))).toBe("missed")
   expect(stateOf(failed(3))).toBe("failing")
+})
+
+// Each new month can start before its menu is out. The university's site works then.
+describe("a menu that is not published yet", () => {
+  const late = { ok: false, items: 0, error: "no menu days for 2027-01 or the next month", failed_runs: 5, failing_since: "2027-01-01T02:31:00+00:00" }
+
+  it("is not a site that cannot be read, however many runs it takes", () => {
+    expect(stateOf(late)).toBe("unpublished")
+    expect(verdictOf(withMenu(late), true, NOW)).toBe("noMenu")
+    // together with another error the site did not answer in full
+    expect(stateOf({ ...late, error: `2027-02: URLError: timed out; ${late.error}` })).toBe("failing")
+  })
+
+  it("is told apart by the job's own words", () => {
+    const words = /errors\.append\(f"(no menu days for .*)"\)/.exec(readFileSync(new URL("../../../job/run.py", import.meta.url), "utf8"))![1]!
+    expect(words.replace("{today:%Y-%m}", "2027-01")).toMatch(UNPUBLISHED)
+  })
 })
 
 describe("the answer to 'are the menus up to date'", () => {

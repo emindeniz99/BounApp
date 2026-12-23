@@ -1,7 +1,7 @@
 // /status/, opened from Diğer: are the menus up to date, when was the data
 // last updated, and does each source work. For a student, so no error text
 // (status.json and the run log have it).
-import { ChevronLeft, CircleAlert, CircleCheck, RefreshCw } from "lucide-react"
+import { ChevronLeft, CircleAlert, CircleCheck, Hourglass, RefreshCw } from "lucide-react"
 import { use, useEffect } from "react"
 import { useLocation, useNavigate } from "react-router"
 import { css } from "../../styled-system/css"
@@ -16,8 +16,8 @@ import { Load, Skeleton, hint } from "../ui/Load"
 import { card } from "../ui/Meal"
 import { tapTarget } from "../ui/target"
 
-const ICONS: Record<SourceState, typeof CircleCheck> = { ok: CircleCheck, missed: RefreshCw, failing: CircleAlert }
-const iconColor: Record<SourceState, string> = { ok: css({ color: "accent" }), missed: css({ color: "muted" }), failing: css({ color: "fg" }) }
+const ICONS: Record<SourceState, typeof CircleCheck> = { ok: CircleCheck, unpublished: Hourglass, missed: RefreshCw, failing: CircleAlert }
+const iconColor: Record<SourceState, string> = { ok: css({ color: "accent" }), unpublished: css({ color: "muted" }), missed: css({ color: "muted" }), failing: css({ color: "fg" }) }
 
 export function Status() {
   const t = useStrings()
@@ -71,7 +71,7 @@ export function DataStatus() {
 
       <section className={css({ display: "flex", flexDirection: "column", gap: "3", mt: "2" })}>
         <h2 className={css({ textStyle: "title-md" })}>{t.sourcesTitle}</h2>
-        {sources.some(([, src]) => !src.ok) && <p className={hint}>{t.sourcesNote}</p>}
+        {sources.some(([, src]) => ["missed", "failing"].includes(stateOf(src))) && <p className={hint}>{t.sourcesNote}</p>}
         <ul className={card}>
           {sources.map(([key, src]) => {
             const state = stateOf(src)
@@ -82,7 +82,7 @@ export function DataStatus() {
                 <span className={css({ display: "flex", flexDirection: "column", minWidth: "0" })}>
                   <span className={css({ textStyle: "body-md", fontWeight: "600", overflowWrap: "anywhere" })}>{t.sources[key] ?? t.otherSource(src.url && new URL(src.url).hostname)}</span>
                   <span className={css({ textStyle: "label-sm", color: "muted" })}>
-                    {state === "ok" ? t.sourceOk : t[state === "missed" ? "sourceMissed" : "sourceFailing"](runsMissed(src), t.lasting(minutesSince(src.failing_since ?? s.run_at, now)))}
+                    {state === "ok" ? t.sourceOk : state === "unpublished" ? t.sourceUnpublished : t[state === "missed" ? "sourceMissed" : "sourceFailing"](runsMissed(src), t.lasting(minutesSince(src.failing_since ?? s.run_at, now)))}
                   </span>
                 </span>
               </li>
