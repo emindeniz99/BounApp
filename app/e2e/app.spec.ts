@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
 import { PAGES } from "../src/routes.ts"
-import { expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, settled, test } from "./test.ts"
 
 const PHONE = { width: 390, height: 844 }
 const DESKTOP = { width: 1280, height: 800 }
@@ -204,7 +204,7 @@ test.describe("on a phone", () => {
   })
 
   test.describe("without the data", () => {
-    test.use({ expected: /\/api\/v2\/|TypeError: Failed to fetch/ })
+    test.use({ expected: new RegExp(`/api/v2/|TypeError: (${NO_NETWORK})`) })
 
     // The app once asked again for as long as it got no answer, and never
     // showed the note.

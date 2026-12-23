@@ -49,6 +49,9 @@ export const test = base.extend<{ expected: RegExp; now: string; page: Page }>({
 
 export { expect }
 
+/** What fetch() says without a network: Chromium, Firefox, WebKit. */
+export const NO_NETWORK = "Failed to fetch|NetworkError when attempting|Load failed"
+
 /** Waits until nothing on the page is loading or moving. */
 export async function settled(page: Page) {
   await page.waitForLoadState("networkidle") // parts without a skeleton show nothing while they load

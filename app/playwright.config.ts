@@ -1,5 +1,6 @@
-// The browser tests (e2e/): the production build in Chromium, with fixture
-// data. Run `pnpm run build` first, then `pnpm run test:browser`.
+// The browser tests (e2e/): the production build with fixture data. Run `pnpm run build` first, then
+// `pnpm run test:browser` for Chromium, or `pnpm run test:browsers` for an iPhone's WebKit and Firefox,
+// after `pnpm exec playwright install --with-deps webkit firefox`.
 import { defineConfig, devices } from "@playwright/test"
 
 // E2E_PORT: another port, so that two checkouts can run their tests at once.
@@ -11,7 +12,6 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["list"], ["github"]] : "list",
   use: {
-    ...devices["Desktop Chrome"],
     baseURL,
     locale: "tr-TR",
     timezoneId: "Europe/Istanbul",
@@ -19,9 +19,14 @@ export default defineConfig({
     serviceWorkers: "block",
     contextOptions: { reducedMotion: "reduce" },
     trace: "off",
-    // An installed Chromium, where Playwright's own build cannot be downloaded.
-    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
+  projects: [
+    // CHROMIUM_PATH: an installed Chromium, where Playwright's own build cannot be downloaded.
+    { name: "chromium", use: { ...devices["Desktop Chrome"], launchOptions: { executablePath: process.env.CHROMIUM_PATH } } },
+    // WebKit has no setting for the text size, which text-size.spec.ts needs.
+    { name: "iphone", use: devices["iPhone 15"], testIgnore: "text-size.spec.ts" },
+    { name: "firefox", use: devices["Desktop Firefox"] },
+  ],
   webServer: {
     command: "node e2e/server.ts",
     url: baseURL,

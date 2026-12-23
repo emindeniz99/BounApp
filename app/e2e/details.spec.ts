@@ -2,7 +2,7 @@
 // had on 2026-12-22.
 import AxeBuilder from "@axe-core/playwright"
 import type { Locator, Page } from "@playwright/test"
-import { expect, settled, test } from "./test.ts"
+import { NO_NETWORK, expect, settled, test } from "./test.ts"
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -221,7 +221,7 @@ test.describe("the weather", () => {
 })
 
 test.describe("after the last meal", () => {
-  test.use({ now: "2026-12-09T21:00:00+03:00", serviceWorkers: "allow", expected: /days\/2026\/2026-12-10|cinema\/2027-01|all\.json|Failed to fetch/ })
+  test.use({ now: "2026-12-09T21:00:00+03:00", serviceWorkers: "allow", expected: new RegExp(`days/2026/2026-12-10|cinema/2027-01|all\\.json|${NO_NETWORK}`) })
 
   // Bugün turns to tomorrow by then, and once read tomorrow's file only, while Diğer promises the last
   // menu without internet. (all.json was not opened yet, so breakfast says nothing of itself.)

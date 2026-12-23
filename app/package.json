@@ -12,7 +12,8 @@
     "build": "panda codegen && tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:browser": "playwright test",
+    "test:browser": "playwright test --project=chromium",
+    "test:browsers": "playwright test --project=iphone --project=firefox",
     "lint:design": "design.md lint DESIGN.md"
   },
   "dependencies": {

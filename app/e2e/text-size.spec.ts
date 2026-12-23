@@ -1,9 +1,12 @@
-// The app in a browser whose text is set to twice the usual size (WCAG 1.4.4). Chromium has no such
+// The app in a browser whose text is set to twice the usual size (WCAG 1.4.4). No browser has such a
 // setting for a page, so the size is given when it starts, which is why this is a file of its own.
 import type { Page } from "@playwright/test"
 import { expect, settled, test } from "./test.ts"
 
-test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ["--blink-settings=defaultFontSize=32"] } })
+test.use({
+  launchOptions: async ({ browserName, launchOptions }, use) =>
+    use(browserName === "firefox" ? { ...launchOptions, firefoxUserPrefs: { "font.size.variable.x-western": 32 } } : { ...launchOptions, args: ["--blink-settings=defaultFontSize=32"] }),
+})
 
 /** Text that cannot be read: past the screen's side, cut by its box, or over another text. */
 const unreadable = (page: Page) =>

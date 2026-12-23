@@ -42,3 +42,28 @@ jobs:
       # The headless Chromium alone; the runner image has the libraries it needs.
       - run: pnpm exec playwright install --only-shell chromium
       - run: pnpm run test:browser
+
+  # The same browser tests in an iPhone's WebKit and in Firefox, beside the others so that the check
+  # takes no longer.
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: app/.tool-versions
+          package-manager-cache: false
+      - name: Install pnpm and the dependencies
+        run: |
+          npm install --global "pnpm@$(node -p 'require("./package.json").packageManager.split("@")[1]')"
+          pnpm install --frozen-lockfile
+      - run: pnpm run build
+      # With the libraries WebKit needs, which the runner image lacks.
+      - run: pnpm exec playwright install --with-deps webkit firefox
+      - run: pnpm run test:browsers
