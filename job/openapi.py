@@ -132,6 +132,10 @@ def paths(schema_files):
             [{"name": "month", "in": "path", "required": True, "description": "YYYY-MM.",
               "schema": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"}, "example": "2026-12"}],
             missing=True),
+        "/screenings.json": json_file(
+            "getScreenings", "Every SineBU screening",
+            "The screenings of every cinema month file, by date and time: all.json's list alone, about 110 KB.",
+            "Screenings"),
         "/films.json": json_file(
             "getFilms", "Facts and links for each SineBU film",
             "Keyed by the title as the cinema files write it: year, director and runtime from SineBU, "

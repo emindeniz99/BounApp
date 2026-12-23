@@ -105,3 +105,7 @@ def test_main_writes_a_file_its_schema_accepts(tmp_path):
     for date in ("2019/2019-01-05", "2026/2026-12-09"):
         dishes = json.loads((tmp_path / f"dishes/{date}.json").read_text(encoding="utf-8"))
         assert list(validators()["dishes.schema.json"].iter_errors(dishes)) == []
+    # The archive page counts films and months from this list alone.
+    screenings = json.loads((tmp_path / "screenings.json").read_text(encoding="utf-8"))
+    assert list(validators()["screenings.schema.json"].iter_errors(screenings)) == []
+    assert screenings == {"screenings": doc["screenings"]}

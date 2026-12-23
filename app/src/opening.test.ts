@@ -60,6 +60,8 @@ test("Menü asks for the day in the address, or today's when it has none", () =>
 test("Kampüs and /status/ ask for what their first card shows", () => {
   const now = "2026-12-09T09:00:00Z"
   expect(open("/campus/", now).files).toEqual(["academic/index.json", "academic/2026-2027.json"])
+  expect(open("/campus/?view=sinebu", now).files).toEqual(read(api.screenings))
+  expect(open("/campus/?view=sinebu-history", now).files).toEqual(["screenings.json"])
   expect(open("/status/", now).files).toEqual(read(api.status))
 })
 

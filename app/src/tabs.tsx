@@ -33,8 +33,8 @@ export async function preload(tab: PageKey): Promise<void> {
 // beside the app's code (index.html). Asked for as soon as the app runs, not once the tab has rendered.
 const VIEWS: Record<string, () => Promise<unknown>[]> = {
   dishes: () => [all()],
-  sinebu: () => [all(), import("./ui/SinebuArchive")],
-  "sinebu-history": () => [all(), films(), import("./ui/SinebuHistory")],
+  sinebu: () => [import("./ui/SinebuArchive")],
+  "sinebu-history": () => [import("./ui/SinebuHistory"), films()],
 }
 
 /** Starts loading what the view in the address needs. */

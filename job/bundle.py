@@ -1,14 +1,16 @@
 """all.json: every menu and screening in one compact file, for search and
-statistics; and dishes/<year>/<date>.json, the part of dishes.json one day needs.
+statistics; screenings.json, its screenings alone; and
+dishes/<year>/<date>.json, the part of dishes.json one day needs.
 
 python -m job.bundle <dir>, where <dir> holds the published data (days/,
-cinema/, dishes.json). It writes both under <dir>. The site deploy runs it, so
+cinema/, dishes.json). It writes them all under <dir>. The site deploy runs it, so
 they exist only in the published site: they repeat the data branch's files,
 and committing them there would store each run's copy in git again.
 
 A day's menu shows its dishes by their display names, which only the catalog
 has. dishes.json is 67 kB compressed and a day's part of it under 3 kB, so the
-app shows a day without waiting for every dish since 2019.
+app shows a day without waiting for every dish since 2019. In the same way
+SineBU's archive needs 10 kB of all.json's 137.
 
 Day files keep the id each dish had that day; all.json gives every dish its
 current id (dishes.json "aliases"), so counting one id counts all its days,
@@ -77,12 +79,13 @@ def main(root):
     doc = build(days, catalog, months)
     text = compact(doc)
     (root / "all.json").write_text(text + "\n", encoding="utf-8")
+    (root / "screenings.json").write_text(compact({"screenings": doc["screenings"]}) + "\n", encoding="utf-8")
     for date, day in days.items():
         path = root / "dishes" / date[:4] / f"{date}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(compact(day_dishes(day, catalog)) + "\n", encoding="utf-8")
     print(f"all.json: {len(doc['days'])} days, {len(doc['dishes'])} dishes, "
-          f"{len(doc['screenings'])} screenings, {len(text) // 1024} KB; dishes/: {len(days)} files")
+          f"{len(doc['screenings'])} screenings, {len(text) // 1024} KB; screenings.json; dishes/: {len(days)} files")
     return 0
 
 

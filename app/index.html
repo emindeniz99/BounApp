@@ -101,7 +101,7 @@
           var date = query.get("date") || ""
           if (view !== "dishes") files = day(/^\d{4}-\d\d-\d\d$/.test(date) ? date : now)
         } else if (tab === "campus") {
-          if (!view) files = ["academic/index.json", academic]
+          files = view === "sinebu" || view === "sinebu-history" ? ["screenings.json"] : ["academic/index.json", academic]
         }
         if (tab === "status") files = ["status.json"]
         window.opening = files

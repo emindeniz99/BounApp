@@ -272,6 +272,8 @@ export const catalog = () => load<Catalog>("dishes.json")
  * menu, and where the deploy could not make it: then the whole catalog has the dishes (ui/menus.ts dishesOf). */
 export const dayDishes = (date: string) => load<Catalog>(`dishes/${date.slice(0, 4)}/${date}.json`)
 export const all = () => load<All>("all.json")
+/** all.json's screenings alone, 10 kB instead of 137; null where the deploy could not make it. */
+export const screenings = () => load<Pick<All, "screenings">>("screenings.json")
 export const status = () => load<Status>("status.json")
 export const shuttle = () => load<Shuttle>("shuttle.json")
 export const iett = () => load<Iett>("iett.json")
