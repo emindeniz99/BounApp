@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://boun.app/api/v2/schema/status.schema.json",
   "title": "State of the last data run",
+  "description": "The last run that found something new or failed. A later run that finds nothing new leaves the file as it is, so run_at can be a day old while the job runs twice a day.",
   "type": "object",
   "additionalProperties": false,
   "required": [
