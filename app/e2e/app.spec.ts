@@ -176,6 +176,22 @@ test.describe("on a phone", () => {
     }).toPass()
   })
 
+  // index.html asks for the opening files before the app does (link rel=preload). If the two requests differ in
+  // the smallest thing, the phone downloads each file twice, and Safari has its own idea of what is the same.
+  test("the opening files are downloaded once", async ({ page }) => {
+    const asked: string[] = []
+    page.on("request", (request) => asked.push(new URL(request.url()).pathname.replace("/api/v2/", "")))
+    for (const [path, text] of [["/", LOADED.today], ["/menu/", LOADED.menu], ["/campus/", LOADED.campus], ["/status/", LOADED.status]] as const) {
+      asked.length = 0
+      await page.goto(path)
+      await expect(page.getByRole("main")).toContainText(text)
+      await settled(page)
+      const opening = await page.evaluate(() => (globalThis as unknown as { opening: string[] }).opening)
+      expect(opening.length).toBeGreaterThan(0)
+      expect(asked.filter((file) => opening.includes(file)).sort()).toEqual([...opening].sort())
+    }
+  })
+
   test.describe("the short address for /status/", () => {
     test.use({ expected: /\/durum\/$/ }) // GitHub Pages serves the app there as its 404 page
 
