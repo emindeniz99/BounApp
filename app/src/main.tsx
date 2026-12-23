@@ -44,13 +44,17 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       })
       .catch((err: unknown) => console.warn("service worker not registered:", err))
   })
-  // On the first visit the data came before the worker; hand it the URLs so
-  // the menu just read also opens offline.
+  // On the first visit the data came before the worker, so the menu just read would not open offline; hand
+  // the worker each file's URL once the file is here. Not one list when the worker is ready: a file still on
+  // its way then, or asked for before the worker took over the page, would be in neither.
   if (firstVisit) {
     void sw.ready.then((reg) => {
       const api = new URL(API, location.href).href
-      const urls = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.startsWith(api))
-      reg.active?.postMessage({ type: "keep-api", urls })
+      new PerformanceObserver((list) => {
+        // workerStart: the worker answered this one, and keeps it by itself
+        const missed = (list.getEntries() as PerformanceResourceTiming[]).filter((e) => e.name.startsWith(api) && !e.workerStart)
+        if (missed.length > 0) reg.active?.postMessage({ type: "keep-api", urls: missed.map((e) => e.name) })
+      }).observe({ type: "resource", buffered: true })
     })
   }
 }
