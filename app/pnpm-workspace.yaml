@@ -3,3 +3,8 @@
 # from source only when none fits; Panda needs it for watch mode alone.
 allowBuilds:
   "@parcel/watcher": false
+# Panda also offers instructions for coding agents ("skills"). A package does
+# not get to instruct an agent in this repository.
+permissions:
+  "@pandacss/dev":
+    skills: false
