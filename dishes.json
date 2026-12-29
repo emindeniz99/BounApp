@@ -721,7 +721,6 @@
   "legacy:yardimci-yemekler/zysarma-0": "250",
   "legacy:yardimci-yemekler/zytaze-fasulye": "293",
   "legacy:yardimci-yemekler/zyyaprak-sarma": "250",
-  "name:bakla-yemegi": "341",
   "name:bugdayli-pazi": "1258",
   "name:cihili-con-carne": "name:chili-con-carne",
   "name:dondurm": "legacy:secmeliler/dondurma",
@@ -4572,10 +4571,10 @@
    "display_name": "Nohutlu Pazı Yemeği",
    "first_served": "2026-12-29",
    "ingredients": [],
-   "last_served": "2026-12-30",
+   "last_served": "2026-12-29",
    "name": "Nohutlu Pazı Yemeği",
    "name_en": "Chard Stew with Chickpeas",
-   "times_served": 2,
+   "times_served": 1,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohutlu-pazi-yemegi/1951"
   },
   "1952": {
@@ -5037,10 +5036,10 @@
     "Karabiber"
    ],
    "kcal": 133,
-   "last_served": "2026-12-07",
+   "last_served": "2026-12-30",
    "name": "Ispanak Yemeği",
    "name_en": "Spinach Stew",
-   "times_served": 187,
+   "times_served": 188,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ispanak-yemegi/228"
   },
   "230": {
@@ -5989,28 +5988,6 @@
    "times_served": 15,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izgara-kofte/337"
   },
-  "341": {
-   "allergens": [],
-   "category": "main",
-   "display_name": "Bakla Yemeği",
-   "first_served": "2019-04-22",
-   "ingredients": [
-    "Taze Bakla",
-    "Soğan",
-    "Domates",
-    "Sıvıyağ",
-    "Çarliston Biber",
-    "Salça",
-    "Tuz",
-    "Pulbiber"
-   ],
-   "kcal": 94,
-   "last_served": "2026-12-30",
-   "name": "Bakla Yemeği",
-   "name_en": "Broad Bean Stew",
-   "times_served": 3,
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bakla-yemegi/341"
-  },
   "342": {
    "allergens": [
     "eggs",
@@ -6231,10 +6208,10 @@
     "Tuz"
    ],
    "kcal": 155,
-   "last_served": "2026-12-26",
+   "last_served": "2026-12-29",
    "name": "Süzme Mercimek Çorba",
    "name_en": "Strained Lentil Soup",
-   "times_served": 134,
+   "times_served": 135,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/suzme-mercimek-corba/36"
   },
   "360": {
@@ -8266,7 +8243,7 @@
    "display_name": "Balkabağı Çorbası",
    "first_served": "2022-12-18",
    "ingredients": [],
-   "last_served": "2026-12-29",
+   "last_served": "2026-12-30",
    "name": "Balkabağı Çorbası",
    "name_en": "Pumpkin Soup",
    "times_served": 8,
@@ -8368,10 +8345,10 @@
     "Pulbiber"
    ],
    "kcal": 217,
-   "last_served": "2026-12-26",
+   "last_served": "2026-12-30",
    "name": "Yeşil Mercimek Yemeği",
    "name_en": "Green Lentil Stew",
-   "times_served": 91,
+   "times_served": 92,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-mercimek-yemegi/722"
   },
   "728": {
@@ -18603,6 +18580,15 @@
    "name": "Zy.Pırasa",
    "name_en": "Leeks in Olive Oil",
    "times_served": 45
+  },
+  "name:bakla-yemegi": {
+   "category": "main",
+   "display_name": "Bakla Yemeği",
+   "first_served": "2019-04-22",
+   "last_served": "2019-05-14",
+   "name": "Bakla Yemeği",
+   "name_en": "Broad Bean Stew",
+   "times_served": 2
   },
   "name:balik": {
    "allergens": [

@@ -140,12 +140,6 @@
    "name": "Misket Peynir",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misket-peynir/1793"
   },
-  "1951": {
-   "category": "main",
-   "ingredients": [],
-   "name": "Nohutlu Pazı Yemeği",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/nohutlu-pazi-yemegi/1951"
-  },
   "22": {
    "category": "side",
    "ingredients": [
@@ -159,6 +153,21 @@
    "kcal": 345,
    "name": "Bulgur Pilavı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
+  },
+  "228": {
+   "category": "main",
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 133,
+   "name": "Ispanak Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ispanak-yemegi/228"
   },
   "265": {
    "category": "extra",
@@ -191,22 +200,6 @@
    "kcal": 540,
    "name": "Tas Kebabı",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tas-kebabi/314"
-  },
-  "341": {
-   "category": "main",
-   "ingredients": [
-    "Taze Bakla",
-    "Soğan",
-    "Domates",
-    "Sıvıyağ",
-    "Çarliston Biber",
-    "Salça",
-    "Tuz",
-    "Pulbiber"
-   ],
-   "kcal": 94,
-   "name": "Bakla Yemeği",
-   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bakla-yemegi/341"
   },
   "378": {
    "category": "extra",
@@ -297,11 +290,36 @@
    "name": "Yoğurt",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
   },
+  "704": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Balkabağı Çorbası",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/balkabagi-corbasi/704"
+  },
   "72": {
    "category": "extra",
    "ingredients": [],
    "name": "Meyve",
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "722": {
+   "category": "main",
+   "ingredients": [
+    "Yeşil Mercimek",
+    "Patates",
+    "Sıvıyağ",
+    "Havuç",
+    "Soğan",
+    "Çarliston",
+    "Domates",
+    "Domates Salçası",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 217,
+   "name": "Yeşil Mercimek Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yesil-mercimek-yemegi/722"
   },
   "740": {
    "category": "main",
@@ -371,7 +389,7 @@
     "551"
    ],
    "vegan": [
-    "1951",
+    "228",
     "592",
     "611",
     "1158",
@@ -387,7 +405,7 @@
     "1044"
    ],
    "standard": [
-    "43",
+    "704",
     "1121",
     "592",
     "22",
@@ -397,7 +415,7 @@
    ],
    "vegan": [
     "43",
-    "341",
+    "722",
     "592",
     "22",
     "378",
