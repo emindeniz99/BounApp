@@ -1,0 +1,208 @@
+{
+ "date": "2027-01-10",
+ "dishes": {
+  "1161": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Kemalpaşa Tatlı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kemalpasa-tatli/1161"
+  },
+  "1258": {
+   "category": "main",
+   "ingredients": [
+    "Pazı",
+    "Yoğurt",
+    "Soğan",
+    "Sıvıyağ",
+    "Havuç",
+    "Domates Salçası",
+    "Aşurelik Buğday",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 146,
+   "name": "Bulgurlu Pazı Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgurlu-pazi-yemegi/1258"
+  },
+  "1699": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Cantık Pide",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/cantik-pide/1699"
+  },
+  "1708": {
+   "category": "side",
+   "ingredients": [],
+   "name": "Napoliten Soslu Spagetti",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/napoliten-soslu-spagetti/1708"
+  },
+  "1872": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Kuru Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuru-fasulye/1872"
+  },
+  "189": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kıyma",
+    "Domates",
+    "Çarliston",
+    "Galeta Unu",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Un",
+    "Maydanoz",
+    "Tuz",
+    "Kimyon",
+    "Yumurta"
+   ],
+   "kcal": 320,
+   "name": "Sulu Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sulu-kofte/189"
+  },
+  "245": {
+   "category": "side",
+   "ingredients": [
+    "Brokoli",
+    "Havuç",
+    "Kapya",
+    "Limon suyu",
+    "Mısır",
+    "Zeytinyağ",
+    "Tuz"
+   ],
+   "kcal": 116,
+   "name": "Zy.Brokoli",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zybrokoli/245"
+  },
+  "247": {
+   "category": "side",
+   "ingredients": [
+    "Enginar",
+    "Havuç",
+    "Patates",
+    "Bezelye",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Şeker",
+    "Dereotu"
+   ],
+   "kcal": 147,
+   "name": "Zy.Enginar",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/zyenginar/247"
+  },
+  "26": {
+   "category": "soup",
+   "ingredients": [
+    "Mantar",
+    "Süt",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Sirke",
+    "Limon"
+   ],
+   "kcal": 107,
+   "name": "Mantar Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mantar-corba/26"
+  },
+  "265": {
+   "category": "extra",
+   "ingredients": [
+    "Göbek",
+    "Havuç",
+    "Kırmızı Lahana",
+    "Limon suyu",
+    "Sıvıyağ",
+    "Tuz",
+    "Maydanoz"
+   ],
+   "kcal": 87,
+   "name": "Mevsim Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mevsim-salata/265"
+  },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
+  },
+  "378": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 105,
+   "name": "Kola",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kola/378"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "8": {
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Salça",
+    "Sıvıyağ",
+    "Un",
+    "Tuz",
+    "Pulbiber",
+    "Limon suyu"
+   ],
+   "kcal": 135,
+   "name": "Antep Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/antep-corba/8"
+  },
+  "97": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Havuç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 376,
+   "name": "Havuçlu Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/havuclu-pirinc-pilavi/97"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "8",
+    "189",
+    "97",
+    "1708",
+    "1161",
+    "3",
+    "72"
+   ],
+   "vegan": [
+    "1258"
+   ]
+  },
+  "lunch": {
+   "standard": [
+    "26",
+    "1699",
+    "247",
+    "245",
+    "378",
+    "265",
+    "72"
+   ],
+   "vegan": [
+    "1872"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

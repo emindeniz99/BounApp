@@ -1,0 +1,121 @@
+{
+ "date": "2027-01-12",
+ "dishes": {
+  "1282": {
+   "category": "soup",
+   "ingredients": [
+    "Buğday",
+    "Salça",
+    "Un",
+    "Sıvıyağ",
+    "Nohut",
+    "Tuz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 187,
+   "name": "Salçalı Buğday Çorbası",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/salcali-bugday-corbasi/1282"
+  },
+  "1695": {
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Ispanak",
+    "Süt",
+    "Kaşar",
+    "Sıvı Yağ",
+    "Galete Unu",
+    "Un",
+    "Salça",
+    "Kapya",
+    "Domates",
+    "Kuru Soğan",
+    "Sarımsak",
+    "Karabiber",
+    "Kimyon",
+    "Tuz",
+    "Maydandoz",
+    "Yumurta"
+   ],
+   "kcal": 450,
+   "name": "Ispanak Beğendili Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ispanak-begendili-kofte/1695"
+  },
+  "1715": {
+   "category": "side",
+   "ingredients": [],
+   "name": "Mac And Cheese",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mac-and-cheese/1715"
+  },
+  "228": {
+   "category": "main",
+   "ingredients": [
+    "Ispanak",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Soğan",
+    "Pirinç",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 133,
+   "name": "Ispanak Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ispanak-yemegi/228"
+  },
+  "411": {
+   "category": "extra",
+   "ingredients": [
+    "Göbek 140 gr",
+    "Mısır 10 gr",
+    "Maydanoz 1/40 demet",
+    "Limon 5 gr",
+    "Sirke 4 gr."
+   ],
+   "kcal": 94,
+   "name": "Mısırlı Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/misirli-salata/411"
+  },
+  "53": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 350,
+   "name": "Melek Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/melek-pilavi/53"
+  },
+  "69": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soda",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "1282",
+    "1695",
+    "1715",
+    "53",
+    "69",
+    "72",
+    "411"
+   ],
+   "vegan": [
+    "228"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

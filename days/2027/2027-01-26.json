@@ -1,0 +1,126 @@
+{
+ "date": "2027-01-26",
+ "dishes": {
+  "1168": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Bezelye",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 285,
+   "name": "Bezelyeli Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bezelyeli-pirinc-pilavi/1168"
+  },
+  "312": {
+   "category": "main",
+   "ingredients": [
+    "Brüksel Lahana",
+    "Havuç",
+    "Soğan",
+    "Salça",
+    "Pulbiber",
+    "Karabiber",
+    "Zeytinyağı",
+    "Domates Tuz"
+   ],
+   "kcal": 108,
+   "name": "Brüksel Lahana",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bruksel-lahana/312"
+  },
+  "313": {
+   "category": "side",
+   "ingredients": [
+    "Arpa Şehriye",
+    "Sıvıyağ",
+    "Domates",
+    "Çarliston",
+    "Tuz"
+   ],
+   "kcal": 405,
+   "name": "Arpa Şehriye Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/arpa-sehriye-pilavi/313"
+  },
+  "36": {
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Soğan",
+    "Un",
+    "Sıvıyağ",
+    "Limon suyu",
+    "Tuz"
+   ],
+   "kcal": 155,
+   "name": "Süzme Mercimek Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/suzme-mercimek-corba/36"
+  },
+  "69": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Soda",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/soda/69"
+  },
+  "7": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kıyma",
+    "Patates",
+    "Ekmek",
+    "Domates",
+    "Çarliston",
+    "Sıvıyağ",
+    "Soğan",
+    "Kimyon",
+    "Un",
+    "Yumurta",
+    "Maydanoz",
+    "Tuz"
+   ],
+   "kcal": 598,
+   "name": "İzmir Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/izmir-kofte/7"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "893": {
+   "category": "extra",
+   "ingredients": [
+    "İnce Bulgur",
+    "Domates",
+    "Taze Soğan",
+    "Nar Ekşisi",
+    "Taze Nane",
+    "Dereotu",
+    "Tuz",
+    "Pulbiber",
+    "Maydanoz"
+   ],
+   "kcal": 121,
+   "name": "Tabule",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tabule/893"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "36",
+    "7",
+    "1168",
+    "313",
+    "893",
+    "72",
+    "69"
+   ],
+   "vegan": [
+    "312"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

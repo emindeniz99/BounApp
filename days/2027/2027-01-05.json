@@ -1,0 +1,171 @@
+{
+ "date": "2027-01-05",
+ "dishes": {
+  "136": {
+   "category": "extra",
+   "ingredients": [
+    "Süt",
+    "Şeker",
+    "Margarin",
+    "Kadayıf",
+    "Pirinç Unu",
+    "Vanilya",
+    "Nişasta"
+   ],
+   "kcal": 200,
+   "name": "Kadayıflı Muhallebi",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kadayifli-muhallebi/136"
+  },
+  "1732": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Ice Tea",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ice-tea/1732"
+  },
+  "1908": {
+   "category": "main",
+   "ingredients": [
+    "Kuşbaşı Et, Patates, Bezelye",
+    "Patlıcan",
+    "Kabak",
+    "Havuç",
+    "Sıvıyağ",
+    "Domates",
+    "Soğan",
+    "Salça",
+    "Çarliston Biber",
+    "Pulbiber",
+    "Karabiber",
+    "Tuz"
+   ],
+   "kcal": 433,
+   "name": "Etli Sebze Güveç",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-sebze-guvec/1908"
+  },
+  "192": {
+   "category": "main",
+   "ingredients": [
+    "Tavuk Fileto",
+    "Patates",
+    "Soğan",
+    "Kırmızı Kapya Biber",
+    "Çarliston Biber",
+    "Tuz",
+    "Maydanoz"
+   ],
+   "kcal": 420,
+   "name": "Tavuk Fajita",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tavuk-fajita/192"
+  },
+  "264": {
+   "category": "extra",
+   "ingredients": [
+    "Köftelik Bulgur",
+    "Kırmızı Mercimek",
+    "Yeşil Soğan",
+    "Biber Salçası",
+    "Domates Salçası",
+    "Zeytinyağı",
+    "Çarliston Biber",
+    "Maydanoz",
+    "Karabiber",
+    "Pulbiber"
+   ],
+   "kcal": 293,
+   "name": "Mercimek Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mercimek-kofte/264"
+  },
+  "31": {
+   "category": "soup",
+   "ingredients": [
+    "Tel Şehriye",
+    "Domates",
+    "Sıvıyağ",
+    "Çarliston Biber",
+    "Salça",
+    "Un",
+    "Tuz",
+    "Limon",
+    "Maydanoz",
+    "Karabiber"
+   ],
+   "kcal": 95,
+   "name": "Şehriye Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sehriye-corba/31"
+  },
+  "401": {
+   "category": "side",
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ],
+   "kcal": 362,
+   "name": "Kol Böreği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kol-boregi/401"
+  },
+  "427": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Portakallı Gazoz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-gazoz/427"
+  },
+  "447": {
+   "category": "main",
+   "ingredients": [
+    "Patates",
+    "Kırmızı Şerit Biber",
+    "Sıvıyağ",
+    "Kuru Soğan",
+    "Domates",
+    "Çarliston Biber",
+    "Biber",
+    "Pulbiber",
+    "Tuz",
+    "Sarımsak"
+   ],
+   "kcal": 386,
+   "name": "Patates Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/patates-yemegi/447"
+  },
+  "592": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 276,
+   "name": "Sade Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "package": [
+    "192",
+    "592",
+    "427",
+    "136",
+    "264"
+   ],
+   "standard": [
+    "31",
+    "1908",
+    "401",
+    "592",
+    "136",
+    "264",
+    "1732"
+   ],
+   "vegan": [
+    "447"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

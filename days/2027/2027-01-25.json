@@ -1,0 +1,202 @@
+{
+ "date": "2027-01-25",
+ "dishes": {
+  "1001": {
+   "category": "soup",
+   "ingredients": [],
+   "name": "Romen Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/romen-corba/1001"
+  },
+  "112": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Kuru Fasulye",
+    "Soğan",
+    "Domates",
+    "Çarliston",
+    "Domates Salçası",
+    "Tuz"
+   ],
+   "kcal": 375,
+   "name": "Etli Kuru Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/etli-kuru-fasulye/112"
+  },
+  "114": {
+   "category": "extra",
+   "ingredients": [
+    "Karışık Turşu"
+   ],
+   "kcal": 36,
+   "name": "Turşu",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/tursu/114"
+  },
+  "1157": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Portakallı Kereviz",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/portakalli-kereviz/1157"
+  },
+  "1160": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Haşhaşlı Revani",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/hashasli-revani/1160"
+  },
+  "1628": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Rus Salata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/rus-salata/1628"
+  },
+  "1872": {
+   "category": "main",
+   "ingredients": [],
+   "name": "Kuru Fasulye",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kuru-fasulye/1872"
+  },
+  "22": {
+   "category": "side",
+   "ingredients": [
+    "Bulgur",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salçası",
+    "Tuz",
+    "Zerdeçal"
+   ],
+   "kcal": 345,
+   "name": "Bulgur Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bulgur-pilavi/22"
+  },
+  "25": {
+   "category": "soup",
+   "ingredients": [
+    "Kırmızı Mercimek",
+    "Sıvıyağ",
+    "Un",
+    "Soğan",
+    "Kimyon",
+    "Limon suyu",
+    "Karabiber",
+    "Tuz"
+   ],
+   "kcal": 160,
+   "name": "Mahluta Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/mahluta-corba/25"
+  },
+  "3": {
+   "category": "extra",
+   "ingredients": [
+    "Yoğurt",
+    "Su"
+   ],
+   "kcal": 100,
+   "name": "Ayran",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ayran/3"
+  },
+  "360": {
+   "category": "side",
+   "ingredients": [
+    "Makarna Fiyonk",
+    "Domates",
+    "Sıvıyağ",
+    "Domates Salçası",
+    "Tuz",
+    "Fesleğen",
+    "Karabiber",
+    "Sarımsak",
+    "Nane",
+    "Şeker"
+   ],
+   "kcal": 286,
+   "name": "Napoliten Soslu Makarna",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/napoliten-soslu-makarna/360"
+  },
+  "384": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 90,
+   "name": "Limonata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/limonata/384"
+  },
+  "53": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Tel Şehriye",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 350,
+   "name": "Melek Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/melek-pilavi/53"
+  },
+  "547": {
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Patates",
+    "Ekmek",
+    "Kuru Soğan",
+    "Kimyon",
+    "Karabiber",
+    "Maydanoz",
+    "Tuz",
+    "Yumurta",
+    "Sarımsak"
+   ],
+   "kcal": 369,
+   "name": "İsveç Köfte",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/isvec-kofte/547"
+  },
+  "592": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Tuz"
+   ],
+   "kcal": 276,
+   "name": "Sade Pirinç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/sade-pirinc-pilavi/592"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "1001",
+    "112",
+    "53",
+    "22",
+    "114",
+    "65",
+    "384"
+   ],
+   "vegan": [
+    "1872"
+   ]
+  },
+  "lunch": {
+   "standard": [
+    "25",
+    "547",
+    "360",
+    "592",
+    "1160",
+    "1628",
+    "3"
+   ],
+   "vegan": [
+    "1157"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}

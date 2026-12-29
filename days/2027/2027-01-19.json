@@ -1,0 +1,127 @@
+{
+ "date": "2027-01-19",
+ "dishes": {
+  "17": {
+   "category": "main",
+   "ingredients": [
+    "Dana Kuşbaşı",
+    "Domates",
+    "Çarliston",
+    "Patlıcan",
+    "Patates",
+    "Bezelye",
+    "Havuç",
+    "Kereviz",
+    "Sıvıyağ",
+    "Soğan",
+    "Domates Salça",
+    "Tuz",
+    "Maydanoz",
+    "Dereotu",
+    "Karabiber"
+   ],
+   "kcal": 399,
+   "name": "Bahçıvan Kebabı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/bahcivan-kebabi/17"
+  },
+  "384": {
+   "category": "extra",
+   "ingredients": [],
+   "kcal": 90,
+   "name": "Limonata",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/limonata/384"
+  },
+  "401": {
+   "category": "side",
+   "ingredients": [
+    "Yufka",
+    "Patates",
+    "Yoğurt",
+    "Sıvıyağ",
+    "Süt",
+    "Yumurta",
+    "Tuz"
+   ],
+   "kcal": 362,
+   "name": "Kol Böreği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/kol-boregi/401"
+  },
+  "49": {
+   "category": "side",
+   "ingredients": [
+    "Pirinç",
+    "Sıvıyağ",
+    "Soğan",
+    "Dere Otu",
+    "Kuş Üzümü",
+    "Tuz",
+    "Karabiber",
+    "Tarçın"
+   ],
+   "kcal": 413,
+   "name": "İç Pilavı",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/ic-pilavi/49"
+  },
+  "572": {
+   "category": "main",
+   "ingredients": [
+    "Dana Eti",
+    "Karnabahar",
+    "Kuru Soğan",
+    "Çarliston",
+    "Domates",
+    "Kapya",
+    "Sıvıyağ",
+    "Salça",
+    "Karabiber",
+    "Pul Biber",
+    "Tuz"
+   ],
+   "name": "Karnabahar Yemeği",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/karnabahar-yemegi/572"
+  },
+  "65": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Yoğurt",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
+  },
+  "72": {
+   "category": "extra",
+   "ingredients": [],
+   "name": "Meyve",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/meyve/72"
+  },
+  "9": {
+   "category": "soup",
+   "ingredients": [
+    "Brokoli",
+    "Sıvıyağ",
+    "Un",
+    "Limon",
+    "Tuz",
+    "Karabiber"
+   ],
+   "kcal": 135,
+   "name": "Brokoli Çorba",
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/brokoli-corba/9"
+  }
+ },
+ "meals": {
+  "dinner": {
+   "standard": [
+    "9",
+    "17",
+    "401",
+    "49",
+    "65",
+    "72",
+    "384"
+   ],
+   "vegan": [
+    "572"
+   ]
+  }
+ },
+ "origin": "yemekhane"
+}
