@@ -174,3 +174,11 @@ names have at most 43 characters.
   found are milk pudding rolled in coconut.
 - **Piliç Forşmak** was served once and no recipe turned up, so "Chicken
   Forşmak" stayed.
+
+## Afterwards: American food words (2026-12-30)
+
+The owner chose American words, so that the names read like the rest of the
+English site. 94 names changed: courgette to zucchini, aubergine to eggplant,
+mince to ground beef (soy mince to ground soy), rocket to arugula, beetroot to
+beet, broad bean to fava bean, gherkins to pickles and biscuit to cookie. The
+lists above keep the words of the audit.
