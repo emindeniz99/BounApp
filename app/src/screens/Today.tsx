@@ -10,7 +10,7 @@ import { css } from "../../styled-system/css"
 import { type Strings, useStrings } from "../i18n"
 import { newAnnouncements } from "../lib/announcements"
 import { type Academic, type RamadanAnnouncement, academicYear, announcements, cinema, ramadan } from "../lib/api"
-import { academicYearOf } from "../lib/campus"
+import { academicYearOf, holidayOn } from "../lib/campus"
 import { type Clock, addDays, dayMonthYear, daysBetween } from "../lib/dates"
 import { type Day, MEALS, type Slot } from "../lib/hours"
 import { usePrefs } from "../lib/prefs"
@@ -92,6 +92,9 @@ function ServingNow({ now, announcement, unannounced = false }: { now: Clock; an
       {inForce(announcement, now.date) && <RamadanHours announcement={announcement} />}
       {unannounced && <p className={hint}>{t.ramadan.unannounced}</p>}
       <Load hold skeleton={meals}>
+        <Holiday {...props} />
+      </Load>
+      <Load hold skeleton={meals}>
         <News today={now.date} />
       </Load>
       <Load hold skeleton={meals}>
@@ -102,6 +105,27 @@ function ServingNow({ now, announcement, unannounced = false }: { now: Clock; an
 }
 
 type Props = { now: Clock; windowsOn: (date: string) => Day; name: (date: string, m: Slot) => string }
+
+const ANNOUNCEMENTS = "https://yemekhane.bogazici.edu.tr/tr/site/announcements"
+
+/** On an official holiday most campuses serve, but some closed or changed their hours, which only an
+ * announcement tells. It speaks of the day whose meals are listed, which is tomorrow in the evening. */
+function Holiday({ now, windowsOn }: Props) {
+  const t = useStrings()
+  const { open } = shownAt(now, windowsOn, (date) => menusOf(date, now.date))
+  const date = open?.date ?? now.date
+  if (!holidayOn(use(academicYear(academicYearOf(date)))?.events ?? [], date)) return null
+  return (
+    <p className={hint}>
+      <span>
+        {t.holiday(date !== now.date)} ·{" "}
+        <a href={ANNOUNCEMENTS} target="_blank" rel="noreferrer" className={`${css({ textDecoration: "underline", textUnderlineOffset: "2px" })} ${tapTarget}`}>
+          {t.holidayLink}
+        </a>
+      </span>
+    </p>
+  )
+}
 
 /** Every meal of the day, in order, the one served now or next open. After the last meal with a menu the
  * list turns to tomorrow; when tomorrow has none it stays on today's while a meal is still to come. */
