@@ -381,6 +381,7 @@
   "legacy:secmeliler/dovmec": "legacy:yardimci-yemekler/dovmec",
   "legacy:secmeliler/dubai-magnolia": "1868",
   "legacy:secmeliler/ekler": "1433",
+  "legacy:secmeliler/elma": "66",
   "legacy:secmeliler/ezme-salata": "380",
   "legacy:secmeliler/fanta": "427",
   "legacy:secmeliler/firin-sutlac": "330",
@@ -8588,7 +8589,7 @@
    "last_served": "2027-01-31",
    "name": "Yoğurt",
    "name_en": "Yogurt",
-   "times_served": 651,
+   "times_served": 650,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/yogurt/65"
   },
   "651": {
@@ -8639,6 +8640,18 @@
    "name_en": "Chicken Topkapı (with spiced rice)",
    "times_served": 21,
    "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/pilic-topkapi/659"
+  },
+  "66": {
+   "category": "extra",
+   "display_name": "Elma",
+   "first_served": "2019-01-01",
+   "ingredients": [],
+   "kcal": 85,
+   "last_served": "2026-12-30",
+   "name": "Elma",
+   "name_en": "Apple",
+   "times_served": 49,
+   "url": "https://yemekhane.bogazici.edu.tr/tr/calendar/elma/66"
   },
   "661": {
    "allergens": [],
@@ -15202,16 +15215,6 @@
    "name": "Ekmek Kadayıfı",
    "name_en": "Ekmek Kadayıfı (bread pudding in syrup)",
    "times_served": 12
-  },
-  "legacy:secmeliler/elma": {
-   "category": "extra",
-   "display_name": "Elma",
-   "first_served": "2019-01-01",
-   "kcal": 85,
-   "last_served": "2025-11-27",
-   "name": "Elma",
-   "name_en": "Apple",
-   "times_served": 48
   },
   "legacy:secmeliler/elmali-soda": {
    "category": "extra",
