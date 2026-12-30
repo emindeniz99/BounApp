@@ -25,6 +25,11 @@ export function splitCalendar(events: readonly AcademicEvent[], today: string): 
  * year's file or a later one. */
 export const academicYearOf = (date: string): number => Number(date.slice(0, 4)) - (date.slice(5, 7) < "09" ? 1 : 0)
 
+/** Whether the academic calendar has an official holiday on the date, a half day ("Saat 13:00'den sonra tatil",
+ * "Arife") included. "Tatili" names a break of the terms, when the staff work and the cafeterias are open. */
+export const holidayOn = (events: readonly AcademicEvent[], date: string): boolean =>
+  events.some((e) => e.start <= date && date <= e.end && !e.gone_since && /bayram|arife|tatil(?!i)/i.test(e.title))
+
 export type ScreeningDay = { date: string; screenings: Screening[] }
 
 /** Screenings by day, days and times in order. A screening without a time comes first on its day. */

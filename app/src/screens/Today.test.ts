@@ -174,3 +174,33 @@ test("a day's file read again in an open tab does not flash the usual hours", as
   expect(html).toContain("Akşam menüsü yayımlanmadı")
   expect(html).not.toContain("kaldı")
 })
+
+// Most holidays since 2019 had a menu, so the hours stay; but Hisar closed on 23 April 2025 and the others changed.
+describe("an official holiday", () => {
+  const event = (title: string, start: string, end = start, more: object = {}) => ({ title, start, end, category: "İdari", url: "https://akademiktakvim.bogazici.edu.tr/", ...more })
+  const on = (now: Clock, events: object[], options: Options = {}) =>
+    render(now, { "2026-12-31": ALL_DAY, "2027-01-01": ALL_DAY, "2027-01-04": ALL_DAY }, { ...options, files: { "academic/2026-2027.json": { events } } }).then((r) => r.html)
+  const NOTE = "saatler kampüse göre değişebilir"
+  const NEW_YEAR = event("Yılbaşı (Tatil)", "2027-01-01")
+
+  test("says that the hours may differ, with the way to the announcements, and still counts down", async () => {
+    const html = await on(at("2027-01-01", 12), [NEW_YEAR])
+    expect(html).toContain(`Resmî tatil: ${NOTE}`)
+    expect(html).toContain('href="https://yemekhane.bogazici.edu.tr/tr/site/announcements"')
+    expect(html).toContain("kaldı")
+    expect(await on(at("2027-01-01", 12), [NEW_YEAR], { lang: "en" })).toContain("Public holiday: hours may differ by campus")
+  })
+
+  test("is announced the evening before, once tomorrow's meals are listed", async () => {
+    expect(await on(at("2026-12-31", 12), [NEW_YEAR])).not.toContain(NOTE)
+    expect(await on(at("2026-12-31", 21), [NEW_YEAR])).toContain(`Yarın resmî tatil: ${NOTE}`)
+  })
+
+  test("counts as written in the calendar: half days and whole feasts, not the breaks of the terms", async () => {
+    const day = at("2027-01-04", 12)
+    for (const title of ["Saat 13:00'den sonra tatil", "Arife (Saat 13:00' dan sonra tatil)", "Zafer Bayramı", "Emek ve Dayanışma Günü(Tatil)"]) expect(await on(day, [event(title, "2027-01-04")]), title).toContain(NOTE)
+    expect(await on(day, [event("Kurban Bayramı (Tatil)", "2027-01-02", "2027-01-05")])).toContain(NOTE)
+    for (const title of ["YADYOK Hazırlık Okulu Kış Tatili", "Bahar Tatili", "Final Sınavları"]) expect(await on(day, [event(title, "2027-01-04")]), title).not.toContain(NOTE)
+    expect(await on(day, [event("Yılbaşı (Tatil)", "2027-01-04", "2027-01-04", { gone_since: "2026-12-20" })])).not.toContain(NOTE)
+  })
+})
